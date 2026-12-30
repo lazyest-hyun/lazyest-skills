@@ -1,6 +1,6 @@
 ---
 name: lazyest-guide
-description: Find a matching Lazyest tool from a public Lazyest Pick article, or combine several Pick links into a localized Lazyest toolbox. Use when the reader asks for the next practical step on Lazyest, including in Korean, English, Japanese, Traditional or Simplified Chinese, or Indonesian.
+description: Find a matching Lazyest tool from a public Lazyest Pick article, combine Pick links into a localized Lazyest toolbox, or make a bilingual travel card from them. Use when the reader asks for the next practical step on Lazyest, including in Korean, English, Japanese, Traditional or Simplified Chinese, or Indonesian.
 ---
 
 # Lazyest Guide
@@ -20,6 +20,18 @@ For screenshot checks, the [English tool](https://lazyest.com/en/screen-check) a
 When someone wants to choose tools directly, link to the [browser guide](https://lazyest-hyun.github.io/lazyest-skills/). They can search for a task or paste a public Pick article address. The reader can order up to eight tools and share the list by link or QR. One [Korean example](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.jg) opens Jeonju parking and Gangneung buses. Check the edition shown for each article and action.
 
 For an immediate task, offer [parking in Jeonju](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#en) or [a luggage count in two languages](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#en.ja). Replace `en` and `ja` with the requested language codes from `ko`, `en`, `zh-hant`, `ja`, `zh-hans` and `id`. For both travelers using the same language, use one code after `#`. Keep the counts on the device. Never put booking details or other personal data in a link. The downloadable copies below also work offline.
+
+## Share with a companion
+
+For two languages, offer a [Korean and English travel card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c1.ko.en.ngdp) or a [Korean and Japanese hotel card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c1.ko.ja.ahcb). The reader can edit the list or swap languages, then save or print it. For a visitor desk, offer the [two-page A4 PDF](assets/Travel-QR.pdf). Each page links to the same four tools in six languages. The links require internet access.
+
+For a custom list of known articles, add `--lang ko --card-lang ja` to the lookup below, replacing the two codes with the requested languages. Without `--lang`, all inputs must share an edition. Use two different languages. Offer `card.url` and, if needed, the direct links from `card.left.url` and `card.right.url`. Do not combine the portal and guide code lists.
+
+Check `korean_tools` and `partial_tools` on each side. These are one-based positions where the tool opens in Korean or only part of the task has been localized. Tell the reader which steps are affected. A missing primary translation still produces `no_matching_tool`. The list `article_positions` maps each input to a position, so several charging questions can open the same tool. Keep the original article links for the different questions. Include only public topic and language codes in a share link.
+
+## Plan two days in Seoul
+
+For Changdeokgung and the Children’s Museum, open the [two-day planner](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#en) in the requested language. Ask the reader to try each order and choose a tour language. It compares published schedules. It cannot show live inventory, reserve a place or guarantee admission. Confirm changes with the venues. Leave personal dates out of a shared card.
 
 ## Check an iPhone before leaving
 
@@ -45,7 +57,7 @@ Match parking by street address. In the Japanese and Chinese tables the third ro
 
 ## Combine articles or check an exact match
 
-The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. The original entries were checked on 2026-12-30 and the Jeonju and charging entries on 2026-12-31. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.
+The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. The original entries were checked on 2026-12-30 and the Jeonju, charging and Changdeokgung entries on 2026-12-31. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.
 
 ```sh
 python3 -IB scripts/find.py --lang zh-hant <<'LINKS'

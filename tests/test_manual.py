@@ -26,13 +26,23 @@ class ManualLinks(unittest.TestCase):
             "luggage.html#en.ja", "luggage.html#en", "#v1.ko.jg", "#v1.ko.hcb",
             "#v1.ko.ifm", "#v1.zh-hant.jgs",
             *[f"charge.html#{code}" for code in LANGUAGES],
+            "card.html#c1.ko.en.ngdp", "card.html#c1.ko.ja.ahcb", "card.html#c1.en.ja.ahcb",
+            "seoul.html#ko", "seoul.html#ja.20270126.ja.tokyo.0.pair", "seoul.html#en",
             "reading.html", "january.html", "january.html#growth", "january.html#export",
         ])
         guide = targets((GUIDE / "SKILL.md").read_text(encoding="utf-8"))
         self.assertEqual(guide, [
             "", "#v1.ko.jg", "jeonju.html#en", "luggage.html#en.ja",
+            "card.html#c1.ko.en.ngdp", "card.html#c1.ko.ja.ahcb", "seoul.html#en",
             "charge.html#en", "reading.html", "january.html",
         ])
+
+    def test_travel_printout(self):
+        pdf = GUIDE / "assets/Travel-QR.pdf"
+        self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
+        for source in [ROOT / "README.md", GUIDE / "SKILL.md"]:
+            self.assertIn(f"]({pdf.relative_to(source.parent).as_posix()})",
+                          source.read_text(encoding="utf-8"))
 
     def test_each_edition_has_both_online_and_offline_options(self):
         for topic in ("jeonju", "luggage"):

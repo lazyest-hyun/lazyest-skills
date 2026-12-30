@@ -30,10 +30,10 @@ def run(data, *args):
 class GuideTest(unittest.TestCase):
     def test_real_catalog(self):
         rows = guide.catalog()
-        self.assertEqual(len(rows), 60)
-        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 63)
+        self.assertEqual(len(rows), 66)
+        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 69)
         self.assertEqual(Counter(x["language"] for x in rows.values()),
-                         {lang: 20 if lang == "ko" else 8 for lang in guide.LANGUAGES})
+                         {lang: 21 if lang == "ko" else 9 for lang in guide.LANGUAGES})
         for url, row in rows.items():
             data = guide.resolve(url.rstrip("/"))
             self.assertIsNone(data["bundle"])
@@ -66,6 +66,63 @@ class GuideTest(unittest.TestCase):
                 guide.resolve(extra)
         with self.assertRaisesRegex(guide.LookupIssue, "repeated_article"):
             guide.resolve("\n".join([article("ko", "iphone-charging-temperature")] * 2))
+
+    def test_seoul_locales(self):
+        for code in guide.LANGUAGES:
+            data = guide.resolve(article("ja", "changdeok-garden-reservation-plan"), code)
+            self.assertEqual(data["as_of"], "2026-12-31")
+            self.assertNotIn("card", data)
+            entry, = data["articles"]
+            self.assertEqual(entry["article_language"], code)
+            self.assertEqual(entry["actions"][0]["url"],
+                             "https://lazyest-hyun.github.io/lazyest-skills/seoul.html#" + code)
+
+    def test_two_languages_from_different_articles(self):
+        lines = [article("ja", "changdeok-garden-reservation-plan"), article("en", BUS),
+                 article("id", "daegu-seomun-market-night"), article("ko", "busan-fish-market-closed-days")]
+        text = "\n".join(lines)
+        raw = run(text.encode(), "--lang", "ko", "--card-lang", "en")
+        self.assertEqual((raw.returncode, raw.stderr), (0, b""))
+        result = json.loads(raw.stdout)
+        pair = result.pop("card")
+        self.assertEqual(result, guide.resolve(text, "ko"))
+        host = "https://lazyest-hyun.github.io/lazyest-skills/"
+        self.assertEqual(pair["url"], host + "card.html#c1.ko.en.ngdp")
+        self.assertEqual(pair["article_positions"], [1, 2, 3, 4])
+        for key, code in zip(("left", "right"), ("ko", "en")):
+            self.assertEqual(pair[key], {"language": code, "url": host + "#v1." + code + ".ngdp",
+                                         "korean_tools": [], "partial_tools": []})
+
+    def test_one_guide_for_multiple_questions(self):
+        lines = [article("ko", topic) for topic in ["iphone-liquid-connector-alert", BUS,
+                                                     "iphone-charging-temperature", "iphone-charge-80-limit"]]
+        data = guide.resolve("\n".join(lines), card_lang="id")
+        self.assertEqual(len(data["articles"]), 4)
+        self.assertEqual(data["card"]["article_positions"], [1, 2, 1, 1])
+        self.assertTrue(data["card"]["url"].endswith("#c1.ko.id.eg"))
+
+    def test_visible_limitations(self):
+        lines = [article("ko", topic) for topic in [REDACT, "annual-leave-calendar-2027-rest-blocks",
+                                                     "ai-csv-settlement-real-test-2026"]]
+        data = guide.resolve("\n".join(lines), card_lang="en")["card"]
+        self.assertEqual(data["right"]["korean_tools"], [3])
+        self.assertEqual(data["right"]["partial_tools"], [1, 2])
+        self.assertEqual(data["left"]["partial_tools"], [])
+        other = guide.resolve(lines[0], "en", "zh-hant")["card"]
+        self.assertEqual(other["left"]["partial_tools"], [1])
+        self.assertEqual(other["right"]["korean_tools"], [1])
+        with self.assertRaisesRegex(guide.LookupIssue, "no_matching_tool"):
+            guide.resolve(lines[-1], "ja", "ko")
+
+    def test_declined_cards(self):
+        bus = article("ko", BUS)
+        for text, lang, msg in [(bus, "ko", "same_card_language"),
+                                (bus, "ja.x", "unsupported_language"),
+                                (bus + "\n" + article("ja", SEOUL), "id", "choose_card_language"),
+                                (bus + "?note=demo", "en", "unlisted_address")]:
+            raw = run(text.encode(), "--card-lang", lang)
+            self.assertEqual((raw.returncode, raw.stderr), (2, b""))
+            self.assertEqual(json.loads(raw.stdout), {"error": msg})
 
     def test_localized_permutations(self):
         for lang in guide.LANGUAGES:
@@ -107,8 +164,8 @@ class GuideTest(unittest.TestCase):
 
     def test_tools_without_an_article_in_that_language(self):
         entries, links = guide.indexes()
-        self.assertEqual(len(links), 84 + 3 * len(guide.LANGUAGES))
-        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 92 + 3 * len(guide.LANGUAGES))
+        self.assertEqual(len(links), 108)
+        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 116)
         self.assertEqual(sum(v["tool_only"] for v in links.values()), 27 + 3 * (len(guide.LANGUAGES) - 1))
         source = article("ko", REDACT)
         item = guide.resolve(source, "en")["articles"][0]
