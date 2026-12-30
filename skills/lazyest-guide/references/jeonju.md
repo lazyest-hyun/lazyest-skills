@@ -8,6 +8,8 @@
 
 ## 한국어
 
+**[전주 한옥마을에 주차하기](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#ko)**　·　[도구 찾기](https://lazyest-hyun.github.io/lazyest-skills/#lang.ko)
+
 **전주 한옥마을 숙소와 주차장 확인**
 
 이화고택과 이화원고택은 주소가 다릅니다. 예약서에 적힌 이름과 주소가 모두 일치할 때만 카드를 고르세요. 하나라도 다르거나 없으면 숙소에 먼저 문의하세요.
@@ -49,6 +51,8 @@
 [다른 글에서 도구 찾기](links.md#%ED%95%9C%EA%B5%AD%EC%96%B4)　·　**다른 언어**　·　[한국어](#%ED%95%9C%EA%B5%AD%EC%96%B4) · [English](#english) · [繁體中文](#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) · [日本語](#%E6%97%A5%E6%9C%AC%E8%AA%9E) · [简体中文](#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) · [Bahasa Indonesia](#bahasa-indonesia)
 
 ## English
+
+**[Park in Jeonju Hanok Village](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#en)**　·　[Find a tool](https://lazyest-hyun.github.io/lazyest-skills/#lang.en)
 
 **Check your stay and parking in Jeonju Hanok Village**
 
@@ -94,6 +98,8 @@ A shuttle links Lot 4 and the Omokdae stop. The city lists overall hours of 10:0
 
 ## 繁體中文
 
+**[全州韓屋村停車](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#zh-hant)**　·　[尋找工具](https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hant)
+
 **核對全州韓屋村的住宿與停車場**
 
 이화고택 與 이화원고택 的地址不同。 訂房單上的名稱和地址都相符，才能選卡。若有一項不同或缺漏，請先向住宿方確認。
@@ -137,6 +143,8 @@ A shuttle links Lot 4 and the Omokdae stop. The city lists overall hours of 10:0
 [找其他文章的工具](links.md#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87)　·　**語言**　·　[한국어](#%ED%95%9C%EA%B5%AD%EC%96%B4) · [English](#english) · [繁體中文](#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) · [日本語](#%E6%97%A5%E6%9C%AC%E8%AA%9E) · [简体中文](#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) · [Bahasa Indonesia](#bahasa-indonesia)
 
 ## 日本語
+
+**[全州韓屋村で駐車する](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#ja)**　·　[ツールを探す](https://lazyest-hyun.github.io/lazyest-skills/#lang.ja)
 
 **全州韓屋村の宿と駐車場を確認**
 
@@ -182,6 +190,8 @@ A shuttle links Lot 4 and the Omokdae stop. The city lists overall hours of 10:0
 
 ## 简体中文
 
+**[全州韩屋村停车](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#zh-hans)**　·　[查找工具](https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hans)
+
 **核对全州韩屋村的住宿和停车场**
 
 이화고택 和 이화원고택 的地址不同。 预订单上的名称和地址都相符时再选卡片。若有一项不同或缺失，请先向住宿方确认。
@@ -225,6 +235,8 @@ A shuttle links Lot 4 and the Omokdae stop. The city lists overall hours of 10:0
 [找其他文章的工具](links.md#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)　·　**语言**　·　[한국어](#%ED%95%9C%EA%B5%AD%EC%96%B4) · [English](#english) · [繁體中文](#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) · [日本語](#%E6%97%A5%E6%9C%AC%E8%AA%9E) · [简体中文](#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) · [Bahasa Indonesia](#bahasa-indonesia)
 
 ## Bahasa Indonesia
+
+**[Parkir di Desa Hanok Jeonju](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#id)**　·　[Cari alat](https://lazyest-hyun.github.io/lazyest-skills/#lang.id)
 
 **Cek penginapan dan parkir di Desa Hanok Jeonju**
 

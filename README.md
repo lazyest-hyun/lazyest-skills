@@ -8,6 +8,21 @@
 
 ## 읽은 글에서 필요한 도구 찾기 · Lazyest Guide
 
+**[여행 도구 열기](https://lazyest-hyun.github.io/lazyest-skills/#lang.ko)**　·　**[Open the travel guide](https://lazyest-hyun.github.io/lazyest-skills/#lang.en)**
+
+설치 없이 필요한 도구를 8개까지 고르고 순서를 바꿔 보세요. 동행이 같은 목록을 열 수 있도록 주소나 QR을 보여 주세요. 검색어와 짐 개수는 공유 주소에 들어가지 않습니다.
+
+- [전주 숙소와 주차장 확인](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#ko) · [강릉 버스도 함께 보기](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.jg)
+- [한국어·번체로 짐을 세고 일본어로 보여 주기](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#ko.zh-hant) · [호텔 청소와 취소 조건도 함께 보기](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.hcb)
+- [사진 크기와 PDF 확인, 화면 가리기](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.ifm)
+- [全州、江陵、首爾](https://lazyest-hyun.github.io/lazyest-skills/#v1.zh-hant.jgs) · [English and Japanese at the luggage desk](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#en.ja)
+
+[繁體中文](https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hant) · [日本語](https://lazyest-hyun.github.io/lazyest-skills/#lang.ja) · [简体中文](https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hans) · [Bahasa Indonesia](https://lazyest-hyun.github.io/lazyest-skills/#lang.id)
+
+Open [Jeonju parking](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#en) or [a luggage checklist for two](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#en) on your phone. Choose the languages on screen. The guide shares the list of tools in order. Keep the offline files below for places without a connection.
+
+**글과 도구를 나란히 보기 · Articles and tools**
+
 [한국어](skills/lazyest-guide/references/links.md#한국어) · [English](skills/lazyest-guide/references/links.md#english) · [繁體中文](skills/lazyest-guide/references/links.md#繁體中文) · [日本語](skills/lazyest-guide/references/links.md#日本語) · [简体中文](skills/lazyest-guide/references/links.md#简体中文) · [Bahasa Indonesia](skills/lazyest-guide/references/links.md#bahasa-indonesia)
 
 언어를 고르고 왼쪽에서 할 일을 누르면 도구가 열립니다. 오른쪽에서 관련 글을 다시 읽을 수 있습니다. 설치 없이 쓸 수 있습니다.

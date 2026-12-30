@@ -4,6 +4,8 @@
 
 ## 한국어
 
+**[일본어로 짐 수량 확인하기](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#ko)**　·　[도구 찾기](https://lazyest-hyun.github.io/lazyest-skills/#lang.ko)
+
 **일본에서 짐을 찾을 때**　상황에 맞는 일본어 문장을 직원에게 보여 주세요. 이 페이지에서 바로 쓸 수 있습니다.
 
 **아직 하나도 못 받았어요**
@@ -41,6 +43,8 @@
 ↑ [日本語 · English · 한국어 · 中文 · Indonesia](#picking-up-luggage-in-japan)
 
 ## English
+
+**[Check bag counts in Japanese](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#en)**　·　[Find a tool](https://lazyest-hyun.github.io/lazyest-skills/#lang.en)
 
 **Picking up luggage in Japan**　Show the matching Japanese sentence to the staff. You can use this page as it is.
 
@@ -80,6 +84,8 @@ Works offline. No automatic saving or sending. Prints include counts and checks.
 
 ## 繁體中文
 
+**[用日文核對行李件數](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#zh-hant)**　·　[尋找工具](https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hant)
+
 **在日本領取寄放的行李**　找出符合情況的日文，直接把這一頁給櫃檯人員看。
 
 **一件都還沒領到**
@@ -118,6 +124,8 @@ Works offline. No automatic saving or sending. Prints include counts and checks.
 
 ## 日本語
 
+**[荷物の数を日本語で伝える](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#ja)**　·　[ツールを探す](https://lazyest-hyun.github.io/lazyest-skills/#lang.ja)
+
 **日本で荷物を受け取るとき**　状況に合う文を窓口で見せてください。このページのまま使えます。
 
 **まだ受け取っていない**
@@ -147,6 +155,8 @@ Works offline. No automatic saving or sending. Prints include counts and checks.
 ↑ [日本語 · English · 한국어 · 中文 · Indonesia](#picking-up-luggage-in-japan)
 
 ## 简体中文
+
+**[用日语核对行李件数](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#zh-hans)**　·　[查找工具](https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hans)
 
 **在日本领取寄存的行李**　找到符合情况的日语，直接把这一页给柜台工作人员看。
 
@@ -185,6 +195,8 @@ Works offline. No automatic saving or sending. Prints include counts and checks.
 ↑ [日本語 · English · 한국어 · 中文 · Indonesia](#picking-up-luggage-in-japan)
 
 ## Bahasa Indonesia
+
+**[Cek jumlah bagasi dalam bahasa Jepang](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#id)**　·　[Cari alat](https://lazyest-hyun.github.io/lazyest-skills/#lang.id)
 
 **Mengambil barang titipan di Jepang**　Tunjukkan kalimat bahasa Jepang yang sesuai kepada petugas langsung dari halaman ini.
 
