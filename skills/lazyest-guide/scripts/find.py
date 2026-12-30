@@ -9,7 +9,7 @@ from pathlib import Path
 
 LANGUAGES = ("ko", "en", "zh-hant", "ja", "zh-hans", "id")
 CATALOG = Path(__file__).resolve().parents[1] / "references" / "links.md"
-DIGEST = "a30c22695dfe01372ca16b9674571669311318f2e633aa26340445442f8be328"
+DIGEST = "0f940a4e9f632ae331bd45ddad0d927ade9e81e9135f0528734ac70673678437"
 AS_OF = "2026-12-30"
 JEONJU = "jeonju-hanok-stay-location"
 GUIDE = (
@@ -24,6 +24,12 @@ CHARGING = (
     "iphone-charging-temperature",
     "iphone-liquid-connector-alert",
 )
+SHOP_AND_FAMILY = {
+    "tea-bag-leaf-tea": ("u", "tea"),
+    "nutrition-label-serving-versus-package": ("y", "label"),
+    "seoul-shilla-baby-cot-request": ("x", "amenities"),
+    "ttukseom-sledding-hangang-bus-stamp-2026": ("w", "winter"),
+}
 SITE = "https://lazyest.com"
 PICK = "https://pick.lazyest.com/"
 LINK = re.compile(r"\[([^\[\]\r\n]+)\]\((https://[^\s()]+)\)")
@@ -55,6 +61,7 @@ CARD_CODES = {
     "toyoko-cancel-time-window": "c",
     "toyoko-luggage-before-checkin": "a",
     GARDEN: "n",
+    **{topic: pair[0] for topic, pair in SHOP_AND_FAMILY.items()},
     **{topic: "e" for topic in CHARGING},
 }
 
@@ -82,6 +89,13 @@ def indexes():
             if len(tasks) != 1 or target_url != WEB + "seoul.html#" + language:
                 raise LookupIssue("catalog_changed")
             target = language
+        elif key in SHOP_AND_FAMILY:
+            code, page = SHOP_AND_FAMILY[key]
+            target = target_url.partition("#")[2]
+            expected_source = "ko" if code in ("u", "w") else target
+            if (len(tasks) != 1 or target not in LANGUAGES or language != expected_source
+                    or target_url != WEB + page + ".html#" + target):
+                raise LookupIssue("catalog_changed")
         elif key in CHARGING:
             # The article stays Korean. Only the tool language changes.
             fragment = target_url[len(CHARGE):]
@@ -130,15 +144,8 @@ def combine(entries):
     return root + "toolbox#v1=" + "".join(codes), "combined"
 
 
-def make_card(entries, localized, second):
-    """Report what each reader can open. Never put the source URLs in the card."""
-    if second not in LANGUAGES:
-        raise LookupIssue("unsupported_language")
-    first = entries[0]["language"]
-    if any(row["language"] != first for row in entries):
-        raise LookupIssue("choose_card_language")
-    if first == second:
-        raise LookupIssue("same_card_language")
+def guide_links(entries, localized, languages):
+    """Build list URLs using a first-occurrence mapping for each tool."""
     codes = []
     positions = []
     topics = []
@@ -162,19 +169,41 @@ def make_card(entries, localized, second):
             elif len(tool["actions"]) < len(localized[topic, "ko"]["actions"]):
                 partial.append(number)
         return {
-            "language": language, "url": WEB + "#v1." + language + "." + sequence,
+            "language": language, "url": WEB + f"#v{version}.{language}.{sequence}",
             "korean_tools": fallback, "partial_tools": partial,
         }
 
     sequence = "".join(codes)
+    version = 2 if any(t in SHOP_AND_FAMILY for t in topics) else 1
+    return positions, version, sequence, [side(lang) for lang in languages]
+
+
+def make_list(entries, localized):
+    first = entries[0]["language"]
+    if any(row["language"] != first for row in entries):
+        raise LookupIssue("choose_list_language")
+    positions, _, _, sides = guide_links(entries, localized, [first])
+    return {**sides[0], "article_positions": positions}
+
+
+def make_card(entries, localized, second):
+    """Report what each reader can open. Never put the source URLs in the card."""
+    if second not in LANGUAGES:
+        raise LookupIssue("unsupported_language")
+    first = entries[0]["language"]
+    if any(row["language"] != first for row in entries):
+        raise LookupIssue("choose_card_language")
+    if first == second:
+        raise LookupIssue("same_card_language")
+    positions, version, sequence, sides = guide_links(entries, localized, [first, second])
     return {
-        "url": WEB + f"card.html#c1.{first}.{second}.{sequence}",
+        "url": WEB + f"card.html#c{version}.{first}.{second}.{sequence}",
         "article_positions": positions,
-        "left": side(first), "right": side(second),
+        "left": sides[0], "right": sides[1],
     }
 
 
-def resolve(text, lang=None, card_lang=None):
+def resolve(text, lang=None, card_lang=None, guide_list=False):
     if lang is not None and lang not in LANGUAGES:
         raise LookupIssue("unsupported_language")
     lines = text.replace("\r\n", "\n").removesuffix("\n").split("\n")
@@ -201,11 +230,13 @@ def resolve(text, lang=None, card_lang=None):
         missing = len(entry["actions"]) - len(match["actions"])
         selected.append({"source": entry["article"], "unavailable_actions": missing, **match})
     bundle, why = combine(selected)
-    recent = any(row["topic"] in (JEONJU, GARDEN, *CHARGING) for row in selected)
+    recent = any(row["topic"] in (JEONJU, GARDEN, *CHARGING, *SHOP_AND_FAMILY) for row in selected)
     as_of = "2026-12-31" if recent else AS_OF
     result = {"as_of": as_of, "articles": selected, "bundle": bundle, "reason": why}
     if card_lang is not None:
         result["card"] = make_card(selected, localized, card_lang)
+    if guide_list:
+        result["guide_list"] = make_list(selected, localized)
     return result
 
 
@@ -213,6 +244,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lang", help="Request an edition: " + ", ".join(LANGUAGES))
     parser.add_argument("--card-lang", help="Add a bilingual QR card link with a second language")
+    parser.add_argument("--guide-list", action="store_true", help="Add one ordered web list in a shared language")
     args = parser.parse_args()
     try:
         raw = sys.stdin.buffer.read(4097)
@@ -220,7 +252,7 @@ def main():
             raise LookupIssue("input_too_long")
         if not raw.isascii():
             raise LookupIssue("unlisted_address")
-        result = resolve(raw.decode("ascii"), args.lang, args.card_lang)
+        result = resolve(raw.decode("ascii"), args.lang, args.card_lang, args.guide_list)
     except (OSError, ValueError, LookupIssue) as exc:
         error = str(exc) if isinstance(exc, LookupIssue) else "catalog_unavailable"
         print(json.dumps({"error": error}))

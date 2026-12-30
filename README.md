@@ -8,9 +8,23 @@
 
 ## 읽은 글에서 필요한 도구 찾기 · Lazyest Guide
 
-**[여행 도구 열기](https://lazyest-hyun.github.io/lazyest-skills/#lang.ko)**　·　**[Open the travel guide](https://lazyest-hyun.github.io/lazyest-skills/#lang.en)**
+**[여행과 장보기 도구 열기](https://lazyest-hyun.github.io/lazyest-skills/#lang.ko)**　·　**[Open the travel and shopping guide](https://lazyest-hyun.github.io/lazyest-skills/#lang.en)**
 
 설치 없이 필요한 도구를 8개까지 고르고 순서를 바꿔 보세요. 동행이 같은 목록을 열 수 있도록 주소나 QR을 보여 주세요. 검색어와 짐 개수는 공유 주소에 들어가지 않습니다.
+
+**서울 가족 여행과 장보기 · Seoul with kids and grocery shopping**
+
+[아이와 서울 여행 한·영 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c2.ko.en.xsnw) 한 장에서 숙소 준비, 입장 마감, 이틀 일정과 눈썰매장 운영 시간을 확인하세요.
+
+- [서울신라호텔 유아 물품](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#ko.at3)에서 아기 침대를 골라 보세요. 디럭스 객실에 미리 요청한 물품은 18시까지 준비됩니다. 체크인하는 15시부터 필요하다면 화면의 문장을 호텔에 보여 주세요.
+- [어린이박물관 입장 시한](https://lazyest-hyun.github.io/lazyest-skills/entry.html#ko.3)은 개인 예약의 경우 회차 시작 뒤 20분입니다. 단체는 30분입니다. [한강 눈썰매장](https://lazyest-hyun.github.io/lazyest-skills/winter.html#ko.night)은 2027년 1월 2일 16시 30분부터 19시까지 어디서 더 오래 탈 수 있는지 비교해 보세요. 당일 운영 여부는 시설에 확인하세요.
+
+[장보기 한·영 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c2.ko.en.uy)에서는 구입비와 영양표를 비교할 수 있습니다.
+
+- [잎차와 티백](https://lazyest-hyun.github.io/lazyest-skills/tea.html#ko.dec)에서 한 번에 2g을 쓰고 거름망을 새로 살 때 30번과 41번을 비교해 보세요. 2026년 12월 31일 예시 가격에서 배송비를 빼면, 30번은 티백이 2,200원, 41번은 잎차가 8,200원 저렴합니다.
+- [미국 영양표](https://lazyest-hyun.github.io/lazyest-skills/label.html#ko.dual)에서 가상 제품 A는 한 포장 전체, B는 1회분 열량을 넣었습니다. 60g으로 맞추면 둘 다 300kcal입니다.
+
+Open the [family list in English](https://lazyest-hyun.github.io/lazyest-skills/#v2.en.xsnw) to check the hotel’s preparation time and the museum’s updated entry cutoff. In the [shopping list](https://lazyest-hyun.github.io/lazyest-skills/#v2.en.uy), change the number of brews or compare two US food labels at the same weight. These links include just the language and tools.
 
 **두 언어를 한 장에 · Two languages on one card**
 
@@ -38,6 +52,8 @@ Open [Jeonju parking](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#
 예를 들어 한 사람은 [강릉 버스](https://pick.lazyest.com/en/articles/gangneung-without-car/)를 영어로, 다른 사람은 [서울 박물관](https://pick.lazyest.com/ja/articles/seoul-museum-reservations/)을 일본어로 읽었다면 [번체 도구 두 개를 한 화면에서](https://lazyest.com/zh-hant/toolbox#v1=li) 열 수 있습니다.
 
 Open the [guide](skills/lazyest-guide/references/links.md#english) and choose a task. Links work without installation. To make your own list, see the [optional skill and offline lookup](skills/lazyest-guide/SKILL.md). It uses a dated list of public links and makes no network requests during lookup. Opening a link visits the site.
+
+For a list in one language, pass `--lang en --guide-list`. Use the `guide_list.url` value to open the tools in article order. You can still request a second language with `--card-lang ja`.
 
 ## 출발 전 충전과 1월 공고
 

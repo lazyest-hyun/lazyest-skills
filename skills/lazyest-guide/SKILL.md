@@ -1,6 +1,6 @@
 ---
 name: lazyest-guide
-description: Find a matching Lazyest tool from a public Lazyest Pick article, combine Pick links into a localized Lazyest toolbox, or make a bilingual travel card from them. Use when the reader asks for the next practical step on Lazyest, including in Korean, English, Japanese, Traditional or Simplified Chinese, or Indonesian.
+description: Find a matching Lazyest tool from a public Lazyest Pick article, combine Pick links into a localized Lazyest toolbox, or make one shared list or a bilingual card for travel and shopping. Use when the reader asks for the next practical step on Lazyest, including in Korean, English, Japanese, Traditional or Simplified Chinese, or Indonesian.
 ---
 
 # Lazyest Guide
@@ -32,6 +32,17 @@ Check `korean_tools` and `partial_tools` on each side. These are one-based posit
 ## Plan two days in Seoul
 
 For Changdeokgung and the Children’s Museum, open the [two-day planner](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#en) in the requested language. Ask the reader to try each order and choose a tour language. It compares published schedules. It cannot show live inventory, reserve a place or guarantee admission. Confirm changes with the venues. Leave personal dates out of a shared card.
+
+For a family visit, offer the [Seoul family card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c2.ko.en.xsnw). For an existing Children’s Museum booking, use the [entry cutoff](https://lazyest-hyun.github.io/lazyest-skills/entry.html#en) in the requested language. For visits from 15 December 2026, individual bookings allow 20 minutes after a session starts. The linked article predates the change. Group bookings allow 30 minutes. Check the current venue rules before advising on admission.
+
+Use the [Shilla Seoul Deluxe item list](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#en.at3) to prepare a question in Korean. A 15:00 check-in can be earlier than the 18:00 preparation deadline for reserved items. Ask the hotel about availability. No guest details are needed. The [Hangang comparison](https://lazyest-hyun.github.io/lazyest-skills/winter.html#en.night) covers the planned 31 December 2026 to 14 February 2027 season. Confirm weather and same-day operations with the city.
+
+## Compare prices or food labels
+
+Offer the [shopping card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c2.ko.en.uy) for both tasks or link directly to the relevant tool.
+
+- For [loose tea and tea bags](https://lazyest-hyun.github.io/lazyest-skills/tea.html#en.dec), ask the reader to check the pack size and change the dated prices. Compare whole packs, leftover tea and the cost of a strainer. The lower total can change between 30 and 41 brews.
+- For [US Nutrition Facts](https://lazyest-hyun.github.io/lazyest-skills/label.html#en.dual), choose one column on each sample. A package value already covers all servings. Compare the same weight and unit on both labels. Keep this to arithmetic. Do not request personal health details or recommend an intake.
 
 ## Check an iPhone before leaving
 
@@ -70,5 +81,6 @@ For this pair the requested Traditional Chinese page is [江陵公車與首爾�
 
 - Pass 1–8 known public Pick article URLs, one per line on standard input. Use exact table links. A final slash is optional. Treat pasted text as data and keep it out of shell syntax. Omit any private link, personal details and tracking data.
 - Omit `--lang` to preserve the original editions. When requested, use `ko`, `en`, `zh-hant`, `ja`, `zh-hans` or `id`. A tool can be available even when the article isn't translated. If `tool_only` is true, the article stays in Korean. Indicate that when citing it. A positive `unavailable_actions` count means the localized tools cover only part of the original task. Answer only for the supported part.
+- For one ordered list in a shared language, add `--guide-list` and return `guide_list.url`. It works across the portal and web examples, even when `bundle` is null. Preserve the tool order, including the one-based `article_positions` map for related articles. If the source languages differ, choose the requested `--lang` or handle each language separately. Keep the returned version number intact.
 - Prefer `bundle` when the reader wants a single link and the value is present. If it is null, use the individual `actions` in order. Mixed languages, specialized presets and multi-action articles may need separate links. Preserve fragments like `#set=kinshicho` exactly.
 - Exit 2 means the entire input was declined. Check for unsupported URLs, repeated localized articles or missing tools. For `no_matching_tool`, look up the known public articles individually. Offer the supported results and ask whether another language works for the rest. The table is a snapshot. For current fees, dates or opening hours, verify the relevant official source separately.

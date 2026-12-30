@@ -9,9 +9,14 @@
 왼쪽에서 바로 도구를 여세요. 시설 운영과 예약 조건은 방문 전 공식 안내에서 다시 확인하세요.
 
 [한국 여행 준비](https://lazyest.com/toolbox#v1=filmjn) · [사진·PDF 제출](https://lazyest.com/toolbox#v1=abcde) · [두 사람의 짐 찾기](https://github.com/lazyest-hyun/lazyest-going-out#%ED%95%9C%EA%B5%AD%EC%96%B4)
+어린이박물관 개인 예약은 회차 시작 뒤 **20분 이내**에 입장하세요. 기존 글의 30분 안내는 개인 예약에 더 이상 적용되지 않습니다. 단체는 30분입니다. [입장 시한과 잔여표 확인](https://lazyest-hyun.github.io/lazyest-skills/entry.html#ko)
 
 | 하고 싶은 일 | 읽은 글 |
 | --- | --- |
+| [서울신라호텔 유아 물품 대여 문의](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#ko) | [서울신라호텔 아기 침대: 권장연령과 18시 준비 안내](https://pick.lazyest.com/ko/articles/seoul-shilla-baby-cot-request/) |
+| [한강 눈썰매장 시간 비교 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#ko) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
+| [미국 영양표를 같은 양으로 비교](https://lazyest-hyun.github.io/lazyest-skills/label.html#ko) | [미국 영양정보 읽기: 1회분과 한 포장, 같은 양으로 비교하기](https://pick.lazyest.com/ko/articles/nutrition-label-serving-versus-package/) |
+| [잎차와 티백 구입비 비교](https://lazyest-hyun.github.io/lazyest-skills/tea.html#ko) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [숙소 두 곳과 주차장 주소 대조](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%ED%95%9C%EA%B5%AD%EC%96%B4) | [전주 이화고택: 객실·침구와 공영주차장 선택](https://pick.lazyest.com/ko/articles/jeonju-hanok-stay-location/) |
 | [일본 토요코인 청소와 수건, 일본어로 묻기](https://lazyest.com/toyoko-stay) | [일본 토요코인 연박 청소: ECO·수건·객실 이동 조건](https://pick.lazyest.com/ko/articles/hotel-long-stay-cleaning/) |
 | [창덕궁 후원과 어린이박물관 이틀 비교](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#ko) | [창덕궁 후원 예약이 매진이면? 예매 시간·현장표·금호문 입장](https://pick.lazyest.com/ko/articles/changdeok-garden-reservation-plan/) |
@@ -41,9 +46,12 @@
 Choose a tool on the left. Check current hours and booking terms with the venue.
 
 [Plan a trip in Korea](https://lazyest.com/en/toolbox#v1=filmjn) · [Prepare photos and PDFs](https://lazyest.com/en/toolbox#v1=abcde) · [Collect luggage together](https://github.com/lazyest-hyun/lazyest-going-out#english)
+For individual bookings at the Children’s Museum, enter within **20 minutes** of the start. The article predates this change. Groups still have 30 minutes. [Check the cutoff and remaining tickets](https://lazyest-hyun.github.io/lazyest-skills/entry.html#en)
 
 | What to do next | Pick article |
 | --- | --- |
+| [Ask about baby items at The Shilla Seoul](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#en) | [The Shilla Seoul baby cot: recommended age and preparation by 18:00](https://pick.lazyest.com/en/articles/seoul-shilla-baby-cot-request/) |
+| [Compare US labels at the same weight](https://lazyest-hyun.github.io/lazyest-skills/label.html#en) | [US Nutrition Facts: calculate a serving, the whole package and what you ate](https://pick.lazyest.com/en/articles/nutrition-label-serving-versus-package/) |
 | [Match two stays and the public parking addresses](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#english) | [Jeonju Ihwa Gotaek: rooms, shared bedding and public parking](https://pick.lazyest.com/en/articles/jeonju-hanok-stay-location/) |
 | [Ask about room cleaning in Japanese](https://lazyest.com/en/toyoko-stay) | [Toyoko Inn Japan: ECO cleaning, towels and room changes](https://pick.lazyest.com/en/articles/hotel-long-stay-cleaning/) |
 | [Two days in Seoul with the Secret Garden and Children’s Museum](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#en) | [Secret Garden sold out? Changdeokgung booking, walk-up tickets and Geumhomun](https://pick.lazyest.com/en/articles/changdeok-garden-reservation-plan/) |
@@ -58,6 +66,8 @@ Choose a tool on the left. Check current hours and booking terms with the venue.
 
 | What to do next | Korean article |
 | --- | --- |
+| [Compare Hangang sledding hours · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#en) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
+| [Compare tea costs](https://lazyest-hyun.github.io/lazyest-skills/tea.html#en) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [Ask about canceling before check-in](https://lazyest.com/en/toyoko-stay#task=cancel) · [Ask about leaving early after check-in](https://lazyest.com/en/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
 | [Ask about storing bags at Toyoko Inn before check-in](https://lazyest.com/en/hotel-bags#set=toyoko) | [토요코인 15시 전 도착: 짐 보관과 객실 입실 구분하기](https://pick.lazyest.com/ko/articles/toyoko-luggage-before-checkin/) |
 | [Count Korean workdays for September 13–17, 2027](https://lazyest.com/en/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
@@ -75,9 +85,12 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 點左欄直接開啟工具。出發前請向場館確認最新的開放時間及預約規定。
 
 [韓國旅行準備](https://lazyest.com/zh-hant/toolbox#v1=filmjn) · [準備照片與 PDF](https://lazyest.com/zh-hant/toolbox#v1=abcde) · [兩人一起領回行李](https://github.com/lazyest-hyun/lazyest-going-out#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87)
+兒童博物館個人預約須在場次開始後 **20 分鐘內** 入場。原文刊於規定變更前。團體仍為 30 分鐘。[確認入場時限與餘票](https://lazyest-hyun.github.io/lazyest-skills/entry.html#zh-hant)
 
 | 想做的事 | Pick 原文 |
 | --- | --- |
+| [詢問首爾新羅飯店的嬰幼兒用品](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#zh-hant) | [首爾新羅飯店嬰兒床：建議月齡與18點前備妥說明](https://pick.lazyest.com/zh-hant/articles/seoul-shilla-baby-cot-request/) |
+| [等重比較美國營養標示](https://lazyest-hyun.github.io/lazyest-skills/label.html#zh-hant) | [美國Nutrition Facts：按一份、整包與實際食用量計算](https://pick.lazyest.com/zh-hant/articles/nutrition-label-serving-versus-package/) |
 | [核對兩家住宿與停車場地址](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) | [全州梨花古宅：客房、寢具與公共停車場選擇](https://pick.lazyest.com/zh-hant/articles/jeonju-hanok-stay-location/) |
 | [用日語詢問東橫 INN 客房清掃](https://lazyest.com/zh-hant/toyoko-stay) | [日本東橫INN連住清潔：ECO、毛巾與換房條件](https://pick.lazyest.com/zh-hant/articles/hotel-long-stay-cleaning/) |
 | [安排昌德宮後苑與兒童博物館的兩日行程](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#zh-hant) | [昌德宮後苑售罄怎麼辦？預約、現場票與金虎門入場](https://pick.lazyest.com/zh-hant/articles/changdeok-garden-reservation-plan/) |
@@ -92,6 +105,8 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韓文原文 |
 | --- | --- |
+| [比較漢江雪橇場時間 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#zh-hant) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
+| [比較茶葉與茶包花費](https://lazyest-hyun.github.io/lazyest-skills/tea.html#zh-hant) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [入住前詢問取消費用](https://lazyest.com/zh-hant/toyoko-stay#task=cancel) · [入住後詢問提早退房](https://lazyest.com/zh-hant/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
 | [詢問東橫 INN 入住前的行李寄放服務](https://lazyest.com/zh-hant/hotel-bags#set=toyoko) | [토요코인 15시 전 도착: 짐 보관과 객실 입실 구분하기](https://pick.lazyest.com/ko/articles/toyoko-luggage-before-checkin/) |
 | [計算 2027 年 9 月 13 至 17 日的韓國工作日](https://lazyest.com/zh-hant/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
@@ -106,9 +121,12 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 左の欄からツールを開けます。営業時間や予約条件は出発前に施設の公式案内で確認してください。
 
 [韓国旅行の準備](https://lazyest.com/ja/toolbox#v1=filmjn) · [写真と PDF の提出準備](https://lazyest.com/ja/toolbox#v1=abcde) · [二人で荷物を受け取る](https://github.com/lazyest-hyun/lazyest-going-out#%E6%97%A5%E6%9C%AC%E8%AA%9E)
+子ども博物館の個人予約は、各回の開始から **20分以内** に入場してください。記事の掲載後に期限が変わりました。団体は引き続き30分です。[入場期限と残り枠を確認](https://lazyest-hyun.github.io/lazyest-skills/entry.html#ja)
 
 | 次にしたいこと | Pick の記事 |
 | --- | --- |
+| [ソウル新羅ホテルのベビー用品を確認](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#ja) | [ソウル新羅ホテルのベビーベッド：推奨月齢と18時までの準備](https://pick.lazyest.com/ja/articles/seoul-shilla-baby-cot-request/) |
+| [米国の栄養表示を同じ重さで比較](https://lazyest-hyun.github.io/lazyest-skills/label.html#ja) | [米国Nutrition Factsの読み方：1回分・1包装・実際に食べた量](https://pick.lazyest.com/ja/articles/nutrition-label-serving-versus-package/) |
 | [宿2軒と駐車場の住所を照合](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E6%97%A5%E6%9C%AC%E8%AA%9E) | [全州イファ古宅：客室・寝具と公営駐車場の選び方](https://pick.lazyest.com/ja/articles/jeonju-hanok-stay-location/) |
 | [東横インで清掃の希望を伝える](https://lazyest.com/ja/toyoko-stay) | [東横INNの連泊清掃：ECO・タオル・客室移動の条件](https://pick.lazyest.com/ja/articles/hotel-long-stay-cleaning/) |
 | [昌徳宮の後苑と子ども博物館を2日間で回る](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#ja) | [昌徳宮の後苑が満席なら？予約開始・当日券・金虎門からの入場](https://pick.lazyest.com/ja/articles/changdeok-garden-reservation-plan/) |
@@ -123,6 +141,8 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 次にしたいこと | 韓国語の元記事 |
 | --- | --- |
+| [漢江のそり場の時間を比較 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#ja) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
+| [茶葉とティーバッグの購入費](https://lazyest-hyun.github.io/lazyest-skills/tea.html#ja) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [チェックイン前にキャンセル料を確認する](https://lazyest.com/ja/toyoko-stay#task=cancel) · [チェックイン後に早めの退室について聞く](https://lazyest.com/ja/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
 | [東横インでチェックイン前に荷物を預けられるか聞く](https://lazyest.com/ja/hotel-bags#set=toyoko) | [토요코인 15시 전 도착: 짐 보관과 객실 입실 구분하기](https://pick.lazyest.com/ko/articles/toyoko-luggage-before-checkin/) |
 | [2027年9月13〜17日の韓国の営業日を数える](https://lazyest.com/ja/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
@@ -137,9 +157,12 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 点击左栏即可打开工具。出发前请向场馆确认最新的开放时间和预约规定。
 
 [韩国旅行准备](https://lazyest.com/zh-hans/toolbox#v1=filmjn) · [准备照片和 PDF](https://lazyest.com/zh-hans/toolbox#v1=abcde) · [两人一起取回行李](https://github.com/lazyest-hyun/lazyest-going-out#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)
+儿童博物馆个人预约须在场次开始后 **20 分钟内** 入场。原文发表于规定变更前。团体仍为 30 分钟。[查看入场时限和余票](https://lazyest-hyun.github.io/lazyest-skills/entry.html#zh-hans)
 
 | 想做的事 | Pick 原文 |
 | --- | --- |
+| [询问首尔新罗酒店的婴幼儿用品](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#zh-hans) | [首尔新罗酒店婴儿床：建议月龄与18点前准备说明](https://pick.lazyest.com/zh-hans/articles/seoul-shilla-baby-cot-request/) |
+| [按相同重量比较美国营养标签](https://lazyest-hyun.github.io/lazyest-skills/label.html#zh-hans) | [美国Nutrition Facts：按一份、整包与实际食用量计算](https://pick.lazyest.com/zh-hans/articles/nutrition-label-serving-versus-package/) |
 | [核对两家住宿和停车场的地址](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) | [全州梨花古宅：客房、寝具与公共停车场选择](https://pick.lazyest.com/zh-hans/articles/jeonju-hanok-stay-location/) |
 | [用日语询问东横INN客房清洁](https://lazyest.com/zh-hans/toyoko-stay) | [日本东横INN连住清洁：ECO、毛巾与换房条件](https://pick.lazyest.com/zh-hans/articles/hotel-long-stay-cleaning/) |
 | [安排昌德宫后苑与儿童博物馆的两日行程](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#zh-hans) | [昌德宫后苑售罄怎么办？预约、现场票与金虎门入场](https://pick.lazyest.com/zh-hans/articles/changdeok-garden-reservation-plan/) |
@@ -154,6 +177,8 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韩文原文 |
 | --- | --- |
+| [对比汉江雪橇场时间 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#zh-hans) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
+| [比较散茶和茶包的花费](https://lazyest-hyun.github.io/lazyest-skills/tea.html#zh-hans) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [入住前询问取消费用](https://lazyest.com/zh-hans/toyoko-stay#task=cancel) · [入住后询问提前退房](https://lazyest.com/zh-hans/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
 | [询问东横 INN 入住前的行李寄存服务](https://lazyest.com/zh-hans/hotel-bags#set=toyoko) | [토요코인 15시 전 도착: 짐 보관과 객실 입실 구분하기](https://pick.lazyest.com/ko/articles/toyoko-luggage-before-checkin/) |
 | [计算 2027 年 9 月 13 日至 17 日的韩国工作日](https://lazyest.com/zh-hans/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
@@ -169,9 +194,12 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 Buka alat di kolom kiri. Periksa jam buka dan syarat reservasi terbaru di situs resmi tempat tujuan.
 
 [Rencanakan wisata di Korea](https://lazyest.com/id/toolbox#v1=filmjn) · [Siapkan foto dan PDF](https://lazyest.com/id/toolbox#v1=abcde) · [Ambil bagasi berdua](https://github.com/lazyest-hyun/lazyest-going-out#bahasa-indonesia)
+Untuk reservasi perorangan di Museum Anak, masuk dalam **20 menit** sejak sesi dimulai. Aturannya berubah setelah artikel terbit. Batas untuk rombongan tetap 30 menit. [Cek batas masuk dan sisa tiket](https://lazyest-hyun.github.io/lazyest-skills/entry.html#id)
 
 | Langkah berikutnya | Artikel Pick |
 | --- | --- |
+| [Tanyakan perlengkapan bayi di The Shilla Seoul](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#id) | [Boks bayi The Shilla Seoul: usia anjuran dan persiapan hingga pukul 18.00](https://pick.lazyest.com/id/articles/seoul-shilla-baby-cot-request/) |
+| [Bandingkan label AS untuk berat yang sama](https://lazyest-hyun.github.io/lazyest-skills/label.html#id) | [Nutrition Facts AS: hitung satu sajian, seluruh kemasan dan jumlah yang dimakan](https://pick.lazyest.com/id/articles/nutrition-label-serving-versus-package/) |
 | [Cocokkan dua penginapan dan alamat parkir](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#bahasa-indonesia) | [Ihwa Gotaek di Jeonju: kamar, perlengkapan tidur dan parkir umum](https://pick.lazyest.com/id/articles/jeonju-hanok-stay-location/) |
 | [Tanyakan jadwal kebersihan kamar dalam bahasa Jepang](https://lazyest.com/id/toyoko-stay) | [Toyoko Inn Jepang: ECO, handuk dan pergantian kamar](https://pick.lazyest.com/id/articles/hotel-long-stay-cleaning/) |
 | [Dua hari di Seoul bersama Taman Rahasia dan Museum Anak](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#id) | [Secret Garden habis? Reservasi Changdeokgung, tiket loket dan Geumhomun](https://pick.lazyest.com/id/articles/changdeok-garden-reservation-plan/) |
@@ -186,6 +214,8 @@ Buka alat di kolom kiri. Periksa jam buka dan syarat reservasi terbaru di situs 
 
 | Langkah berikutnya | Artikel bahasa Korea |
 | --- | --- |
+| [Bandingkan jam seluncur salju di Hangang · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#id) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
+| [Bandingkan biaya teh](https://lazyest-hyun.github.io/lazyest-skills/tea.html#id) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [Tanyakan biaya pembatalan sebelum check-in](https://lazyest.com/id/toyoko-stay#task=cancel) · [Tanyakan cara memperpendek masa inap setelah check-in](https://lazyest.com/id/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
 | [Tanyakan penitipan bagasi di Toyoko Inn sebelum check-in](https://lazyest.com/id/hotel-bags#set=toyoko) | [토요코인 15시 전 도착: 짐 보관과 객실 입실 구분하기](https://pick.lazyest.com/ko/articles/toyoko-luggage-before-checkin/) |
 | [Hitung hari kerja di Korea pada 13–17 September 2027](https://lazyest.com/id/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
