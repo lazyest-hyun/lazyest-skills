@@ -29,6 +29,9 @@
 | [두 원장에서 고유한 키로 금액 비교](https://lazyest.com/ledger-compare) | [정산 합계는 맞는데 입금이 틀렸다: 결제와 지급을 대조하는 법](https://pick.lazyest.com/ko/articles/ledger-payout-matching-grain-real-test-2026/) |
 | [화면 일부 가리고 PNG로 저장](https://design.lazyest.com/studio/capture-markup/) · [저장한 PNG에서 가릴 곳과 남길 곳 확인](https://lazyest.com/screen-check) | [AI에 화면 보내기 전, 6군데를 가려 봤다: 답은 얼마나 남을까](https://pick.lazyest.com/ko/articles/ai-screenshot-redaction-real-test-2026/) |
 | [토요코인 입실 전 짐 보관 묻기](https://lazyest.com/hotel-bags#set=toyoko) | [토요코인 15시 전 도착: 짐 보관과 객실 입실 구분하기](https://pick.lazyest.com/ko/articles/toyoko-luggage-before-checkin/) |
+| [iPhone 충전과 출발 시간 비교](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ko) | [아이폰 80% 충전 한도: 가끔 100%가 되는 이유와 설정 차이](https://pick.lazyest.com/ko/articles/iphone-charge-80-limit/) |
+| [뜨겁거나 차가워서 충전 대기 중이에요](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ko) | [아이폰 충전 대기 중: 뜨거울 때와 추울 때의 다음 행동](https://pick.lazyest.com/ko/articles/iphone-charging-temperature/) |
+| [물에 닿았거나 액체 경고가 떠요](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ko) | [아이폰 액체 감지 경고: 30분 뒤에도 뜨면 언제 다시 연결할까?](https://pick.lazyest.com/ko/articles/iphone-liquid-connector-alert/) |
 
 화면 검사에는 원본 JPG 또는 PNG와 픽셀 크기가 같은 불투명 가림본 PNG가 필요합니다. 제출할 파일 자체를 확인하세요. 지정한 영역 외에는 직접 살펴보세요.
 
@@ -59,6 +62,9 @@ Choose a tool on the left. Check current hours and booking terms with the venue.
 | [Compare text search and links in two PDFs](https://lazyest.com/en/pdf-check) | [PDF 2MB를 122KB로 줄이면서 검색과 링크를 남긴 실제 실험](https://pick.lazyest.com/ko/articles/pdf-compress-retain-search-links-real-test-2026/) |
 | [Export a JPG and check its orientation](https://lazyest.com/en/photo-fit) | [사진 위치 정보를 지우면 왜 옆으로 누울까? JPEG 실제 저장 비교](https://pick.lazyest.com/ko/articles/photo-exif-strip-orientation-real-test-2026/) |
 | [Check the redacted PNG against the original](https://lazyest.com/en/screen-check) | [AI에 화면 보내기 전, 6군데를 가려 봤다: 답은 얼마나 남을까](https://pick.lazyest.com/ko/articles/ai-screenshot-redaction-real-test-2026/) |
+| [Compare iPhone charging with departure](https://lazyest-hyun.github.io/lazyest-skills/charge.html#en) | [아이폰 80% 충전 한도: 가끔 100%가 되는 이유와 설정 차이](https://pick.lazyest.com/ko/articles/iphone-charge-80-limit/) |
+| [Charging on hold due to heat or cold](https://lazyest-hyun.github.io/lazyest-skills/charge.html#en) | [아이폰 충전 대기 중: 뜨거울 때와 추울 때의 다음 행동](https://pick.lazyest.com/ko/articles/iphone-charging-temperature/) |
+| [Liquid contact or a liquid alert](https://lazyest-hyun.github.io/lazyest-skills/charge.html#en) | [아이폰 액체 감지 경고: 30분 뒤에도 뜨면 언제 다시 연결할까?](https://pick.lazyest.com/ko/articles/iphone-liquid-connector-alert/) |
 
 For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of the same pixel dimensions. The tool checks the areas you select. Review the entire result. Checking a different export cannot verify the JPG you plan to share.
 
@@ -88,6 +94,9 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 | [計算 2027 年 9 月 13 至 17 日的韓國工作日](https://lazyest.com/zh-hant/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
 | [比較兩份 PDF 的文字搜尋和連結](https://lazyest.com/zh-hant/pdf-check) | [PDF 2MB를 122KB로 줄이면서 검색과 링크를 남긴 실제 실험](https://pick.lazyest.com/ko/articles/pdf-compress-retain-search-links-real-test-2026/) |
 | [匯出 JPG 並確認照片方向](https://lazyest.com/zh-hant/photo-fit) | [사진 위치 정보를 지우면 왜 옆으로 누울까? JPEG 실제 저장 비교](https://pick.lazyest.com/ko/articles/photo-exif-strip-orientation-real-test-2026/) |
+| [比較 iPhone 充電和出發時間](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hant) | [아이폰 80% 충전 한도: 가끔 100%가 되는 이유와 설정 차이](https://pick.lazyest.com/ko/articles/iphone-charge-80-limit/) |
+| [因過熱或過冷暫停充電](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hant) | [아이폰 충전 대기 중: 뜨거울 때와 추울 때의 다음 행동](https://pick.lazyest.com/ko/articles/iphone-charging-temperature/) |
+| [接觸液體或出現液體偵測警告](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hant) | [아이폰 액체 감지 경고: 30분 뒤에도 뜨면 언제 다시 연결할까?](https://pick.lazyest.com/ko/articles/iphone-liquid-connector-alert/) |
 
 ## 日本語
 
@@ -115,6 +124,9 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 | [2027年9月13〜17日の韓国の営業日を数える](https://lazyest.com/ja/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
 | [2つの PDF の文字検索とリンクを比べる](https://lazyest.com/ja/pdf-check) | [PDF 2MB를 122KB로 줄이면서 검색과 링크를 남긴 실제 실험](https://pick.lazyest.com/ko/articles/pdf-compress-retain-search-links-real-test-2026/) |
 | [JPG で保存して写真の向きを確認する](https://lazyest.com/ja/photo-fit) | [사진 위치 정보를 지우면 왜 옆으로 누울까? JPEG 실제 저장 비교](https://pick.lazyest.com/ko/articles/photo-exif-strip-orientation-real-test-2026/) |
+| [iPhoneの充電時間と出発を比較](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ja) | [아이폰 80% 충전 한도: 가끔 100%가 되는 이유와 설정 차이](https://pick.lazyest.com/ko/articles/iphone-charge-80-limit/) |
+| [高温や低温で充電が保留中](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ja) | [아이폰 충전 대기 중: 뜨거울 때와 추울 때의 다음 행동](https://pick.lazyest.com/ko/articles/iphone-charging-temperature/) |
+| [液体に触れた、または液体検出の警告がある](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ja) | [아이폰 액체 감지 경고: 30분 뒤에도 뜨면 언제 다시 연결할까?](https://pick.lazyest.com/ko/articles/iphone-liquid-connector-alert/) |
 
 ## 简体中文
 
@@ -143,6 +155,9 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 | [比较两份 PDF 的文字搜索和链接](https://lazyest.com/zh-hans/pdf-check) | [PDF 2MB를 122KB로 줄이면서 검색과 링크를 남긴 실제 실험](https://pick.lazyest.com/ko/articles/pdf-compress-retain-search-links-real-test-2026/) |
 | [导出 JPG 并检查照片方向](https://lazyest.com/zh-hans/photo-fit) | [사진 위치 정보를 지우면 왜 옆으로 누울까? JPEG 실제 저장 비교](https://pick.lazyest.com/ko/articles/photo-exif-strip-orientation-real-test-2026/) |
 | [查看韩国 Q-Net 第 15 期常态笔试的报名和考试日期](https://lazyest.com/zh-hans/qnet-2027#round=w15) | [2027 큐넷 일정, AI로 다시 읽어 봤다: 달력에서 빠진 5월 5일](https://pick.lazyest.com/ko/articles/ai-qnet-2027-schedule-revision-test/) |
+| [比较 iPhone 充电与出发时间](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hans) | [아이폰 80% 충전 한도: 가끔 100%가 되는 이유와 설정 차이](https://pick.lazyest.com/ko/articles/iphone-charge-80-limit/) |
+| [因过热或过冷暂停充电](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hans) | [아이폰 충전 대기 중: 뜨거울 때와 추울 때의 다음 행동](https://pick.lazyest.com/ko/articles/iphone-charging-temperature/) |
+| [接触过液体，或提示检测到液体](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hans) | [아이폰 액체 감지 경고: 30분 뒤에도 뜨면 언제 다시 연결할까?](https://pick.lazyest.com/ko/articles/iphone-liquid-connector-alert/) |
 
 ## Bahasa Indonesia
 
@@ -170,3 +185,6 @@ Buka alat di kolom kiri. Periksa jam buka dan syarat reservasi terbaru di situs 
 | [Hitung hari kerja di Korea pada 13–17 September 2027](https://lazyest.com/id/calendar-2027#dates=0913-0917) | [2027년 연차 이틀로 9일 쉬는 날짜, 연차 6일 배치까지 직접 계산](https://pick.lazyest.com/ko/articles/annual-leave-calendar-2027-rest-blocks/) |
 | [Bandingkan pencarian teks dan tautan pada dua PDF](https://lazyest.com/id/pdf-check) | [PDF 2MB를 122KB로 줄이면서 검색과 링크를 남긴 실제 실험](https://pick.lazyest.com/ko/articles/pdf-compress-retain-search-links-real-test-2026/) |
 | [Simpan sebagai JPG dan periksa arah gambar](https://lazyest.com/id/photo-fit) | [사진 위치 정보를 지우면 왜 옆으로 누울까? JPEG 실제 저장 비교](https://pick.lazyest.com/ko/articles/photo-exif-strip-orientation-real-test-2026/) |
+| [Bandingkan pengisian iPhone dengan waktu berangkat](https://lazyest-hyun.github.io/lazyest-skills/charge.html#id) | [아이폰 80% 충전 한도: 가끔 100%가 되는 이유와 설정 차이](https://pick.lazyest.com/ko/articles/iphone-charge-80-limit/) |
+| [Pengisian tertunda karena panas atau dingin](https://lazyest-hyun.github.io/lazyest-skills/charge.html#id) | [아이폰 충전 대기 중: 뜨거울 때와 추울 때의 다음 행동](https://pick.lazyest.com/ko/articles/iphone-charging-temperature/) |
+| [Terkena cairan atau ada peringatan cairan](https://lazyest-hyun.github.io/lazyest-skills/charge.html#id) | [아이폰 액체 감지 경고: 30분 뒤에도 뜨면 언제 다시 연결할까?](https://pick.lazyest.com/ko/articles/iphone-liquid-connector-alert/) |
