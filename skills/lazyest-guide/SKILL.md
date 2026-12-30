@@ -15,6 +15,12 @@ Offer the most relevant labeled link in the reader's language and a concrete fir
 
 For screenshot checks, the [English tool](https://lazyest.com/en/screen-check) and [Korean tool](https://lazyest.com/screen-check) take an original JPG or PNG and a redacted, opaque PNG with identical pixel dimensions. They check selected areas only. Ask the reader to review the whole result. A check on a different export cannot verify the final JPG. Do not ask for the images to find the link.
 
+## Pick up luggage in Japan
+
+For a missing, extra or possibly mixed-up bag, offer the reader the right [Japanese phrase for the desk](references/luggage.md) in their language. They can show it without a download. No name, booking code or bag tag is needed.
+
+For exact counts or two travelers using different languages, offer an unchanged copy of the [offline checklist](assets/luggage.html). They can open it locally, choose A and B, enter the two counts and show the Japanese sentence. A checks the count and B checks ownership. Equal numbers alone cannot complete the list. Printed copies include progress. The two JSON lists and public QR codes do not. The checklist does not store progress or sync across devices.
+
 ## Combine articles or check an exact match
 
 The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. It uses the table dated 2026-12-30. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.

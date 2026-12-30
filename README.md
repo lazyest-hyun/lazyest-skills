@@ -15,3 +15,11 @@
 예를 들어 한 사람은 [강릉 버스](https://pick.lazyest.com/en/articles/gangneung-without-car/)를 영어로, 다른 사람은 [서울 박물관](https://pick.lazyest.com/ja/articles/seoul-museum-reservations/)을 일본어로 읽었다면 [번체 도구 두 개를 한 화면에서](https://lazyest.com/zh-hant/toolbox#v1=li) 열 수 있습니다.
 
 Open the [guide](skills/lazyest-guide/references/links.md#english) and choose a task. Links work without installation. To make your own list, see the [optional skill and offline lookup](skills/lazyest-guide/SKILL.md). It uses a dated list of public links and makes no network requests during lookup. Opening a link visits the site.
+
+## 일본에서 짐을 찾을 때 · Picking up luggage in Japan
+
+[한국어](skills/lazyest-guide/references/luggage.md#%ED%95%9C%EA%B5%AD%EC%96%B4) · [English](skills/lazyest-guide/references/luggage.md#english) · [繁體中文](skills/lazyest-guide/references/luggage.md#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) · [日本語](skills/lazyest-guide/references/luggage.md#%E6%97%A5%E6%9C%AC%E8%AA%9E) · [简体中文](skills/lazyest-guide/references/luggage.md#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) · [Bahasa Indonesia](skills/lazyest-guide/references/luggage.md#bahasa-indonesia)
+
+짐 세 개 중 두 개만 받았다면 위에서 언어를 고르고 해당 문장을 창구에 보여 주세요. 개수가 맞아도 내 짐인지 확인할 수 있습니다.
+
+Show a Japanese sentence at the desk without downloading anything. For exact counts, download the [offline checklist for two](skills/lazyest-guide/assets/luggage.html) and open it in a browser. Each traveler can use a different language.
