@@ -12,6 +12,14 @@
 
 설치 없이 필요한 도구를 8개까지 고르고 순서를 바꿔 보세요. 동행이 같은 목록을 열 수 있도록 주소나 QR을 보여 주세요. 검색어와 짐 개수는 공유 주소에 들어가지 않습니다.
 
+**두 언어를 한 장에 · Two languages on one card**
+
+- [한국 여행 한·영 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c1.ko.en.ngdp)에서 서울 일정, 강릉 버스, 대구·부산 시장을 같은 순서로 열어 보세요. [일본 호텔 한·일 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c1.ko.ja.ahcb)는 짐 보관부터 수령까지 이어집니다. 언어를 바꾸고 이미지로 저장하거나 인쇄할 수 있습니다.
+- [안내대용 A4 두 쪽](skills/lazyest-guide/assets/Travel-QR.pdf)을 내려받으면 여섯 언어 중 하나를 바로 고를 수 있습니다. 첫 쪽은 한국 여행, 둘째 쪽은 일본 호텔입니다. PDF에서 칸을 누르거나 인쇄물의 QR을 찍으세요. 목록을 열 때 인터넷이 필요합니다.
+- [서울에서 이틀](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#ko) 동안 창덕궁 후원과 어린이박물관을 갈 계획이라면 두 날짜를 비교하세요. [일본어 해설](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#ja.20270126.ja.tokyo.0.pair)을 원하면 2027년 1월 26일과 27일 중 어느 날 후원에 가면 될까요? 방문 순서를 바꾸고 공식 예매처에서 남은 표를 확인하세요.
+
+Scan your language on the [six-language printout](skills/lazyest-guide/assets/Travel-QR.pdf) or tap a panel in the downloaded PDF. The links open online. Try [a two-day plan in Seoul](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#en) or [make your own card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c1.en.ja.ahcb) for a travel companion. Check the language shown for each tool.
+
 - [전주 숙소와 주차장 확인](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#ko) · [강릉 버스도 함께 보기](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.jg)
 - [한국어·번체로 짐을 세고 일본어로 보여 주기](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#ko.zh-hant) · [호텔 청소와 취소 조건도 함께 보기](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.hcb)
 - [사진 크기와 PDF 확인, 화면 가리기](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.ifm)

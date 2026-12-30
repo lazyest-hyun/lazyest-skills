@@ -14,6 +14,7 @@
 | --- | --- |
 | [숙소 두 곳과 주차장 주소 대조](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%ED%95%9C%EA%B5%AD%EC%96%B4) | [전주 이화고택: 객실·침구와 공영주차장 선택](https://pick.lazyest.com/ko/articles/jeonju-hanok-stay-location/) |
 | [일본 토요코인 청소와 수건, 일본어로 묻기](https://lazyest.com/toyoko-stay) | [일본 토요코인 연박 청소: ECO·수건·객실 이동 조건](https://pick.lazyest.com/ko/articles/hotel-long-stay-cleaning/) |
+| [창덕궁 후원과 어린이박물관 이틀 비교](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#ko) | [창덕궁 후원 예약이 매진이면? 예매 시간·현장표·금호문 입장](https://pick.lazyest.com/ko/articles/changdeok-garden-reservation-plan/) |
 | [국립중앙박물관 어린이박물관 예약일 계산](https://lazyest.com/seoul-museum) | [국립중앙박물관·국립현대미술관 서울: 관람료와 예약](https://pick.lazyest.com/ko/articles/seoul-museum-reservations/) |
 | [자갈치·신동아시장 휴무일 확인](https://lazyest.com/busan-markets) | [자갈치시장·신동아시장, 화요일 휴무가 다릅니다](https://pick.lazyest.com/ko/articles/busan-fish-market-closed-days/) |
 | [강릉역·중앙시장·안목 사이에서 버스 타는 곳 찾기](https://lazyest.com/gangneung-bus) | [강릉 뚜벅이 여행: 역에서 안목해변까지, 돌아오는 버스까지](https://pick.lazyest.com/ko/articles/gangneung-without-car/) |
@@ -45,6 +46,7 @@ Choose a tool on the left. Check current hours and booking terms with the venue.
 | --- | --- |
 | [Match two stays and the public parking addresses](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#english) | [Jeonju Ihwa Gotaek: rooms, shared bedding and public parking](https://pick.lazyest.com/en/articles/jeonju-hanok-stay-location/) |
 | [Ask about room cleaning in Japanese](https://lazyest.com/en/toyoko-stay) | [Toyoko Inn Japan: ECO cleaning, towels and room changes](https://pick.lazyest.com/en/articles/hotel-long-stay-cleaning/) |
+| [Two days in Seoul with the Secret Garden and Children’s Museum](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#en) | [Secret Garden sold out? Changdeokgung booking, walk-up tickets and Geumhomun](https://pick.lazyest.com/en/articles/changdeok-garden-reservation-plan/) |
 | [Plan a Children’s Museum visit in Seoul](https://lazyest.com/en/seoul-museum) | [National Museum of Korea and MMCA Seoul: tickets and reservations](https://pick.lazyest.com/en/articles/seoul-museum-reservations/) |
 | [Check Jagalchi and Shindonga closing days](https://lazyest.com/en/busan-markets) | [Jagalchi vs Shindonga Market: different Tuesday closures](https://pick.lazyest.com/en/articles/busan-fish-market-closed-days/) |
 | [Find a bus stop in Gangneung and plan the return trip](https://lazyest.com/en/gangneung-bus) | [Gangneung without a car: station to Anmok Beach and back](https://pick.lazyest.com/en/articles/gangneung-without-car/) |
@@ -78,6 +80,7 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 | --- | --- |
 | [核對兩家住宿與停車場地址](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) | [全州梨花古宅：客房、寢具與公共停車場選擇](https://pick.lazyest.com/zh-hant/articles/jeonju-hanok-stay-location/) |
 | [用日語詢問東橫 INN 客房清掃](https://lazyest.com/zh-hant/toyoko-stay) | [日本東橫INN連住清潔：ECO、毛巾與換房條件](https://pick.lazyest.com/zh-hant/articles/hotel-long-stay-cleaning/) |
+| [安排昌德宮後苑與兒童博物館的兩日行程](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#zh-hant) | [昌德宮後苑售罄怎麼辦？預約、現場票與金虎門入場](https://pick.lazyest.com/zh-hant/articles/changdeok-garden-reservation-plan/) |
 | [查首爾兒童博物館開放預約日](https://lazyest.com/zh-hant/seoul-museum) | [國立中央博物館與MMCA首爾：票價和預約](https://pick.lazyest.com/zh-hant/articles/seoul-museum-reservations/) |
 | [查札嘎其與新東亞市場休市日](https://lazyest.com/zh-hant/busan-markets) | [札嘎其與新東亞市場：週二休市和用餐樓層](https://pick.lazyest.com/zh-hant/articles/busan-fish-market-closed-days/) |
 | [查江陵公車站與回程搭車地點](https://lazyest.com/zh-hant/gangneung-bus) | [江陵無車旅行：從車站到安木海灘，回程公車怎麼搭](https://pick.lazyest.com/zh-hant/articles/gangneung-without-car/) |
@@ -108,6 +111,7 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 | --- | --- |
 | [宿2軒と駐車場の住所を照合](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E6%97%A5%E6%9C%AC%E8%AA%9E) | [全州イファ古宅：客室・寝具と公営駐車場の選び方](https://pick.lazyest.com/ja/articles/jeonju-hanok-stay-location/) |
 | [東横インで清掃の希望を伝える](https://lazyest.com/ja/toyoko-stay) | [東横INNの連泊清掃：ECO・タオル・客室移動の条件](https://pick.lazyest.com/ja/articles/hotel-long-stay-cleaning/) |
+| [昌徳宮の後苑と子ども博物館を2日間で回る](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#ja) | [昌徳宮の後苑が満席なら？予約開始・当日券・金虎門からの入場](https://pick.lazyest.com/ja/articles/changdeok-garden-reservation-plan/) |
 | [ソウルの子ども博物館の予約開始日を確認](https://lazyest.com/ja/seoul-museum) | [国立中央博物館・国立現代美術館ソウル：料金と予約](https://pick.lazyest.com/ja/articles/seoul-museum-reservations/) |
 | [チャガルチ・新東亜市場の休業日を確認](https://lazyest.com/ja/busan-markets) | [チャガルチ市場と新東亜市場：火曜の定休日と食事の階を比較](https://pick.lazyest.com/ja/articles/busan-fish-market-closed-days/) |
 | [江陵のバス乗り場と帰りの停留所を確認](https://lazyest.com/ja/gangneung-bus) | [車なしで江陵観光：駅から安木海岸へ、帰りのバスまで](https://pick.lazyest.com/ja/articles/gangneung-without-car/) |
@@ -138,6 +142,7 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 | --- | --- |
 | [核对两家住宿和停车场的地址](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) | [全州梨花古宅：客房、寝具与公共停车场选择](https://pick.lazyest.com/zh-hans/articles/jeonju-hanok-stay-location/) |
 | [用日语询问东横INN客房清洁](https://lazyest.com/zh-hans/toyoko-stay) | [日本东横INN连住清洁：ECO、毛巾与换房条件](https://pick.lazyest.com/zh-hans/articles/hotel-long-stay-cleaning/) |
+| [安排昌德宫后苑与儿童博物馆的两日行程](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#zh-hans) | [昌德宫后苑售罄怎么办？预约、现场票与金虎门入场](https://pick.lazyest.com/zh-hans/articles/changdeok-garden-reservation-plan/) |
 | [查询首尔儿童博物馆预约开放日](https://lazyest.com/zh-hans/seoul-museum) | [国立中央博物馆与MMCA首尔：票价和预约](https://pick.lazyest.com/zh-hans/articles/seoul-museum-reservations/) |
 | [查询札嘎其与新东亚市场休市日](https://lazyest.com/zh-hans/busan-markets) | [札嘎其与新东亚市场：周二休市和用餐楼层](https://pick.lazyest.com/zh-hans/articles/busan-fish-market-closed-days/) |
 | [查江陵公交站和返程乘车地点](https://lazyest.com/zh-hans/gangneung-bus) | [江陵无车旅行：从车站到安木海滩，回程公交怎么坐](https://pick.lazyest.com/zh-hans/articles/gangneung-without-car/) |
@@ -169,6 +174,7 @@ Buka alat di kolom kiri. Periksa jam buka dan syarat reservasi terbaru di situs 
 | --- | --- |
 | [Cocokkan dua penginapan dan alamat parkir](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#bahasa-indonesia) | [Ihwa Gotaek di Jeonju: kamar, perlengkapan tidur dan parkir umum](https://pick.lazyest.com/id/articles/jeonju-hanok-stay-location/) |
 | [Tanyakan jadwal kebersihan kamar dalam bahasa Jepang](https://lazyest.com/id/toyoko-stay) | [Toyoko Inn Jepang: ECO, handuk dan pergantian kamar](https://pick.lazyest.com/id/articles/hotel-long-stay-cleaning/) |
+| [Dua hari di Seoul bersama Taman Rahasia dan Museum Anak](https://lazyest-hyun.github.io/lazyest-skills/seoul.html#id) | [Secret Garden habis? Reservasi Changdeokgung, tiket loket dan Geumhomun](https://pick.lazyest.com/id/articles/changdeok-garden-reservation-plan/) |
 | [Cek awal pemesanan Museum Anak di Seoul](https://lazyest.com/id/seoul-museum) | [Museum Nasional Korea dan MMCA Seoul: tiket dan reservasi](https://pick.lazyest.com/id/articles/seoul-museum-reservations/) |
 | [Cek hari tutup Pasar Jagalchi dan Shindonga](https://lazyest.com/id/busan-markets) | [Pasar Jagalchi vs Shindonga: hari tutup Selasa dan lantai makan](https://pick.lazyest.com/id/articles/busan-fish-market-closed-days/) |
 | [Cari halte bus dan rute kembali di Gangneung](https://lazyest.com/id/gangneung-bus) | [Gangneung tanpa mobil: dari stasiun ke Pantai Anmok dan kembali](https://pick.lazyest.com/id/articles/gangneung-without-car/) |
