@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6PiphiKNlCYVRbD1ek+N+UsLFW1CSqPP/jKn3ZU6r8I='; style-src 'sha256-IHb0Zz8wrAkRhkPDxFJVOoRhpNecX5m1fdVFZb2rroQ='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>전주 한옥마을 숙소와 주차장 확인 · Lazyest</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fcf8ee;--ink:#122f2c;--pine:#174c41;--sub:#48615b;--wash:#e8efe7;--line:#c5cec2;--warn:#773821;--chart:#dcf58f;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#f2f3ec}
+body{margin:0;font-size:17px;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty;word-break:normal}
+:lang(ko){word-break:keep-all}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(1.65rem,4.6vw,2.6rem);font-weight:770;line-height:1.24;max-width:19em}
+h2{font-size:clamp(1.22rem,3.6vw,1.52rem);line-height:1.33}
+h3,.strong{font-size:1.04rem;font-weight:675}
+[hidden]{display:none!important}
+.shell{width:min(100%,820px);margin:1.25rem auto 2rem;border-radius:23px;background:var(--paper);overflow:hidden}
+.trim,.item,.panel,.end,.call{padding:clamp(19px,4.7vw,39px)}
+.trim,.call{background:var(--pine);color:#fff}
+.trim{padding-block:24px 28px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:11px;letter-spacing:.105em;font-weight:725;font-size:.81rem;color:var(--chart)}
+.roof{width:40px;height:36px}
+.trim p{color:var(--chart);font-weight:620;margin-top:12px;font-size:1.07rem}
+button,select{min-width:0;min-height:47px;border:1.4px solid #80958b;color:var(--ink);background:#fffef9;font:inherit;font-weight:610;border-radius:11px;line-height:1.4;cursor:pointer;padding:11px 14px}
+select{font-size:1rem;max-width:100%}
+button{touch-action:manipulation}
+button:hover,select:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+button[aria-pressed=true],button.primary{border-color:var(--pine);background:var(--pine);color:white}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--pine),inset 0 0 0 3px #bfe1a0}
+button.primary{min-height:55px;font-weight:710;width:100%;font-size:1.12rem}
+button.primary:disabled{cursor:default;background:#e4e7de;color:#47564e;border-color:var(--line);box-shadow:none}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0055db;outline-offset:3px}
+.trim :focus-visible{outline-color:var(--chart)}
+:focus:not(button,select,summary){outline:none}
+.stack{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+.item{padding-bottom:20px}
+.hint,.end,.small{font-size:.944rem;color:var(--sub)}
+label,.label{display:block;font-size:.96rem;color:var(--ink);font-weight:665;margin-top:3px}
+label select{display:block;width:100%;margin-top:6px}
+.row,.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch;min-width:0}
+.choice{grid-template-columns:repeat(3,minmax(0,1fr))}
+.option{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}
+.choice button:first-child,.choice button:nth-child(2){font-size:1.17rem;letter-spacing:-.02em}
+.choice button,.btn{padding-inline:8px}
+.signal{padding:14px 17px;background:#efeee6;border-radius:12px;font-size:1rem;line-height:1.55;display:flex;gap:11px;align-items:flex-start}
+.signal::before{content:"?";font:bold 15px/1.65 system-ui;border-radius:50%;flex:0 0 24px;background:#43544f;color:#fff;text-align:center}
+.signal[data-status=match]{color:#0f4933;background:#e1f0e1}
+.signal[data-status=match]::before{content:"✓";background:#11543a}
+.signal[data-status=mismatch]{color:#7c2918;background:#f8e2da}
+.signal[data-status=mismatch]::before{content:"!";background:#90351c}
+.panel{border-top:1px solid var(--line);padding-block:20px}
+#parking{padding-top:24px}
+#lot-area button{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-items:start;column-gap:14px;text-align:start;font-size:1.13rem}
+#lot-area .no{grid-row:1/3;font:700 .98rem/1.4 ui-monospace,monospace;letter-spacing:.04em}
+#lot-area small{font-size:.89rem;font-weight:550}
+#lot-area #none{display:block;grid-column:1/-1;text-align:center;font-size:1rem}
+.summary{padding:18px clamp(14px,3vw,26px);border-radius:15px;background:var(--wash)}
+.summary label{margin:0}
+#amount{font-size:1.9rem;font-weight:735;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#time-note{font-variant-numeric:tabular-nums;font-weight:700}
+#time-note:is([data-kind=outside],[data-kind=last],[data-kind=partial]){color:var(--warn)}
+#case{display:grid;gap:7px}
+.actions,.maneuver{display:grid;gap:10px}
+.actions{grid-template-columns:minmax(0,1fr) auto}
+.maneuver{grid-template-columns:1fr 1fr}
+#reset{max-width:11em}
+.end{padding-block:17px 26px;border-top:1px solid var(--line);gap:7px}
+.subline{font-size:.88rem;font-weight:620;font-variant-numeric:tabular-nums}
+#desk{padding:0}
+#desk[data-stay=b] .call{background:#813d2d;--chart:#ffdd91}
+.call .logo{margin-bottom:2rem}
+#k-title{font-size:clamp(2.3rem,8vw,4.5rem);line-height:1.18}
+.call p{color:var(--chart);font-size:clamp(1.55rem,5.5vw,2.6rem);font-weight:700;letter-spacing:-.03em}
+.call small{color:#fff;font-size:1.1rem;margin-top:18px;display:block}
+.say{font-size:clamp(1.55rem,4.2vw,2.04rem);font-weight:660;letter-spacing:-.026em;line-height:1.48}
+.say+.say{border-top:1px solid var(--line);padding-top:17px}
+@media(max-width:700px){.shell{margin:0 auto;border-radius:0}.choice{grid-template-columns:1fr 1fr}.choice button:last-child{grid-column:1/-1;font-size:.96rem}.choice button:first-child,.choice button:nth-child(2){font-size:1.11rem}#lot-area{grid-template-columns:1fr}#lot-area button{grid-template-columns:auto 1fr auto;column-gap:12px}#lot-area .no{grid-row:auto}.actions{grid-template-columns:1fr}#reset{max-width:none}.trim{padding-block:18px 23px}.stack{gap:11px}}
+@media(max-width:389px){.bar{gap:8px}.logo{letter-spacing:.05em;font-size:.76rem;gap:6px}.roof{width:29px;height:29px}.item,.panel,.trim,.end,.call{padding-inline:15px}.choice .btn{padding-inline:5px}.choice button:first-child,.choice button:nth-child(2){font-size:1.03rem}.trim select{padding-inline:7px}.trim p{font-size:1rem}#lot-area button{font-size:1.05rem;padding-inline:11px}#lot-area small{font-size:.84rem}#lot-area .no{font-size:.89rem}body{font-size:16px}}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid Highlight;text-decoration:underline}}
+@media print{body,:root,.shell{background:white}.shell{margin:0;width:auto}.trim,.call,#desk[data-stay=b] .call{color:#111;background:white}.call small,.call p,.trim p,.logo{color:#111}.maneuver,.roof,.actions{display:none}.panel,.item,.call,.trim,.end{padding:1rem}.call .logo{margin-bottom:20px}button[aria-pressed=false]{display:none}button[aria-pressed=true]{border:2px solid black;background:#fff;color:#000}.say{font-size:22pt}.option,.summary{break-inside:avoid}}
+</style></head>
+<body><div class="shell">
+<noscript><p class="item">이화고택 · 한지길 91<br>이화원고택 · 전주천동로 54-3<br>전주시 완산구<br>두 항목을 함께 확인하세요. 대조 도구를 쓰려면 JavaScript가 필요합니다.<br>Check both name and address. The offline checker needs JavaScript.</p></noscript>
+<header id="mast" class="trim" hidden>
+<div class="bar"><div class="logo"><svg aria-hidden="true" class="roof" viewBox="0 0 48 39"><circle cx="33" cy="11" r="10" fill="currentColor"/><path d="M1 25Q22 31 47 25M3 21Q10 23 19 12H27Q36 23 45 21M8 28V39M17 29V39M30 29V39M39 28V39" fill="#142f2c" stroke="currentColor" stroke-width="2.7"/></svg>LAZYEST / JEONJU</div><label><span lang="en" hidden>Language</span><select id="language" aria-label="Language / 언어" autocomplete="off"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="zh-hant" lang="zh-hant">繁體中文</option><option value="ja" lang="ja">日本語</option><option value="zh-hans" lang="zh-hans">简体中文</option><option value="id" lang="id">Bahasa Indonesia</option></select></label></div>
+<h1><span data-copy="1">전주 한옥마을 숙소와 주차장 확인</span></h1><p><span data-copy="2">이화고택과 이화원고택은 주소가 다릅니다.</span></p>
+</header>
+<main>
+<div id="work" hidden>
+<section class="item stack">
+<h2 id="choose" tabindex="-1"><span data-copy="59">예약 정보</span></h2>
+<p class="hint"><span data-copy="3">예약서에 적힌 이름과 주소가 모두 일치할 때만 카드를 고르세요. 하나라도 다르거나 없으면 숙소에 먼저 문의하세요.</span></p>
+<div class="option" role="group" aria-labelledby="stay-label"><div id="stay-label" class="label"><span data-copy="4">예약한 숙소</span></div><div class="choice"><button type="button" class="btn" data-part="stay" data-value="a" aria-pressed="false" lang="ko">이화고택</button><button type="button" class="btn" data-part="stay" data-value="b" aria-pressed="false" lang="ko">이화원고택</button><button type="button" class="btn" data-part="stay" data-value="?" aria-pressed="false"><span data-copy="27">모르겠어요</span></button></div></div>
+<div class="option" role="group" aria-labelledby="road-label"><div id="road-label" class="label"><span data-copy="5">예약서의 도로명 주소</span></div><div class="choice"><button type="button" class="btn" data-part="road" data-value="a" aria-pressed="false" lang="ko">한지길 91</button><button type="button" class="btn" data-part="road" data-value="b" aria-pressed="false" lang="ko">전주천동로 54-3</button><button type="button" class="btn" data-part="road" data-value="?" aria-pressed="false"><span data-copy="24">주소가 없습니다</span></button></div></div>
+<div id="match" role="status" class="signal" aria-atomic="true"><p id="notice"><span data-copy="51">이름과 주소가 맞는지 먼저 확인하세요.</span></p></div>
+</section>
+<section id="parking" class="panel stack" hidden>
+<h2 id="pl"><span data-copy="28">어느 주차장을 안내받았나요?</span></h2>
+<p class="hint"><span data-copy="29">안내받은 곳이 없으면 질문만 가져가세요.</span> <span data-copy="10">일본어·중국어 안내표에서 세 번째에 있는 곳은 춘향로 5299입니다. 한국어 표의 제3공영주차장은 간납로 20입니다. 표 순서가 아닌 도로명 주소로 찾으세요.</span></p>
+<div class="row" role="group" id="lot-area" aria-labelledby="pl">
+<button type="button" class="btn" data-part="lot" data-value="1" aria-pressed="false"><span class="no">P1</span><span lang="ko">기린대로 99</span><small><span data-copy="11">유료</span></small></button><button type="button" class="btn" data-part="lot" data-value="2" aria-pressed="false"><span class="no">P2</span><span lang="ko">어진길 30-10</span><small><span data-copy="11">유료</span></small></button><button type="button" class="btn" data-part="lot" data-value="3" aria-pressed="false"><span class="no">P3</span><span lang="ko">간납로 20</span><small><span data-copy="11">유료</span></small></button><button type="button" class="btn" data-part="lot" data-value="4" aria-pressed="false"><span class="no">P4</span><span lang="ko">춘향로 5299</span><small><span data-copy="12">무료</span></small></button><button type="button" class="btn" id="none" data-part="lot" data-value="0" aria-pressed="false"><span data-copy="27">모르겠어요</span></button>
+</div>
+<div class="stack summary" id="price" hidden>
+<div class="strong"><span data-copy="30">게시 요금 예시</span></div>
+<label><span data-copy="34">예상 주차 시간</span><select id="minutes" autocomplete="off"></select></label>
+<div role="status" id="amount"></div>
+<p class="small" id="fee-note"></p><p class="small"><span data-copy="35">할인 없이 게시된 시간 단위로 계산합니다. 날짜를 넘기면 현장에 확인하세요.</span></p>
+</div>
+<div id="schedule" hidden class="stack summary">
+<h3><span data-copy="62">제4공영주차장</span> · <span lang="ko">오목대</span></h3>
+<p><span data-copy="13">제4공영주차장과 오목대 승강장 사이에는 셔틀이 다닙니다. 시 안내의 전체 운행 시간은 10:00~18:30입니다. 평일 표에는 11:50 다음이 13:00이며 주말·공휴일은 탄력 운행합니다. 방향별 출발 시각과 마지막 귀가편은 현장에서 확인하세요.</span></p>
+<div class="option" role="group" aria-labelledby="day-label"><div id="day-label" class="label"><span data-copy="36">셔틀을 이용할 시각</span></div><div class="choice"><button type="button" class="btn" data-part="day" data-value="week" aria-pressed="false"><span data-copy="37">평일</span></button><button type="button" class="btn" data-part="day" data-value="off" aria-pressed="false"><span data-copy="38">토·일·공휴일</span></button><button type="button" class="btn" data-part="day" data-value="none" aria-pressed="false"><span data-copy="39">시각 미정</span></button></div></div>
+<div class="stack" id="clock" hidden>
+<div class="row"><label><span data-copy="40">시</span><select id="hour" autocomplete="off"></select></label><label><span data-copy="41">분</span><select id="minute" autocomplete="off"></select></label></div>
+<p class="small"><span data-copy="69">한국 시간</span> · <span data-copy="72">시각을 선택하지 않으면 일반 안내만 나옵니다.</span></p>
+</div>
+<p id="time-note" role="status" aria-atomic="true"></p>
+<p class="small" id="explain"><span data-copy="46">이용할 승강장의 출발 시각은 별도 확인하세요. 탑승을 보장하지 않습니다.</span></p>
+</div>
+</section>
+<div class="panel stack">
+<div id="what" hidden><p id="why"></p></div>
+<div class="actions"><button type="button" class="primary" id="show" aria-controls="desk" aria-expanded="false" disabled><span data-copy="47">한국어로 보여 주기</span></button>
+<button type="button" id="reset"><span data-copy="48">다시 고르기</span></button></div>
+</div>
+</div>
+<section id="desk" hidden>
+<div lang="ko">
+<div class="call"><div class="logo"><svg aria-hidden="true" class="roof" viewBox="0 0 48 39"><circle cx="33" cy="11" r="10" fill="currentColor"/><path d="M1 25Q22 31 47 25M3 21Q10 23 19 12H27Q36 23 45 21M8 28V39M17 29V39M30 29V39M39 28V39" fill="#142f2c" stroke="currentColor" stroke-width="2.7"/></svg>LAZYEST / JEONJU</div>
+<h1 id="k-title" tabindex="-1"></h1>
+<small>전북특별자치도 전주시 완산구</small>
+<p id="k-address"></p>
+</div>
+<div class="item stack">
+<p class="say" id="k-ask"></p><p class="say" id="k-extra"></p>
+</div>
+</div>
+<div class="panel stack">
+<div class="maneuver"><button type="button" id="back"><span data-copy="50">닫기</span></button>
+<button type="button" id="print"><span data-copy="49">인쇄</span></button></div>
+<p class="small">Lazyest · 2026.12.31</p>
+</div></section>
+</main>
+<footer id="bottom" hidden class="end stack"><p><span data-copy="52">공개 주소만 대조합니다. 예약 확인·실시간 주차 안내는 제공하지 않습니다.</span></p><p><span data-copy="53">기기에서만 작동합니다. 저장하거나 전송하지 않습니다.</span></p><div class="subline">2026.12.31　/　전주시 · VISITKOREA · 겟주소</div></footer>
+</div>
+<script>'use strict';
+(()=>{
+const I18N={"ko":["한국어","전주 한옥마을 숙소와 주차장 확인","이화고택과 이화원고택은 주소가 다릅니다.","예약서에 적힌 이름과 주소가 모두 일치할 때만 카드를 고르세요. 하나라도 다르거나 없으면 숙소에 먼저 문의하세요.","예약한 숙소","예약서의 도로명 주소","","","주차장 번호와 주소","제1~3공영주차장 요금은 처음 30분 1,200원, 이후 15분마다 600원, 하루 최대 14,400원입니다. 숙박 할인과 하루의 기준은 현장에서 확인하세요.","일본어·중국어 안내표에서 세 번째에 있는 곳은 춘향로 5299입니다. 한국어 표의 제3공영주차장은 간납로 20입니다. 표 순서가 아닌 도로명 주소로 찾으세요.","유료","무료","제4공영주차장과 오목대 승강장 사이에는 셔틀이 다닙니다. 시 안내의 전체 운행 시간은 10:00~18:30입니다. 평일 표에는 11:50 다음이 13:00이며 주말·공휴일은 탄력 운행합니다. 방향별 출발 시각과 마지막 귀가편은 현장에서 확인하세요.","숙소에 보여 주세요","어느 주차장으로 가야 하나요? 할인이 있나요? 출차 전 등록이 필요한가요?","","","","","","","이름 대조","두 항목을 따로 고르세요.","주소가 없습니다","숙소 이름과 주소가 다릅니다. 예약서에서 두 항목을 다시 확인하고 숙소에 문의하세요.","이 표의 이름과 주소가 일치합니다. 예약 상태는 숙소에서 확인하세요.","모르겠어요","어느 주차장을 안내받았나요?","안내받은 곳이 없으면 질문만 가져가세요.","게시 요금 예시","30분","시간","분","예상 주차 시간","할인 없이 게시된 시간 단위로 계산합니다. 날짜를 넘기면 현장에 확인하세요.","셔틀을 이용할 시각","평일","토·일·공휴일","시각 미정","시","분","이 시각은 공지된 운행 시간 밖입니다. 돌아올 다른 교통편을 확인하세요.","마지막 운행 안내 시각입니다. 이곳에서 출발하는 차가 있는지 먼저 확인하세요.","주말·공휴일은 탄력 운행합니다. 승강장에서 실제 시각을 확인하세요.","평일 표에서 다음으로 보이는 시각","이용할 승강장의 출발 시각은 별도 확인하세요. 탑승을 보장하지 않습니다.","한국어로 보여 주기","다시 고르기","인쇄","닫기","이름과 주소가 맞는지 먼저 확인하세요.","공개 주소만 대조합니다. 예약 확인·실시간 주차 안내는 제공하지 않습니다.","기기에서만 작동합니다. 저장하거나 전송하지 않습니다.","아직 시간을 정하지 않았습니다.","숙소에 주차장 위치와 할인 조건을 물어보세요.","선택한 주차장이 맞는지 숙소에 물어보세요.","제4공영주차장으로 돌아가는 마지막 셔틀을 물어보세요.","입력한 시간대에는 운행을 기대하지 마세요. 다른 교통편을 문의하세요.","예약 정보","운행 방향별 출발 시각은 표시하지 않습니다.","주차 요금","제4공영주차장","선택을 모두 지웠습니다.","표에 적힌 시각이지만 방향별 출발은 현장에서 확인하세요.","선택하세요","한옥마을 안내","제1~3공영주차장","다른 글에서 도구 찾기","한국 시간","시각을 전부 고르세요.","주차장 표의 세 번째 줄은 언어에 따라 다릅니다.","시각을 선택하지 않으면 일반 안내만 나옵니다."],"en":["English","Check your stay and parking in Jeonju Hanok Village","이화고택 and 이화원고택 have different addresses.","Choose a card only if both the name and the street address match your booking. If either is different or missing, ask your host first.","Property","Street address on the booking","","","Public lots by street address","Lots 1–3 cost ₩1,200 for the first 30 minutes, then ₩600 per 15 minutes, up to ₩14,400 per day. Ask how a day is counted and whether you qualify for a discount.","The third row in the Japanese and Chinese tables points to 춘향로 5299. Lot 3 in the Korean listing is at 간납로 20. Match the street address before setting out.","Paid","Free","A shuttle links Lot 4 and the Omokdae stop. The city lists overall hours of 10:00–18:30. The weekday table jumps from 11:50 to 13:00. Weekend and holiday times may vary. Confirm the departure at your stop and the last ride back.","Show this to your host","Which lot should I use? Is there a discount? Should I register before leaving the lot?","","","","","","","Check the name","Select each line separately.","Address missing","The name and address do not match. Recheck both on your booking and contact the host.","This pair matches the listing. Confirm your booking with your host.","I’m not sure","Which lot did your host suggest?","If none, take the question with you.","Posted price example","30 min","h","min","Parking time","Uses the posted units without a discount. Confirm stays across dates at the lot.","When would you use the shuttle?","Weekday","Weekend or public holiday","No time yet","Hour","Minute","Outside posted hours. Arrange a different way back.","This is the last time in the notice. Check whether a shuttle leaves from your stop.","Weekend and holiday service varies. Ask at the stop.","Next time listed for weekdays","Check departures at your stop. A seat or ride is not guaranteed.","Show Korean card","Start over","Print","Close","Match the name and address first.","Checks public addresses only. No booking or live space check.","Runs on this device. No inputs stored or sent.","The time is still open.","Ask your host where to park and whether a discount applies.","Ask the host to confirm the selected lot.","Ask when the last shuttle returns to Lot 4.","Service is not expected at this time. Ask for another way back.","Your stay","The table gives no separate times by direction.","Parking charges","Lot 4","All choices cleared.","The time is listed. Confirm departures in your direction at the stop.","Choose","Village information","Lots 1–3","Find tools for other articles","Korea time","Choose both hour and minute.","The third row differs across languages.","Leave the time blank for general guidance."],"ja":["日本語","全州韓屋村の宿と駐車場を確認","이화고택 と 이화원고택 は住所が異なります。","予約の宿名と住所が両方とも一致するカードを選んでください。片方でも違う場合や不明な場合は、先に宿に確認してください。","予約した宿","予約に記載された住所","","","公営駐車場の番号と住所","第1～3駐車場の料金は最初の30分が1,200ウォン、以降15分ごとに600ウォン、1日最大14,400ウォンです。1日の区切りと宿泊割引の条件は現地でご確認ください。","日本語・中国語の案内表の3行目は 춘향로 5299 です。韓国語の第3公営駐車場は 간납로 20 にあります。移動前に住所を照合してください。","有料","無料","第4駐車場と梧木台（오목대）の乗り場をシャトルが結びます。市の案内は10:00～18:30。平日の表では11:50の次は13:00で、週末・祝日は運行状況が変わります。各乗り場の出発時刻と帰りの最終便をご確認ください。","宿の方に見せてください","どこに駐車すればよいですか。割引はありますか。出庫前に登録が必要ですか。","","","","","","","宿名を確認","各項目を別々に選んでください。","住所が不明","宿名と住所が一致しません。予約の両方の項目を見直し、宿にご確認ください。","一覧の宿名と住所が一致しました。予約状況は宿にご確認ください。","わからない","案内された駐車場はどこですか。","わからない場合は質問だけを用意できます。","公示料金の例","30分","時間","分","駐車時間","公示単位で割引なしの計算です。日をまたぐ場合は現地で確認してください。","シャトルの利用時刻","平日","土日・祝日","時刻未定","時","分","案内された運行時間外です。別の帰り方を確認してください。","案内の最終時刻です。利用する乗り場から出る便があるか確認してください。","土日・祝日の運行時刻は変動します。現地で確認してください。","平日の表で次に記載されている時刻","各乗り場の出発時刻は別途ご確認ください。乗車は保証されません。","韓国語で表示","選び直す","印刷","閉じる","まず宿名と住所を照合してください。","公開住所のみ照合します。予約や空き状況は確認できません。","この端末で動作し、入力は保存・送信しません。","利用時刻は未定です。","宿に駐車場の場所と割引の条件を聞きます。","選択した駐車場でよいか宿に聞きます。","第4駐車場へ戻る最終便を聞きます。","この時刻は運行時間外です。別の帰り方を聞きます。","宿泊先","表には方向別の出発時刻がありません。","駐車料金","第4駐車場","すべての選択を解除しました。","表にある時刻です。進行方向の出発時刻は現地で確認してください。","選択","韓屋村の案内","第1～3駐車場","別の記事のツールを見る","韓国時間","時と分を両方選んでください。","案内表の3行目は言語によって異なります。","時刻が空欄なら基本情報のみ表示します。"],"zh-hant":["繁體中文","核對全州韓屋村的住宿與停車場","이화고택 與 이화원고택 的地址不同。","訂房單上的名稱和地址都相符，才能選卡。若有一項不同或缺漏，請先向住宿方確認。","住宿名稱","訂房單上的地址","","","公有停車場編號與地址","第 1～3 停車場前 30 分鐘收 1,200 韓元，之後每 15 分鐘 600 韓元，每日上限 14,400 韓元。每日起算時間和住宿優惠請向現場確認。","日文和中文表格的第 3 列指的是 춘향로 5299。韓文所稱的第 3 公有停車場在 간납로 20。出發前請核對道路名稱和門牌。","收費","免費","接駁車往返第 4 停車場與梧木臺（오목대）站。市府公告時段為 10:00～18:30。平日表上 11:50 的下一班標示為 13:00。週末與國定假日機動調整。請確認所在站的發車時間和回程末班車。","向住宿方出示","請問要停在哪個停車場？有優惠嗎？離場前需要先登記嗎？","","","","","","","核對住宿名稱","請分別選擇兩個欄位。","沒有地址","名稱和地址不符。請重新核對訂房單並聯絡住宿方。","名稱和地址與表格相符。訂房狀況請向住宿方確認。","不確定","住宿方建議哪個停車場？","若尚未確認，可只準備問題。","公告費率試算","30 分鐘","小時","分鐘","停車時間","依公告時段計算，未扣優惠。跨日請向現場確認。","搭接駁車的時間","平日","週末或國定假日","時間未定","時","分","已超出公告營運時段。請安排其他回程交通。","這是公告的最後時刻。請先確認所在站是否有車。","週末與國定假日彈性發車。請在站牌確認。","平日表中下一個時刻","請另外確認所在站的發車時間，無法保證有車可搭。","顯示韓文卡","重新選擇","列印","關閉","請先核對名稱和地址。","僅核對公開地址。無法查詢訂房或即時車位。","只在本裝置運作，不儲存或傳送輸入內容。","時間尚未決定。","詢問住宿方停車位置與優惠條件。","詢問住宿方選擇的停車場是否正確。","詢問回第 4 停車場的末班車。","此時已超過營運時段。請詢問其他回程方式。","住宿資料","表中未分別列出兩個方向的發車時間。","停車費","第 4 停車場","已清除全部選項。","表上有這個時刻，仍請在現場確認所需方向。","請選擇","韓屋村資訊","第 1～3 停車場","找其他文章的工具","韓國時間","請同時選擇時和分。","表格第 3 列的地址會因語言而異。","若未填時間，只會顯示一般資訊。"],"zh-hans":["简体中文","核对全州韩屋村的住宿和停车场","이화고택 和 이화원고택 的地址不同。","预订单上的名称和地址都相符时再选卡片。若有一项不同或缺失，请先向住宿方确认。","住宿名称","预订单上的地址","","","公共停车场编号和地址","第 1～3 停车场前 30 分钟收 1,200 韩元，之后每 15 分钟 600 韩元，每日上限 14,400 韩元。每日起算时间和住宿优惠请向现场工作人员确认。","日文和中文表格的第 3 行指的是 춘향로 5299。韩文所称的第 3 公共停车场位于 간납로 20。出发前请核对路名和门牌号。","收费","免费","接驳车往返第 4 停车场和梧木台（오목대）站。市政府公布的时段为 10:00～18:30。工作日表上 11:50 之后标注的是 13:00。周末和节假日灵活调整。请确认所在站的发车时间和返程末班车。","给住宿方看","请问应该停在哪个停车场？有优惠吗？离场前需要登记吗？","","","","","","","核对住宿名称","请分别选择两个选项。","没有地址","名称和地址不符。请重新核对预订单并联系住宿方。","名称和地址与表格相符。预订状态请向住宿方确认。","不确定","住宿方建议哪个停车场？","若尚未确认，可只准备问题。","按公布价格估算","30 分钟","小时","分钟","停车时长","按公布的计费单位计算，未扣除优惠。跨日请在现场确认。","搭接驳车的时间","工作日","周末或节假日","时间未定","时","分","已超出公布的运营时段。请安排其他返程交通。","这是公布的最后时刻。请先确认所在站是否有车。","周末和节假日灵活发车。请在车站确认。","工作日表中下一个时刻","请另行确认所在站的发车时间，无法保证能搭上车。","显示韩文卡片","重新选择","打印","关闭","请先核对名称和地址。","仅核对公开地址。无法查询预订信息或实时车位。","只在本设备运行，不保存或发送输入内容。","时间还没确定。","向住宿方询问停车位置和优惠条件。","向住宿方确认选的停车场。","询问回第 4 停车场的末班车。","此时不在运营时段内。请询问其他返程方式。","住宿信息","表中没有分方向列出发车时刻。","停车费","第 4 停车场","已清除所有选择。","表上有这个时刻，仍请在现场确认所需方向。","请选择","韩屋村信息","第 1～3 停车场","找其他文章的工具","韩国时间","请选择小时和分钟。","表格第 3 行的地址因语言而异。","不填时间时只显示基本信息。"],"id":["Bahasa Indonesia","Cek penginapan dan parkir di Desa Hanok Jeonju","Alamat 이화고택 dan 이화원고택 berbeda.","Pilih kartu hanya jika nama dan alamat jalan sama dengan yang tertera pada bukti pemesanan. Jika salah satu berbeda atau tidak ada, tanyakan dahulu kepada pengelola.","Penginapan","Alamat pada bukti pemesanan","","","Nomor dan alamat parkir umum","Tarif area 1–3 sebesar ₩1.200 untuk 30 menit pertama, lalu ₩600 per 15 menit, maksimal ₩14.400 per hari. Tanyakan batas waktu harian dan syarat diskon menginap di lokasi.","Baris ketiga di tabel bahasa Jepang dan Mandarin menunjukkan 춘향로 5299. Area parkir nomor 3 di daftar Korea beralamat di 간납로 20. Cocokkan alamat jalan sebelum berangkat.","Berbayar","Gratis","Bus antar-jemput menghubungkan area 4 dan halte Omokdae. Jam layanan yang diumumkan pemerintah kota adalah 10:00–18:30. Setelah 11:50, tabel hari kerja mencantumkan 13:00. Jadwal akhir pekan dan hari libur bisa berubah. Pastikan jam berangkat di halte Anda dan bus terakhir untuk kembali.","Tunjukkan kepada pengelola","Di mana saya harus parkir? Apakah ada diskon? Haruskah saya mendaftar sebelum keluar dari area parkir?","","","","","","","Cek nama","Pilih tiap baris secara terpisah.","Alamat tidak ada","Nama dan alamat tidak cocok. Periksa keduanya di bukti pemesanan dan hubungi pengelola.","Nama dan alamat cocok dengan daftar. Konfirmasikan pemesanan kepada pengelola.","Belum tahu","Lokasi parkir mana yang disarankan?","Jika belum tahu, siapkan pertanyaannya saja.","Contoh tarif resmi","30 mnt","jam","mnt","Lama parkir","Dihitung per satuan tarif tanpa diskon. Tanyakan di lokasi jika menginap hingga besok.","Kapan Anda akan naik bus antar-jemput?","Hari kerja","Akhir pekan atau hari libur","Belum tahu waktunya","Jam","Menit","Di luar jam layanan. Siapkan cara lain untuk kembali.","Ini jam terakhir yang diumumkan. Pastikan ada bus dari halte Anda.","Jadwal akhir pekan dan hari libur bervariasi. Tanyakan di halte.","Waktu berikutnya pada tabel hari kerja","Pastikan jam keberangkatan di halte Anda. Tidak ada jaminan bisa naik.","Tampilkan kartu Korea","Mulai lagi","Cetak","Tutup","Cocokkan nama dan alamat dahulu.","Hanya mencocokkan alamat publik. Tidak mengecek pemesanan atau slot parkir saat ini.","Berfungsi di perangkat ini. Pilihan tidak disimpan atau dikirim.","Waktu belum ditentukan.","Tanyakan lokasi parkir dan syarat diskon.","Minta pengelola memastikan tempat parkir yang dipilih.","Tanyakan bus terakhir yang kembali ke area 4.","Layanan di luar jadwal. Tanyakan cara lain untuk kembali.","Penginapan Anda","Tidak ada jam terpisah untuk tiap arah.","Biaya parkir","Area 4","Semua pilihan dihapus.","Waktu ini ada di tabel. Pastikan arah keberangkatan di halte.","Pilih","Informasi desa","Area 1–3","Cari alat untuk artikel lain","Waktu Korea","Pilih jam dan menit.","Isi baris ketiga berbeda menurut bahasa.","Biarkan waktu kosong untuk informasi umum."]};
+// Public address pairs only. The timetable gives no direction-specific departure times.
+const stays=Object.freeze(['이화고택','이화원고택']);
+const roads=Object.freeze(['한지길 91','전주천동로 54-3']);
+const lots=Object.freeze(['기린대로 99','어진길 30-10','간납로 20','춘향로 5299']);
+const table=Object.freeze([620,650,680,710,780,810,840,870,900,930,960,990,1020,1050,1080,1110]);
+const durations=Object.freeze([...Array.from({length:23},(_,i)=>30+15*i),420,480,540,600,660,720]);
+
+function pair(stay,road){
+  if(!['a','b'].includes(stay)||!['a','b'].includes(road))return 'unknown';
+  return stay===road?'match':'mismatch';
+}
+
+function fee(minutes){
+  if(!durations.includes(minutes))return null;
+  return Math.min(14400,1200+(minutes-30)/15*600);
+}
+
+function clock(n){
+  const pad=value=>String(value).padStart(2,'0');
+  return pad(Math.floor(n/60))+':'+pad(n%60);
+}
+
+function shuttle(day,hour,minute){
+  if(!['week','off'].includes(day))return {kind:'none'};
+  if(hour===''&&minute==='')return {kind:'none'};
+  if(!Number.isInteger(hour)||hour<0||hour>23||!Number.isInteger(minute)||minute<0||minute>59)return {kind:'partial'};
+  const when=hour*60+minute;
+  if(when<600||when>1110)return {kind:'outside'};
+  if(when===1110)return {kind:'last'};
+  if(day==='off')return {kind:'flex'};
+  const next=table.find(value=>value>=when);
+  return next===when?{kind:'listed'}:{kind:'next',time:clock(next)};
+}
+
+function questions(stay,road,lot,trip){
+  if(pair(stay,road)!=='match')return null;
+  const index=stay==='a'?0:1;
+  const title=stays[index], address=roads[index];
+  const parking=Number.isInteger(lot)&&lot>=1&&lot<=4?lot:0;
+  const ask=parking?'한옥마을 제'+parking+'공영주차장('+lots[parking-1]+')으로 가면 될까요?':'어느 주차장으로 가면 될까요?';
+  const extra=parking!==4?'주차 할인이 있나요? 출차 전에 등록해야 하나요?':
+    (trip.kind==='outside'?'셔틀 운행 시간 밖에 제4공영주차장으로 돌아가려면 어떻게 가야 하나요?':
+    '오목대에서 제4공영주차장으로 돌아가는 마지막 셔틀은 몇 시에 어디서 타나요?');
+  return {index,title,address,ask,extra,caption:parking===4?(trip.kind==='outside'?58:57):(parking?56:55)};
+}
+const $=id=>document.getElementById(id);
+const set=(id,value)=>{$(id).textContent=value;};
+const buttons=[...document.querySelectorAll('button[data-part]')];
+const groups={stay:['a','b','?'],road:['a','b','?'],lot:['0','1','2','3','4'],day:['none','week','off']};
+function empty(){return {stay:'',road:'',lot:'0',day:'none',hour:'',minute:'',minutes:120};}
+let state=empty();
+let lang='ko',word=I18N.ko;
+let showing=false;
+function option(value,text,chosen){
+  const node=document.createElement('option');
+  node.value=String(value);
+  node.textContent=text;
+  if(chosen)node.selected=true;
+  return node;
+}
+function duration(mins){
+  if(mins===30)return word[31];
+  const a=Math.floor(mins/60),b=mins%60;
+  const join=['en','id'].includes(lang)?' ':'';
+  return [a?a+join+word[32]:'',b?b+join+word[33]:''].filter(Boolean).join(' ');
+}
+function options(){
+  $('minutes').replaceChildren(...durations.map(i=>option(i,duration(i),i===state.minutes)));
+  for(const key of ['hour','minute']){
+    const count=key==='hour'?24:60;
+    const parts=Array.from({length:count},(_,i)=>option(i,String(i).padStart(2,'0'),state[key]===i));
+    $(key).replaceChildren(option('','—',state[key]===''),...parts);
+  }
+}
+function localize(){
+  const choice=$('language').value;
+  lang=Object.hasOwn(I18N,choice)?choice:'ko';word=I18N[lang];
+  document.documentElement.lang=lang;
+  document.title=word[1]+' · Lazyest';
+  for(const item of document.querySelectorAll('[data-copy]'))item.textContent=word[Number(item.dataset.copy)];
+  options();
+  draw();
+}
+function draw(cleared=false){
+  for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.value===state[button.dataset.part]));
+  const check=pair(state.stay,state.road);
+  const ok=check==='match';
+  const paid=['1','2','3'].includes(state.lot),free=state.lot==='4';
+  const ride=shuttle(state.day,state.hour,state.minute);
+  const ready=ok&&(!free||ride.kind!=='partial');
+  const card=ready?questions(state.stay,state.road,Number(state.lot),ride):null;
+  const warn=check==='mismatch'||state.stay==='?'||state.road==='?';
+  $('match').dataset.status=ok?'match':warn?'mismatch':'waiting';
+  set('notice',word[cleared?63:ok?26:warn?25:51]);
+  if(warn&&check==='unknown')set('notice',word[3]);
+  $('parking').hidden=!ok;
+  $('price').hidden=!ok||!paid;
+  $('schedule').hidden=!ok||!free;
+  $('clock').hidden=!ok||!free||state.day==='none';
+  set('amount',ok&&paid?'₩'+fee(state.minutes).toLocaleString(lang):'');
+  const i={none:54,partial:70,outside:42,last:43,flex:44,listed:64,next:45}[ride.kind];
+  set('time-note',ok&&free?word[i]+(ride.kind==='next'?' · '+ride.time:''):'');
+  $('time-note').dataset.kind=ok&&free?ride.kind:'';
+  $('explain').hidden=!free||!['next','listed'].includes(ride.kind);
+  $('show').disabled=!ready;
+  $('what').hidden=!ready;
+  set('why',card?word[card.caption]:'');
+  set('fee-note',card&&paid?word[9]:'');
+  for(const key of ['title','address','ask','extra'])set('k-'+key,card?card[key]:'');
+  $('desk').dataset.stay=card?state.stay:'';
+  if(!ready)showing=false;
+  $('desk').hidden=!showing;
+  $('work').hidden=showing;
+  $('mast').hidden=showing;
+  $('bottom').hidden=showing;
+  $('print').disabled=!showing;
+  $('show').setAttribute('aria-expanded',String(showing));
+}
+for(const button of buttons)button.addEventListener('click',()=>{
+  const {part,value}=button.dataset;
+  if(showing||!Object.hasOwn(groups,part)||!groups[part].includes(value)||value===state[part])return;
+  if(part==='stay'||part==='road'){
+    state={...empty(),stay:state.stay,road:state.road,[part]:value};
+    options();
+  }else{
+    if(pair(state.stay,state.road)!=='match')return;
+    if(part==='lot'){
+      state={...empty(),stay:state.stay,road:state.road,lot:value};
+    }else{
+      if(state.lot!=='4')return;
+      state.day=value;
+      if(value==='none'){state.hour='';state.minute='';}
+    }
+    options();
+  }
+  draw();
+});
+for(const key of ['minutes','hour','minute'])$(key).addEventListener('change',()=>{
+  if(showing||pair(state.stay,state.road)!=='match')return;
+  const raw=$(key).value;
+  const n=/^(0|[1-9][0-9]{0,2})$/.test(raw)?Number(raw):'';
+  if(key==='minutes'){
+    if(!['1','2','3'].includes(state.lot)||fee(n)===null)return;
+  }else{
+    if(state.lot!=='4'||state.day==='none'||n!==''&&n>=(key==='minute'?60:24))return;
+  }
+  state[key]=n;
+  draw();
+});
+$('language').addEventListener('change',localize);
+$('reset').addEventListener('click',()=>{
+  showing=false;state=empty();options();draw(true);
+  $('choose').focus();
+});
+$('show').addEventListener('click',()=>{
+  if($('show').disabled||showing)return;
+  showing=true;draw();
+  if(showing)$('k-title').focus();
+});
+$('back').addEventListener('click',()=>{showing=false;draw();$('show').focus();});
+$('print').addEventListener('click',()=>{if(showing&&!$('desk').hidden&&pair(state.stay,state.road)==='match')window.print();});
+function locale(s){
+  const raw=String(s||'').toLowerCase();
+  if(/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(raw))return 'zh-hant';
+  if(/^zh(?:-|$)/.test(raw))return 'zh-hans';
+  const prefix=raw.split('-')[0];
+  return Object.hasOwn(I18N,prefix)?prefix:'en';
+}
+const initial=locale(window.navigator.language);
+for(const el of $('language').options)el.selected=el.value===initial;
+localize();
+$('work').hidden=false;
+$('mast').hidden=false;
+$('bottom').hidden=false;
+
+})();
+</script></body></html>

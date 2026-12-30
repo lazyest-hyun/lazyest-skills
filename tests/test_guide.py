@@ -30,10 +30,10 @@ def run(data, *args):
 class GuideTest(unittest.TestCase):
     def test_real_catalog(self):
         rows = guide.catalog()
-        self.assertEqual(len(rows), 51)
-        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 54)
+        self.assertEqual(len(rows), 57)
+        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 60)
         self.assertEqual(Counter(x["language"] for x in rows.values()),
-                         {lang: 16 if lang == "ko" else 7 for lang in guide.LANGUAGES})
+                         {lang: 17 if lang == "ko" else 8 for lang in guide.LANGUAGES})
         for url, row in rows.items():
             data = guide.resolve(url.rstrip("/"))
             self.assertIsNone(data["bundle"])
@@ -79,8 +79,8 @@ class GuideTest(unittest.TestCase):
 
     def test_tools_without_an_article_in_that_language(self):
         entries, links = guide.indexes()
-        self.assertEqual(len(links), 78)
-        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 86)
+        self.assertEqual(len(links), 84)
+        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 92)
         self.assertEqual(sum(v["tool_only"] for v in links.values()), 27)
         source = article("ko", REDACT)
         item = guide.resolve(source, "en")["articles"][0]
