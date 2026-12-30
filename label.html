@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WuIs6IuZ9pF7jdGmsh/hkOqKmURq9HOOs05nn1RsCWs='; style-src 'sha256-mJOdyPL80EmUCoqCnyEwI3s18lO8xYW/zwwCIrzb/z0='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'none'; frame-src 'none'">
+<title>미국 영양정보 비교 · 1회분과 한 포장을 같은 무게로 환산 | Lazyest Guide</title>
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/label.html">
+<meta name="description" content="미국 Nutrition Facts의 열량이나 나트륨을 g 기준으로 비교하세요. 1회분 값과 한 포장 전체 값을 구분하고 같은 무게에 해당하는 수치를 환산합니다.">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/label.html"><meta property="og:type" content="website">
+<meta property="og:title" content="미국 영양정보 비교 · 1회분과 한 포장을 같은 무게로 환산">
+<meta property="og:description" content="미국 Nutrition Facts의 열량이나 나트륨을 g 기준으로 비교하세요. 1회분 값과 한 포장 전체 값을 구분하고 같은 무게에 해당하는 수치를 환산합니다.">
+<style>*{box-sizing:border-box}
+:root{font:106.25%/1.56 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color-scheme:light;--paper:#f9f8f4;--ink:#192f27;--soft:#4d6058;--accent:#08624a;--light:#e3f1e4;--warm:#f3d985;--base:#fff;--edge:#b5c6bc;--pop:#904112;--rule:#d4ddd5;background:var(--paper);color:var(--ink)}
+body[data-page="label"]{--paper:#f2f6f7;--ink:#132a41;--soft:#455d6f;--accent:#114d8b;--light:#e4f1f9;--warm:#fbdf8c;--edge:#a7bacb;--rule:#ccdae1;background:var(--paper);color:var(--ink)}
+body[data-page="amenities"]{--paper:#fbf7f2;--ink:#372921;--soft:#675747;--accent:#7a3921;--light:#f8e5d7;--warm:#f9d599;--edge:#c9b8aa;--rule:#e2d4c8;background:var(--paper);color:var(--ink)}
+body{margin:0;overflow-wrap:anywhere;text-autospace:normal}
+:lang(ko){word-break:keep-all}
+:lang(ja),:lang(zh),:lang(en),:lang(id){word-break:normal}
+[hidden]{display:none!important}
+a,button,input,select,summary{max-width:100%;min-height:44px;color:inherit;font:inherit;line-height:1.32;font-weight:640;font-variant-numeric:tabular-nums;letter-spacing:normal}
+button,summary,a,select{cursor:pointer;min-width:min(44px,100%)}
+a{display:inline-flex;align-items:center;text-decoration-thickness:.075rem;text-underline-offset:.21rem;color:var(--accent)}
+a:hover{text-decoration-thickness:.15rem}
+button,input,select{background:var(--base);border:1px solid #849289;border-radius:.43rem;padding:.52rem .75rem}
+button:hover:not(:disabled){background:var(--light);border-color:var(--accent)}
+button[aria-pressed=true],button[aria-pressed=true]:hover,#jump,#print,#threshold{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:active:not(:disabled){box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{cursor:default;opacity:.5}
+button.light{background:none;color:var(--accent);border-color:var(--edge)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+input:focus-visible{border-color:var(--base)}
+.form:focus,.result:focus{outline:2px solid var(--accent);outline-offset:2px}
+.skip,.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:fixed;z-index:2;left:.5rem;top:.5rem;width:auto;height:auto;clip-path:none}
+p,h1,h2,h3,ul,li,dl,dt,dd{margin:0}
+#app,#fallback{width:min(72rem,100%);margin:auto;padding:0 clamp(15px,3.4vw,44px)}
+#fallback{padding-block:4rem;max-width:42rem}
+#fallback p{margin-block:.8rem}
+header,header a,.head,.pairline,.samples,.actions,.under,.links,.article-line,.pick{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+header{justify-content:space-between;padding-block:.82rem;border-bottom:1px solid var(--edge)}
+header a{text-decoration:none;gap:.48rem;font-size:.9rem}
+header b{font-weight:880;letter-spacing:-.04em;font-size:1.32rem}
+.language{max-width:100%}
+select{background-color:transparent;color:var(--ink);font-size:.92rem}
+.hero{display:flex;gap:clamp(.75rem,2vw,1.5rem);align-items:center;padding-block:clamp(1.2rem,3.5vw,2.2rem) 1.2rem}
+.emblem{flex:none;color:var(--accent);width:4.2rem;height:auto}
+h1,h2,h3,.headline{font-weight:790;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.65rem,3.1vw,2.4rem);margin:.24rem 0 .45rem}
+h2{font-size:1.22rem}
+h3{font-size:1.08rem}
+.tag{font-size:.91rem;color:var(--accent);font-weight:710}
+.intro{line-height:1.53;max-width:80ch}
+.samples{flex-direction:row-reverse;justify-content:space-between;padding:.48rem 0 1rem;font-size:.93rem;gap:.6rem}
+#choose,.small,.age,.badge,summary,.metric>span,.numeric span,.basis,.line dt,.formula span,.article-line>span{font-size:.92rem;color:var(--soft);line-height:1.53}
+#choose{flex:1 0 12rem;text-align:right}
+.pick{gap:.4rem;align-items:stretch}
+.pick button{flex:1 1 auto}
+.mini button{border-radius:1.6rem;padding:.46rem .98rem}
+.mini button[aria-pressed=false]{background:transparent}
+.mini button[aria-pressed=true]{color:#fff;background:var(--accent)}
+.mini button[aria-pressed=true]::before{content:"✓ ";font-weight:800}
+#mini-result{display:none}
+.columns-head{display:grid;grid-template-columns:1.55fr 2fr 2fr;gap:.6rem;border-bottom:2px solid var(--edge);padding:.45rem 0 .34rem}
+.columns-head b{font-size:.95rem;text-align:right}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-block:2px solid var(--ink);background:var(--base)}
+.work>*{min-width:0;scroll-margin-top:.5rem;padding:clamp(1rem,2.2vw,1.7rem)}
+.form{border-right:1px solid var(--edge)}
+.result{background:color-mix(in srgb,var(--light) 57%,var(--base));container-type:inline-size}
+.editable{container-type:inline-size}
+#printed{display:none}
+input{background-color:white}
+.head{align-items:baseline;justify-content:space-between;margin:0 0 .72rem}
+.badge{font-variant-numeric:tabular-nums}
+.columns,.pairs,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.pairs{grid-template-columns:4fr 7fr;align-items:end}
+.numeric{display:flex;flex-direction:column;justify-content:flex-start;gap:.24rem;min-width:0;margin:.62rem 0 .25rem;line-height:1.44}
+.numeric>span:first-child,.basis,.metric>span{font-weight:620}
+.numeric .fault,.fault{color:#9f231e;font-weight:620}
+.numeric:has([aria-invalid=true])>input{border-color:#a13326;background:#fff5f2}
+input{width:100%;min-width:0;font-size:1.08rem;font-weight:640;padding:.5rem .64rem;height:2.7rem}
+.numeric>input{margin-top:auto}
+.small{margin-top:.69rem}
+.tray{border-block:1px solid var(--edge);margin:1.04rem 0;padding:.86rem 0 1rem;align-items:stretch;gap:0 1.8rem}
+.tray section{min-width:0;position:relative}
+.tray section+section:before{content:"";position:absolute;inset:0 auto 0 calc(-.9rem - 1px);width:1px;background:var(--rule)}
+.tray h3{color:var(--accent);font-weight:760}
+.tray section:not(.product){display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.product{display:grid;grid-template-rows:subgrid;grid-row:span 6}
+.product .basis{margin-top:.52rem}
+.basis,.metric>span{display:block;margin-bottom:.33rem}
+.metric{padding-block:.5rem .25rem}
+.pick.by button,.metric button{padding:.45rem;font-size:.91rem;line-height:1.32}
+.metric button{min-height:2.7rem}
+#extra,#want{margin:1rem 0 .67rem}
+#del-kind{margin:.92rem 0 .42rem;font-size:.95rem;color:var(--soft)}
+#new-cost .numeric{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.5rem}
+#new-cost .fault{grid-column:1/-1}
+#jump{width:100%;margin-top:1rem}
+#headline,.question{font-size:clamp(1.34rem,2.43vw,1.82rem);font-weight:780;letter-spacing:-.035em;line-height:1.38;color:var(--accent)}
+.duo{margin:.9rem 0 .4rem;gap:.66rem}
+.summary>div{display:flex;flex-direction:column;justify-content:space-between;padding:.72rem .9rem;background:var(--base);border-block-start:.19rem solid var(--edge)}
+.summary span{font-size:.98rem;font-weight:690}
+.summary b{font-size:1.19rem;font-variant-numeric:tabular-nums;line-height:1.4}
+.summary>div:has(.better){border-color:var(--accent)}
+.better{color:var(--accent)}
+.lines{margin: .76rem 0 1.14rem}
+.line{display:grid;grid-template-columns:1.55fr 2fr 2fr;gap:.6rem;border-bottom:1px solid var(--edge);padding:.47rem 0;align-items:baseline}
+.line dd{position:relative;font-weight:660;text-align:right;font-variant-numeric:tabular-nums}
+.line dd b{font-size:.97rem}
+.line dt,.line dd{min-width:0}
+.line:last-child{border-bottom:none}
+.swing{background:var(--base);border-left:.27rem solid var(--accent);padding:.92rem 1.09rem;margin-bottom:1.25rem}
+#swing{margin-block:.35rem .69rem;font-weight:660}
+details{margin-top:.57rem}
+summary{padding-block:.6rem;display:list-item;font-weight:700;color:var(--accent)}
+ul{list-style:disc;padding-left:1.2rem}
+#ranges>li{padding:.26rem;line-height:1.48}
+#ranges [aria-current]{background:var(--light);font-weight:760}
+.result h3{margin-bottom:.4rem}
+.actions{margin-top:1rem}
+.warning,.care{color:#802115;font-weight:650;background:#fff4ec;padding:.72rem .86rem;border-left:.25rem solid #9e3626}
+.warning{margin:.65rem 0}
+.care{font-size:.91rem}
+#b-warning{grid-column:2}
+#units{font-size:1.06rem;color:var(--accent);font-weight:700}
+.directions{margin-block:1.25rem;border-top:.2rem solid var(--ink);padding-top:.8rem}
+.formula{margin-top:.9rem}
+.formula>*{display:block;font-variant-numeric:tabular-nums}
+.schedule{display:flex;align-items:center;gap:1rem;padding:.88rem 1.2rem;margin:.12rem 0 1.2rem;background:var(--light);flex-wrap:wrap}
+.reason{flex:1 1 15rem;max-width:100%;border-left:1px solid var(--edge);padding-left:1.4rem}
+.window>*{display:block}
+.window,.arrow{font-size:.96rem}
+.window strong{font-size:1.4rem;line-height:1.34;letter-spacing:.009em;font-variant-numeric:tabular-nums}
+.arrow{font-size:1.45rem;font-weight:750;color:var(--accent)}
+.gear{margin:1rem 0 .5rem}
+.rental,.rental:hover:not(:disabled){display:grid;width:100%;grid-template-columns:auto 1fr auto;gap:.66rem;text-align:left;align-items:center;line-height:1.4;background:none;padding:.72rem .62rem;border:0;border-radius:0;border-bottom:1px solid var(--rule)}
+.rental:hover:not(:disabled){background:var(--light)}
+.rental[aria-pressed=true],.rental[aria-pressed=true]:hover{color:var(--accent);background:var(--light)}
+.tick{width:1.2rem;min-height:1.2rem;border:1px solid var(--soft);border-radius:.28rem;aspect-ratio:1;position:relative}
+[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent)}
+[aria-pressed=true] .tick::before{position:absolute;content:"";width:46%;height:24%;border:solid #fff;border-width:0 0 .14rem .14rem;transform:translate(34%,74%) rotate(-45deg)}
+.pairline{justify-content:space-between}
+.question{padding:1.22rem 1.35rem;background:var(--base);font-size:1.24rem;line-height:1.65;color:var(--ink)}
+.question ul,#gloss ul{margin:.75rem 0;font-weight:700;color:var(--accent)}
+#gloss{margin:1.06rem 0}
+#gloss p{font-size:1.06rem}
+.post,footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.08rem 2rem}
+.post{padding-block:1.55rem}
+.post h2{margin-bottom:.65rem}
+footer{margin:1.8rem 0 2.3rem;padding-top:1.42rem;border-top:1px solid var(--edge)}
+.post+footer{margin-top:.3rem}
+footer h2{font-size:1.05rem}
+footer a{font-size:.95rem}
+.under{justify-content:space-between;grid-column:1/-1;margin-top:.85rem;border-top:1px solid var(--edge);padding-top:.62rem}
+.under .small{margin-top:0}
+.links,.article-line{gap:.05rem 1rem;margin:.23rem 0}
+@media (min-width:58em){#jump,#back{display:none}}
+@media (max-width:57.999em){
+ .work,.post,footer{grid-template-columns:minmax(0,1fr)}
+ .form{border-right:none;border-bottom:1px solid var(--edge)}
+ .samples{flex-direction:column;align-items:flex-start}
+ #choose{text-align:left;flex-basis:auto}
+ .work{width:100%;margin:0}
+ #mini-result{display:flex;width:100%;gap:.6rem;align-items:center;justify-content:space-between;text-align:start;padding:.69rem .85rem;border-radius:.32rem;background:var(--accent);color:white;line-height:1.44;margin-bottom:.82rem}
+ #mini-result>span:first-child{min-width:0}
+ #mini-result>span:last-child{font-size:1.2rem;flex:none}
+}
+@media (max-width:35em){
+ .hero{align-items:flex-start}
+ .hero .emblem{width:2.9rem}
+ .work>*{padding:.96rem .79rem}
+ .reason{flex-basis:100%;border:0;padding-left:0}
+ .window{flex:1}
+}
+@media (max-width:24em){
+ .hero{display:block}
+ .hero .emblem{display:none}
+ .schedule{padding:.7rem;gap:.6rem}
+ .mini button{padding:.46rem .67rem}
+}
+@container (width < 23rem){
+ .pairs{grid-template-columns:minmax(0,1fr)}
+ .line{grid-template-columns:repeat(2,minmax(0,1fr));gap:.12rem .5rem}
+ .columns-head{display:none}
+ .line dd:before{content:attr(data-hint) ' · ';display:block;color:var(--soft);font-weight:550;font-size:.88rem}
+ .line dt{grid-column:1/-1;font-weight:750;color:var(--ink)}
+ .line dd{text-align:left}
+ .summary>div{padding:.5rem}
+ .summary b{font-size:1rem}
+ .rental{gap:.17rem .6rem;grid-template-columns:auto minmax(0,1fr)}
+ .age{grid-column:2}
+ #new-cost .numeric{display:flex;align-items:stretch}
+}
+@container (width < 16rem){
+ .duo,.columns,.line{grid-template-columns:minmax(0,1fr)}
+ .line dt{grid-column:auto}
+ .line dd:before{display:inline}
+ .tray section{display:block!important;grid-row:auto!important}
+ .tray section+section{padding-top:.8rem;border-top:1px solid var(--edge);margin-top:.62rem}
+ .tray section+section:before{display:none}
+ #b-warning{grid-column:auto}
+}
+@media print{
+ :root{font-size:10pt}
+ body,body[data-page]{color:#000;background:white}
+ header,button,.samples,details,.sr,#fallback,footer a:not(#article),.under,footer h2,select,.skip,.emblem,#back,#jump,#threshold,#choose,.actions,.pick,.article-line>span,.small#guard{display:none!important}
+ #app{width:100%;padding:0}
+ .work{display:block;border:0}
+ #mini-result{display:none!important}
+ .work>*{padding:.25cm 0}
+ .form{border:0}
+ .result{break-inside:avoid}
+ .numeric,h1,h2,h3,p,.summary,.line,.post,.rental{break-inside:avoid}
+ .post,footer{display:block;margin:.35cm 0;padding:0}
+ footer a#article::after{content:" (" attr(href) ")";font-size:8pt}
+ input{min-height:0;height:auto;border:0;padding:0;font-size:10pt}
+ .hero{padding:.1cm 0}
+ .form{display:none}
+ #printed{display:block;font-size:9pt;break-inside:avoid;margin-bottom:.4cm}
+ #app .summary>div,.swing{border-color:black}
+ #app p{color:black}
+}
+</style></head>
+<body data-page="label">
+<div id="fallback"><h1>미국 영양정보 비교 · 1회분과 한 포장을 같은 무게로 환산</h1><p>30g이 1회분인 가상 제품의 1회분 열량이 150kcal라면 60g은 300kcal입니다. 포장 전체에 적힌 숫자에 회분 수를 다시 곱하지 마세요.</p><p lang="en">If a sample 30 g serving provides 150 kcal, then 60 g provides 300 kcal. Do not multiply the package column by the serving count again.</p>
+<p>입력을 바꿔 보려면 JavaScript를 켜세요. <span lang="en">Enable JavaScript to try other examples.</span></p>
+<p><a rel="noreferrer" hreflang="ko" lang="ko" href="https://pick.lazyest.com/ko/articles/nutrition-label-serving-versus-package/">미국 영양정보 읽기: 1회분과 한 포장, 같은 양으로 비교하기 ↗</a></p>
+<p><a rel="noreferrer" hreflang="en" lang="en" href="https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label">FDA · Serving size ↗</a></p><p><a rel="noreferrer" hreflang="en" lang="en" href="https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label">FDA · Nutrition Facts ↗</a></p>
+<p><a rel="noreferrer" hreflang="en" lang="en" href="./">Lazyest Guide ↗</a></p></div>
+<div id="app" hidden>
+ <button class="skip" type="button" id="skip" data-text="jump"></button>
+ <header><a id="home" href="./" rel="noreferrer"><b lang="en">lazyest</b><span data-text="home"></span></a>
+ <label class="language"><span data-text="lang" class="sr"></span><select id="language" autocomplete="off">
+ <option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="zh-hant" value="zh-hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="zh-hans" value="zh-hans">简体中文</option><option lang="id" value="id">Bahasa Indonesia</option></select></label></header>
+ <main>
+ <div class="hero"><svg class="emblem" width="68" height="68" viewBox="0 0 72 68" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h44v58H14zM22 14h28M22 27h11m10 0h7M22 35h11m10 0h7M22 43h11m10 0h7M22 55h28"/><path stroke-width="4" d="M22 20h28"/></svg><div><p data-text="tag" class="tag"></p><h1 data-text="title"></h1><p data-text="intro" class="intro"></p></div></div>
+ <p data-text="unknown" id="unknown" class="warning" role="alert" hidden></p>
+ <div class="samples"><div id="choose"><span data-text="choose"></span></div><div class="pick mini" role="group" aria-labelledby="choose"><button type="button" data-choice="sample" data-value="twice" data-text="twice" aria-pressed="false"></button><button type="button" data-choice="sample" data-value="dual" data-text="dual" aria-pressed="false"></button><button type="button" data-choice="sample" data-value="snack" data-text="snack" aria-pressed="false"></button></div></div>
+ <button id="mini-result" type="button" aria-controls="answer"><span id="quick-sum"></span><span aria-hidden="true">↓</span></button>
+ <div class="work">
+ <div class="form" tabindex="-1" id="edit"><div class="editable">
+ <h2 data-text="setup" id="setup"></h2>
+ <div class="pairs"><label class="numeric" for="target"><span data-text="target"></span><input id="target" data-rule="target" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="target-help">
+ <span class="fault" id="target-help" hidden></span></label><div class="metric"><span data-text="metric" id="measure"></span>
+ <div class="pick " role="group" aria-labelledby="measure"><button type="button" data-choice="measure" data-value="kcal" data-text="kcal" aria-pressed="false"></button><button type="button" data-choice="measure" data-value="mg" data-text="mg" aria-pressed="false"></button></div></div></div>
+ <p data-text="limit" class="small"></p>
+ <div class="columns tray"><section class="product">
+  <h3 data-column="a"></h3><label class="numeric" for="aUnit"><span data-text="unit"></span><input id="aUnit" data-rule="unit" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="aUnit-help">
+ <span class="fault" id="aUnit-help" hidden></span></label><label class="numeric" for="aCount"><span data-text="count"></span><input id="aCount" data-rule="count" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="aCount-help">
+ <span class="fault" id="aCount-help" hidden></span></label>
+  <span data-text="basis" id="a-basis" class="basis"></span>
+  <div class="pick by" role="group" aria-labelledby="a-basis"><button type="button" data-choice="aBasis" data-value="serving" data-text="serving" aria-pressed="false"></button><button type="button" data-choice="aBasis" data-value="package" data-text="package" aria-pressed="false"></button></div>
+  <label class="numeric" for="aAmount"><span id="a-amount-name"></span><input id="aAmount" data-rule="amount" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="aAmount-help guard">
+ <span class="fault" id="aAmount-help" hidden></span></label></section><section class="product">
+  <h3 data-column="b"></h3><label class="numeric" for="bUnit"><span data-text="unit"></span><input id="bUnit" data-rule="unit" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="bUnit-help">
+ <span class="fault" id="bUnit-help" hidden></span></label><label class="numeric" for="bCount"><span data-text="count"></span><input id="bCount" data-rule="count" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="bCount-help">
+ <span class="fault" id="bCount-help" hidden></span></label>
+  <span data-text="basis" id="b-basis" class="basis"></span>
+  <div class="pick by" role="group" aria-labelledby="b-basis"><button type="button" data-choice="bBasis" data-value="serving" data-text="serving" aria-pressed="false"></button><button type="button" data-choice="bBasis" data-value="package" data-text="package" aria-pressed="false"></button></div>
+  <label class="numeric" for="bAmount"><span id="b-amount-name"></span><input id="bAmount" data-rule="amount" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="bAmount-help guard">
+ <span class="fault" id="bAmount-help" hidden></span></label></section></div>
+ <p data-text="cleared" id="guard" class="small"></p></div><button type="button" id="jump" data-text="jump"></button></div>
+ <section class="result" id="answer" tabindex="-1" aria-labelledby="answer-title">
+ <ul id="printed"></ul><div class="head"><h2 id="answer-title"></h2><div class="badge" id="example-name"></div></div><p data-text="correct" class="warning" id="bad-fields" hidden></p><div id="data">
+ <p data-output id="units"></p>
+ <div class="summary duo"><div><span data-column="a"></span><b data-output id="a-main"></b></div><div><span data-column="b"></span><b data-output id="b-main"></b></div></div>
+ <div class="duo"><p data-text="above" id="a-warning" class="care" hidden></p><p data-text="above" id="b-warning" class="care" hidden></p></div>
+ <div class="columns-head" aria-hidden="true"><span></span><b>A</b><b>B</b></div><dl class="lines"><div class="line"><dt><span data-text="per"></span></dt><dd><span class="sr"></span><b data-output id="a-per"></b></dd><dd><span class="sr"></span><b data-output id="b-per"></b></dd></div><div class="line"><dt><span data-text="all"></span></dt><dd><span class="sr"></span><b data-output id="a-all"></b></dd><dd><span class="sr"></span><b data-output id="b-all"></b></dd></div><div class="line"><dt><span data-text="product"></span></dt><dd><span class="sr"></span><b data-output id="a-product"></b></dd><dd><span class="sr"></span><b data-output id="b-product"></b></dd></div><div class="line"><dt><span data-text="portions"></span></dt><dd><span class="sr"></span><b data-output id="a-qty"></b></dd><dd><span class="sr"></span><b data-output id="b-qty"></b></dd></div></dl>
+ <p data-text="warning" class="small"></p>
+ <section class="directions"><h3 data-text="show"></h3><p data-text="method"></p><div class="formula"><span data-column="a"></span><b id="a-formula" data-output></b></div><div class="formula"><span data-column="b"></span><b id="b-formula" data-output></b></div></section></div>
+ <div class="actions"><button id="print" type="button" data-text="print"></button><button type="button" id="back" class="light" data-text="back"></button></div>
+ </section>
+ </div>
+ <p id="signal" class="sr" aria-live="polite" aria-atomic="true"></p>
+
+ <footer>
+ <div><h2 data-text="refs"></h2><div class="links"><a rel="noreferrer" hreflang="en" lang="en" href="https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label">FDA · Serving size ↗</a><a rel="noreferrer" hreflang="en" lang="en" href="https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label">FDA · Nutrition Facts ↗</a></div><p class="article-line"><span lang="en">Pick</span> <span id="source-note" lang="ko" hidden>한국어</span> <a id="article" rel="noreferrer"></a></p></div>
+ <div><h2 data-text="also"></h2><div class="links"><a href="./tea.html" data-related="tea" rel="noreferrer" data-text="tea"></a></div><p data-text="checked" class="small"></p></div>
+ <div class="under"><p data-text="local" class="small"></p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" hreflang="en" rel="noreferrer" data-text="privacy"></a></div>
+ </footer></main></div>
+<script>(()=>{
+'use strict';
+const page="label",copy={"ko":{"home":"도구 모음","lang":"언어","jump":"결과 보기","back":"입력으로 돌아가기","print":"인쇄","refs":"읽고 확인하기","checked":"확인일 2026.12.31","also":"함께 쓰는 도구","unknown":"주소에 없는 예시입니다. 기본 예시를 열었어요.","example":"예시","mine":"직접 입력","correct":"표시한 칸을 확인해 주세요.","integral":"{min}~{max} 사이의 정수","fraction":"{min}~{max}, 소수 첫째 자리까지","local":"입력과 선택은 이 탭에서만 처리합니다. GitHub Pages는 보안을 위해 IP 주소를 기록합니다.","privacy":"호스팅 안내","tea":"잎차와 티백 구입비 비교","label":"미국 영양표를 같은 양으로 비교","amenities":"서울신라호텔 유아 물품 대여 문의","winter":"한강 눈썰매장 시간 비교","title":"같은 무게로 보면 얼마일까요?","tag":"장보기 · 미국 영양표","intro":"표에서 1회분과 한 포장 중 한 열만 골라 숫자를 옮기세요. 둘 다 적혀 있으면 더하지 않습니다.","twice":"2회분","dual":"한 포장 기준","snack":"나트륨 비교","choose":"예시는 가상 표시입니다. 고르면 두 제품의 입력을 바꿉니다.","setup":"두 제품에 같은 기준 쓰기","target":"비교할 무게 (g)","kcal":"열량 (kcal)","mg":"나트륨 (mg)","metric":"표에서 읽을 항목","unit":"1회분 무게 (g)","count":"포장당 제공 횟수","basis":"어떤 열을 읽었나요?","serving":"1회분","package":"한 포장","nutrient":"{column} 열의 {what}","cleared":"항목이나 열을 바꾸면 해당 숫자를 지웁니다. 새 기준의 값을 입력하세요.","sample":"제품 {v}","answer":"{n} g으로 맞춘 결과","per":"1회분","all":"한 포장 전체","product":"포장 무게","portions":"몇 회분인가요?","above":"비교할 무게가 한 포장을 넘습니다.","show":"어떻게 계산했나요?","method":"한 포장 열을 썼다면 먼저 포장 안의 총 제공 횟수로 나눕니다. 그 1회분 값에 비교 무게를 곱한 다음 1회분 무게로 나눕니다.","limit":"미국 표에서 g 단위만 씁니다. % DV, mL, 소금 g이나 ‘미만’ 표시는 입력하지 마세요.","warning":"표시값이나 ‘약’으로 적힌 수를 환산한 추정치입니다. 소수 둘째 자리까지 반올림합니다. 1회분은 섭취 권장량이 아닙니다."},"en":{"home":"All tools","lang":"Language","jump":"See the result","back":"Back to inputs","print":"Print","refs":"Check the sources","checked":"Checked 31 Dec 2026","also":"Related tools","unknown":"Unknown link. The default example is shown.","example":"Example","mine":"Your values","correct":"Check the marked fields.","integral":"Whole numbers from {min} to {max}","fraction":"{min}–{max}, up to one decimal place","local":"Inputs stay in this tab. GitHub Pages logs IP addresses for security.","privacy":"Hosting details","tea":"Compare tea costs","label":"Compare US labels at the same weight","amenities":"Ask about baby items at The Shilla Seoul","winter":"Compare Hangang sledding hours","title":"What’s in the same weight?","tag":"Shopping · US Nutrition Facts","intro":"Read either the serving column or the package column on each label. Don’t add both.","twice":"Two servings","dual":"Package column","snack":"Compare sodium","choose":"Examples use fictional labels and replace both products.","setup":"Set one basis for both","target":"Weight to compare (g)","kcal":"Calories (kcal)","mg":"Sodium (mg)","metric":"Read from label","unit":"Serving size (g)","count":"Servings per container","basis":"Which column?","serving":"Per serving","package":"Per package","nutrient":"{what} · {column}","cleared":"Changing a column or nutrient clears the affected values. Enter the new numbers.","sample":"Product {v}","answer":"At {n} g each","per":"One serving","all":"Whole package","product":"Contents","portions":"Servings at this weight","above":"This weight exceeds one package.","show":"How it’s calculated","method":"If you used the package column, divide it by the servings per container first. Multiply the per-serving value by the comparison weight and divide by the serving weight.","limit":"Use grams on US labels. Skip % DV, mL, grams of salt and less-than values.","warning":"Estimates use printed values, including approximate counts, rounded here to two decimal places. Serving size is not a recommended intake."},"ja":{"home":"ツール一覧","lang":"言語","jump":"結果を見る","back":"入力に戻る","print":"印刷","refs":"出典を確認する","checked":"2026年12月31日確認","also":"関連ツール","unknown":"リンクが不明なため、初期の例を表示しています。","example":"例","mine":"入力した値","correct":"印のある欄を確認してください。","integral":"{min}〜{max} の整数","fraction":"{min}〜{max}、小数第1位まで","local":"入力・選択はこのタブ内のみで処理します。GitHub Pages はセキュリティのため IP アドレスを記録します。","privacy":"ホスティングについて","tea":"茶葉とティーバッグの購入費","label":"米国の栄養表示を同じ重さで比較","amenities":"ソウル新羅ホテルのベビー用品を確認","winter":"漢江のそり場の時間を比較","title":"同じ重さならどのくらい？","tag":"買い物・米国の栄養成分表示","intro":"1回分か1包装分のどちらか1列の数値を使います。両方は足しません。","twice":"2回分","dual":"1包装の列","snack":"ナトリウム比較","choose":"例は架空の表示です。選ぶと両方の入力が変わります。","setup":"両方に共通の条件","target":"比較する重さ (g)","kcal":"熱量 (kcal)","mg":"ナトリウム (mg)","metric":"表示項目","unit":"1回分の重さ (g)","count":"1包装の回数","basis":"どの列を読みましたか？","serving":"1回分","package":"1包装分","nutrient":"{column}の{what}","cleared":"列や項目を変えると、該当する数値を消去します。新しい値を入れてください。","sample":"商品 {v}","answer":"各{n} gで比較","per":"1回分","all":"1包装すべて","product":"内容量","portions":"比較する回数","above":"1包装分の重さを超えています。","show":"計算方法","method":"1包装の値はまず回数で割ります。1回分の値に比較する重さを掛け、1回分の重さで割ります。","limit":"米国表示の g 単位のみ。% DV、mL、食塩相当量、「未満」の値は使えません。","warning":"概数を含む表示値から換算し、小数第2位まで表示します。1回分は推奨摂取量ではありません。"},"zh-hant":{"home":"所有工具","lang":"語言","jump":"查看結果","back":"返回輸入區","print":"列印","refs":"查閱來源","checked":"2026 年 12 月 31 日查核","also":"相關工具","unknown":"連結無效，已顯示預設範例。","example":"範例","mine":"自行輸入","correct":"請檢查標示的欄位。","integral":"{min} 至 {max} 的整數","fraction":"{min} 至 {max}，最多一位小數","local":"輸入與選取都在此分頁處理。GitHub Pages 基於安全考量會記錄 IP 位址。","privacy":"主機說明","tea":"比較茶葉與茶包花費","label":"等重比較美國營養標示","amenities":"詢問首爾新羅飯店的嬰幼兒用品","winter":"比較漢江雪橇場時段","title":"相同重量，數值是多少？","tag":"採買・美國營養標示","intro":"每張標示只讀每份或整包其中一欄，不要相加。","twice":"兩份","dual":"整包欄位","snack":"比較鈉含量","choose":"範例為虛構標示，選取會取代兩邊的輸入。","setup":"設定共同比較基準","target":"比較重量 (g)","kcal":"熱量 (kcal)","mg":"鈉 (mg)","metric":"標示項目","unit":"每份重量 (g)","count":"每包有幾份","basis":"讀哪一欄？","serving":"每份","package":"整包","nutrient":"{column}的{what}","cleared":"改變欄位或項目會清空相關數值。請重新輸入。","sample":"產品 {v}","answer":"各取 {n} g 比較","per":"一份","all":"整包","product":"整包重量","portions":"相當於幾份","above":"比較重量超過一包。","show":"計算方式","method":"若讀整包欄，先除以份數。每份數值乘以比較重量，再除以每份重量。","limit":"限美國標示的公克數。請勿輸入 % DV、mL、食鹽克數或「小於」的數值。","warning":"依標示與約略份數換算，四捨五入至小數點後兩位。每份並非建議攝取量。"},"zh-hans":{"home":"全部工具","lang":"语言","jump":"查看结果","back":"返回输入区","print":"打印","refs":"查看来源","checked":"2026 年 12 月 31 日核对","also":"相关工具","unknown":"链接无效，已显示默认示例。","example":"示例","mine":"自行输入","correct":"请检查标注的输入框。","integral":"{min} 到 {max} 的整数","fraction":"{min} 到 {max}，最多一位小数","local":"输入和选择仅在此标签页处理。GitHub Pages 出于安全考虑会记录 IP 地址。","privacy":"托管说明","tea":"比较散茶和茶包的花费","label":"按相同重量比较美国营养标签","amenities":"询问首尔新罗酒店的婴幼儿用品","winter":"比较汉江雪橇场时段","title":"同样重量，数值是多少？","tag":"购物 · 美国营养标签","intro":"每张标签只读每份或整包其中一栏，不要相加。","twice":"两份","dual":"整包一栏","snack":"比较钠含量","choose":"示例标签为虚构内容，选择后会替换两边的输入。","setup":"设置共同的比较基准","target":"比较重量 (g)","kcal":"热量 (kcal)","mg":"钠 (mg)","metric":"标签项目","unit":"每份重量 (g)","count":"每包含几份","basis":"读的是哪一栏？","serving":"每份","package":"整包","nutrient":"{column}的{what}","cleared":"更换列或项目会清空相应数值。请重新输入。","sample":"产品 {v}","answer":"各取 {n} g 比较","per":"一份","all":"整包","product":"整包重量","portions":"相当于几份","above":"比较重量超过一包。","show":"计算方式","method":"若读整包一栏，先除以份数。每份数值乘以比较重量，再除以每份重量。","limit":"仅用美国标签的克数。请勿输入 % DV、mL、食盐克数或“小于”的数值。","warning":"按标示值与近似份数换算，四舍五入到小数点后两位。每份并非建议摄入量。"},"id":{"home":"Semua alat","lang":"Bahasa","jump":"Lihat hasil","back":"Kembali ke masukan","print":"Cetak","refs":"Periksa sumber","checked":"Diperiksa 31 Des 2026","also":"Alat terkait","unknown":"Tautan tidak dikenali. Contoh awal ditampilkan.","example":"Contoh","mine":"Nilai sendiri","correct":"Periksa isian bertanda.","integral":"Bilangan bulat {min}–{max}","fraction":"{min}–{max}, hingga satu angka desimal","local":"Masukan diproses di tab ini. GitHub Pages mencatat alamat IP untuk keamanan.","privacy":"Tentang hosting","tea":"Bandingkan biaya teh","label":"Bandingkan label AS untuk berat yang sama","amenities":"Tanyakan perlengkapan bayi di The Shilla Seoul","winter":"Bandingkan jadwal seluncur salju di Hangang","title":"Berapa nilainya untuk berat yang sama?","tag":"Belanja · Label gizi AS","intro":"Gunakan satu kolom per label. Jangan jumlahkan nilai per sajian dan per kemasan.","twice":"Dua sajian","dual":"Kolom per kemasan","snack":"Bandingkan natrium","choose":"Contoh memakai label rekaan dan mengganti kedua isian.","setup":"Samakan dasar perbandingan","target":"Berat pembanding (g)","kcal":"Energi (kcal)","mg":"Natrium (mg)","metric":"Nilai pada label","unit":"Takaran saji (g)","count":"Sajian per kemasan","basis":"Kolom mana?","serving":"Per sajian","package":"Per kemasan","nutrient":"{what} · {column}","cleared":"Mengganti kolom atau zat gizi akan menghapus angka terkait. Masukkan angka baru.","sample":"Produk {v}","answer":"Masing-masing {n} g","per":"Satu sajian","all":"Seluruh kemasan","product":"Berat isi","portions":"Sajian pada berat ini","above":"Berat ini melebihi satu kemasan.","show":"Cara menghitung","method":"Untuk nilai per kemasan, bagi dahulu dengan jumlah sajian. Kalikan nilai per sajian dengan berat pembanding lalu bagi dengan takaran saji.","limit":"Gunakan gram dari label AS. Jangan masukkan % DV, mL, gram garam atau nilai “kurang dari”.","warning":"Perkiraan dari nilai label, termasuk angka “sekitar”, dibulatkan sampai dua desimal. Takaran saji bukan anjuran konsumsi."}},articles={"ko":{"locale":"ko","url":"https://pick.lazyest.com/ko/articles/nutrition-label-serving-versus-package/","title":"미국 영양정보 읽기: 1회분과 한 포장, 같은 양으로 비교하기"},"en":{"locale":"en","url":"https://pick.lazyest.com/en/articles/nutrition-label-serving-versus-package/","title":"US Nutrition Facts: calculate a serving, the whole package and what you ate"},"zh-hant":{"locale":"zh-hant","url":"https://pick.lazyest.com/zh-hant/articles/nutrition-label-serving-versus-package/","title":"美國Nutrition Facts：按一份、整包與實際食用量計算"},"ja":{"locale":"ja","url":"https://pick.lazyest.com/ja/articles/nutrition-label-serving-versus-package/","title":"米国Nutrition Factsの読み方：1回分・1包装・実際に食べた量"},"zh-hans":{"locale":"zh-hans","url":"https://pick.lazyest.com/zh-hans/articles/nutrition-label-serving-versus-package/","title":"美国Nutrition Facts：按一份、整包与实际食用量计算"},"id":{"locale":"id","url":"https://pick.lazyest.com/id/articles/nutrition-label-serving-versus-package/","title":"Nutrition Facts AS: hitung satu sajian, seluruh kemasan dan jumlah yang dimakan"}};
+const locales=['ko','en','ja','zh-hans','zh-hant','id'];
+const available={tea:['dec','list','oct','home','more'],label:['twice','dual','snack'],amenities:['at3','evening','ask']};
+function tongue(input){
+ const s=String(input).toLowerCase();
+ if(/^zh-(hant|mo|hk|tw)(?:-|$)/.test(s))return 'zh-hant';
+ if(/^zh(?:-|$)/.test(s))return 'zh-hans';
+ const k=s.split('-')[0];return locales.includes(k)?k:'en';
+}
+function initial(name,hash,locale){
+ const choices=available[name];
+ if(!Array.isArray(choices))throw new RangeError('page');
+ const match=typeof hash==='string'&&hash.length<=23&&/^#([a-z-]+)(?:\.([a-z0-9]+))?$/.exec(hash);
+ if(match&&locales.includes(match[1])&&(!match[2]||choices.includes(match[2])))return {lang:match[1],demo:match[2]||choices[0],bad:false};
+ return {lang:tongue(locale),demo:choices[0],bad:!['','#','#edit','#answer'].includes(hash)};
+}
+const rentalKeys=Object.freeze(['cot','guard','seat','sterile','step','tub','bin','cover']);
+const rentalRange=Object.freeze(['up12','from36','up36','up36','allAges','up36','up36','from24']);
+function hotelPlan(keys,kind){
+ if(!Array.isArray(keys)||!available.amenities.includes(kind)||!keys.every(key=>rentalKeys.includes(key))||new Set(keys).size!==keys.length)return null;
+ return {kind,items:rentalKeys.filter(k=>keys.includes(k)),early:kind==='at3',range:rentalKeys.map((k,i)=>({k,age:rentalRange[i]}))};
+}
+const rules=Object.freeze({
+  cups:[1,120,0],dose:[1,100,1],grams:[1,1000,0],bags:[1,200,0],
+  leafPrice:[1,999999,0],bagPrice:[1,999999,0],gearPrice:[0,999999,0],
+  unit:[1,20000,1],count:[1,1000,1],amount:[0,500000,1],target:[1,20000,1]
+});
+function decimal(value,key){
+ if(typeof value!=='string'||value.length>20||!Object.hasOwn(rules,key))return null;
+ let v=value.replace(/^[ \u00a0\u3000]+|[ \u00a0\u3000]+$/g,'').replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296)).replace(/，/g,',').replace(/．/g,'.');
+ const [low,high,f]=rules[key];
+ if(f){
+  if(!/^[0-9]{1,5}(?:[.,][0-9])?$/.test(v))return null;
+ }else if(/Price$/.test(key)&&/^[1-9][0-9]{0,2},[0-9]{3}$/.test(v))v=v.replace(',','');
+ else if(!/^[0-9]{1,6}$/.test(v))return null;
+ const [main,tail='0']=v.split(/[.,]/);
+ const n=f?Number(main)*10+Number(tail):Number(v);
+ return !Number.isSafeInteger(n)||n<low||n>high?null:n;
+}
+function parseFields(raw,specification){
+ const data={},errors=[];
+ for(const [field,kind]of Object.entries(specification)){
+  const x=decimal(raw[field],kind);if(x===null)errors.push(field);else data[field]=x;
+ }
+ return {data,errors};
+}
+function ratioFmt(a,b){
+ if(!(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&b>0&&Number.isSafeInteger(a*200+b)))throw new RangeError('ratio');
+ const x=Math.floor((a*200+b)/(2*b)),c=x%100;
+ return Math.floor(x/100).toLocaleString('en-US')+(c?'.'+String(c).padStart(2,'0').replace(/0$/,''):'');
+}
+const asUnit=x=>ratioFmt(x,10);
+const presets=Object.freeze({
+ dec:[13600,24000],oct:[14450,30000],list:[17000,30000]
+});
+function setupBasket(preset,owned=false,cups=30){
+ if(!Object.hasOwn(presets,preset))throw new RangeError('preset');
+ const [leafPrice,bagPrice]=presets[preset];
+ return {leafPrice:String(leafPrice),bagPrice:String(bagPrice),cups:String(cups),dose:'2',grams:'40',bags:'20',gearPrice:'23000',owned,delivery:false};
+}
+function teaRules(raw){
+ const fields={cups:'cups',dose:'dose',grams:'grams',bags:'bags',leafPrice:'leafPrice',bagPrice:'bagPrice'};
+ if(raw.owned===false)fields.gearPrice='gearPrice';
+ const {data,errors}=parseFields(raw,fields);
+ if(typeof raw.owned!=='boolean'||typeof raw.delivery!=='boolean')errors.push('mode');
+ return {data:{...data,equipment:raw.owned?0:data.gearPrice,delivery:raw.delivery},errors};
+}
+function teaCost(data,n){
+ const {dose,grams,bags,leafPrice,bagPrice,equipment,delivery}=data;
+ function side(amount,pack,unit,fixed){
+  const qty=Math.floor((amount+pack-1)/pack),left=qty*pack-amount,sub=qty*unit+fixed;
+  const freight=delivery&&sub<30000?2500:0;
+  return {qty,left,sub,fixed,freight,total:sub+freight,spent:amount*unit,per:pack,tea:qty*unit};
+ }
+ const leaf=side(n*dose,grams*10,leafPrice,equipment),bag=side(n,bags,bagPrice,0);
+ const delta=leaf.total-bag.total;
+ return {leaf,bag,delta,winner:delta<0?'leaf':delta>0?'bag':'tie'};
+}
+function teaPlan(raw){
+ const {data,errors}=teaRules(raw);
+ if(errors.length)return {errors};
+ const ranges=[];
+ for(let n=1;n<=120;n++){
+  const {winner}=teaCost(data,n);
+  const row=ranges[ranges.length-1];
+  if(row&&row.winner===winner)row.last=n;
+  else ranges.push({first:n,last:n,winner});
+ }
+ return {errors,inputs:data,...teaCost(data,data.cups),ranges,next:ranges.find(z=>z.first>data.cups)||null};
+}
+const labelExamples=Object.freeze({
+ twice:['60','30','8','150','serving','40','5','200','serving','kcal'],
+ dual:['60','30','8','1200','package','40','5','200','serving','kcal'],
+ snack:['45','30','4','140','serving','45','3','540','package','mg']
+});
+function setupLabels(v){
+ if(!Object.hasOwn(labelExamples,v))throw new RangeError('preset');
+ const [target,aUnit,aCount,aAmount,aBasis,bUnit,bCount,bAmount,bBasis,measure]=labelExamples[v];
+ return {target,aUnit,aCount,aAmount,aBasis,bUnit,bCount,bAmount,bBasis,measure};
+}
+function labelPlan(r){
+ const {data:x,errors}=parseFields(r,{target:'target',aUnit:'unit',aCount:'count',aAmount:'amount',bUnit:'unit',bCount:'count',bAmount:'amount'});
+ if(!['kcal','mg'].includes(r.measure))errors.push('measure');
+ for(const k of ['aBasis','bBasis'])if(!['serving','package'].includes(r[k]))errors.push(k);
+ if(errors.length)return {errors};
+ function calc(k){
+  const base=r[k+'Basis'],unit=x[k+'Unit'],total=x[k+'Count'],n=x[k+'Amount'],one=base==='serving';
+  const per=one?[n,10]:[n,total];
+  const all=one?[n*total,100]:[n,10];
+  const value=[per[0]*x.target,per[1]*unit];
+  return {base,unit,total,n,per,all,value,product:unit*total,portions:[x.target,unit],exceeds:x.target*10>unit*total};
+ }
+ return {errors,inputs:x,measure:r.measure,a:calc('a'),b:calc('b')};
+}
+const el=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const txt=(n,t)=>{if(n.textContent!==t)n.textContent=t};
+const set=(id,t)=>txt(el(id),t);
+const hide=(id,flag)=>{el(id).hidden=!!flag};
+const f=(pattern,values={})=>pattern.replace(/\{(\w+)\}/g,(_,k)=>String(values[k]));
+const t=(key,values)=>f(words[key],values);
+const pressed=(row,v)=>{for(const b of all('[data-choice="'+row+'"]'))b.setAttribute('aria-pressed',String(b.dataset.value===v))};
+const btn=(k,handler)=>el(k).addEventListener('click',handler);
+const go=k=>{const a=el(k);a.focus({preventScroll:true});a.scrollIntoView({block:'start'})};
+const listItem=s=>{const n=document.createElement('li');n.textContent=s;return n};
+let lang,words,demo,mode={},items=[];
+function changeLang(code){
+ if(!locales.includes(code))return;
+ lang=code;words=copy[lang];
+ document.documentElement.lang=lang;
+ document.title=t('title')+' · '+t('tag')+' | Lazyest Guide';
+ for(const opt of el('language').options)if(opt.value===lang){opt.selected=true;break}
+ for(const node of all('[data-text]'))txt(node,t(node.dataset.text));
+ el('home').href='./#lang.'+lang;
+ for(const node of all('[data-related]'))node.href='./'+node.dataset.related+'.html#'+lang;
+ const record=articles[lang]||articles.ko;
+ el('article').href=record.url;
+ el('article').lang=record.locale;el('article').hreflang=record.locale;
+ set('article',record.title+' ↗');
+ hide('source-note',!!articles[lang]);
+ if(page!=='amenities'){
+  const labels=page==='tea'?[t('leaf'),t('bag')]:['A','B'];
+  for(const row of all('.line'))[...row.querySelectorAll('dd')].forEach((d,i)=>{
+   d.setAttribute('data-hint',labels[i]);txt(d.querySelector('.sr'),labels[i]+' ');
+  });
+ }
+}
+function selectExample(k){
+ demo=k;
+ if(page==='tea'){
+  const x=setupBasket(['home','more'].includes(k)?'dec':k,k==='home',k==='more'?41:30);
+  mode={owned:x.owned,delivery:x.delivery};
+  for(const [id,v]of Object.entries(x))if(typeof v==='string')el(id).value=v;
+ }else if(page==='label'){
+  const x=setupLabels(k);
+  mode={aBasis:x.aBasis,bBasis:x.bBasis,measure:x.measure};
+  for(const [id,v]of Object.entries(x))if(!Object.hasOwn(mode,id))el(id).value=v;
+ }else{
+  mode={when:k};items=[];
+ }
+ paint();
+}
+function invalid(errors){
+ const bad=errors.length>0;
+ hide('bad-fields',!bad);hide('data',bad);
+ for(const input of all('[data-rule]')){
+  const k=input.id;
+  const failed=errors.includes(k);
+  input.setAttribute('aria-invalid',String(failed));
+  const [a,b,d]=rules[input.dataset.rule],num=v=>d?asUnit(v):String(v);
+  set(k+'-help',failed?t(d?'fraction':'integral',{min:num(a),max:num(b)}):'');
+  hide(k+'-help',!failed);
+ }
+ if(bad){
+  el('printed').replaceChildren();
+  for(const node of all('[data-output]'))txt(node,'');
+  set('signal',t('correct'));return true;
+ }
+ return false;
+}
+const inputValues=()=>Object.fromEntries(all('[data-rule]').map(q=>[q.id,q.value]));
+const currency=q=>q+(lang==='ko'?'원':' KRW');
+const money=n=>currency(ratioFmt(n,1));
+function explain(z){
+ const n=z.first===z.last?String(z.first):z.first+'–'+z.last;
+ return t(z.winner==='tie'?'same':'lower',{n,kind:t(z.winner)});
+}
+function tea(){
+ const v=teaPlan({...inputValues(),...mode});
+ pressed('owned',String(mode.owned));pressed('delivery',String(mode.delivery));
+ hide('new-cost',mode.owned);el('gearPrice').disabled=mode.owned;
+ if(invalid(v.errors)){
+  set('answer-title',t('total'));hide('threshold',true);el('ranges').replaceChildren();return false;
+ }
+ const n=v.inputs.cups;
+ const statement=v.delta?t('less',{kind:t(v.winner),amount:money(Math.abs(v.delta))}):t('tie');
+ set('answer-title',t('bill',{n}));
+ set('headline',statement);set('used-n',t('used',{n}));set('signal',t('bill',{n})+' · '+statement);
+ for(const side of ['leaf','bag']){
+  const x=v[side];
+  const out=(k,val)=>set(side+'-'+k,val);
+  out('total',money(x.total));out('qty',t(side==='leaf'?'pack':'box',{n:x.qty}));
+  out('balance',side==='leaf'?asUnit(x.left)+' g':t('pieces',{n:x.left}));
+  out('tea',money(x.tea));out('fixed',money(x.fixed));out('freight',money(x.freight));
+  out('each',currency(ratioFmt(x.spent,x.per*n)));out('spend',currency(ratioFmt(x.spent,x.per)));
+  el(side+'-total').classList.toggle('better',v.winner===side);
+ }
+ hide('threshold',!v.next);set('threshold',v.next?t('apply',{n:v.next.first}):'');
+ set('swing',v.next?explain(v.next):t('stable'));
+ el('ranges').replaceChildren(...v.ranges.map(z=>{
+  const row=listItem(explain(z));
+  if(n>=z.first&&n<=z.last)row.setAttribute('aria-current','true');
+  return row;
+ }));
+ return true;
+}
+function nutrition(){
+ const v=labelPlan({...inputValues(),...mode});
+ pressed('measure',mode.measure);
+ for(const k of ['a','b']){
+  pressed(k+'Basis',mode[k+'Basis']);
+  set(k+'-amount-name',t('nutrient',{column:t(mode[k+'Basis']),what:t(mode.measure)}));
+  for(const tag of all('[data-column="'+k+'"]'))txt(tag,t('sample',{v:k.toUpperCase()}));
+ }
+ if(invalid(v.errors)){set('answer-title',t('setup'));hide('a-warning',true);hide('b-warning',true);return false}
+ const target=asUnit(v.inputs.target);
+ set('answer-title',t('answer',{n:target}));
+ set('units',t(v.measure));
+ const format=arr=>ratioFmt(...arr)+' '+v.measure;
+ const answer=[];
+ for(const k of ['a','b']){
+  const row=v[k];
+  const out=(name,str)=>set(k+'-'+name,str);
+  out('main',format(row.value));out('per',format(row.per));out('all',format(row.all));out('product',ratioFmt(row.product,100)+' g');out('qty',ratioFmt(...row.portions));
+  out('formula',(row.base==='package'?'('+asUnit(row.n)+' ÷ '+asUnit(row.total)+')':asUnit(row.n))+' × '+target+' ÷ '+asUnit(row.unit)+' ≈ '+format(row.value));
+  hide(k+'-warning',!row.exceeds);
+  answer.push(k.toUpperCase()+' '+format(row.value));
+ }
+ set('signal',t('answer',{n:target})+' · '+t(v.measure)+' · '+answer.join(' · '));
+ return true;
+}
+function rooms(){
+ const z=hotelPlan(items,mode.when);
+ pressed('when',mode.when);
+ const active=z.items.length>0;
+ for(const {k,age}of z.range){
+  const id='use-'+k;
+  el(id).setAttribute('aria-pressed',String(items.includes(k)));
+  set(id+'-range',t(age));
+ }
+ set('counter',t('count',{n:z.items.length}));
+ hide('empty',active);el('clear').disabled=!active;
+ hide('message',!active);hide('gloss',!active||lang==='ko');
+ let announcements=t('count',{n:z.items.length})+' · '+t(mode.when);
+ for(const box of ['ko','local']){
+  const v=copy[box==='ko'?'ko':lang];
+  const show=active&&(box==='ko'||lang!=='ko');
+  set(box+'-intro',show?v.opening:'');
+  set(box+'-ask',show?v[mode.when+'Line']:'');
+  el(box+'-list').replaceChildren(...(show?z.items:[]).map(k=>listItem(v[k])));
+ }
+ set('signal',announcements);
+ return active;
+}
+function paper(){
+ let rows=[];
+ const val=k=>el(k).value;
+ if(page==='tea')rows=[
+  t('bill',{n:val('cups')})+' · '+t('dose')+' '+val('dose'),
+  t('leaf')+' · '+val('grams')+' g · '+money(decimal(val('leafPrice'),'leafPrice')),
+  t('bag')+' · '+t('pieces',{n:val('bags')})+' · '+money(decimal(val('bagPrice'),'bagPrice')),
+  (mode.owned?t('own'):t('gear')+' '+money(decimal(val('gearPrice'),'gearPrice')))+' · '+t(mode.delivery?'shipYes':'shipNo')
+ ];
+ else if(page==='label')rows=['a','b'].map(k=>t('sample',{v:k.toUpperCase()})+' · '+val(k+'Unit')+' g × '+val(k+'Count')+' · '+t(mode[k+'Basis'])+' '+val(k+'Amount')+' '+mode.measure);
+ else rows=items.map(k=>t(k)+' · '+t(rentalRange[rentalKeys.indexOf(k)]));
+ el('printed').replaceChildren(...rows.map(listItem));
+}
+function paint(){
+ if(page!=='amenities'){
+  pressed('sample',demo);set('example-name',demo?t('example')+' · '+t(demo==='home'?'still':demo):t('mine'));
+ }
+ const enabled=page==='tea'?tea():page==='label'?nutrition():rooms();
+ el('print').disabled=!enabled;
+ set('quick-sum',el('signal').textContent);hide('mini-result',page==='amenities'&&!enabled);
+ if(enabled)paper();else el('printed').replaceChildren();
+ return enabled;
+}
+function changed(){demo='';hide('unknown',true);paint()}
+function initialView(){
+ const v=initial(page,window.location.hash,navigator.language);
+ changeLang(v.lang);hide('unknown',!v.bad);selectExample(v.demo);
+}
+for(const box of all('[data-rule]')){
+ for(const kind of ['input','change'])box.addEventListener(kind,changed);
+}
+for(const key of all('[data-choice]')){
+ key.addEventListener('click',()=>{
+  const {choice:k,value:v}=key.dataset;
+  hide('unknown',true);
+  if(k==='sample'){selectExample(v);return}
+  const val=(v==='true'||v==='false')?v==='true':v;
+  if(mode[k]===val)return;
+  if(page==='label'){
+   if(k==='measure'||k==='aBasis')el('aAmount').value='';
+   if(k==='measure'||k==='bBasis')el('bAmount').value='';
+  }
+  mode[k]=val;
+  changed();
+ });
+}
+if(page==='tea'){
+ btn('threshold',()=>{
+  const plan=teaPlan({...inputValues(),...mode});
+  if(!plan.next)return;
+  el('cups').value=String(plan.next.first);changed();go('answer');
+ });
+}
+if(page==='amenities'){
+ for(const k of rentalKeys)btn('use-'+k,()=>{
+  items=items.includes(k)?items.filter(a=>a!==k):[...items,k];changed();
+ });
+ btn('clear',()=>{items=[];changed();el('use-cot').focus()});
+}
+btn('print',()=>{if(paint())window.print()});
+btn('jump',()=>go('answer'));
+btn('mini-result',()=>go('answer'));
+btn('back',()=>go('edit'));
+btn('skip',()=>go('answer'));
+el('language').addEventListener('change',()=>{changeLang(el('language').value);paint()});
+window.addEventListener('hashchange',()=>{if(!['#edit','#answer'].includes(window.location.hash))initialView()});
+window.addEventListener('pageshow',paint);
+initialView();hide('app',false);hide('fallback',true);
+})();
+</script></body></html>

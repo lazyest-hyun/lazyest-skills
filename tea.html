@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wWJp50vJnOz3+6WECUJZhmFw94CjxCkT0+e1xIHJPqc='; style-src 'sha256-mJOdyPL80EmUCoqCnyEwI3s18lO8xYW/zwwCIrzb/z0='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'none'; frame-src 'none'">
+<title>잎차와 티백 가격 비교 · 한 번에 쓴 값과 결제할 금액 | Lazyest Guide</title>
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/tea.html">
+<meta name="description" content="오설록 세작을 30번 우린다면 잎차와 티백 중 어느 쪽이 쌀까요? 한 봉지의 무게와 가격, 거름망과 배송비까지 입력해 1~120회 구입비와 남는 양을 비교하세요.">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/tea.html"><meta property="og:type" content="website">
+<meta property="og:title" content="잎차와 티백 가격 비교 · 한 번에 쓴 값과 결제할 금액">
+<meta property="og:description" content="오설록 세작을 30번 우린다면 잎차와 티백 중 어느 쪽이 쌀까요? 한 봉지의 무게와 가격, 거름망과 배송비까지 입력해 1~120회 구입비와 남는 양을 비교하세요.">
+<style>*{box-sizing:border-box}
+:root{font:106.25%/1.56 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color-scheme:light;--paper:#f9f8f4;--ink:#192f27;--soft:#4d6058;--accent:#08624a;--light:#e3f1e4;--warm:#f3d985;--base:#fff;--edge:#b5c6bc;--pop:#904112;--rule:#d4ddd5;background:var(--paper);color:var(--ink)}
+body[data-page="label"]{--paper:#f2f6f7;--ink:#132a41;--soft:#455d6f;--accent:#114d8b;--light:#e4f1f9;--warm:#fbdf8c;--edge:#a7bacb;--rule:#ccdae1;background:var(--paper);color:var(--ink)}
+body[data-page="amenities"]{--paper:#fbf7f2;--ink:#372921;--soft:#675747;--accent:#7a3921;--light:#f8e5d7;--warm:#f9d599;--edge:#c9b8aa;--rule:#e2d4c8;background:var(--paper);color:var(--ink)}
+body{margin:0;overflow-wrap:anywhere;text-autospace:normal}
+:lang(ko){word-break:keep-all}
+:lang(ja),:lang(zh),:lang(en),:lang(id){word-break:normal}
+[hidden]{display:none!important}
+a,button,input,select,summary{max-width:100%;min-height:44px;color:inherit;font:inherit;line-height:1.32;font-weight:640;font-variant-numeric:tabular-nums;letter-spacing:normal}
+button,summary,a,select{cursor:pointer;min-width:min(44px,100%)}
+a{display:inline-flex;align-items:center;text-decoration-thickness:.075rem;text-underline-offset:.21rem;color:var(--accent)}
+a:hover{text-decoration-thickness:.15rem}
+button,input,select{background:var(--base);border:1px solid #849289;border-radius:.43rem;padding:.52rem .75rem}
+button:hover:not(:disabled){background:var(--light);border-color:var(--accent)}
+button[aria-pressed=true],button[aria-pressed=true]:hover,#jump,#print,#threshold{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:active:not(:disabled){box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{cursor:default;opacity:.5}
+button.light{background:none;color:var(--accent);border-color:var(--edge)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+input:focus-visible{border-color:var(--base)}
+.form:focus,.result:focus{outline:2px solid var(--accent);outline-offset:2px}
+.skip,.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:fixed;z-index:2;left:.5rem;top:.5rem;width:auto;height:auto;clip-path:none}
+p,h1,h2,h3,ul,li,dl,dt,dd{margin:0}
+#app,#fallback{width:min(72rem,100%);margin:auto;padding:0 clamp(15px,3.4vw,44px)}
+#fallback{padding-block:4rem;max-width:42rem}
+#fallback p{margin-block:.8rem}
+header,header a,.head,.pairline,.samples,.actions,.under,.links,.article-line,.pick{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+header{justify-content:space-between;padding-block:.82rem;border-bottom:1px solid var(--edge)}
+header a{text-decoration:none;gap:.48rem;font-size:.9rem}
+header b{font-weight:880;letter-spacing:-.04em;font-size:1.32rem}
+.language{max-width:100%}
+select{background-color:transparent;color:var(--ink);font-size:.92rem}
+.hero{display:flex;gap:clamp(.75rem,2vw,1.5rem);align-items:center;padding-block:clamp(1.2rem,3.5vw,2.2rem) 1.2rem}
+.emblem{flex:none;color:var(--accent);width:4.2rem;height:auto}
+h1,h2,h3,.headline{font-weight:790;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.65rem,3.1vw,2.4rem);margin:.24rem 0 .45rem}
+h2{font-size:1.22rem}
+h3{font-size:1.08rem}
+.tag{font-size:.91rem;color:var(--accent);font-weight:710}
+.intro{line-height:1.53;max-width:80ch}
+.samples{flex-direction:row-reverse;justify-content:space-between;padding:.48rem 0 1rem;font-size:.93rem;gap:.6rem}
+#choose,.small,.age,.badge,summary,.metric>span,.numeric span,.basis,.line dt,.formula span,.article-line>span{font-size:.92rem;color:var(--soft);line-height:1.53}
+#choose{flex:1 0 12rem;text-align:right}
+.pick{gap:.4rem;align-items:stretch}
+.pick button{flex:1 1 auto}
+.mini button{border-radius:1.6rem;padding:.46rem .98rem}
+.mini button[aria-pressed=false]{background:transparent}
+.mini button[aria-pressed=true]{color:#fff;background:var(--accent)}
+.mini button[aria-pressed=true]::before{content:"✓ ";font-weight:800}
+#mini-result{display:none}
+.columns-head{display:grid;grid-template-columns:1.55fr 2fr 2fr;gap:.6rem;border-bottom:2px solid var(--edge);padding:.45rem 0 .34rem}
+.columns-head b{font-size:.95rem;text-align:right}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-block:2px solid var(--ink);background:var(--base)}
+.work>*{min-width:0;scroll-margin-top:.5rem;padding:clamp(1rem,2.2vw,1.7rem)}
+.form{border-right:1px solid var(--edge)}
+.result{background:color-mix(in srgb,var(--light) 57%,var(--base));container-type:inline-size}
+.editable{container-type:inline-size}
+#printed{display:none}
+input{background-color:white}
+.head{align-items:baseline;justify-content:space-between;margin:0 0 .72rem}
+.badge{font-variant-numeric:tabular-nums}
+.columns,.pairs,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.pairs{grid-template-columns:4fr 7fr;align-items:end}
+.numeric{display:flex;flex-direction:column;justify-content:flex-start;gap:.24rem;min-width:0;margin:.62rem 0 .25rem;line-height:1.44}
+.numeric>span:first-child,.basis,.metric>span{font-weight:620}
+.numeric .fault,.fault{color:#9f231e;font-weight:620}
+.numeric:has([aria-invalid=true])>input{border-color:#a13326;background:#fff5f2}
+input{width:100%;min-width:0;font-size:1.08rem;font-weight:640;padding:.5rem .64rem;height:2.7rem}
+.numeric>input{margin-top:auto}
+.small{margin-top:.69rem}
+.tray{border-block:1px solid var(--edge);margin:1.04rem 0;padding:.86rem 0 1rem;align-items:stretch;gap:0 1.8rem}
+.tray section{min-width:0;position:relative}
+.tray section+section:before{content:"";position:absolute;inset:0 auto 0 calc(-.9rem - 1px);width:1px;background:var(--rule)}
+.tray h3{color:var(--accent);font-weight:760}
+.tray section:not(.product){display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.product{display:grid;grid-template-rows:subgrid;grid-row:span 6}
+.product .basis{margin-top:.52rem}
+.basis,.metric>span{display:block;margin-bottom:.33rem}
+.metric{padding-block:.5rem .25rem}
+.pick.by button,.metric button{padding:.45rem;font-size:.91rem;line-height:1.32}
+.metric button{min-height:2.7rem}
+#extra,#want{margin:1rem 0 .67rem}
+#del-kind{margin:.92rem 0 .42rem;font-size:.95rem;color:var(--soft)}
+#new-cost .numeric{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.5rem}
+#new-cost .fault{grid-column:1/-1}
+#jump{width:100%;margin-top:1rem}
+#headline,.question{font-size:clamp(1.34rem,2.43vw,1.82rem);font-weight:780;letter-spacing:-.035em;line-height:1.38;color:var(--accent)}
+.duo{margin:.9rem 0 .4rem;gap:.66rem}
+.summary>div{display:flex;flex-direction:column;justify-content:space-between;padding:.72rem .9rem;background:var(--base);border-block-start:.19rem solid var(--edge)}
+.summary span{font-size:.98rem;font-weight:690}
+.summary b{font-size:1.19rem;font-variant-numeric:tabular-nums;line-height:1.4}
+.summary>div:has(.better){border-color:var(--accent)}
+.better{color:var(--accent)}
+.lines{margin: .76rem 0 1.14rem}
+.line{display:grid;grid-template-columns:1.55fr 2fr 2fr;gap:.6rem;border-bottom:1px solid var(--edge);padding:.47rem 0;align-items:baseline}
+.line dd{position:relative;font-weight:660;text-align:right;font-variant-numeric:tabular-nums}
+.line dd b{font-size:.97rem}
+.line dt,.line dd{min-width:0}
+.line:last-child{border-bottom:none}
+.swing{background:var(--base);border-left:.27rem solid var(--accent);padding:.92rem 1.09rem;margin-bottom:1.25rem}
+#swing{margin-block:.35rem .69rem;font-weight:660}
+details{margin-top:.57rem}
+summary{padding-block:.6rem;display:list-item;font-weight:700;color:var(--accent)}
+ul{list-style:disc;padding-left:1.2rem}
+#ranges>li{padding:.26rem;line-height:1.48}
+#ranges [aria-current]{background:var(--light);font-weight:760}
+.result h3{margin-bottom:.4rem}
+.actions{margin-top:1rem}
+.warning,.care{color:#802115;font-weight:650;background:#fff4ec;padding:.72rem .86rem;border-left:.25rem solid #9e3626}
+.warning{margin:.65rem 0}
+.care{font-size:.91rem}
+#b-warning{grid-column:2}
+#units{font-size:1.06rem;color:var(--accent);font-weight:700}
+.directions{margin-block:1.25rem;border-top:.2rem solid var(--ink);padding-top:.8rem}
+.formula{margin-top:.9rem}
+.formula>*{display:block;font-variant-numeric:tabular-nums}
+.schedule{display:flex;align-items:center;gap:1rem;padding:.88rem 1.2rem;margin:.12rem 0 1.2rem;background:var(--light);flex-wrap:wrap}
+.reason{flex:1 1 15rem;max-width:100%;border-left:1px solid var(--edge);padding-left:1.4rem}
+.window>*{display:block}
+.window,.arrow{font-size:.96rem}
+.window strong{font-size:1.4rem;line-height:1.34;letter-spacing:.009em;font-variant-numeric:tabular-nums}
+.arrow{font-size:1.45rem;font-weight:750;color:var(--accent)}
+.gear{margin:1rem 0 .5rem}
+.rental,.rental:hover:not(:disabled){display:grid;width:100%;grid-template-columns:auto 1fr auto;gap:.66rem;text-align:left;align-items:center;line-height:1.4;background:none;padding:.72rem .62rem;border:0;border-radius:0;border-bottom:1px solid var(--rule)}
+.rental:hover:not(:disabled){background:var(--light)}
+.rental[aria-pressed=true],.rental[aria-pressed=true]:hover{color:var(--accent);background:var(--light)}
+.tick{width:1.2rem;min-height:1.2rem;border:1px solid var(--soft);border-radius:.28rem;aspect-ratio:1;position:relative}
+[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent)}
+[aria-pressed=true] .tick::before{position:absolute;content:"";width:46%;height:24%;border:solid #fff;border-width:0 0 .14rem .14rem;transform:translate(34%,74%) rotate(-45deg)}
+.pairline{justify-content:space-between}
+.question{padding:1.22rem 1.35rem;background:var(--base);font-size:1.24rem;line-height:1.65;color:var(--ink)}
+.question ul,#gloss ul{margin:.75rem 0;font-weight:700;color:var(--accent)}
+#gloss{margin:1.06rem 0}
+#gloss p{font-size:1.06rem}
+.post,footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.08rem 2rem}
+.post{padding-block:1.55rem}
+.post h2{margin-bottom:.65rem}
+footer{margin:1.8rem 0 2.3rem;padding-top:1.42rem;border-top:1px solid var(--edge)}
+.post+footer{margin-top:.3rem}
+footer h2{font-size:1.05rem}
+footer a{font-size:.95rem}
+.under{justify-content:space-between;grid-column:1/-1;margin-top:.85rem;border-top:1px solid var(--edge);padding-top:.62rem}
+.under .small{margin-top:0}
+.links,.article-line{gap:.05rem 1rem;margin:.23rem 0}
+@media (min-width:58em){#jump,#back{display:none}}
+@media (max-width:57.999em){
+ .work,.post,footer{grid-template-columns:minmax(0,1fr)}
+ .form{border-right:none;border-bottom:1px solid var(--edge)}
+ .samples{flex-direction:column;align-items:flex-start}
+ #choose{text-align:left;flex-basis:auto}
+ .work{width:100%;margin:0}
+ #mini-result{display:flex;width:100%;gap:.6rem;align-items:center;justify-content:space-between;text-align:start;padding:.69rem .85rem;border-radius:.32rem;background:var(--accent);color:white;line-height:1.44;margin-bottom:.82rem}
+ #mini-result>span:first-child{min-width:0}
+ #mini-result>span:last-child{font-size:1.2rem;flex:none}
+}
+@media (max-width:35em){
+ .hero{align-items:flex-start}
+ .hero .emblem{width:2.9rem}
+ .work>*{padding:.96rem .79rem}
+ .reason{flex-basis:100%;border:0;padding-left:0}
+ .window{flex:1}
+}
+@media (max-width:24em){
+ .hero{display:block}
+ .hero .emblem{display:none}
+ .schedule{padding:.7rem;gap:.6rem}
+ .mini button{padding:.46rem .67rem}
+}
+@container (width < 23rem){
+ .pairs{grid-template-columns:minmax(0,1fr)}
+ .line{grid-template-columns:repeat(2,minmax(0,1fr));gap:.12rem .5rem}
+ .columns-head{display:none}
+ .line dd:before{content:attr(data-hint) ' · ';display:block;color:var(--soft);font-weight:550;font-size:.88rem}
+ .line dt{grid-column:1/-1;font-weight:750;color:var(--ink)}
+ .line dd{text-align:left}
+ .summary>div{padding:.5rem}
+ .summary b{font-size:1rem}
+ .rental{gap:.17rem .6rem;grid-template-columns:auto minmax(0,1fr)}
+ .age{grid-column:2}
+ #new-cost .numeric{display:flex;align-items:stretch}
+}
+@container (width < 16rem){
+ .duo,.columns,.line{grid-template-columns:minmax(0,1fr)}
+ .line dt{grid-column:auto}
+ .line dd:before{display:inline}
+ .tray section{display:block!important;grid-row:auto!important}
+ .tray section+section{padding-top:.8rem;border-top:1px solid var(--edge);margin-top:.62rem}
+ .tray section+section:before{display:none}
+ #b-warning{grid-column:auto}
+}
+@media print{
+ :root{font-size:10pt}
+ body,body[data-page]{color:#000;background:white}
+ header,button,.samples,details,.sr,#fallback,footer a:not(#article),.under,footer h2,select,.skip,.emblem,#back,#jump,#threshold,#choose,.actions,.pick,.article-line>span,.small#guard{display:none!important}
+ #app{width:100%;padding:0}
+ .work{display:block;border:0}
+ #mini-result{display:none!important}
+ .work>*{padding:.25cm 0}
+ .form{border:0}
+ .result{break-inside:avoid}
+ .numeric,h1,h2,h3,p,.summary,.line,.post,.rental{break-inside:avoid}
+ .post,footer{display:block;margin:.35cm 0;padding:0}
+ footer a#article::after{content:" (" attr(href) ")";font-size:8pt}
+ input{min-height:0;height:auto;border:0;padding:0;font-size:10pt}
+ .hero{padding:.1cm 0}
+ .form{display:none}
+ #printed{display:block;font-size:9pt;break-inside:avoid;margin-bottom:.4cm}
+ #app .summary>div,.swing{border-color:black}
+ #app p{color:black}
+}
+</style></head>
+<body data-page="tea">
+<div id="fallback"><h1>잎차와 티백 가격 비교 · 한 번에 쓴 값과 결제할 금액</h1><p>12월 31일 예시에서 2g씩 30번 마시고 거름망을 새로 사면 잎차 50,200원, 티백 48,000원입니다. 배송비는 뺐습니다. 실제 가격을 확인하세요.</p><p lang="en">For 30 brews at 2 g each, including a new strainer and excluding shipping, the 31 Dec example comes to ₩50,200 for loose tea and ₩48,000 for bags.</p>
+<p>입력을 바꿔 보려면 JavaScript를 켜세요. <span lang="en">Enable JavaScript to try other examples.</span></p>
+<p><a rel="noreferrer" hreflang="ko" lang="ko" href="https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/">세작 잎차 vs 티백: 가격·분량·도구로 고르기 ↗</a></p>
+<p><a rel="noreferrer" hreflang="ko" lang="ko" href="https://www.osulloc.com/kr/ko/shop/item/teashop/16643">오설록 세작 40g ↗</a></p><p><a rel="noreferrer" hreflang="ko" lang="ko" href="https://www.osulloc.com/kr/ko/shop/item/teashop/16623">세작 20입 ↗</a></p><p><a rel="noreferrer" hreflang="ko" lang="ko" href="https://www.osulloc.com/kr/ko/shop/item/themashop/21986">오 스트레이너 ↗</a></p>
+<p><a rel="noreferrer" hreflang="en" lang="en" href="./">Lazyest Guide ↗</a></p></div>
+<div id="app" hidden>
+ <button class="skip" type="button" id="skip" data-text="jump"></button>
+ <header><a id="home" href="./" rel="noreferrer"><b lang="en">lazyest</b><span data-text="home"></span></a>
+ <label class="language"><span data-text="lang" class="sr"></span><select id="language" autocomplete="off">
+ <option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="zh-hant" value="zh-hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="zh-hans" value="zh-hans">简体中文</option><option lang="id" value="id">Bahasa Indonesia</option></select></label></header>
+ <main>
+ <div class="hero"><svg class="emblem" width="68" height="68" viewBox="0 0 72 68" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h49v3c0 16-8 24-23 24S8 50 8 37M55 35c16-7 17 13-3 14M4 63h54M32 29C14 27 16 12 15 9c15 4 18 11 17 20Zm1 0C31 18 38 8 52 5c-2 13-5 20-19 24Zm0 0 9-13"/></svg><div><p data-text="tag" class="tag"></p><h1 data-text="title"></h1><p data-text="intro" class="intro"></p></div></div>
+ <p data-text="unknown" id="unknown" class="warning" role="alert" hidden></p>
+ <div class="samples"><div id="choose"><span data-text="choose"></span></div><div class="pick mini" role="group" aria-labelledby="choose"><button type="button" data-choice="sample" data-value="dec" data-text="dec" aria-pressed="false"></button><button type="button" data-choice="sample" data-value="oct" data-text="oct" aria-pressed="false"></button><button type="button" data-choice="sample" data-value="list" data-text="list" aria-pressed="false"></button></div></div>
+ <button id="mini-result" type="button" aria-controls="answer"><span id="quick-sum"></span><span aria-hidden="true">↓</span></button>
+ <div class="work">
+ <div class="form" tabindex="-1" id="edit"><div class="editable">
+ <h2 data-text="setup" id="setup"></h2>
+ <div class="columns"><label class="numeric" for="cups"><span data-text="cups"></span><input id="cups" data-rule="cups" type="text" autocomplete="off" autocapitalize="off" inputmode="numeric" spellcheck="false" aria-describedby="cups-help">
+ <span class="fault" id="cups-help" hidden></span></label><label class="numeric" for="dose"><span data-text="dose"></span><input id="dose" data-rule="dose" type="text" autocomplete="off" autocapitalize="off" inputmode="decimal" spellcheck="false" aria-describedby="dose-help">
+ <span class="fault" id="dose-help" hidden></span></label></div>
+ <p data-text="unit" class="small"></p>
+ <div class="columns tray"><section><h3 data-text="leaf"></h3><label class="numeric" for="grams"><span data-text="grams"></span><input id="grams" data-rule="grams" type="text" autocomplete="off" autocapitalize="off" inputmode="numeric" spellcheck="false" aria-describedby="grams-help">
+ <span class="fault" id="grams-help" hidden></span></label><label class="numeric" for="leafPrice"><span data-text="leafPrice"></span><input id="leafPrice" data-rule="leafPrice" type="text" autocomplete="off" autocapitalize="off" inputmode="numeric" spellcheck="false" aria-describedby="leafPrice-help">
+ <span class="fault" id="leafPrice-help" hidden></span></label></section>
+ <section><h3 data-text="bag"></h3><label class="numeric" for="bags"><span data-text="bags"></span><input id="bags" data-rule="bags" type="text" autocomplete="off" autocapitalize="off" inputmode="numeric" spellcheck="false" aria-describedby="bags-help">
+ <span class="fault" id="bags-help" hidden></span></label><label class="numeric" for="bagPrice"><span data-text="bagPrice"></span><input id="bagPrice" data-rule="bagPrice" type="text" autocomplete="off" autocapitalize="off" inputmode="numeric" spellcheck="false" aria-describedby="bagPrice-help">
+ <span class="fault" id="bagPrice-help" hidden></span></label></section></div>
+ <h2 data-text="extra" id="extra"></h2>
+ <div class="pick " role="group" aria-labelledby="extra"><button type="button" data-choice="owned" data-value="true" data-text="own" aria-pressed="false"></button><button type="button" data-choice="owned" data-value="false" data-text="new" aria-pressed="false"></button></div>
+ <div id="new-cost"><label class="numeric" for="gearPrice"><span data-text="gearPrice"></span><input id="gearPrice" data-rule="gearPrice" type="text" autocomplete="off" autocapitalize="off" inputmode="numeric" spellcheck="false" aria-describedby="gearPrice-help">
+ <span class="fault" id="gearPrice-help" hidden></span></label></div>
+ <h3 data-text="delivery" id="del-kind"></h3>
+ <div class="pick " role="group" aria-labelledby="del-kind"><button type="button" data-choice="delivery" data-value="false" data-text="shipNo" aria-pressed="false"></button><button type="button" data-choice="delivery" data-value="true" data-text="shipYes" aria-pressed="false"></button></div>
+ <p data-text="shipHint" class="small"></p></div><button type="button" id="jump" data-text="jump"></button></div>
+ <section class="result" id="answer" tabindex="-1" aria-labelledby="answer-title">
+ <ul id="printed"></ul><div class="head"><h2 id="answer-title"></h2><div class="badge" id="example-name"></div></div><p data-text="correct" class="warning" id="bad-fields" hidden></p><div id="data">
+ <p data-output id="headline"></p>
+ <div class="summary duo"><div><span data-text="leaf"></span><b data-output id="leaf-total"></b></div><div><span data-text="bag"></span><b data-output id="bag-total"></b></div></div>
+ <div class="columns-head" aria-hidden="true"><span></span><b data-text="leaf"></b><b data-text="bag"></b></div><dl class="lines">
+ <div class="line"><dt><span data-text="purchase"></span></dt><dd><span class="sr"></span><b data-output id="leaf-qty"></b></dd><dd><span class="sr"></span><b data-output id="bag-qty"></b></dd></div><div class="line"><dt><span data-text="remainder"></span></dt><dd><span class="sr"></span><b data-output id="leaf-balance"></b></dd><dd><span class="sr"></span><b data-output id="bag-balance"></b></dd></div><div class="line"><dt><span data-text="subtotal"></span></dt><dd><span class="sr"></span><b data-output id="leaf-tea"></b></dd><dd><span class="sr"></span><b data-output id="bag-tea"></b></dd></div><div class="line"><dt><span data-text="gear"></span></dt><dd><span class="sr"></span><b data-output id="leaf-fixed"></b></dd><dd><span class="sr"></span><b data-output id="bag-fixed"></b></dd></div><div class="line"><dt><span data-text="delivery"></span></dt><dd><span class="sr"></span><b data-output id="leaf-freight"></b></dd><dd><span class="sr"></span><b data-output id="bag-freight"></b></dd></div>
+ </dl>
+ <section class="swing"><h3 data-text="next"></h3><p id="swing" data-output></p><button id="threshold" type="button" hidden></button>
+ <details><summary data-text="ranges"></summary><ul id="ranges"></ul></details></section>
+ <section><h3 data-text="spend"></h3>
+ <div class="columns-head" aria-hidden="true"><span></span><b data-text="leaf"></b><b data-text="bag"></b></div><dl class="lines"><div class="line"><dt><span data-text="each"></span></dt><dd><span class="sr"></span><b data-output id="leaf-each"></b></dd><dd><span class="sr"></span><b data-output id="bag-each"></b></dd></div><div class="line"><dt><span id="used-n"></span></dt><dd><span class="sr"></span><b data-output id="leaf-spend"></b></dd><dd><span class="sr"></span><b data-output id="bag-spend"></b></dd></div></dl>
+ <p data-text="split" class="small"></p></section></div>
+ <div class="actions"><button id="print" type="button" data-text="print"></button><button type="button" id="back" class="light" data-text="back"></button></div>
+ </section>
+ </div>
+ <p id="signal" class="sr" aria-live="polite" aria-atomic="true"></p>
+ <div class="post"><div><h2 data-text="story"></h2><p data-text="change"></p></div><div><p data-text="dated"></p><p data-text="fixed" class="small"></p></div></div>
+ <footer>
+ <div><h2 data-text="refs"></h2><div class="links"><a rel="noreferrer" hreflang="ko" lang="ko" href="https://www.osulloc.com/kr/ko/shop/item/teashop/16643">오설록 세작 40g ↗</a><a rel="noreferrer" hreflang="ko" lang="ko" href="https://www.osulloc.com/kr/ko/shop/item/teashop/16623">세작 20입 ↗</a><a rel="noreferrer" hreflang="ko" lang="ko" href="https://www.osulloc.com/kr/ko/shop/item/themashop/21986">오 스트레이너 ↗</a></div><p class="article-line"><span lang="en">Pick</span> <span id="source-note" lang="ko" hidden>한국어</span> <a id="article" rel="noreferrer"></a></p></div>
+ <div><h2 data-text="also"></h2><div class="links"><a href="./label.html" data-related="label" rel="noreferrer" data-text="label"></a></div><p data-text="checked" class="small"></p></div>
+ <div class="under"><p data-text="local" class="small"></p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" hreflang="en" rel="noreferrer" data-text="privacy"></a></div>
+ </footer></main></div>
+<script>(()=>{
+'use strict';
+const page="tea",copy={"ko":{"home":"도구 모음","lang":"언어","jump":"결과 보기","back":"입력으로 돌아가기","print":"인쇄","refs":"읽고 확인하기","checked":"확인일 2026.12.31","also":"함께 쓰는 도구","unknown":"주소에 없는 예시입니다. 기본 예시를 열었어요.","example":"예시","mine":"직접 입력","correct":"표시한 칸을 확인해 주세요.","integral":"{min}~{max} 사이의 정수","fraction":"{min}~{max}, 소수 첫째 자리까지","local":"입력과 선택은 이 탭에서만 처리합니다. GitHub Pages는 보안을 위해 IP 주소를 기록합니다.","privacy":"호스팅 안내","tea":"잎차와 티백 구입비 비교","label":"미국 영양표를 같은 양으로 비교","amenities":"서울신라호텔 유아 물품 대여 문의","winter":"한강 눈썰매장 시간 비교","title":"잎차와 티백, 사는 데 얼마가 들까요?","tag":"장보기 · 차","intro":"마실 횟수만큼 준비하려면 몇 봉지나 몇 상자가 필요할까요? 남는 양까지 계산해요.","dec":"12월 31일 표시가","oct":"10월 3일 글 가격","list":"권장소비자가","more":"41번 준비","setup":"마실 횟수와 분량","choose":"예시를 고르면 입력한 값이 바뀝니다.","cups":"몇 번 우릴까요?","dose":"한 번에 쓰는 잎차 (g)","unit":"매번 새 잎차 또는 새 티백 한 개를 씁니다. 2g은 비교를 위한 예시예요.","leaf":"잎차","bag":"티백","tie":"금액이 같아요","grams":"한 봉지 (g)","bags":"한 상자 (개)","leafPrice":"한 봉지 가격 (원)","bagPrice":"한 상자 가격 (원)","extra":"거름망과 배송비","own":"거름망이 있어요","new":"새로 살게요","gearPrice":"거름망 한 개 (원)","shipNo":"배송비 제외","shipYes":"3만원 미만에 2,500원 추가","shipHint":"각각 한 번에 주문하는 조건입니다. 새 거름망은 잎차와 함께 사는 것으로 계산해요.","bill":"{n}번 마실 때 구입비","less":"{kind} 쪽이 {amount} 저렴해요","total":"구입 합계","purchase":"살 수량","pack":"{n}봉지","box":"{n}상자","pieces":"{n}개","remainder":"남는 양","subtotal":"차 값","gear":"거름망","delivery":"배송비","spend":"쓴 차 값만 보면","each":"한 번에","used":"{n}번에","split":"쓴 만큼만 나눈 금액입니다. 남은 차, 거름망, 배송비는 뺐어요.","next":"더 싼 쪽이 바뀌는 구간","apply":"{n}번으로 계산하기","stable":"지금부터 120번까지는 순서가 같아요.","ranges":"1~120번 전체 비교","lower":"{n}번 · {kind} 쪽이 저렴","same":"{n}번 · 같은 금액","still":"거름망을 이미 갖고 있다면","story":"같은 30번, 가격이 달라지면","change":"거름망을 살 때 10월 3일 예시로는 잎차가 8,100원, 12월 31일 예시로는 티백이 2,200원 저렴합니다. 한 번에 2g을 쓰고 배송비는 뺀 비교예요.","dated":"2026년 오설록 세작 40g 한 봉지와 티백 20개 한 상자를 비교한 예시입니다. 12월 31일에는 각각 13,600원과 24,000원이 표시됐습니다. 정기배송은 제외했습니다. 실제 가격과 배송 조건에 맞춰 바꿔 보세요.","fixed":"횟수 기준입니다. 맛, 농도, 물의 양이 같다는 뜻은 아닙니다."},"en":{"home":"All tools","lang":"Language","jump":"See the result","back":"Back to inputs","print":"Print","refs":"Check the sources","checked":"Checked 31 Dec 2026","also":"Related tools","unknown":"Unknown link. The default example is shown.","example":"Example","mine":"Your values","correct":"Check the marked fields.","integral":"Whole numbers from {min} to {max}","fraction":"{min}–{max}, up to one decimal place","local":"Inputs stay in this tab. GitHub Pages logs IP addresses for security.","privacy":"Hosting details","tea":"Compare tea costs","label":"Compare US labels at the same weight","amenities":"Ask about baby items at The Shilla Seoul","winter":"Compare Hangang sledding hours","title":"Loose tea or tea bags?","tag":"Shopping · Tea","intro":"Compare whole packs for the number of brews you want. See what you’ll have left.","dec":"31 Dec price","oct":"3 Oct article","list":"List prices","more":"41 brews","setup":"Brews and portions","choose":"A preset replaces all inputs.","cups":"Number of brews","dose":"Leaf per brew (g)","unit":"Each brew uses fresh leaves or one new bag. The 2 g portion is just an example.","leaf":"Loose tea","bag":"Tea bags","tie":"Same cost","grams":"Pack weight (g)","bags":"Bags per box","leafPrice":"Pack price (KRW)","bagPrice":"Box price (KRW)","extra":"Strainer and shipping","own":"I have a strainer","new":"Buy one","gearPrice":"One strainer (KRW)","shipNo":"No shipping","shipYes":"Add ₩2,500 below ₩30,000","shipHint":"Compare separate orders. A new strainer ships with the loose tea.","bill":"Shopping cost for {n} brews","less":"{kind} costs {amount} less","total":"Order total","purchase":"Buy","pack":"{n} pack(s)","box":"{n} box(es)","pieces":"{n} bag(s)","remainder":"Left over","subtotal":"Tea only","gear":"Strainer","delivery":"Shipping","spend":"Cost of tea used","each":"Per brew","used":"For {n} brews","split":"Prorated values exclude leftovers, equipment and shipping.","next":"Next change","apply":"Try {n} brews","stable":"The order stays the same through 120 brews.","ranges":"Compare 1–120 brews","lower":"{n} brews · {kind} costs less","same":"{n} brews · Same cost","still":"If you have a strainer","story":"30 brews at two prices","change":"With a new strainer and 2 g per brew, loose tea costs ₩8,100 less at 3 Oct prices. At 31 Dec prices, bags cost ₩2,200 less. Shipping excluded.","dated":"The 2026 example compares Osulloc Sejak, 40 g loose or 20 bags. On 31 Dec the pages showed ₩13,600 and ₩24,000, excluding subscriptions. Check prices and shipping before you buy.","fixed":"This compares brew counts. Taste, strength and water volume can differ."},"ja":{"home":"ツール一覧","lang":"言語","jump":"結果を見る","back":"入力に戻る","print":"印刷","refs":"出典を確認する","checked":"2026年12月31日確認","also":"関連ツール","unknown":"リンクが不明なため、初期の例を表示しています。","example":"例","mine":"入力した値","correct":"印のある欄を確認してください。","integral":"{min}〜{max} の整数","fraction":"{min}〜{max}、小数第1位まで","local":"入力・選択はこのタブ内のみで処理します。GitHub Pages はセキュリティのため IP アドレスを記録します。","privacy":"ホスティングについて","tea":"茶葉とティーバッグの購入費","label":"米国の栄養表示を同じ重さで比較","amenities":"ソウル新羅ホテルのベビー用品を確認","winter":"漢江のそり場の時間を比較","title":"茶葉とティーバッグ、購入費はいくら？","tag":"買い物・お茶","intro":"飲む回数に合わせて、買う袋数・箱数と余る量を計算します。","dec":"12月31日表示価格","oct":"10月3日の記事","list":"希望小売価格","more":"41回分","setup":"回数と分量","choose":"例を選ぶと入力値が変わります。","cups":"何回淹れますか？","dose":"1回の茶葉 (g)","unit":"毎回、新しい茶葉またはティーバッグ1個を使います。2 gは比較用の例です。","leaf":"茶葉","bag":"ティーバッグ","tie":"同額","grams":"1袋の重さ (g)","bags":"1箱の個数","leafPrice":"1袋の価格 (₩)","bagPrice":"1箱の価格 (₩)","extra":"茶こしと送料","own":"茶こしあり","new":"新しく買う","gearPrice":"茶こし1個 (₩)","shipNo":"送料を除く","shipYes":"3万₩未満に2,500₩加算","shipHint":"それぞれ1回の注文で比較。新しい茶こしは茶葉と一緒に買う想定です。","bill":"{n}回分の購入費","less":"{kind}が{amount}安い","total":"購入合計","purchase":"購入数","pack":"{n}袋","box":"{n}箱","pieces":"{n}個","remainder":"残る量","subtotal":"お茶の代金","gear":"茶こし","delivery":"送料","spend":"使うお茶だけの費用","each":"1回分","used":"{n}回分","split":"使用分の金額です。余り・茶こし・送料を除きます。","next":"次に金額の順が変わる区間","apply":"{n}回分で計算","stable":"ここから120回分までは順番が同じです。","ranges":"1〜120回を比較","lower":"{n}回分・{kind}が安い","same":"{n}回分・同額","still":"茶こしがある場合","story":"同じ30回でも価格が変わると","change":"茶こしを買い、1回2 g、送料を除くと、10月3日の例では茶葉が8,100₩安く、12月31日はティーバッグが2,200₩安くなります。","dated":"2026年のオソルロック細雀40 gと20個入りの例です。12月31日の表示は13,600₩と24,000₩で、定期便は除外。購入時に価格と送料を確認してください。","fixed":"淹れる回数で比べています。味、濃さ、湯量は異なる場合があります。"},"zh-hant":{"home":"所有工具","lang":"語言","jump":"查看結果","back":"返回輸入區","print":"列印","refs":"查閱來源","checked":"2026 年 12 月 31 日查核","also":"相關工具","unknown":"連結無效，已顯示預設範例。","example":"範例","mine":"自行輸入","correct":"請檢查標示的欄位。","integral":"{min} 至 {max} 的整數","fraction":"{min} 至 {max}，最多一位小數","local":"輸入與選取都在此分頁處理。GitHub Pages 基於安全考量會記錄 IP 位址。","privacy":"主機說明","tea":"比較茶葉與茶包花費","label":"等重比較美國營養標示","amenities":"詢問首爾新羅飯店的嬰幼兒用品","winter":"比較漢江雪橇場時段","title":"買茶葉或茶包，要花多少錢？","tag":"採買・茶","intro":"輸入沖泡次數，比較要買幾包或幾盒、會剩多少。","dec":"12 月 31 日標價","oct":"10 月 3 日文章","list":"建議售價","more":"沖泡 41 次","setup":"次數與用量","choose":"選取範例會取代輸入值。","cups":"沖泡幾次？","dose":"每次茶葉量 (g)","unit":"每次用新茶葉或一個新茶包。2 g 僅為範例。","leaf":"茶葉","bag":"茶包","tie":"費用相同","grams":"每包重量 (g)","bags":"每盒幾入","leafPrice":"每包價格 (韓元)","bagPrice":"每盒價格 (韓元)","extra":"濾茶器與運費","own":"已有濾茶器","new":"需要購買","gearPrice":"一個濾茶器 (韓元)","shipNo":"不含運費","shipYes":"未滿 3 萬韓元加 2,500 韓元","shipHint":"兩種方案各下單一次。新濾茶器與茶葉同單。","bill":"沖泡 {n} 次的購買費用","less":"{kind}便宜 {amount}","total":"總花費","purchase":"購買數量","pack":"{n} 包","box":"{n} 盒","pieces":"{n} 個","remainder":"剩餘量","subtotal":"茶的價格","gear":"濾茶器","delivery":"運費","spend":"只算用掉的茶","each":"每次","used":"{n} 次","split":"按用量計算，不計剩茶、器具或運費。","next":"下一個價格轉折","apply":"試算 {n} 次","stable":"從現在到 120 次，價格高低不變。","ranges":"比較 1 至 120 次","lower":"{n} 次 · {kind}較便宜","same":"{n} 次 · 費用相同","still":"已有濾茶器","story":"同樣泡 30 次，改用另一組價格","change":"新買濾茶器，每次 2 g，不計運費。10 月 3 日範例的茶葉便宜 8,100 韓元，12 月 31 日範例則是茶包便宜 2,200 韓元。","dated":"以 2026 年 Osulloc 細雀 40 g 與 20 入茶包為例。12 月 31 日標價為 13,600 與 24,000 韓元，不含定期配送。請確認實際售價及運費。","fixed":"只比較沖泡次數，風味、濃度與水量可能不同。"},"zh-hans":{"home":"全部工具","lang":"语言","jump":"查看结果","back":"返回输入区","print":"打印","refs":"查看来源","checked":"2026 年 12 月 31 日核对","also":"相关工具","unknown":"链接无效，已显示默认示例。","example":"示例","mine":"自行输入","correct":"请检查标注的输入框。","integral":"{min} 到 {max} 的整数","fraction":"{min} 到 {max}，最多一位小数","local":"输入和选择仅在此标签页处理。GitHub Pages 出于安全考虑会记录 IP 地址。","privacy":"托管说明","tea":"比较散茶和茶包的花费","label":"按相同重量比较美国营养标签","amenities":"询问首尔新罗酒店的婴幼儿用品","winter":"比较汉江雪橇场时段","title":"买散茶还是茶包，要花多少钱？","tag":"购物 · 茶","intro":"按冲泡次数计算需要买几袋或几盒、还剩多少。","dec":"12 月 31 日标价","oct":"10 月 3 日文章","list":"建议零售价","more":"冲泡 41 次","setup":"次数和用量","choose":"选择示例会替换输入值。","cups":"冲泡几次？","dose":"每次用散茶 (g)","unit":"每次用新茶叶或一个新茶包。2 g 仅为示例。","leaf":"散茶","bag":"茶包","tie":"费用相同","grams":"每袋重量 (g)","bags":"每盒个数","leafPrice":"每袋价格 (韩元)","bagPrice":"每盒价格 (韩元)","extra":"滤茶器和运费","own":"已有滤茶器","new":"需要购买","gearPrice":"一个滤茶器 (韩元)","shipNo":"不含运费","shipYes":"未满 3 万韩元加 2,500 韩元","shipHint":"两种方案各下单一次。新滤茶器与散茶一起购买。","bill":"冲泡 {n} 次的购买费用","less":"{kind}便宜 {amount}","total":"购买合计","purchase":"购买数量","pack":"{n} 袋","box":"{n} 盒","pieces":"{n} 个","remainder":"剩余量","subtotal":"茶的价款","gear":"滤茶器","delivery":"运费","spend":"只算用掉的茶","each":"每次","used":"{n} 次","split":"按用量计算，不计余茶、器具或运费。","next":"下一个价格转折","apply":"试算 {n} 次","stable":"从当前到 120 次，价格高低不变。","ranges":"比较 1 到 120 次","lower":"{n} 次 · {kind}较便宜","same":"{n} 次 · 费用相同","still":"已有滤茶器","story":"同样泡 30 次，换一组价格","change":"新买滤茶器，每次 2 g，不计运费。10 月 3 日的示例中散茶便宜 8,100 韩元，12 月 31 日则是茶包便宜 2,200 韩元。","dated":"以 2026 年 Osulloc 细雀 40 g 和 20 个装茶包为例。12 月 31 日标价分别为 13,600 和 24,000 韩元，不含定期配送。请核对实际价格与运费。","fixed":"仅比较冲泡次数，风味、浓度和水量可能不同。"},"id":{"home":"Semua alat","lang":"Bahasa","jump":"Lihat hasil","back":"Kembali ke masukan","print":"Cetak","refs":"Periksa sumber","checked":"Diperiksa 31 Des 2026","also":"Alat terkait","unknown":"Tautan tidak dikenali. Contoh awal ditampilkan.","example":"Contoh","mine":"Nilai sendiri","correct":"Periksa isian bertanda.","integral":"Bilangan bulat {min}–{max}","fraction":"{min}–{max}, hingga satu angka desimal","local":"Masukan diproses di tab ini. GitHub Pages mencatat alamat IP untuk keamanan.","privacy":"Tentang hosting","tea":"Bandingkan biaya teh","label":"Bandingkan label AS untuk berat yang sama","amenities":"Tanyakan perlengkapan bayi di The Shilla Seoul","winter":"Bandingkan jadwal seluncur salju di Hangang","title":"Teh seduh atau teh celup?","tag":"Belanja · Teh","intro":"Hitung berapa bungkus atau kotak yang perlu dibeli dan sisanya.","dec":"Harga 31 Des","oct":"Artikel 3 Okt","list":"Harga acuan","more":"41 seduhan","setup":"Jumlah dan takaran","choose":"Contoh mengganti semua isian.","cups":"Berapa kali menyeduh?","dose":"Teh tiap seduhan (g)","unit":"Tiap seduhan memakai daun baru atau satu kantong baru. Takaran 2 g hanya contoh.","leaf":"Teh seduh","bag":"Teh celup","tie":"Biaya sama","grams":"Berat per bungkus (g)","bags":"Kantong per kotak","leafPrice":"Harga per bungkus (KRW)","bagPrice":"Harga per kotak (KRW)","extra":"Saringan dan ongkir","own":"Sudah punya","new":"Beli baru","gearPrice":"Satu saringan (KRW)","shipNo":"Tanpa ongkir","shipYes":"Tambah ₩2.500 di bawah ₩30.000","shipHint":"Bandingkan dua pilihan pesanan. Saringan baru dikirim bersama teh seduh.","bill":"Biaya untuk {n} seduhan","less":"{kind} lebih hemat {amount}","total":"Total belanja","purchase":"Beli","pack":"{n} bungkus","box":"{n} kotak","pieces":"{n} kantong","remainder":"Sisa","subtotal":"Biaya teh","gear":"Saringan","delivery":"Ongkir","spend":"Biaya teh yang dipakai","each":"Per seduhan","used":"{n} seduhan","split":"Biaya sesuai pemakaian, tanpa sisa, saringan atau ongkir.","next":"Perubahan berikutnya","apply":"Coba {n} seduhan","stable":"Urutan tetap sampai 120 seduhan.","ranges":"Bandingkan 1–120 seduhan","lower":"{n} seduhan · {kind} lebih murah","same":"{n} seduhan · Biaya sama","still":"Sudah punya saringan","story":"30 seduhan, dua harga","change":"Dengan saringan baru, 2 g tiap seduhan, tanpa ongkir. Pada 3 Okt, teh seduh lebih murah ₩8.100. Pada 31 Des, teh celup lebih murah ₩2.200.","dated":"Contoh Osulloc Sejak 2026, 40 g atau 20 kantong. Harga 31 Des ₩13.600 dan ₩24.000, di luar langganan. Cek lagi harga dan ongkir.","fixed":"Hanya membandingkan jumlah seduhan. Rasa, kepekatan dan air bisa berbeda."}},articles={"ko":{"locale":"ko","url":"https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/","title":"세작 잎차 vs 티백: 가격·분량·도구로 고르기"}};
+const locales=['ko','en','ja','zh-hans','zh-hant','id'];
+const available={tea:['dec','list','oct','home','more'],label:['twice','dual','snack'],amenities:['at3','evening','ask']};
+function tongue(input){
+ const s=String(input).toLowerCase();
+ if(/^zh-(hant|mo|hk|tw)(?:-|$)/.test(s))return 'zh-hant';
+ if(/^zh(?:-|$)/.test(s))return 'zh-hans';
+ const k=s.split('-')[0];return locales.includes(k)?k:'en';
+}
+function initial(name,hash,locale){
+ const choices=available[name];
+ if(!Array.isArray(choices))throw new RangeError('page');
+ const match=typeof hash==='string'&&hash.length<=23&&/^#([a-z-]+)(?:\.([a-z0-9]+))?$/.exec(hash);
+ if(match&&locales.includes(match[1])&&(!match[2]||choices.includes(match[2])))return {lang:match[1],demo:match[2]||choices[0],bad:false};
+ return {lang:tongue(locale),demo:choices[0],bad:!['','#','#edit','#answer'].includes(hash)};
+}
+const rentalKeys=Object.freeze(['cot','guard','seat','sterile','step','tub','bin','cover']);
+const rentalRange=Object.freeze(['up12','from36','up36','up36','allAges','up36','up36','from24']);
+function hotelPlan(keys,kind){
+ if(!Array.isArray(keys)||!available.amenities.includes(kind)||!keys.every(key=>rentalKeys.includes(key))||new Set(keys).size!==keys.length)return null;
+ return {kind,items:rentalKeys.filter(k=>keys.includes(k)),early:kind==='at3',range:rentalKeys.map((k,i)=>({k,age:rentalRange[i]}))};
+}
+const rules=Object.freeze({
+  cups:[1,120,0],dose:[1,100,1],grams:[1,1000,0],bags:[1,200,0],
+  leafPrice:[1,999999,0],bagPrice:[1,999999,0],gearPrice:[0,999999,0],
+  unit:[1,20000,1],count:[1,1000,1],amount:[0,500000,1],target:[1,20000,1]
+});
+function decimal(value,key){
+ if(typeof value!=='string'||value.length>20||!Object.hasOwn(rules,key))return null;
+ let v=value.replace(/^[ \u00a0\u3000]+|[ \u00a0\u3000]+$/g,'').replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296)).replace(/，/g,',').replace(/．/g,'.');
+ const [low,high,f]=rules[key];
+ if(f){
+  if(!/^[0-9]{1,5}(?:[.,][0-9])?$/.test(v))return null;
+ }else if(/Price$/.test(key)&&/^[1-9][0-9]{0,2},[0-9]{3}$/.test(v))v=v.replace(',','');
+ else if(!/^[0-9]{1,6}$/.test(v))return null;
+ const [main,tail='0']=v.split(/[.,]/);
+ const n=f?Number(main)*10+Number(tail):Number(v);
+ return !Number.isSafeInteger(n)||n<low||n>high?null:n;
+}
+function parseFields(raw,specification){
+ const data={},errors=[];
+ for(const [field,kind]of Object.entries(specification)){
+  const x=decimal(raw[field],kind);if(x===null)errors.push(field);else data[field]=x;
+ }
+ return {data,errors};
+}
+function ratioFmt(a,b){
+ if(!(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&b>0&&Number.isSafeInteger(a*200+b)))throw new RangeError('ratio');
+ const x=Math.floor((a*200+b)/(2*b)),c=x%100;
+ return Math.floor(x/100).toLocaleString('en-US')+(c?'.'+String(c).padStart(2,'0').replace(/0$/,''):'');
+}
+const asUnit=x=>ratioFmt(x,10);
+const presets=Object.freeze({
+ dec:[13600,24000],oct:[14450,30000],list:[17000,30000]
+});
+function setupBasket(preset,owned=false,cups=30){
+ if(!Object.hasOwn(presets,preset))throw new RangeError('preset');
+ const [leafPrice,bagPrice]=presets[preset];
+ return {leafPrice:String(leafPrice),bagPrice:String(bagPrice),cups:String(cups),dose:'2',grams:'40',bags:'20',gearPrice:'23000',owned,delivery:false};
+}
+function teaRules(raw){
+ const fields={cups:'cups',dose:'dose',grams:'grams',bags:'bags',leafPrice:'leafPrice',bagPrice:'bagPrice'};
+ if(raw.owned===false)fields.gearPrice='gearPrice';
+ const {data,errors}=parseFields(raw,fields);
+ if(typeof raw.owned!=='boolean'||typeof raw.delivery!=='boolean')errors.push('mode');
+ return {data:{...data,equipment:raw.owned?0:data.gearPrice,delivery:raw.delivery},errors};
+}
+function teaCost(data,n){
+ const {dose,grams,bags,leafPrice,bagPrice,equipment,delivery}=data;
+ function side(amount,pack,unit,fixed){
+  const qty=Math.floor((amount+pack-1)/pack),left=qty*pack-amount,sub=qty*unit+fixed;
+  const freight=delivery&&sub<30000?2500:0;
+  return {qty,left,sub,fixed,freight,total:sub+freight,spent:amount*unit,per:pack,tea:qty*unit};
+ }
+ const leaf=side(n*dose,grams*10,leafPrice,equipment),bag=side(n,bags,bagPrice,0);
+ const delta=leaf.total-bag.total;
+ return {leaf,bag,delta,winner:delta<0?'leaf':delta>0?'bag':'tie'};
+}
+function teaPlan(raw){
+ const {data,errors}=teaRules(raw);
+ if(errors.length)return {errors};
+ const ranges=[];
+ for(let n=1;n<=120;n++){
+  const {winner}=teaCost(data,n);
+  const row=ranges[ranges.length-1];
+  if(row&&row.winner===winner)row.last=n;
+  else ranges.push({first:n,last:n,winner});
+ }
+ return {errors,inputs:data,...teaCost(data,data.cups),ranges,next:ranges.find(z=>z.first>data.cups)||null};
+}
+const labelExamples=Object.freeze({
+ twice:['60','30','8','150','serving','40','5','200','serving','kcal'],
+ dual:['60','30','8','1200','package','40','5','200','serving','kcal'],
+ snack:['45','30','4','140','serving','45','3','540','package','mg']
+});
+function setupLabels(v){
+ if(!Object.hasOwn(labelExamples,v))throw new RangeError('preset');
+ const [target,aUnit,aCount,aAmount,aBasis,bUnit,bCount,bAmount,bBasis,measure]=labelExamples[v];
+ return {target,aUnit,aCount,aAmount,aBasis,bUnit,bCount,bAmount,bBasis,measure};
+}
+function labelPlan(r){
+ const {data:x,errors}=parseFields(r,{target:'target',aUnit:'unit',aCount:'count',aAmount:'amount',bUnit:'unit',bCount:'count',bAmount:'amount'});
+ if(!['kcal','mg'].includes(r.measure))errors.push('measure');
+ for(const k of ['aBasis','bBasis'])if(!['serving','package'].includes(r[k]))errors.push(k);
+ if(errors.length)return {errors};
+ function calc(k){
+  const base=r[k+'Basis'],unit=x[k+'Unit'],total=x[k+'Count'],n=x[k+'Amount'],one=base==='serving';
+  const per=one?[n,10]:[n,total];
+  const all=one?[n*total,100]:[n,10];
+  const value=[per[0]*x.target,per[1]*unit];
+  return {base,unit,total,n,per,all,value,product:unit*total,portions:[x.target,unit],exceeds:x.target*10>unit*total};
+ }
+ return {errors,inputs:x,measure:r.measure,a:calc('a'),b:calc('b')};
+}
+const el=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const txt=(n,t)=>{if(n.textContent!==t)n.textContent=t};
+const set=(id,t)=>txt(el(id),t);
+const hide=(id,flag)=>{el(id).hidden=!!flag};
+const f=(pattern,values={})=>pattern.replace(/\{(\w+)\}/g,(_,k)=>String(values[k]));
+const t=(key,values)=>f(words[key],values);
+const pressed=(row,v)=>{for(const b of all('[data-choice="'+row+'"]'))b.setAttribute('aria-pressed',String(b.dataset.value===v))};
+const btn=(k,handler)=>el(k).addEventListener('click',handler);
+const go=k=>{const a=el(k);a.focus({preventScroll:true});a.scrollIntoView({block:'start'})};
+const listItem=s=>{const n=document.createElement('li');n.textContent=s;return n};
+let lang,words,demo,mode={},items=[];
+function changeLang(code){
+ if(!locales.includes(code))return;
+ lang=code;words=copy[lang];
+ document.documentElement.lang=lang;
+ document.title=t('title')+' · '+t('tag')+' | Lazyest Guide';
+ for(const opt of el('language').options)if(opt.value===lang){opt.selected=true;break}
+ for(const node of all('[data-text]'))txt(node,t(node.dataset.text));
+ el('home').href='./#lang.'+lang;
+ for(const node of all('[data-related]'))node.href='./'+node.dataset.related+'.html#'+lang;
+ const record=articles[lang]||articles.ko;
+ el('article').href=record.url;
+ el('article').lang=record.locale;el('article').hreflang=record.locale;
+ set('article',record.title+' ↗');
+ hide('source-note',!!articles[lang]);
+ if(page!=='amenities'){
+  const labels=page==='tea'?[t('leaf'),t('bag')]:['A','B'];
+  for(const row of all('.line'))[...row.querySelectorAll('dd')].forEach((d,i)=>{
+   d.setAttribute('data-hint',labels[i]);txt(d.querySelector('.sr'),labels[i]+' ');
+  });
+ }
+}
+function selectExample(k){
+ demo=k;
+ if(page==='tea'){
+  const x=setupBasket(['home','more'].includes(k)?'dec':k,k==='home',k==='more'?41:30);
+  mode={owned:x.owned,delivery:x.delivery};
+  for(const [id,v]of Object.entries(x))if(typeof v==='string')el(id).value=v;
+ }else if(page==='label'){
+  const x=setupLabels(k);
+  mode={aBasis:x.aBasis,bBasis:x.bBasis,measure:x.measure};
+  for(const [id,v]of Object.entries(x))if(!Object.hasOwn(mode,id))el(id).value=v;
+ }else{
+  mode={when:k};items=[];
+ }
+ paint();
+}
+function invalid(errors){
+ const bad=errors.length>0;
+ hide('bad-fields',!bad);hide('data',bad);
+ for(const input of all('[data-rule]')){
+  const k=input.id;
+  const failed=errors.includes(k);
+  input.setAttribute('aria-invalid',String(failed));
+  const [a,b,d]=rules[input.dataset.rule],num=v=>d?asUnit(v):String(v);
+  set(k+'-help',failed?t(d?'fraction':'integral',{min:num(a),max:num(b)}):'');
+  hide(k+'-help',!failed);
+ }
+ if(bad){
+  el('printed').replaceChildren();
+  for(const node of all('[data-output]'))txt(node,'');
+  set('signal',t('correct'));return true;
+ }
+ return false;
+}
+const inputValues=()=>Object.fromEntries(all('[data-rule]').map(q=>[q.id,q.value]));
+const currency=q=>q+(lang==='ko'?'원':' KRW');
+const money=n=>currency(ratioFmt(n,1));
+function explain(z){
+ const n=z.first===z.last?String(z.first):z.first+'–'+z.last;
+ return t(z.winner==='tie'?'same':'lower',{n,kind:t(z.winner)});
+}
+function tea(){
+ const v=teaPlan({...inputValues(),...mode});
+ pressed('owned',String(mode.owned));pressed('delivery',String(mode.delivery));
+ hide('new-cost',mode.owned);el('gearPrice').disabled=mode.owned;
+ if(invalid(v.errors)){
+  set('answer-title',t('total'));hide('threshold',true);el('ranges').replaceChildren();return false;
+ }
+ const n=v.inputs.cups;
+ const statement=v.delta?t('less',{kind:t(v.winner),amount:money(Math.abs(v.delta))}):t('tie');
+ set('answer-title',t('bill',{n}));
+ set('headline',statement);set('used-n',t('used',{n}));set('signal',t('bill',{n})+' · '+statement);
+ for(const side of ['leaf','bag']){
+  const x=v[side];
+  const out=(k,val)=>set(side+'-'+k,val);
+  out('total',money(x.total));out('qty',t(side==='leaf'?'pack':'box',{n:x.qty}));
+  out('balance',side==='leaf'?asUnit(x.left)+' g':t('pieces',{n:x.left}));
+  out('tea',money(x.tea));out('fixed',money(x.fixed));out('freight',money(x.freight));
+  out('each',currency(ratioFmt(x.spent,x.per*n)));out('spend',currency(ratioFmt(x.spent,x.per)));
+  el(side+'-total').classList.toggle('better',v.winner===side);
+ }
+ hide('threshold',!v.next);set('threshold',v.next?t('apply',{n:v.next.first}):'');
+ set('swing',v.next?explain(v.next):t('stable'));
+ el('ranges').replaceChildren(...v.ranges.map(z=>{
+  const row=listItem(explain(z));
+  if(n>=z.first&&n<=z.last)row.setAttribute('aria-current','true');
+  return row;
+ }));
+ return true;
+}
+function nutrition(){
+ const v=labelPlan({...inputValues(),...mode});
+ pressed('measure',mode.measure);
+ for(const k of ['a','b']){
+  pressed(k+'Basis',mode[k+'Basis']);
+  set(k+'-amount-name',t('nutrient',{column:t(mode[k+'Basis']),what:t(mode.measure)}));
+  for(const tag of all('[data-column="'+k+'"]'))txt(tag,t('sample',{v:k.toUpperCase()}));
+ }
+ if(invalid(v.errors)){set('answer-title',t('setup'));hide('a-warning',true);hide('b-warning',true);return false}
+ const target=asUnit(v.inputs.target);
+ set('answer-title',t('answer',{n:target}));
+ set('units',t(v.measure));
+ const format=arr=>ratioFmt(...arr)+' '+v.measure;
+ const answer=[];
+ for(const k of ['a','b']){
+  const row=v[k];
+  const out=(name,str)=>set(k+'-'+name,str);
+  out('main',format(row.value));out('per',format(row.per));out('all',format(row.all));out('product',ratioFmt(row.product,100)+' g');out('qty',ratioFmt(...row.portions));
+  out('formula',(row.base==='package'?'('+asUnit(row.n)+' ÷ '+asUnit(row.total)+')':asUnit(row.n))+' × '+target+' ÷ '+asUnit(row.unit)+' ≈ '+format(row.value));
+  hide(k+'-warning',!row.exceeds);
+  answer.push(k.toUpperCase()+' '+format(row.value));
+ }
+ set('signal',t('answer',{n:target})+' · '+t(v.measure)+' · '+answer.join(' · '));
+ return true;
+}
+function rooms(){
+ const z=hotelPlan(items,mode.when);
+ pressed('when',mode.when);
+ const active=z.items.length>0;
+ for(const {k,age}of z.range){
+  const id='use-'+k;
+  el(id).setAttribute('aria-pressed',String(items.includes(k)));
+  set(id+'-range',t(age));
+ }
+ set('counter',t('count',{n:z.items.length}));
+ hide('empty',active);el('clear').disabled=!active;
+ hide('message',!active);hide('gloss',!active||lang==='ko');
+ let announcements=t('count',{n:z.items.length})+' · '+t(mode.when);
+ for(const box of ['ko','local']){
+  const v=copy[box==='ko'?'ko':lang];
+  const show=active&&(box==='ko'||lang!=='ko');
+  set(box+'-intro',show?v.opening:'');
+  set(box+'-ask',show?v[mode.when+'Line']:'');
+  el(box+'-list').replaceChildren(...(show?z.items:[]).map(k=>listItem(v[k])));
+ }
+ set('signal',announcements);
+ return active;
+}
+function paper(){
+ let rows=[];
+ const val=k=>el(k).value;
+ if(page==='tea')rows=[
+  t('bill',{n:val('cups')})+' · '+t('dose')+' '+val('dose'),
+  t('leaf')+' · '+val('grams')+' g · '+money(decimal(val('leafPrice'),'leafPrice')),
+  t('bag')+' · '+t('pieces',{n:val('bags')})+' · '+money(decimal(val('bagPrice'),'bagPrice')),
+  (mode.owned?t('own'):t('gear')+' '+money(decimal(val('gearPrice'),'gearPrice')))+' · '+t(mode.delivery?'shipYes':'shipNo')
+ ];
+ else if(page==='label')rows=['a','b'].map(k=>t('sample',{v:k.toUpperCase()})+' · '+val(k+'Unit')+' g × '+val(k+'Count')+' · '+t(mode[k+'Basis'])+' '+val(k+'Amount')+' '+mode.measure);
+ else rows=items.map(k=>t(k)+' · '+t(rentalRange[rentalKeys.indexOf(k)]));
+ el('printed').replaceChildren(...rows.map(listItem));
+}
+function paint(){
+ if(page!=='amenities'){
+  pressed('sample',demo);set('example-name',demo?t('example')+' · '+t(demo==='home'?'still':demo):t('mine'));
+ }
+ const enabled=page==='tea'?tea():page==='label'?nutrition():rooms();
+ el('print').disabled=!enabled;
+ set('quick-sum',el('signal').textContent);hide('mini-result',page==='amenities'&&!enabled);
+ if(enabled)paper();else el('printed').replaceChildren();
+ return enabled;
+}
+function changed(){demo='';hide('unknown',true);paint()}
+function initialView(){
+ const v=initial(page,window.location.hash,navigator.language);
+ changeLang(v.lang);hide('unknown',!v.bad);selectExample(v.demo);
+}
+for(const box of all('[data-rule]')){
+ for(const kind of ['input','change'])box.addEventListener(kind,changed);
+}
+for(const key of all('[data-choice]')){
+ key.addEventListener('click',()=>{
+  const {choice:k,value:v}=key.dataset;
+  hide('unknown',true);
+  if(k==='sample'){selectExample(v);return}
+  const val=(v==='true'||v==='false')?v==='true':v;
+  if(mode[k]===val)return;
+  if(page==='label'){
+   if(k==='measure'||k==='aBasis')el('aAmount').value='';
+   if(k==='measure'||k==='bBasis')el('bAmount').value='';
+  }
+  mode[k]=val;
+  changed();
+ });
+}
+if(page==='tea'){
+ btn('threshold',()=>{
+  const plan=teaPlan({...inputValues(),...mode});
+  if(!plan.next)return;
+  el('cups').value=String(plan.next.first);changed();go('answer');
+ });
+}
+if(page==='amenities'){
+ for(const k of rentalKeys)btn('use-'+k,()=>{
+  items=items.includes(k)?items.filter(a=>a!==k):[...items,k];changed();
+ });
+ btn('clear',()=>{items=[];changed();el('use-cot').focus()});
+}
+btn('print',()=>{if(paint())window.print()});
+btn('jump',()=>go('answer'));
+btn('mini-result',()=>go('answer'));
+btn('back',()=>go('edit'));
+btn('skip',()=>go('answer'));
+el('language').addEventListener('change',()=>{changeLang(el('language').value);paint()});
+window.addEventListener('hashchange',()=>{if(!['#edit','#answer'].includes(window.location.hash))initialView()});
+window.addEventListener('pageshow',paint);
+initialView();hide('app',false);hide('fallback',true);
+})();
+</script></body></html>
