@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9G3wHG0cYeM9UbAyCVOl7j602Ljkhn4kdK4p3piOSDo='; style-src 'sha256-TN5vw23maoscIniXkjNEdSljZTnNaGdXfEH3+TqBmU8='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dRiLLI8phXysKqM7pwgsYcy1L7W0wlcXpPMu3kImIIQ='; style-src 'sha256-u3g9hs4pP9m5o+EPBqdHW1Axcd7P6JjXzZoF6L4e7VA='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>서울 이틀과 전주 주차, 일본 짐 찾기 · Lazyest Guide</title>
 <link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/">
-<meta name="description" content="창덕궁 후원과 어린이박물관, 전주 한옥마을 주차, 일본에서 맡긴 짐 찾기 등 여행 도구를 골라 여섯 언어로 열고 한 주소로 묶어 동행에게 보여 주세요.">
+<meta name="description" content="창덕궁 후원과 어린이박물관, 전주 한옥마을 주차, 일본에서 맡긴 짐 찾기 등 여행 도구를 고르세요. 여섯 언어 중 두 가지를 골라 한 장의 QR 카드로 저장할 수 있습니다.">
 <meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/"><meta property="og:type" content="website">
-<meta property="og:title" content="서울 이틀과 전주 주차, 일본 짐 찾기 · Lazyest Guide"><meta property="og:description" content="창덕궁 후원과 어린이박물관, 전주 한옥마을 주차, 일본에서 맡긴 짐 찾기 등 여행 도구를 골라 여섯 언어로 열고 한 주소로 묶어 동행에게 보여 주세요.">
+<meta property="og:title" content="서울 이틀과 전주 주차, 일본 짐 찾기 · Lazyest Guide"><meta property="og:description" content="창덕궁 후원과 어린이박물관, 전주 한옥마을 주차, 일본에서 맡긴 짐 찾기 등 여행 도구를 고르세요. 여섯 언어 중 두 가지를 골라 한 장의 QR 카드로 저장할 수 있습니다.">
 <meta property="og:site_name" content="Lazyest Guide">
+<meta property="og:image" content="https://lazyest-hyun.github.io/lazyest-skills/card.png"><meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한 목록을 두 언어로 · 서울, 강릉, 부산을 한국어와 영어로 대조한 예시">
+<meta name="twitter:card" content="summary_large_image">
 <style>*{box-sizing:border-box}
 :root{--page:#faf8f1;--ink:#142e28;--pine:#075449;--muted:#4b615b;--line:#ccd3c8;--acid:#dedf83;--pad:clamp(16px,4.9vw,46px);--size:min(100%,1000px);--desk:#e3efea;--rule:#adbaae;color-scheme:light;background:var(--page);color:var(--ink);font:17px/1.56 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;overflow-wrap:break-word;overflow-wrap:anywhere}
 [hidden]{display:none!important}
@@ -193,7 +197,10 @@ footer a{display:inline-block;padding:.45em 0}
 html:not([lang="ko"]) main .editions{display:none}
 @media print{.editions{display:none}}
 
-.stops{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.8rem}.stops a{min-width:0}#seoul{line-height:1.5;display:inline-flex;align-items:center;min-height:46px;padding:.7rem 0;font-weight:670;text-underline-offset:.22em;color:inherit}#seoul[hidden]{display:none!important}@media print{.stops{display:none}}</style></head><body><noscript lang="ko">
+.stops{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.8rem}.stops a{min-width:0}#seoul{line-height:1.5;display:inline-flex;align-items:center;min-height:46px;padding:.7rem 0;font-weight:670;text-underline-offset:.22em;color:inherit}#seoul[hidden]{display:none!important}@media print{.stops{display:none}}
+#pair,#pairList{display:inline-flex;align-items:center;min-width:0;min-height:46px;line-height:1.46;padding:.67rem 0;font-weight:675;text-underline-offset:.24em;color:inherit}
+#pairList{color:var(--pine);font-size:.97rem;margin:.25rem 0}
+@media print{#pair,#pairList{display:none!important}}</style></head><body><noscript lang="ko">
 <h1>Lazyest Guide</h1><p>아래 글은 JavaScript를 켜지 않아도 읽을 수 있습니다.</p>
 <p lang="en">Use these text guides without JavaScript.</p>
 <ul><li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/luggage.md">일본에서 짐 찾기 · <span lang="en">Luggage</span></a></li>
@@ -202,6 +209,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <p><a href="charge.html#ko">출발 전 아이폰 충전 확인 · <span lang="en">iPhone charging</span></a></p>
 <nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
 <p><a href="seoul.html">서울에서 보내는 이틀 · <span lang="en">Two days in Seoul</span></a></p>
+<p><a href="card.html">두 언어로 여는 도구 목록 · <span lang="en">Open a list in two languages</span></a></p>
 </noscript>
 <main id="main" hidden>
 <button type="button" id="skip" class="skip" data-i="skip"></button>
@@ -260,7 +268,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div class="tools"><a class="route" href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md"></a><button type="button" data-pick="j" class="pick">+</button></div>
 </article>
 </div>
-<div class="stops"><a id="seoul" href="seoul.html#ko" rel="noreferrer">창덕궁 후원과 어린이박물관 이틀 비교 ↗</a><a id="phone" href="charge.html#ko" rel="noreferrer">출발 전 아이폰 충전 확인 ↗</a></div>
+<div class="stops"><a id="pair" href="card.html" rel="noreferrer">두 언어 QR 카드 →</a><a id="seoul" href="seoul.html#ko" rel="noreferrer">창덕궁 후원과 어린이박물관 이틀 비교 ↗</a><a id="phone" href="charge.html#ko" rel="noreferrer">출발 전 아이폰 충전 확인 ↗</a></div>
 <div id="search">
 <div class="title"><h2><label id="indexTitle" for="query" data-i="index"></label></h2><span id="count" role="status"></span></div>
 <div class="field">
@@ -286,6 +294,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <h1 id="label" tabindex="-1"></h1>
 <div class="flex"><button type="button" id="reveal" class="solid" aria-controls="shared" aria-expanded="false"></button><button type="button" id="print" data-i="print"></button></div>
 </div>
+<a href="card.html" id="pairList" rel="noreferrer">두 언어로 QR 카드 만들기 →</a>
 <div id="shared" hidden>
 <svg id="square" width="215" height="215" role="img" aria-label="QR" shape-rendering="crispEdges"></svg>
 <div class="about"><p data-i="reach"></p><p class="fine" data-i="saved"></p>
@@ -1171,8 +1180,34 @@ function chooseText(){
   tail.textContent=(k==='j'?word.info:word.text)+' ↗';
  }
 }
+const cardText={"ko":["두 언어로 QR 카드 만들기","두 언어 QR 카드"],"en":["Make a QR card in two languages","Bilingual QR card"],"ja":["2言語のQRカードを作る","2言語のQRカード"],"zh-hant":["製作雙語 QR 卡","雙語 QR 卡"],"zh-hans":["制作双语二维码卡","双语二维码卡"],"id":["Buat kartu QR dua bahasa","Kartu QR dua bahasa"]};
+let companion=null;
+function otherLanguage(){return companion||(locale==='ko'?'en':'ko')}
+function keyForCard(values){return '#c1.'+locale+'.'+otherLanguage()+'.'+values.join('')}
+function addCardLink(){
+ const sample=selected.length?selected:['n','g','d','p'];
+ const dest='card.html'+keyForCard(sample);
+ for(const id of ['pair','pairList']){
+  const el=$(id);
+  el.lang=locale;
+  el.href=dest;
+  el.textContent=cardText[locale][selected.length?0:1]+' →';
+ }
+}
+function entryState(hash,base){
+ companion=null;
+ if(typeof hash==='string'&&hash.length<=30&&hash.startsWith('#c1.')){
+   const row=hash.split('.');
+   if(row.length===4&&languages.includes(row[1])&&languages.includes(row[2])&&row[1]!==row[2]&&codeOK([...row[3]])){
+    companion=row[2];
+    return {locale:row[1],selected:[...row[3]],error:false};
+   }
+ }
+ return readLink(hash,base);
+}
 function saveHash(){
- const target=selected.length?'#v1.'+locale+'.'+selected.join(''):'#lang.'+locale;
+ if(!selected.length)companion=null;
+ const target=selected.length&&companion?keyForCard(selected):selected.length?'#v1.'+locale+'.'+selected.join(''):'#lang.'+locale;
  if(window.location.hash!==target)try{window.history.replaceState(null,'',target)}catch{}
 }
 function focus(id){
@@ -1181,6 +1216,7 @@ function focus(id){
  t.scrollIntoView({block:'nearest'});
 }
 function showBook(){
+ addCardLink();
  const n=selected.length;
  $('tray').hidden=expanded||!n;
  $('main').classList.toggle('room',!expanded&&n>0);
@@ -1255,6 +1291,7 @@ function result(){
  $('indexTitle').textContent=word.index;
  const show=!q.trim()&&category===0;
  $('featured').hidden=!show;
+ $('pair').hidden=!show;
  $('seoul').hidden=!show;$('seoul').lang=locale;
  $('seoul').href=details('n',locale).primary[0][1];
  set('seoul',details('n',locale).primary[0][0]+' ↗');
@@ -1314,7 +1351,7 @@ function openList(qr){
  $('label').scrollIntoView({block:'start'});
 }
 function start(){
- const state=readLink(window.location.hash,window.navigator.language);
+ const state=entryState(window.location.hash,window.navigator.language);
  locale=state.locale;selected=state.selected;category=0;
  $('query').value='';
  mode(!!selected.length,false);
@@ -1331,6 +1368,7 @@ for(const b of groups)b.addEventListener('click',()=>{
 $('language').addEventListener('change',()=>{
  const l=$('language').value;
  if(!languages.includes(l))return;
+ if(companion===l)companion=locale;
  locale=l;saveHash();mode(expanded,drawQr);
 });
 for(const e of features)e.querySelector('[data-pick]').addEventListener('click',()=>toggle(e.dataset.key));
