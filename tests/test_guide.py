@@ -30,14 +30,64 @@ def run(data, *args):
 class GuideTest(unittest.TestCase):
     def test_real_catalog(self):
         rows = guide.catalog()
-        self.assertEqual(len(rows), 66)
-        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 69)
+        self.assertEqual(len(rows), 80)
+        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 83)
         self.assertEqual(Counter(x["language"] for x in rows.values()),
-                         {lang: 21 if lang == "ko" else 9 for lang in guide.LANGUAGES})
+                         {lang: 25 if lang == "ko" else 11 for lang in guide.LANGUAGES})
         for url, row in rows.items():
             data = guide.resolve(url.rstrip("/"))
             self.assertIsNone(data["bundle"])
             self.assertEqual(data["articles"][0], {"source": url, "unavailable_actions": 0, **row})
+
+    def test_full_pack_and_family_list(self):
+        cases = [
+            ("tea-bag-leaf-tea", "u", "tea", True),
+            ("nutrition-label-serving-versus-package", "y", "label", False),
+            ("seoul-shilla-baby-cot-request", "x", "amenities", False),
+            ("ttukseom-sledding-hangang-bus-stamp-2026", "w", "winter", True),
+        ]
+        for code in guide.LANGUAGES:
+            peer = "en" if code == "ko" else "ko"
+            for topic, letter, page, korean in cases:
+                url = article("ko", topic)
+                data = guide.resolve(url, code, peer, guide_list=True)
+                row = data["articles"][0]
+                self.assertEqual(data["as_of"], "2026-12-31")
+                self.assertEqual(row["article"], url if korean else article(code, topic))
+                self.assertEqual(row["tool_only"], korean and code != "ko")
+                self.assertEqual(row["actions"][0]["url"], guide.WEB + page + ".html#" + code)
+                self.assertEqual(data["guide_list"]["url"], guide.WEB + "#v2." + code + "." + letter)
+                self.assertEqual(data["card"]["left"]["url"], data["guide_list"]["url"])
+                self.assertEqual(data["card"]["url"], guide.WEB + f"card.html#c2.{code}.{peer}.{letter}")
+                self.assertEqual(data["card"]["right"]["korean_tools"], [])
+
+    def test_guide_list_preserves_original_versions_and_positions(self):
+        repeated = [article("ko", key) for key in guide.CHARGING]
+        text = "\n".join([article("ko", BUS), *repeated, article("ko", SEOUL)])
+        self.assertNotIn("guide_list", guide.resolve(text))
+        a = guide.resolve(text, guide_list=True)["guide_list"]
+        self.assertEqual(a["url"], guide.WEB + "#v1.ko.ges")
+        self.assertEqual(a["article_positions"], [1, 2, 2, 2, 3])
+        source = text + "\n" + article("ko", "tea-bag-leaf-tea")
+        b = guide.resolve(source, guide_list=True)["guide_list"]
+        self.assertEqual(b["url"], guide.WEB + "#v2.ko.gesu")
+        self.assertEqual(b["article_positions"], [1, 2, 2, 2, 3, 4])
+        self.assertNotIn("pick.", b["url"])
+
+    def test_one_language_command(self):
+        mixed = article("ko", "tea-bag-leaf-tea") + "\n" + article("ja", "nutrition-label-serving-versus-package")
+        fail = run(mixed.encode(), "--guide-list")
+        self.assertEqual(fail.returncode, 2)
+        self.assertEqual(json.loads(fail.stdout), {"error": "choose_list_language"})
+        ok = run(mixed.encode(), "--lang", "en", "--guide-list", "--card-lang", "ko")
+        self.assertEqual(ok.returncode, 0)
+        result = json.loads(ok.stdout)
+        self.assertEqual(result["guide_list"]["url"], guide.WEB + "#v2.en.uy")
+        self.assertEqual(result["card"]["url"], guide.WEB + "card.html#c2.en.ko.uy")
+        self.assertIsNone(result["bundle"])
+        rejected = run((mixed + "?guest=sample").encode(), "--lang", "en", "--guide-list")
+        self.assertEqual(rejected.returncode, 2)
+        self.assertEqual(json.loads(rejected.stdout), {"error": "unlisted_address"})
 
     def test_charging_guides_preserve_the_source_and_open_the_requested_language(self):
         topics = ["iphone-charge-80-limit", "iphone-charging-temperature", "iphone-liquid-connector-alert"]
@@ -164,9 +214,9 @@ class GuideTest(unittest.TestCase):
 
     def test_tools_without_an_article_in_that_language(self):
         entries, links = guide.indexes()
-        self.assertEqual(len(links), 108)
-        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 116)
-        self.assertEqual(sum(v["tool_only"] for v in links.values()), 27 + 3 * (len(guide.LANGUAGES) - 1))
+        self.assertEqual(len(links), 132)
+        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 140)
+        self.assertEqual(sum(v["tool_only"] for v in links.values()), 27 + 5 * (len(guide.LANGUAGES) - 1))
         source = article("ko", REDACT)
         item = guide.resolve(source, "en")["articles"][0]
         self.assertEqual(item["article_language"], "ko")

@@ -22,6 +22,9 @@ class ManualLinks(unittest.TestCase):
     def test_language_and_list_examples(self):
         start = targets((ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertCountEqual(start, [f"#lang.{code}" for code in LANGUAGES] + [
+            "card.html#c2.ko.en.xsnw", "amenities.html#ko.at3", "entry.html#ko.3",
+            "winter.html#ko.night", "card.html#c2.ko.en.uy", "tea.html#ko.dec",
+            "label.html#ko.dual", "#v2.en.xsnw", "#v2.en.uy",
             "jeonju.html#ko", "jeonju.html#en", "luggage.html#ko.zh-hant",
             "luggage.html#en.ja", "luggage.html#en", "#v1.ko.jg", "#v1.ko.hcb",
             "#v1.ko.ifm", "#v1.zh-hant.jgs",
@@ -34,8 +37,23 @@ class ManualLinks(unittest.TestCase):
         self.assertEqual(guide, [
             "", "#v1.ko.jg", "jeonju.html#en", "luggage.html#en.ja",
             "card.html#c1.ko.en.ngdp", "card.html#c1.ko.ja.ahcb", "seoul.html#en",
+            "card.html#c2.ko.en.xsnw", "entry.html#en", "amenities.html#en.at3",
+            "winter.html#en.night", "card.html#c2.ko.en.uy", "tea.html#en.dec",
+            "label.html#en.dual",
             "charge.html#en", "reading.html", "january.html",
         ])
+
+    def test_children_entry_correction_by_language(self):
+        contents = (GUIDE / "references/links.md").read_text(encoding="utf-8")
+        sections = contents.split("\n## ")[1:]
+        self.assertEqual(len(sections), len(LANGUAGES))
+        for code, section in zip(LANGUAGES, sections):
+            intro, table = section.split("| --- | --- |", 1)
+            self.assertIn("entry.html#" + code, targets(intro))
+            self.assertIn("20", intro)
+            self.assertIn("30", intro)
+            for name in ("amenities", "tea", "label", "winter"):
+                self.assertEqual(targets(table).count(name + ".html#" + code), 1)
 
     def test_travel_printout(self):
         pdf = GUIDE / "assets/Travel-QR.pdf"
