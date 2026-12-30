@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fkj125v9eQkzkluEEsOtmE2f2uoRWVeYY33v4bX2cQQ='; style-src 'sha256-ZD4+Vjg9XgjnaDtZ44d5n0vBIjP/i1816rexNNsq/3k='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fkj125v9eQkzkluEEsOtmE2f2uoRWVeYY33v4bX2cQQ='; style-src 'sha256-T5lCygpdgzM+LZycD/K+aUKlwY4vrkUpXwNHn/7hIoo='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -187,6 +187,11 @@ footer a{display:inline-block;padding:.45em 0}
 #phone{display:inline-block;min-height:46px;padding:.7rem 0;color:inherit;text-decoration:underline;text-underline-offset:.22em;font-weight:670;line-height:1.5}
 #phone[hidden]{display:none!important}
 @media print{#phone{display:none}}
+.editions{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.28rem;padding:2px 0;margin:-.22rem 0 .75rem;font-weight:640;color:var(--pine);border-bottom:1px solid var(--rule)}
+.editions a{display:inline-flex;align-items:center;min-height:43px;font-size:.9rem;letter-spacing:-.021em;color:inherit;text-underline-offset:.18em}
+.editions a:after{content:" →";white-space:pre;font-size:.82em}
+html:not([lang="ko"]) main .editions{display:none}
+@media print{.editions{display:none}}
 </style></head><body><noscript lang="ko">
 <h1>Lazyest Guide</h1><p>아래 글은 JavaScript를 켜지 않아도 읽을 수 있습니다.</p>
 <p lang="en">Use these text guides without JavaScript.</p>
@@ -194,6 +199,7 @@ footer a{display:inline-block;padding:.45em 0}
 <li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md">전주 숙소 주차 · <span lang="en">Jeonju</span></a></li>
 <li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/links.md">그 밖의 도구 · <span lang="en">Other tools</span></a></li></ul>
 <p><a href="charge.html#ko">출발 전 아이폰 충전 확인 · <span lang="en">iPhone charging</span></a></p>
+<nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
 </noscript>
 <main id="main" hidden>
 <button type="button" id="skip" class="skip" data-i="skip"></button>
@@ -210,6 +216,7 @@ footer a{display:inline-block;padding:.45em 0}
 </header>
 <div id="notice" role="status" hidden></div>
 <section id="finder" aria-labelledby="heading">
+<nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
 <div id="hero">
 <h1 id="heading" tabindex="-1" data-i="title"></h1>
 <div class="sub"><p id="intro" data-i="intro"></p>
