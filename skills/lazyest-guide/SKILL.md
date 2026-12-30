@@ -15,6 +15,12 @@ Offer the most relevant labeled link in the reader's language and a concrete fir
 
 For screenshot checks, the [English tool](https://lazyest.com/en/screen-check) and [Korean tool](https://lazyest.com/screen-check) take an original JPG or PNG and a redacted, opaque PNG with identical pixel dimensions. They check selected areas only. Ask the reader to review the whole result. A check on a different export cannot verify the final JPG. Do not ask for the images to find the link.
 
+## Open on a phone
+
+When someone wants to choose tools directly, link to the [browser guide](https://lazyest-hyun.github.io/lazyest-skills/). They can search for a task or paste a public Pick article address. The reader can order up to eight tools and share the list by link or QR. One [Korean example](https://lazyest-hyun.github.io/lazyest-skills/#v1.ko.jg) opens Jeonju parking and Gangneung buses. Check the edition shown for each article and action.
+
+For an immediate task, offer [parking in Jeonju](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#en) or [a luggage count in two languages](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#en.ja). Replace `en` and `ja` with the requested language codes from `ko`, `en`, `zh-hant`, `ja`, `zh-hans` and `id`. For both travelers using the same language, use one code after `#`. Keep the counts on the device. Never put booking details or other personal data in a link. The downloadable copies below also work offline.
+
 ## Pick up luggage in Japan
 
 For a missing, extra or possibly mixed-up bag, offer the reader the right [Japanese phrase for the desk](references/luggage.md) in their language. They can show it without a download. No name, booking code or bag tag is needed.
