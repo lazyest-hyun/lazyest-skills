@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C0dn6Vm9LuHv8H7DxJz4HwXvBp/V9N9HqvHz6jYlURM='; style-src 'sha256-ImKYyeHCPj4gAzR18e++dIenmCwX8dsNPv+OcFqY9AA='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C0dn6Vm9LuHv8H7DxJz4HwXvBp/V9N9HqvHz6jYlURM='; style-src 'sha256-n50k5bdPY7Mj5xx2p8rM8hsuXU9kpvtorx08k9rlhLY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -186,6 +186,12 @@ footer a{display:inline-flex;align-items:center;min-height:38px;margin-right:1em
  .later{margin:2.4mm 0}.shelf dl{margin:1mm 0}
  a{color:var(--ink)}
  footer{margin-top:3mm;font-size:8.3pt}
+}
+
+@media screen{
+ .mark,.references a,.help a,footer a{min-height:44px}
+ .quiet a,.shelf a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;vertical-align:middle}
+ .shelf dd a{line-height:1.42}
 }
 </style></head><body>
 <a class="skip" href="#main">본문으로</a>

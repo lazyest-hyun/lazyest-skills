@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dRiLLI8phXysKqM7pwgsYcy1L7W0wlcXpPMu3kImIIQ='; style-src 'sha256-u3g9hs4pP9m5o+EPBqdHW1Axcd7P6JjXzZoF6L4e7VA='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dRiLLI8phXysKqM7pwgsYcy1L7W0wlcXpPMu3kImIIQ='; style-src 'sha256-7S8SLOFtXhteZJrZPie8l75YjZG6E3qsX+eNqX5uPss='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -200,7 +200,13 @@ html:not([lang="ko"]) main .editions{display:none}
 .stops{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.8rem}.stops a{min-width:0}#seoul{line-height:1.5;display:inline-flex;align-items:center;min-height:46px;padding:.7rem 0;font-weight:670;text-underline-offset:.22em;color:inherit}#seoul[hidden]{display:none!important}@media print{.stops{display:none}}
 #pair,#pairList{display:inline-flex;align-items:center;min-width:0;min-height:46px;line-height:1.46;padding:.67rem 0;font-weight:675;text-underline-offset:.24em;color:inherit}
 #pairList{color:var(--pine);font-size:.97rem;margin:.25rem 0}
-@media print{#pair,#pairList{display:none!important}}</style></head><body><noscript lang="ko">
+@media print{#pair,#pairList{display:none!important}}
+@media screen{
+ .mark,.article,.more,footer a,.editions a{min-height:44px}
+ .article,.more{padding-block:9px}
+ footer a{padding-block:11px}
+}
+</style></head><body><noscript lang="ko">
 <h1>Lazyest Guide</h1><p>아래 글은 JavaScript를 켜지 않아도 읽을 수 있습니다.</p>
 <p lang="en">Use these text guides without JavaScript.</p>
 <ul><li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/luggage.md">일본에서 짐 찾기 · <span lang="en">Luggage</span></a></li>
