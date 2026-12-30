@@ -31,6 +31,12 @@ Open [Jeonju parking](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#
 
 Open the [guide](skills/lazyest-guide/references/links.md#english) and choose a task. Links work without installation. To make your own list, see the [optional skill and offline lookup](skills/lazyest-guide/SKILL.md). It uses a dated list of public links and makes no network requests during lookup. Opening a link visits the site.
 
+## 출발 전 충전과 1월 공고
+
+- [아이폰 충전 시간 비교](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ko)에서 화면에 뜬 경고부터 확인하세요. 예를 들어 밤 11시 10분에 목표까지 1시간 5분이 남았다면 다음 날 0시 5분 출발까지 10분이 부족합니다. [English](https://lazyest-hyun.github.io/lazyest-skills/charge.html#en) · [繁體中文](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hant) · [日本語](https://lazyest-hyun.github.io/lazyest-skills/charge.html#ja) · [简体中文](https://lazyest-hyun.github.io/lazyest-skills/charge.html#zh-hans) · [Bahasa Indonesia](https://lazyest-hyun.github.io/lazyest-skills/charge.html#id)
+- [12월 해설 27편](https://lazyest-hyun.github.io/lazyest-skills/reading.html)에서 ‘대환대출’이나 ‘교통비’를 찾아보세요. 해설이 열리지 않을 때는 ‘같은 출처의 소식’으로 이동하세요.
+- [2027년 1월 사업 공고 달력](https://lazyest-hyun.github.io/lazyest-skills/january.html)에서 필요한 날짜만 골라 달력 파일로 받으세요. [성장촉진자금](https://lazyest-hyun.github.io/lazyest-skills/january.html#growth)은 접수 시작일을, [수출지원](https://lazyest-hyun.github.io/lazyest-skills/january.html#export)은 마감 시각을 확인합니다. 저장한 파일은 자동 갱신되지 않습니다. 신청 전 공식 공고를 다시 확인하세요.
+
 ## 일본에서 짐을 찾을 때 · Picking up luggage in Japan
 
 [한국어](skills/lazyest-guide/references/luggage.md#%ED%95%9C%EA%B5%AD%EC%96%B4) · [English](skills/lazyest-guide/references/luggage.md#english) · [繁體中文](skills/lazyest-guide/references/luggage.md#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) · [日本語](skills/lazyest-guide/references/luggage.md#%E6%97%A5%E6%9C%AC%E8%AA%9E) · [简体中文](skills/lazyest-guide/references/luggage.md#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) · [Bahasa Indonesia](skills/lazyest-guide/references/luggage.md#bahasa-indonesia)

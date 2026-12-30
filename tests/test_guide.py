@@ -30,14 +30,42 @@ def run(data, *args):
 class GuideTest(unittest.TestCase):
     def test_real_catalog(self):
         rows = guide.catalog()
-        self.assertEqual(len(rows), 57)
-        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 60)
+        self.assertEqual(len(rows), 60)
+        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 63)
         self.assertEqual(Counter(x["language"] for x in rows.values()),
-                         {lang: 17 if lang == "ko" else 8 for lang in guide.LANGUAGES})
+                         {lang: 20 if lang == "ko" else 8 for lang in guide.LANGUAGES})
         for url, row in rows.items():
             data = guide.resolve(url.rstrip("/"))
             self.assertIsNone(data["bundle"])
             self.assertEqual(data["articles"][0], {"source": url, "unavailable_actions": 0, **row})
+
+    def test_charging_guides_preserve_the_source_and_open_the_requested_language(self):
+        topics = ["iphone-charge-80-limit", "iphone-charging-temperature", "iphone-liquid-connector-alert"]
+        originals = [article("ko", topic) for topic in topics]
+        for code in guide.LANGUAGES:
+            row = guide.resolve("\n".join(originals), code)
+            self.assertIsNone(row["bundle"])
+            self.assertEqual(row["reason"], "keep_individual_links")
+            self.assertEqual([item["source"] for item in row["articles"]], originals)
+            self.assertEqual([item["article"] for item in row["articles"]], originals)
+            self.assertEqual(len({item["actions"][0]["label"] for item in row["articles"]}), 3)
+            for item in row["articles"]:
+                self.assertEqual(item["article_language"], "ko")
+                self.assertEqual(item["language"], code)
+                self.assertEqual(item["tool_only"], code != "ko")
+                self.assertEqual(item["unavailable_actions"], 0)
+                self.assertEqual([a["url"] for a in item["actions"]],
+                                 ["https://lazyest-hyun.github.io/lazyest-skills/charge.html#" + code])
+
+    def test_no_guessed_translation_or_saved_safety_answer(self):
+        for extra in [article("ja", "iphone-charge-80-limit"),
+                      article("ko", "iphone-liquid-connector-alert") + "#dry",
+                      "https://lazyest-hyun.github.io/lazyest-skills/charge.html#ja",
+                      "https://lazyest-hyun.github.io/lazyest-skills/reading.html"]:
+            with self.assertRaisesRegex(guide.LookupIssue, "unlisted_address"):
+                guide.resolve(extra)
+        with self.assertRaisesRegex(guide.LookupIssue, "repeated_article"):
+            guide.resolve("\n".join([article("ko", "iphone-charging-temperature")] * 2))
 
     def test_localized_permutations(self):
         for lang in guide.LANGUAGES:
@@ -79,9 +107,9 @@ class GuideTest(unittest.TestCase):
 
     def test_tools_without_an_article_in_that_language(self):
         entries, links = guide.indexes()
-        self.assertEqual(len(links), 84)
-        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 92)
-        self.assertEqual(sum(v["tool_only"] for v in links.values()), 27)
+        self.assertEqual(len(links), 84 + 3 * len(guide.LANGUAGES))
+        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 92 + 3 * len(guide.LANGUAGES))
+        self.assertEqual(sum(v["tool_only"] for v in links.values()), 27 + 3 * (len(guide.LANGUAGES) - 1))
         source = article("ko", REDACT)
         item = guide.resolve(source, "en")["articles"][0]
         self.assertEqual(item["article_language"], "ko")

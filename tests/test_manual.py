@@ -25,9 +25,14 @@ class ManualLinks(unittest.TestCase):
             "jeonju.html#ko", "jeonju.html#en", "luggage.html#ko.zh-hant",
             "luggage.html#en.ja", "luggage.html#en", "#v1.ko.jg", "#v1.ko.hcb",
             "#v1.ko.ifm", "#v1.zh-hant.jgs",
+            *[f"charge.html#{code}" for code in LANGUAGES],
+            "reading.html", "january.html", "january.html#growth", "january.html#export",
         ])
         guide = targets((GUIDE / "SKILL.md").read_text(encoding="utf-8"))
-        self.assertEqual(guide, ["", "#v1.ko.jg", "jeonju.html#en", "luggage.html#en.ja"])
+        self.assertEqual(guide, [
+            "", "#v1.ko.jg", "jeonju.html#en", "luggage.html#en.ja",
+            "charge.html#en", "reading.html", "january.html",
+        ])
 
     def test_each_edition_has_both_online_and_offline_options(self):
         for topic in ("jeonju", "luggage"):

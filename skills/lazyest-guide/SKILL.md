@@ -21,6 +21,16 @@ When someone wants to choose tools directly, link to the [browser guide](https:/
 
 For an immediate task, offer [parking in Jeonju](https://lazyest-hyun.github.io/lazyest-skills/jeonju.html#en) or [a luggage count in two languages](https://lazyest-hyun.github.io/lazyest-skills/luggage.html#en.ja). Replace `en` and `ja` with the requested language codes from `ko`, `en`, `zh-hant`, `ja`, `zh-hans` and `id`. For both travelers using the same language, use one code after `#`. Keep the counts on the device. Never put booking details or other personal data in a link. The downloadable copies below also work offline.
 
+## Check an iPhone before leaving
+
+For the three Korean Pick articles about the charge limit, temperature or a liquid alert, open the [charging guide](https://lazyest-hyun.github.io/lazyest-skills/charge.html#en) in the requested language. Replace `en` with one of the six edition codes. The linked article stays in Korean. If several links point to this same page, offer it once and preserve the distinct questions.
+
+Start with the warning shown on the device. Keep the safety questions intact. A departure time is only for comparing the phone’s own estimate. Do not infer a charging rate or recommend bypassing a warning. The browser starts with an empty form.
+
+## Find a past story or check a date
+
+For a reader looking for a December 2026 home feature, offer the [Korean story index](https://lazyest-hyun.github.io/lazyest-skills/reading.html). For the January 2027 small business funding and export notices, offer the [Korean dates page](https://lazyest-hyun.github.io/lazyest-skills/january.html). These two pages are separate from the Pick URL lookup. Open the issuing notice before answering a current question about a date or conditions. A saved file does not update or apply for a programme.
+
 ## Pick up luggage in Japan
 
 For a missing, extra or possibly mixed-up bag, offer the reader the right [Japanese phrase for the desk](references/luggage.md) in their language. They can show it without a download. No name, booking code or bag tag is needed.
@@ -35,7 +45,7 @@ Match parking by street address. In the Japanese and Chinese tables the third ro
 
 ## Combine articles or check an exact match
 
-The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. It uses the table dated 2026-12-30. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.
+The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. The original entries were checked on 2026-12-30 and the Jeonju and charging entries on 2026-12-31. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.
 
 ```sh
 python3 -IB scripts/find.py --lang zh-hant <<'LINKS'

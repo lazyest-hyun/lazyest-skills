@@ -9,12 +9,18 @@ from pathlib import Path
 
 LANGUAGES = ("ko", "en", "zh-hant", "ja", "zh-hans", "id")
 CATALOG = Path(__file__).resolve().parents[1] / "references" / "links.md"
-DIGEST = "7117fe33edc6b4f70a81ae84962cbc480e27f5c75d17e46335294f42f8e044c4"
+DIGEST = "6dcdff3e966f5f88b9d67e8c07d508b01245652cbc4909b45103a022b2b348aa"
 AS_OF = "2026-12-30"
 JEONJU = "jeonju-hanok-stay-location"
 GUIDE = (
     "https://github.com/lazyest-hyun/lazyest-skills/"
     "blob/main/skills/lazyest-guide/references/jeonju.md#"
+)
+CHARGE = "https://lazyest-hyun.github.io/lazyest-skills/charge.html#"
+CHARGING = (
+    "iphone-charge-80-limit",
+    "iphone-charging-temperature",
+    "iphone-liquid-connector-alert",
 )
 SITE = "https://lazyest.com"
 PICK = "https://pick.lazyest.com/"
@@ -46,6 +52,13 @@ def indexes():
         target_url = tasks[0][1]
         if key == JEONJU and target_url.startswith(GUIDE):
             target = language
+        elif key in CHARGING:
+            # The article stays Korean. Only the tool language changes.
+            fragment = target_url[len(CHARGE):]
+            if (language != "ko" or len(tasks) != 1 or not target_url.startswith(CHARGE)
+                    or fragment not in LANGUAGES):
+                raise LookupIssue("catalog_changed")
+            target = fragment
         else:
             path = target_url.split("/")[3]
             target = path if path in LANGUAGES else "ko"
@@ -114,7 +127,8 @@ def resolve(text, lang=None):
         missing = len(entry["actions"]) - len(match["actions"])
         selected.append({"source": entry["article"], "unavailable_actions": missing, **match})
     bundle, why = combine(selected)
-    as_of = "2026-12-31" if any(row["topic"] == JEONJU for row in selected) else AS_OF
+    recent = any(row["topic"] == JEONJU or row["topic"] in CHARGING for row in selected)
+    as_of = "2026-12-31" if recent else AS_OF
     return {"as_of": as_of, "articles": selected, "bundle": bundle, "reason": why}
 
 
