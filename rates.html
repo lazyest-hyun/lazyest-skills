@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-duoD4d4sLWFgM3tFyzBiRgs45EGwg+3a/d5lSzgB11g='; style-src 'sha256-+j1jcwP41oaiDBxJIJ/4TahqDPnms9kkh7o105YnTto='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>숙박 총액과 취소료 비교 계산기 · Lazyest Guide</title>
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/rates.html">
+<meta name="description" content="일반 요금과 특가의 숙박 총액, 취소료를 엔 또는 원으로 대조하세요. 똑같은 10건 중 취소 횟수에 따라 어느 쪽이 더 저렴한지 확인할 수 있습니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/rates.html">
+<meta property="og:title" content="숙박 총액과 취소료 비교 계산기 · Lazyest Guide"><meta property="og:description" content="일반 요금과 특가의 숙박 총액, 취소료를 엔 또는 원으로 대조하세요. 똑같은 10건 중 취소 횟수에 따라 어느 쪽이 더 저렴한지 확인할 수 있습니다.">
+<meta property="og:site_name" content="Lazyest Guide"><meta property="og:locale" content="ko_KR">
+<style>*{box-sizing:border-box}
+:root{--bg:#f8f7f1;--base:#fffefa;--ink:#162e26;--soft:#496055;--line:#d0d9cf;--rule:#82978b;--hot:#90420f;--accent:#075e46;--cool:#e3f3eb;--dark:#123d33;--sand:#f4e6c2;font:106.25%/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);color-scheme:light;text-autospace:normal}
+body{margin:0;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+:lang(ko){word-break:keep-all}
+:lang(ja),:lang(en){word-break:normal}
+[hidden]{display:none!important}
+input,button,summary,a{min-height:46px;max-width:100%;color:inherit;font:inherit;font-weight:680;line-height:1.34;letter-spacing:normal;font-variant-numeric:tabular-nums;border-radius:.44rem}
+button,summary,a{min-width:min(46px,100%);cursor:pointer}
+button{background:var(--base);border:1px solid var(--rule);padding:.54rem .8rem;overflow-wrap:anywhere}
+button:not(:disabled):hover,summary:hover{background:var(--cool);color:var(--accent)}
+button:disabled{opacity:.52;cursor:default}
+a{display:inline-flex;align-items:center;gap:.6em;color:var(--accent);text-decoration-thickness:.074em;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid #075dcc;outline-offset:4px;z-index:1}
+a.solid,button.solid,button[aria-pressed=true]{background:var(--accent);color:white;padding:.55rem .88rem;text-decoration:none;border:1px solid var(--accent)}
+button.solid:not(:disabled):hover,button[aria-pressed=true]:not(:disabled):hover,a.solid:hover{background:var(--dark);color:white;text-decoration:underline}
+button[aria-pressed=true]{box-shadow:inset 0 -4px #f9d36b}
+.skip{position:absolute;top:-300px;left:.6rem;background:var(--base);padding:.7rem}
+.skip:focus{top:.6rem;z-index:100}
+header,footer,main{width:min(100% - clamp(1.6rem,7vw,6rem),65rem);margin:auto}
+header,footer,.row{display:flex;align-items:center;gap:.18rem 1.05rem;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.91rem}
+header a:first-child{font-weight:800;font-size:1.07rem;color:var(--dark);text-decoration:none;letter-spacing:-.02em}
+footer{border:0;border-top:1px solid var(--line);margin-top:2.8rem;padding-block:1rem 2rem}
+h1,h2,h3,h4,p,dl,dd,ul,li,fieldset,legend{margin:0;padding:0}
+h1,h2,h3{letter-spacing:-.034em;text-wrap:balance;line-height:1.27}
+h1{font-size:clamp(1.85rem,4.4vw,2.84rem)}
+h2{font-size:clamp(1.41rem,2.6vw,1.88rem)}
+h3{font-size:1.21rem}
+.banner{padding-block:clamp(1.12rem,3vw,2.45rem) clamp(.95rem,2.7vw,1.85rem)}
+.banner p{max-width:40rem}
+.eyebrow{font-size:.82rem;font-weight:720;color:var(--accent);letter-spacing:.02em;margin-bottom:.38rem}
+h1+p,h2+p,h3+p,p+p{margin-top:.63rem}
+.secondary,footer{font-size:.9rem;color:var(--soft)}
+.note{padding:.8rem 1rem;background:var(--sand);color:#4a3917;border-radius:.35rem;font-size:.94rem}
+strong,b,label,dt{font-weight:710}
+.b{font-variant-numeric:tabular-nums}
+.japan{margin:.8rem 0;border-left:4px solid var(--accent);background:var(--cool);padding:.74rem .98rem}
+.japan p{color:var(--ink);font-size:1.09rem;line-height:1.64;user-select:all}
+.japan b{color:var(--accent);font-size:.88rem}
+.japan p+p{font-size:.91rem;color:var(--soft);margin-top:.42rem;user-select:auto}
+:target{scroll-margin-top:1rem}
+@media print{
+ :root{font-size:10.6pt;background:white;color:black;--accent:#000;--dark:#000;--soft:#333;--base:white;--cool:white;--bg:white;--ink:black;--sand:white;--line:#aaa}
+ header,footer,.skip,.screen,button{display:none!important}
+ main{width:100%;max-width:100%;margin:0}
+ .banner{padding-block:.5rem 1rem}
+ a{min-height:0;text-decoration:none}
+ .note,.japan{border:1px solid #777;color:black;break-inside:avoid}
+ h1,h2,h3{break-after:avoid}
+ p{widows:2;orphans:2}
+ @page{margin:14mm}
+}
+main,header,footer{max-width:61rem}
+.banner p{max-width:42rem}
+.tabs{gap:0;border-bottom:1px solid var(--rule)}
+.tabs button{border-radius:0;background:none;border:0;color:var(--soft);padding:.73rem 1rem;flex:0 1 auto}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 -4px var(--accent);background:var(--base);color:var(--dark)}
+.tabs button:hover,.tabs button[aria-pressed=true]:hover{background:var(--cool);color:var(--dark)}
+.board{background:var(--base);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr)}
+.inputs,.work{padding:clamp(.91rem,2.65vw,1.65rem);min-width:0}
+.inputs{border-inline-end:1px solid var(--line)}
+.inputs h2,.work h2{font-size:1.24rem;line-height:1.46}
+h2 strong{display:block}
+.unit-switch{margin-block:.63rem .6rem;font-size:.9rem;gap:.44rem}
+.unit-switch button{padding:.48rem .96rem}
+#guide,#demoHint{margin:.45rem 0 .6rem}
+#demoHint{font-size:.88rem}
+fieldset{border:0;min-width:0;margin-block:.85rem .37rem}
+legend{font-size:.94rem;font-weight:720;margin-bottom:.33rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.66rem}
+.input-cell{display:block;min-width:0}
+label{display:block;color:var(--soft);font-size:.86rem;margin-bottom:.14rem}
+.wrap{position:relative}
+.wrap span{position:absolute;top:50%;right:.65rem;transform:translateY(-50%);color:var(--soft);font-size:.95rem;pointer-events:none;font-weight:600}
+input{display:block;width:100%;min-height:49px;border:1px solid #668176;padding:.57rem 1.91rem .57rem .43rem;color:var(--ink);font-variant-numeric:tabular-nums;text-align:end;background:white}
+input:read-only{background:var(--bg);border-color:var(--line)}
+input[aria-invalid=true]{border:2px solid var(--hot)}
+#tip{margin:.62rem 0 0;font-size:.89rem;color:var(--soft)}
+#tip.error{color:#8f270c;font-weight:680}
+.input-buttons{margin-block:.89rem 0;gap:.46rem}
+.input-buttons button{font-size:.91rem}
+#blank{border-top:2px solid var(--accent);padding-top:1rem}
+#blank ol{line-height:1.58;margin:.85rem 0;padding-inline-start:1.5rem}
+#blank li+li{margin-top:.58rem}
+#blank li::marker{font-weight:790;color:var(--accent)}
+#blank .example{padding-top:1.2rem;border-top:1px solid var(--line);margin-top:1.1rem}
+#modeBadge{display:inline-block;color:var(--accent);font-weight:700;font-size:.83rem;margin-bottom:.21rem}
+.ledger{margin-top:.67rem}
+.ledger>div{border-top:1px solid var(--line);padding:.65rem 0}
+.ledger dt{font-size:.91rem;color:var(--soft)}
+.ledger dd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .72rem;text-align:left}
+.ledger strong{display:block;color:var(--accent);font-size:1.24rem;line-height:1.4;flex:1 0 100%;max-width:100%;margin:.09rem 0 .2rem;letter-spacing:-.03em}
+.ledger dd span{font-size:.94rem;line-height:1.43;font-weight:610}
+.costs>div:nth-child(2) strong{color:var(--hot)}
+#long{margin-bottom:.65rem}
+.bundle{border-top:2px solid var(--accent);padding-top:.82rem}
+.bundle h3{font-size:1rem;letter-spacing:-.02em}
+.counter{margin-block:.64rem .47rem;display:flex;align-items:center;justify-content:space-between;gap:.25rem;flex-wrap:wrap}
+#counts{font-size:1.02rem;font-weight:740}
+.counter button{display:inline-flex;align-items:center;justify-content:center;font-size:1.28rem;padding:.3rem;background:white;color:var(--dark)}
+.counter button:enabled:hover{background:var(--cool)}
+.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.ten i{height:.54rem;border-radius:1.4px;background:var(--accent);border:1px solid var(--accent)}
+.ten i.gone{background:#fff5e5;border:2px solid var(--hot)}
+.totals>div{border:0;color:var(--dark);padding:.55rem .76rem .6rem;background:var(--cool)}
+#bands{margin:.54rem 0}
+.fine{font-size:.84rem;line-height:1.5;color:var(--soft)}
+.screenOnly{clip-path:inset(50%);position:absolute;overflow:hidden;width:1px;height:1px}
+.proof{max-width:45rem;margin:2rem auto 0}
+.proof h2{font-size:1.42rem}
+.proof .row{margin-top:.7rem;font-size:.94rem}
+#noApp{max-width:42rem;margin:.7rem auto}
+.method{border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.05rem}
+.print{display:none}
+@media(max-width:58rem){
+ .board{grid-template-columns:minmax(0,1fr)}.inputs{border-inline-end:0;border-bottom:1px solid var(--line)}
+ main,header,footer{max-width:44rem}
+}
+@media(max-width:28rem){.tabs button{padding:.68rem;font-size:.92rem;flex-grow:1}.inputs,.work{padding:.88rem}.duo{gap:.44rem}.unit-switch{gap:.35rem}}
+@media(max-width:22rem){.duo{grid-template-columns:minmax(0,1fr)}#counts{order:-1;flex-basis:100%}.counter button{flex:1}.counter{gap:.47rem}}
+@media print{
+ .board{display:block;border:0}
+ .work{width:100%;padding:0}
+ .inputs,.tabs,.proof,.ten,.screenOnly,.banner p:not(.eyebrow){display:none!important}
+ #printHelp{display:block;line-height:1.6;margin-top:1.5rem}
+ #blank ol{margin-bottom:2rem}
+ .totals>div{border:1px solid black}
+ .ledger dd span{font-size:1rem}
+ .bundle,.ledger{break-inside:avoid}
+ .counter{margin:0}
+ #modeBadge,.ledger dd strong,.costs>div:nth-child(2) strong{color:black}
+ .ledger dd strong{font-size:1.38rem}
+ .ledger>div{padding:.55rem}
+ #result{outline:0}
+}
+.wide .duo{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.privacy{margin-top:.64rem}
+@media(max-width:32rem){.wide input{font-size:clamp(1rem,5vw,1.05rem)}}
+</style>
+</head><body id="top">
+<a class="skip" href="#main" rel="noopener noreferrer">본문으로</a>
+<header><a href="./#lang.ko" rel="noopener noreferrer" lang="en" aria-label="Lazyest Guide 도구 찾기">Lazyest Guide</a><a href="ask.html" rel="noopener noreferrer">여행 질문 보기 →</a></header>
+<main id="main" tabindex="-1"><div class="banner">
+<p class="eyebrow">Lazyest Guide · 호텔 예약 전</p>
+<h1>숙박비와 취소료 비교</h1>
+<p>같은 방의 두 요금을 A와 B로 정하세요. 숙박할 때 아끼는 돈과 취소할 때 더 내는 돈을 한눈에 볼 수 있습니다.</p>
+</div>
+<div id="noApp" class="note">계산에는 자바스크립트가 필요합니다. 아래 예시는 그대로 읽을 수 있습니다. 숙박 총액의 차이와 취소료의 차이를 따로 빼서 비교하세요.</div>
+<div id="app" hidden>
+<div class="row tabs" role="group" aria-label="입력 방식">
+<button type="button" aria-pressed="true" id="manual">내 금액 입력</button>
+<button type="button" aria-pressed="false" id="sample">가상 예시 보기</button>
+</div>
+<div class="board">
+<section class="inputs" aria-labelledby="inputTitle">
+<h2 id="inputTitle">두 요금의 최종 금액</h2>
+<div id="currency" class="row unit-switch" role="group" aria-label="통화">
+<button type="button" id="yen" aria-pressed="true">일본 엔</button>
+<button type="button" id="won" aria-pressed="false">한국 원</button>
+</div>
+<p id="guide" class="secondary">전체 일정과 객실 수, 인원, 식사, 세금을 맞추세요. 원과 엔은 따로 입력하며 환산하지 않습니다.</p>
+<p id="demoHint" class="note" hidden>숙박비는 B가 싸지만 취소하면 B만 전액을 내는 가정입니다. 실제로 적용되는 요금·환불 조건은 예약서에서 확인하세요.</p>
+<fieldset><legend>1. 실제로 묵는다면 얼마인가요?</legend><div class="duo"><div class="input-cell"><label for="astay">A 숙박 총액</label>
+<div class="wrap"><input id="astay" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" enterkeyhint="next" aria-describedby="astayUnit tip"><span id="astayUnit">엔</span></div></div><div class="input-cell"><label for="bstay">B 숙박 총액</label>
+<div class="wrap"><input id="bstay" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" enterkeyhint="next" aria-describedby="bstayUnit tip"><span id="bstayUnit">엔</span></div></div></div></fieldset><fieldset><legend>2. 같은 시각에 예약 전체를 취소한다면?</legend><div class="duo"><div class="input-cell"><label for="acancel">A 취소료</label>
+<div class="wrap"><input id="acancel" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" enterkeyhint="next" aria-describedby="acancelUnit tip"><span id="acancelUnit">엔</span></div></div><div class="input-cell"><label for="bcancel">B 취소료</label>
+<div class="wrap"><input id="bcancel" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" enterkeyhint="next" aria-describedby="bcancelUnit tip"><span id="bcancelUnit">엔</span></div></div></div></fieldset>
+<p id="tip"></p>
+<div class="row input-buttons">
+<button type="button" id="jump" class="solid" disabled>비교 결과로 ↓</button>
+<button type="button" id="reset">이 통화 비우기</button>
+<button type="button" id="undo" hidden>비우기 취소</button>
+</div>
+<p class="fine privacy">입력한 값은 전송하거나 주소에 넣지 않습니다. 페이지를 닫거나 다시 열면 사라집니다. 예약이나 취소가 진행되지 않습니다.</p>
+</section>
+<div class="work">
+<section id="blank" aria-labelledby="check">
+<h2 id="check">같은 조건인지 먼저 확인하세요</h2>
+<ol><li><b>결제할 금액</b>에는 회원 할인과 세금을 반영한 총액을 넣으세요. 1박 가격과 전체 일정을 섞지 마세요.</li>
+<li><b>취소료</b>에는 같은 현지 시각에 취소할 때 최종 부담할 금액을 넣으세요. 환불액을 그대로 넣지 마세요.</li>
+<li>무료 취소라면 <b>0</b>을 입력하세요. 금액이 불분명하면 예약처에 먼저 물어보세요.</li></ol>
+<p class="example"><strong>아직 금액을 모르시나요?</strong></p>
+<p class="secondary">‘가상 예시 보기’를 눌러 1,425엔 할인의 경우를 살펴보세요. 중간에 예시를 봐도 입력값은 유지됩니다.</p>
+</section>
+<section id="result" aria-labelledby="resultTitle" tabindex="-1" hidden>
+<span id="modeBadge"></span>
+<h2 id="resultTitle">예약 한 건의 차액</h2>
+<dl class="ledger costs b"><div><dt>숙박한다면</dt><dd><strong id="stayHead"></strong><span>A <b id="stayA"></b></span><span>B <b id="stayB"></b></span></dd></div><div><dt>같은 시각에 취소한다면</dt><dd><strong id="cancelHead"></strong><span>A <b id="cancelA"></b></span><span>B <b id="cancelB"></b></span></dd></div></dl>
+<p class="note" id="long" hidden>취소료가 숙박 총액보다 큰 항목이 있습니다. 금액과 단위를 다시 확인하세요.</p>
+<section class="bundle" aria-labelledby="bundleTitle">
+<h3 id="bundleTitle">같은 조건으로 10번 예약한다면?</h3>
+<p class="fine">모두 A로 예약한 경우와 모두 B로 예약한 경우를 비교합니다. 취소 건수를 바꿔 보세요.</p>
+<div class="counter">
+<button type="button" id="less" aria-label="취소 한 건 줄이기">−</button>
+<strong class="b" id="counts"></strong>
+<button type="button" id="more" aria-label="취소 한 건 늘리기">+</button>
+</div>
+<div class="ten" aria-hidden="true"><i id="point0"></i><i id="point1"></i><i id="point2"></i><i id="point3"></i><i id="point4"></i><i id="point5"></i><i id="point6"></i><i id="point7"></i><i id="point8"></i><i id="point9"></i></div>
+<dl class="ledger totals b"><div><dt>10건의 비용 합계</dt><dd><strong id="totalHead"></strong><span>A <b id="totalA"></b></span><span>B <b id="totalB"></b></span></dd></div></dl>
+<p class="secondary b" id="bands"></p>
+<p class="fine">숙박 총액 × 숙박 건수 + 취소료 × 취소 건수로 계산합니다. 발생 확률을 예측하지 않습니다.</p>
+</section>
+<div class="row input-buttons"><button id="print" type="button">비교표 인쇄</button></div>
+<p class="print" id="printHelp">각 예약의 조건과 취소 시점이 같다는 가정입니다. 통화 환산과 개별 요금 정책은 반영하지 않습니다. 실제 조건은 예약서에서 확인하세요. · https://lazyest-hyun.github.io/lazyest-skills/rates.html</p>
+</section>
+</div>
+</div>
+<p class="screenOnly" id="announce" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+<section class="proof" aria-labelledby="explain">
+<p class="eyebrow">가상 예시 · 실제 요금은 예약서에서 확인하세요</p>
+<h2 id="explain">1,425엔 아끼고 취소하면 8,075엔을 낸다면?</h2>
+<p>일반 A는 9,500엔, 특가 B는 8,075엔이라고 가정합니다. 같은 시각에 취소하면 A는 무료, B는 8,075엔을 내는 예입니다.</p>
+<p><b>10건 중 1건 취소</b>라면 A는 85,500엔, B는 80,750엔입니다. B가 4,750엔 적습니다. <b>2건 취소</b>하면 A는 76,000엔, B는 80,750엔으로 A가 4,750엔 적습니다.</p>
+<div class="method">
+<h3>15%와 5%를 연달아 적용하면</h3>
+<p>기준액 10,000엔에 15%를 적용하면 8,500엔입니다. 여기에서 다시 5%를 빼면 8,075엔이므로 전체 할인율은 19.25%입니다. 회원 5%만 적용한 경우가 A의 9,500엔입니다.</p>
+<p>일본 토요코인 ‘연말연시 세일’의 숙박 대상 기간은 2026년 12월 20일부터 2027년 1월 12일까지입니다. 대상 호텔과 객실 수가 한정되며 예약할 때 이 플랜을 골라야 합니다. 10~15% 할인과 회원 5% 할인을 함께 쓸 수 있고, 공식 홈페이지 할인은 추가되지 않습니다.</p>
+<p class="note">위 취소료는 계산을 위한 가정입니다. 실제 취소료와 적용 시각은 각 플랜과 예약처의 조건을 확인하세요. 예전 연박 할인액을 더 빼지 마세요.</p>
+<div class="row"><a href="https://www.toyoko-inn.com/korea/campaign/winter_sale/" rel="noopener noreferrer">세일 조건 원문</a><a href="https://www.toyoko-inn.com/korea/transaction/" rel="noopener noreferrer">플랜별 취소 조건</a><a href="https://www.toyoko-inn.com/korea/campaign/" rel="noopener noreferrer">다른 숙박 플랜</a></div>
+</div>
+<div class="japan"><b>프런트에 보여 주세요</b><p lang="ja">同じ日程と部屋タイプで、通常料金と割引プランの税込総額とキャンセル料をそれぞれ教えていただけますか。</p><p>같은 날짜와 객실 유형으로 일반 요금과 할인 플랜의 세금 포함 총액과 취소료를 각각 알려 주시겠어요?</p></div>
+<div class="row"><a href="ask.html#plan" rel="noopener noreferrer">토요코인 요금 확인 순서</a><a href="ask.html#cancel" rel="noopener noreferrer">첫날 취소와 연박 단축</a></div>
+</section></main>
+<footer><a href="./#lang.ko" rel="noopener noreferrer">도구 찾기</a><span>자료 확인 2026년 12월 31일</span><a href="#top" rel="noopener noreferrer">맨 위로 ↑</a></footer>
+<script>'use strict';
+function price(raw,allowZero){
+ const s=raw.trim().replace(/[０-９，]/gu,v=>String.fromCharCode(v.charCodeAt(0)-0xfee0));
+ if(!s)return null;
+ if(!/^(?:\d{1,9}|[1-9]\d{0,2}(?:,\d{3}){1,2})$/u.test(s))return false;
+ const value=Number(s.replaceAll(',',''));
+ return (allowZero||value>0)?value:false;
+}
+function vs(a,b){
+ return {a,b,same:a===b,who:a===b?'':a<b?'A':'B',difference:Math.abs(a-b)};
+}
+function compare(a,b,x,y,n){
+ if(![a,b,x,y,n].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=999999999)||!a||!b||n>10)return null;
+ const row=k=>vs(a*(10-k)+x*k,b*(10-k)+y*k);
+ const runs=[];
+ for(let i=0;i<11;i++){
+  const winner=row(i).who;
+  const last=runs.at(-1);
+  if(last&&last.winner===winner)last.until=i;
+  else runs.push({from:i,until:i,winner});
+ }
+ return {stay:vs(a,b),cancel:vs(x,y),total:row(n),runs};
+}
+(()=>{
+ const g=id=>document.getElementById(id);
+ const set=(id,s)=>{g(id).textContent=s};
+ const on=(id,fn)=>g(id).addEventListener('click',fn);
+ const activate=(id,yes)=>g(id).setAttribute('aria-pressed',String(yes));
+ const fields=['astay','bstay','acancel','bcancel'];
+ const labels=['A 숙박 총액','B 숙박 총액','A 취소료','B 취소료'];
+ const zero=()=>({values:['','','',''],n:1,undo:null});
+ const states={yen:zero(),won:zero(),example:{values:['9,500','8,075','0','8,075'],n:1}};
+ let currency='yen',demo=window.location.hash==='#demo';
+ const clock=()=>states[demo?'example':currency];
+ const unit=()=>demo||currency==='yen'?'엔':'원';
+ const cash=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')+unit();
+ const phrase=row=>row.same?'같음':row.who+'가 '+cash(row.difference)+' 저렴';
+ function draw(part,row){
+  set(part+'A',row?cash(row.a):'');
+  set(part+'B',row?cash(row.b):'');
+  set(part+'Head',row?phrase(row):'');
+ }
+ function render(){
+  const st=clock();
+  const parsed=st.values.map((s,i)=>price(s,i>=2));
+  const result=compare(...parsed,st.n);
+  g('app').classList.toggle('wide',st.values.some(v=>v.length>6));
+  const bad=parsed.findIndex(x=>x===false),blank=parsed.findIndex(x=>x===null);
+  fields.forEach((id,i)=>{g(id).setAttribute('aria-invalid',String(parsed[i]===false))});
+  g('blank').hidden=!!result;g('result').hidden=!result;
+  g('reset').disabled=!st.values.some(v=>v!=='')&&st.n===1;
+  g('undo').hidden=demo||!st.undo;
+  g('jump').disabled=!result;
+  g('print').disabled=!result;
+  g('print').hidden=!result;
+  g('less').disabled=st.n<1;g('more').disabled=st.n>9;
+  g('long').hidden=!parsed.some((x,i)=>i>1&&typeof x==='number'&&typeof parsed[i-2]==='number'&&x>parsed[i-2]);
+  const problem=bad>=0?labels[bad]+(bad<2?'을':'를')+' 확인하세요. '+(bad<2?'1':'0')+'~999,999,999 사이의 정수를 쓰세요.':blank>=0?labels[blank]+(blank<2?'을 입력하세요.':'를 입력하세요. 무료 취소일 때만 0을 씁니다.'):'';
+  set('tip',problem);g('tip').hidden=!problem;
+  g('tip').classList.toggle('error',bad>=0);
+  const summary='숙박 '+(10-st.n)+'건 · 취소 '+st.n+'건';
+  set('counts',summary);
+  for(let k=0;k<10;k++)g('point'+k).classList.toggle('gone',k>=10-st.n);
+  for(const part of ['stay','cancel','total'])draw(part,result&&result[part]);
+  const bands=result?result.runs.map(({from,until,winner})=>
+   (from===until?from:from+'~'+until)+'건 취소하면 '+(winner?winner+'가 저렴':'동일')):[];
+  set('bands',bands.join(' · '));
+  set('modeBadge',(demo?'가상 예시':'직접 입력')+' · '+unit());
+  set('announce',result?[demo?'가상 예시':'직접 입력','숙박 시 '+phrase(result.stay),'취소 시 '+phrase(result.cancel),summary+' 합계는 '+phrase(result.total)].join('. '):problem);
+ }
+ function load(){
+  const st=clock();
+  fields.forEach((id,i)=>{
+   g(id).value=st.values[i];g(id).readOnly=demo;
+   set(id+'Unit',unit());
+  });
+  activate('manual',!demo);activate('sample',demo);
+  activate('yen',currency==='yen');activate('won',currency==='won');
+  for(const k of ['currency','reset','guide'])g(k).hidden=demo;
+  g('demoHint').hidden=!demo;
+  set('inputTitle',demo?'가상 예시 · 일반 A, 특가 B':'두 요금의 최종 금액');
+  render();
+ }
+ fields.forEach((id,i)=>g(id).addEventListener('input',()=>{
+  if(demo){load();return}
+  const st=clock();
+  st.values[i]=g(id).value;st.undo=null;render();
+ }));
+ for(const id of ['yen','won'])on(id,()=>{if(!demo&&currency!==id){currency=id;load()}});
+ on('manual',()=>{if(demo){demo=false;load()}});
+ on('sample',()=>{if(!demo){demo=true;load()}});
+ on('reset',()=>{
+  if(demo)return;
+  const p=clock();
+  if(!p.values.some(v=>v!=='')&&p.n===1)return;
+  states[currency]={...zero(),undo:{values:[...p.values],n:p.n}};
+  load();g('astay').focus();
+ });
+ on('undo',()=>{
+  const p=clock();
+  if(!demo&&p.undo){states[currency]={...p.undo,undo:null};load();g('astay').focus()}
+ });
+ for(const [id,delta] of [['less',-1],['more',1]])on(id,()=>{
+  const s=clock();
+  s.n=Math.min(10,Math.max(0,s.n+delta));render();
+ });
+ on('jump',()=>{if(!g('result').hidden)g('result').focus()});
+ on('print',()=>{if(!g('result').hidden)window.print()});
+ window.addEventListener('hashchange',()=>{
+  if(window.location.hash==='#demo'){demo=true;load()}
+ });
+ load();
+ g('app').hidden=false;g('noApp').hidden=true;
+})();
+</script></body></html>
