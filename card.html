@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-REbfY7cxae7y4JQBQerKmP0gwkyYEwRGM66MHoIMsz4='; style-src 'sha256-hSonVblynZt4IsM9W5DO2z2X/+ZZ3yItkI4CY5K7erE='; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>한 목록을 두 언어로 · 저장하고 인쇄하는 QR 카드 | Lazyest Guide</title>
+<meta name="description" content="서울·강릉·대구·부산의 안내나 일본 호텔에서 쓸 도구를 골라, 두 언어의 QR을 한 장에 저장하세요. 한국어·영어·일본어·중국어 간체와 번체·인도네시아어를 지원합니다.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/card.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lazyest Guide">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/card.html">
+<meta property="og:title" content="한 목록을 두 언어로 · One list, two languages">
+<meta property="og:description" content="나란히 놓인 두 QR을 각각 읽으면 고른 언어로 같은 목록이 열립니다. Save two QR codes on one printable card.">
+<meta property="og:image" content="https://lazyest-hyun.github.io/lazyest-skills/card.png"><meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한 목록을 두 언어로 · 서울, 강릉, 부산을 한국어와 영어로 대조한 예시">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}
+:root{
+ --page:#faf8f1;--paper:#fffefa;--ink:#113c34;--muted:#445f57;--pine:#0b5647;--line:#afc3b8;
+ --rule:#557166;--soft:#dfebe3;--acid:#fbea8c;--focus:#9e3908;--warn:#7b3212;--tint:#fce7ce;
+ background:var(--page);color:var(--ink);font:106.25%/1.54 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+ color-scheme:light;font-variant-numeric:tabular-nums;text-underline-offset:.22em
+}
+[hidden]{display:none!important}
+:lang(ko){word-break:keep-all}
+:is(:lang(ja),:lang(zh),:lang(id),:lang(en)){word-break:normal}
+body{width:min(64rem,92%);overflow-wrap:break-word;overflow-wrap:anywhere;margin:auto}
+header,nav,footer,.head,.pickers,.actions,.sets,#addresses,.mark{display:flex;align-items:center;flex-wrap:wrap;gap:.56rem .83rem}
+header,footer,.head{justify-content:space-between}
+:is(header,nav,footer,.head,.pickers,.actions,.sets,#addresses,.mark,.editor,#items div)>*{min-width:0}
+header{padding:.76rem 0;border-bottom:1px solid var(--line)}
+.mark{font-weight:800;gap:.48rem;line-height:1;font-size:1.45rem;letter-spacing:-.04em;color:inherit;text-decoration:none}
+.mark i{font-weight:450;font-style:normal}
+p,h1,h2,h3,figure,ol{margin:0}
+p{text-wrap:pretty;line-height:1.58}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.027em;line-height:1.23}
+h1{font-size:clamp(2rem,5.2vw,3.5rem);letter-spacing:-.049em;margin:.28rem 0 .66rem}
+h2{font-size:1.24rem}h3{font-size:1rem;margin-top:1.12rem}
+a,button,summary,select{cursor:pointer}
+a,button,select,summary,input{min-width:0;max-width:100%;min-height:46px;line-height:1.36}
+a,button{display:inline-flex;align-items:center;gap:.53em}
+a,summary,.text{color:var(--pine);font-weight:675}
+button{justify-content:center}
+button,select,input{color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:.53rem;padding:.6rem .83rem;font-family:inherit;font-size:1rem}
+select,input{width:100%}
+button{font-weight:680;white-space:normal;overflow-wrap:anywhere}
+button:disabled{cursor:not-allowed;opacity:.57}
+button:not(:disabled):hover,select:hover{box-shadow:inset 0 0 0 1px currentColor}
+button svg,.mark svg{flex:none}
+:focus-visible{outline:.18rem solid var(--focus);outline-offset:.19rem}
+.skip{position:absolute;top:-1900px;left:.6rem;z-index:5;background:var(--paper);padding:.7rem}
+.skip:focus{top:.6rem}
+header nav{gap:.54rem 1rem}
+#language{max-width:100%;width:auto;font-size:.92rem}
+#start{font-size:.93rem}
+.intro{padding:clamp(1.3rem,5.4vw,2.52rem) 0 clamp(1.15rem,4vw,1.88rem);max-width:52rem}
+.eyebrow{font-size:.79rem;text-transform:uppercase;letter-spacing:.052em;font-weight:730;color:var(--pine)}
+#deck{max-width:43rem;line-height:1.57}
+#plain,#broken{padding:1.2rem 0}
+#plain p,#restart{margin-top:.77rem}
+.editor{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);grid-template-rows:auto 1fr;column-gap:clamp(1.55rem,4vw,3.1rem);align-items:start}
+#controls{grid-area:1/1}
+.deliver{grid-area:2/1}
+#piece{grid-area:1/2/3/3;width:100%;max-width:34rem;margin-inline:auto;outline-offset:.35rem;align-self:start}
+#mount:has(canvas[hidden]){display:none}
+#canvas{display:block;width:100%;height:auto;outline:1px solid var(--line);box-shadow:0 .35rem 1.2rem #17312409;background:white}
+.text{color:var(--pine);text-decoration:underline;text-underline-offset:.25em;padding-inline:.24rem;background:transparent;border:0;font-size:.9rem}
+.head{gap:0 .62rem;padding-bottom:.3rem}
+.pickers{align-items:flex-end;gap:.62rem}
+.pickers label{flex:1 1 10.32rem;display:grid;align-items:end;grid-template-columns:minmax(0,1fr);font-weight:650;font-size:.91rem;gap:.41rem}
+.pickers select{font-size:1rem;min-height:50px;border-radius:.46rem;padding-inline:.59rem}
+.pickers label span{display:flex;align-items:flex-start;gap:.44rem}
+.pickers label span:before{content:'';width:.8em;height:.8em;border:1px solid var(--rule);border-radius:.21rem;background:#c2edda;flex:none;margin-top:.33em}
+.pickers label:last-child span:before{background:#ffde9d}
+#state,.hint,footer{font-size:.9rem;color:var(--muted)}
+#state,#feedback{margin-top:.56rem}
+#state{font-variant-numeric:tabular-nums}
+.sets{gap:.46rem;margin:.69rem 0 .43rem}
+.sets button{font-size:.91rem;padding:.55rem .7rem;border-radius:2rem}
+.sets [aria-pressed=true],.solid{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+.sets [aria-pressed=true]:before{content:'✓';font-weight:820}
+.arrow:after,#addresses a:after{content:'→';font-weight:760}
+.alert{padding:.74rem .86rem;background:var(--tint);color:var(--warn);font-size:.93rem;font-weight:650;border-radius:.49rem;margin:.66rem 0}
+.actions{margin-block:.66rem;gap:.65rem}
+.actions button{min-height:52px;flex:1 1 6rem}
+.actions .solid{flex:1.7 1 10.7rem}
+.solid small{font:inherit;font-weight:600;font-size:.77em;letter-spacing:.024em}
+.deliver{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.54rem}
+#feedback:empty{margin:0}
+#feedback{margin-bottom:.65rem}
+#share{margin-top:.21rem}
+#link{display:block;font-size:.9rem;margin-block:.4rem .93rem;color:var(--muted)}
+#url{margin-top:.52rem;color:var(--ink);font-size:.97rem}
+#rows{margin-top:.56rem;padding-block:.42rem;border-top:1px solid var(--line)}
+summary{padding:.53rem 0}
+#items{padding-inline-start:1.72rem}
+#items li{margin:.44rem 0}
+#items li::marker{font-weight:720;color:var(--pine)}
+#items div{display:flex;flex-wrap:wrap;gap:.12rem .85rem;border-top:1px solid var(--line);padding-block:.6rem}
+#items span{flex:1 1 8rem}
+#piece figcaption{padding-top:1.14rem}
+figcaption h2{font-size:1rem}
+#addresses{gap:.65rem;margin-top:.68rem}
+#addresses a{flex:1 1 8.55rem;padding:.68rem .82rem;border:1px solid var(--rule);text-decoration:none;justify-content:space-between;border-radius:.46rem;background:#c2edda;color:#113c34}
+#addresses a:last-child{background:#ffde9d}
+#addresses a:hover{text-decoration:underline}
+footer{margin:2.4rem 0 1.6rem;border-top:1px solid var(--line);padding-top:1.03rem}
+footer p{flex:1 1 33rem;max-width:46rem}
+@media(max-width:52rem){
+ body{width:min(36rem,92%)}
+ .editor{display:flex;flex-direction:column;gap:1.45rem}
+ #controls,.deliver{width:100%}
+ .deliver{margin-top:0;padding-top:.32rem}
+ #piece{max-width:100%}
+ .actions{margin-top:.71rem}
+}
+@media(max-width:31rem){
+ #start{display:none}
+ header .mark{font-size:1.24rem;gap:.35rem}
+ header .mark svg{width:1.45rem;height:auto}
+ header{gap:.41rem .62rem}
+ #language{padding-inline:.49rem;font-size:.94rem}
+ #deck{font-size:.97rem}
+ .intro{padding-block:1.45rem .84rem}
+ .head{padding-top:.07rem}
+ .sets button{padding-inline:.77rem}
+ body{width:91%}
+ #addresses{gap:.53rem}
+ .pickers label{flex-basis:8.9rem}
+ .pickers select{padding-inline:.24rem}
+}
+@media(max-width:22rem){.actions button,.pickers label,#addresses a{flex-basis:100%}}
+@media screen and (prefers-color-scheme:dark){
+ :root{--page:#11241d;--ink:#f2f6ea;--muted:#b4cdc1;--paper:#163027;--pine:#b5ebd4;--soft:#28473e;--rule:#829b8e;--focus:#ffb684;--line:#426758;--warn:#ffc49f;--tint:#402820;color-scheme:dark}
+}
+@media(forced-colors:active){[aria-pressed=true]{outline:3px double SelectedItem}}
+@media print{
+ @page{margin:12mm}
+ :root{background:white;color:black;color-scheme:light;font:12pt system-ui,sans-serif}
+ body{width:100%;margin:0}
+ header,footer,.skip,.intro,#controls,.deliver,figcaption{display:none!important}
+ .editor,#piece{display:block;width:100%;max-width:none;margin:0;break-inside:avoid}
+ #canvas{height:auto;max-height:225mm;width:auto;max-width:min(100%,165mm);margin-inline:auto;box-shadow:none;outline:none;break-inside:avoid}
+ #card:has(#canvas[hidden]) figcaption{display:block!important}
+}</style></head>
+<body>
+<a href="#piece" class="skip" id="skip" data-i="next" hidden>이미지로 바로 이동</a>
+<header><a id="home" class="mark" href="./" lang="en" rel="noreferrer">
+<svg aria-hidden="true" viewBox="0 0 40 40" width="33" height="33" fill="none">
+<path d="M8 5h23a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z" fill="currentColor"/>
+<path stroke="var(--page)" stroke-width="2" d="M12 5v30"/>
+<path d="M20 5v16l5-4 5 4V5" fill="var(--acid)"/>
+</svg>
+<span>lazyest <i>Guide</i></span>
+</a><nav><a id="start" href="./" data-i="back" rel="noreferrer">도구 고르기</a>
+<select id="language" autocomplete="off" aria-label="화면 언어" hidden><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option><option lang="zh-hant" value="zh-hant">繁體中文</option><option lang="zh-hans" value="zh-hans">简体中文</option><option lang="id" value="id">Bahasa Indonesia</option></select></nav></header>
+<main>
+<section class="intro"><p class="eyebrow" data-i="nav">두 언어 QR 카드</p><h1 data-i="title">한 목록을 두 언어로</h1>
+<p data-i="deck" id="deck">왼쪽과 오른쪽 중 원하는 언어의 QR을 찍으면 같은 도구가 같은 순서로 열립니다.</p></section>
+<section id="plain"><h2>한국을 여행할 때</h2>
+<p>서울에서 보내는 이틀, 강릉 버스, 서문시장 영업일과 부산 시장 휴무일을 같은 순서로 확인하세요.</p>
+<p><a href="./#v1.ko.ngdp" rel="noreferrer" lang="ko">한국어</a> · <a href="./#v1.en.ngdp" rel="noreferrer" lang="en">English</a> · <a href="./#v1.ja.ngdp" rel="noreferrer" lang="ja">日本語</a> · <a href="./#v1.zh-hant.ngdp" rel="noreferrer" lang="zh-Hant">繁體中文</a> · <a href="./#v1.zh-hans.ngdp" rel="noreferrer" lang="zh-Hans">简体中文</a> · <a href="./#v1.id.ngdp" rel="noreferrer" lang="id">Bahasa Indonesia</a></p>
+<p>이미지 생성과 언어 조합에는 JavaScript가 필요합니다.</p>
+<p lang="en">Open the Korea travel list in your language. To make a bilingual image, use a browser with JavaScript enabled.</p></section>
+<section id="broken" hidden><p class="alert" role="alert" data-i="invalid"></p><button type="button" id="restart" data-i="new"></button></section>
+<div id="card" class="editor" hidden>
+<section id="controls" aria-labelledby="how">
+<div class="head"><h2 id="how" data-i="settings"></h2>
+<button type="button" class="text" id="swap"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h17l-4-4M20 13H3l4 4"/></svg><span data-i="flip"></span></button></div>
+<div class="pickers"><label><span data-i="left"></span><select id="left" autocomplete="off"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option><option lang="zh-hant" value="zh-hant">繁體中文</option><option lang="zh-hans" value="zh-hans">简体中文</option><option lang="id" value="id">Bahasa Indonesia</option></select></label>
+<label><span data-i="right"></span><select id="right" autocomplete="off"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option><option lang="zh-hant" value="zh-hant">繁體中文</option><option lang="zh-hans" value="zh-hans">简体中文</option><option lang="id" value="id">Bahasa Indonesia</option></select></label></div>
+<p id="state" role="status" aria-atomic="true"></p>
+<h3 id="setTitle" data-i="example"></h3>
+<div class="sets" role="group" aria-labelledby="setTitle">
+<button type="button" id="original" data-i="original"></button>
+<button type="button" id="korea" data-i="korea"></button>
+<button type="button" id="hotel" data-i="hotel"></button>
+<button type="button" id="screen" data-i="screen"></button>
+</div>
+<p id="one" class="alert" data-i="missing" hidden></p>
+<a id="edit" class="arrow" rel="noreferrer" data-i="edit"></a>
+<p class="hint" data-i="editHint"></p>
+</section>
+<figure id="piece" tabindex="-1">
+<div id="mount"><canvas width="1200" height="1292" id="canvas" role="img" aria-describedby="state" hidden></canvas></div>
+<figcaption><p id="problem" class="alert" role="status" hidden></p>
+<h2 data-i="direct"></h2><nav id="addresses"><a id="first" rel="noreferrer"></a><a id="second" rel="noreferrer"></a></nav></figcaption>
+</figure>
+<section class="deliver">
+<div class="actions">
+<button type="button" id="download" class="solid" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span data-i="save"></span> <small>PNG</small></button>
+<button type="button" id="print" data-i="print" disabled></button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<p class="hint" data-i="hint"></p>
+<button type="button" class="text" id="share" data-i="show"></button>
+<label id="link" hidden><span data-i="copy"></span><input id="url" dir="ltr" type="text" readonly autocomplete="off" spellcheck="false"></label>
+<details id="rows"><summary data-i="rows"></summary>
+<p class="hint" data-i="disclosure"></p><ol id="items"></ol>
+</details>
+</section>
+</div></main>
+<footer><p data-i="privacy">카드에는 검색어나 입력값이 포함되지 않습니다. GitHub는 페이지를 열 때 IP 주소를 기록할 수 있습니다.</p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" lang="en" rel="noreferrer">GitHub Pages ↗</a></footer>
+<script>(()=>{
+'use strict';
+/*
+ * QR Code generator library (TypeScript)
+ *
+ * Copyright (c) Project Nayuki. (MIT License)
+ * https://www.nayuki.io/page/qr-code-generator-library
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of
+ * this software and associated documentation files (the "Software"), to deal in
+ * the Software without restriction, including without limitation the rights to
+ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+ * the Software, and to permit persons to whom the Software is furnished to do so,
+ * subject to the following conditions:
+ * - The above copyright notice and this permission notice shall be included in
+ *   all copies or substantial portions of the Software.
+ * - The Software is provided "as is", without warranty of any kind, express or
+ *   implied, including but not limited to the warranties of merchantability,
+ *   fitness for a particular purpose and noninfringement. In no event shall the
+ *   authors or copyright holders be liable for any claim, damages or other
+ *   liability, whether in an action of contract, tort or otherwise, arising from,
+ *   out of or in connection with the Software or the use or other dealings in the
+ *   Software.
+ */
+// qrcodegen.ts · upstream Git blob e2ef90b2eede8b3ce36fc03dc21d9e4f66b06fdd · esbuild 0.28.1 · QrCode as ESM
+var __defProp = Object.defineProperty;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+var qrcodegen;
+((qrcodegen2) => {
+  const _QrCode = class _QrCode {
+    /*-- Constructor (low level) and fields --*/
+    // Creates a new QR Code with the given version number,
+    // error correction level, data codeword bytes, and mask number.
+    // This is a low-level API that most users should not use directly.
+    // A mid-level API is the encodeSegments() function.
+    constructor(version, errorCorrectionLevel, dataCodewords, msk) {
+      __publicField(this, "version", version);
+      __publicField(this, "errorCorrectionLevel", errorCorrectionLevel);
+      /*-- Fields --*/
+      // The width and height of this QR Code, measured in modules, between
+      // 21 and 177 (inclusive). This is equal to version * 4 + 17.
+      __publicField(this, "size");
+      // The index of the mask pattern used in this QR Code, which is between 0 and 7 (inclusive).
+      // Even if a QR Code is created with automatic masking requested (mask = -1),
+      // the resulting object still has a mask value between 0 and 7.
+      __publicField(this, "mask");
+      // The modules of this QR Code (false = light, true = dark).
+      // Immutable after constructor finishes. Accessed through getModule().
+      __publicField(this, "modules", []);
+      // Indicates function modules that are not subjected to masking. Discarded when constructor finishes.
+      __publicField(this, "isFunction", []);
+      if (version < _QrCode.MIN_VERSION || version > _QrCode.MAX_VERSION)
+        throw new RangeError("Version value out of range");
+      if (msk < -1 || msk > 7)
+        throw new RangeError("Mask value out of range");
+      this.size = version * 4 + 17;
+      let row = [];
+      for (let i = 0; i < this.size; i++)
+        row.push(false);
+      for (let i = 0; i < this.size; i++) {
+        this.modules.push(row.slice());
+        this.isFunction.push(row.slice());
+      }
+      this.drawFunctionPatterns();
+      const allCodewords = this.addEccAndInterleave(dataCodewords);
+      this.drawCodewords(allCodewords);
+      if (msk == -1) {
+        let minPenalty = 1e9;
+        for (let i = 0; i < 8; i++) {
+          this.applyMask(i);
+          this.drawFormatBits(i);
+          const penalty = this.getPenaltyScore();
+          if (penalty < minPenalty) {
+            msk = i;
+            minPenalty = penalty;
+          }
+          this.applyMask(i);
+        }
+      }
+      assert(0 <= msk && msk <= 7);
+      this.mask = msk;
+      this.applyMask(msk);
+      this.drawFormatBits(msk);
+      this.isFunction = [];
+    }
+    /*-- Static factory functions (high level) --*/
+    // Returns a QR Code representing the given Unicode text string at the given error correction level.
+    // As a conservative upper bound, this function is guaranteed to succeed for strings that have 738 or fewer
+    // Unicode code points (not UTF-16 code units) if the low error correction level is used. The smallest possible
+    // QR Code version is automatically chosen for the output. The ECC level of the result may be higher than the
+    // ecl argument if it can be done without increasing the version.
+    static encodeText(text, ecl) {
+      const segs = qrcodegen2.QrSegment.makeSegments(text);
+      return _QrCode.encodeSegments(segs, ecl);
+    }
+    // Returns a QR Code representing the given binary data at the given error correction level.
+    // This function always encodes using the binary segment mode, not any text mode. The maximum number of
+    // bytes allowed is 2953. The smallest possible QR Code version is automatically chosen for the output.
+    // The ECC level of the result may be higher than the ecl argument if it can be done without increasing the version.
+    static encodeBinary(data, ecl) {
+      const seg = qrcodegen2.QrSegment.makeBytes(data);
+      return _QrCode.encodeSegments([seg], ecl);
+    }
+    /*-- Static factory functions (mid level) --*/
+    // Returns a QR Code representing the given segments with the given encoding parameters.
+    // The smallest possible QR Code version within the given range is automatically
+    // chosen for the output. Iff boostEcl is true, then the ECC level of the result
+    // may be higher than the ecl argument if it can be done without increasing the
+    // version. The mask number is either between 0 to 7 (inclusive) to force that
+    // mask, or -1 to automatically choose an appropriate mask (which may be slow).
+    // This function allows the user to create a custom sequence of segments that switches
+    // between modes (such as alphanumeric and byte) to encode text in less space.
+    // This is a mid-level API; the high-level API is encodeText() and encodeBinary().
+    static encodeSegments(segs, ecl, minVersion = 1, maxVersion = 40, mask = -1, boostEcl = true) {
+      if (!(_QrCode.MIN_VERSION <= minVersion && minVersion <= maxVersion && maxVersion <= _QrCode.MAX_VERSION) || mask < -1 || mask > 7)
+        throw new RangeError("Invalid value");
+      let version;
+      let dataUsedBits;
+      for (version = minVersion; ; version++) {
+        const dataCapacityBits2 = _QrCode.getNumDataCodewords(version, ecl) * 8;
+        const usedBits = QrSegment.getTotalBits(segs, version);
+        if (usedBits <= dataCapacityBits2) {
+          dataUsedBits = usedBits;
+          break;
+        }
+        if (version >= maxVersion)
+          throw new RangeError("Data too long");
+      }
+      for (const newEcl of [_QrCode.Ecc.MEDIUM, _QrCode.Ecc.QUARTILE, _QrCode.Ecc.HIGH]) {
+        if (boostEcl && dataUsedBits <= _QrCode.getNumDataCodewords(version, newEcl) * 8)
+          ecl = newEcl;
+      }
+      let bb = [];
+      for (const seg of segs) {
+        appendBits(seg.mode.modeBits, 4, bb);
+        appendBits(seg.numChars, seg.mode.numCharCountBits(version), bb);
+        for (const b of seg.getData())
+          bb.push(b);
+      }
+      assert(bb.length == dataUsedBits);
+      const dataCapacityBits = _QrCode.getNumDataCodewords(version, ecl) * 8;
+      assert(bb.length <= dataCapacityBits);
+      appendBits(0, Math.min(4, dataCapacityBits - bb.length), bb);
+      appendBits(0, (8 - bb.length % 8) % 8, bb);
+      assert(bb.length % 8 == 0);
+      for (let padByte = 236; bb.length < dataCapacityBits; padByte ^= 236 ^ 17)
+        appendBits(padByte, 8, bb);
+      let dataCodewords = [];
+      while (dataCodewords.length * 8 < bb.length)
+        dataCodewords.push(0);
+      bb.forEach((b, i) => dataCodewords[i >>> 3] |= b << 7 - (i & 7));
+      return new _QrCode(version, ecl, dataCodewords, mask);
+    }
+    /*-- Accessor methods --*/
+    // Returns the color of the module (pixel) at the given coordinates, which is false
+    // for light or true for dark. The top left corner has the coordinates (x=0, y=0).
+    // If the given coordinates are out of bounds, then false (light) is returned.
+    getModule(x, y) {
+      return 0 <= x && x < this.size && 0 <= y && y < this.size && this.modules[y][x];
+    }
+    /*-- Private helper methods for constructor: Drawing function modules --*/
+    // Reads this object's version field, and draws and marks all function modules.
+    drawFunctionPatterns() {
+      for (let i = 0; i < this.size; i++) {
+        this.setFunctionModule(6, i, i % 2 == 0);
+        this.setFunctionModule(i, 6, i % 2 == 0);
+      }
+      this.drawFinderPattern(3, 3);
+      this.drawFinderPattern(this.size - 4, 3);
+      this.drawFinderPattern(3, this.size - 4);
+      const alignPatPos = this.getAlignmentPatternPositions();
+      alignPatPos.forEach((x, i) => {
+        alignPatPos.forEach((y, j) => {
+          if (!(i == 0 && j == 0 || i == 0 && j == alignPatPos.length - 1 || i == alignPatPos.length - 1 && j == 0))
+            this.drawAlignmentPattern(x, y);
+        });
+      });
+      this.drawFormatBits(0);
+      this.drawVersion();
+    }
+    // Draws two copies of the format bits (with its own error correction code)
+    // based on the given mask and this object's error correction level field.
+    drawFormatBits(mask) {
+      const data = this.errorCorrectionLevel.formatBits << 3 | mask;
+      let rem = data;
+      for (let i = 0; i < 10; i++)
+        rem = rem << 1 ^ (rem >>> 9) * 1335;
+      const bits = (data << 10 | rem) ^ 21522;
+      assert(bits >>> 15 == 0);
+      for (let i = 0; i <= 5; i++)
+        this.setFunctionModule(8, i, getBit(bits, i));
+      this.setFunctionModule(8, 7, getBit(bits, 6));
+      this.setFunctionModule(8, 8, getBit(bits, 7));
+      this.setFunctionModule(7, 8, getBit(bits, 8));
+      for (let i = 9; i < 15; i++)
+        this.setFunctionModule(14 - i, 8, getBit(bits, i));
+      for (let i = 0; i < 8; i++)
+        this.setFunctionModule(this.size - 1 - i, 8, getBit(bits, i));
+      for (let i = 8; i < 15; i++)
+        this.setFunctionModule(8, this.size - 15 + i, getBit(bits, i));
+      this.setFunctionModule(8, this.size - 8, true);
+    }
+    // Draws two copies of the version bits (with its own error correction code),
+    // based on this object's version field, iff 7 <= version <= 40.
+    drawVersion() {
+      if (this.version < 7)
+        return;
+      let rem = this.version;
+      for (let i = 0; i < 12; i++)
+        rem = rem << 1 ^ (rem >>> 11) * 7973;
+      const bits = this.version << 12 | rem;
+      assert(bits >>> 18 == 0);
+      for (let i = 0; i < 18; i++) {
+        const color = getBit(bits, i);
+        const a = this.size - 11 + i % 3;
+        const b = Math.floor(i / 3);
+        this.setFunctionModule(a, b, color);
+        this.setFunctionModule(b, a, color);
+      }
+    }
+    // Draws a 9*9 finder pattern including the border separator,
+    // with the center module at (x, y). Modules can be out of bounds.
+    drawFinderPattern(x, y) {
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const dist = Math.max(Math.abs(dx), Math.abs(dy));
+          const xx = x + dx;
+          const yy = y + dy;
+          if (0 <= xx && xx < this.size && 0 <= yy && yy < this.size)
+            this.setFunctionModule(xx, yy, dist != 2 && dist != 4);
+        }
+      }
+    }
+    // Draws a 5*5 alignment pattern, with the center module
+    // at (x, y). All modules must be in bounds.
+    drawAlignmentPattern(x, y) {
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++)
+          this.setFunctionModule(x + dx, y + dy, Math.max(Math.abs(dx), Math.abs(dy)) != 1);
+      }
+    }
+    // Sets the color of a module and marks it as a function module.
+    // Only used by the constructor. Coordinates must be in bounds.
+    setFunctionModule(x, y, isDark) {
+      this.modules[y][x] = isDark;
+      this.isFunction[y][x] = true;
+    }
+    /*-- Private helper methods for constructor: Codewords and masking --*/
+    // Returns a new byte string representing the given data with the appropriate error correction
+    // codewords appended to it, based on this object's version and error correction level.
+    addEccAndInterleave(data) {
+      const ver = this.version;
+      const ecl = this.errorCorrectionLevel;
+      if (data.length != _QrCode.getNumDataCodewords(ver, ecl))
+        throw new RangeError("Invalid argument");
+      const numBlocks = _QrCode.NUM_ERROR_CORRECTION_BLOCKS[ecl.ordinal][ver];
+      const blockEccLen = _QrCode.ECC_CODEWORDS_PER_BLOCK[ecl.ordinal][ver];
+      const rawCodewords = Math.floor(_QrCode.getNumRawDataModules(ver) / 8);
+      const numShortBlocks = numBlocks - rawCodewords % numBlocks;
+      const shortBlockLen = Math.floor(rawCodewords / numBlocks);
+      let blocks = [];
+      const rsDiv = _QrCode.reedSolomonComputeDivisor(blockEccLen);
+      for (let i = 0, k = 0; i < numBlocks; i++) {
+        let dat = data.slice(k, k + shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1));
+        k += dat.length;
+        const ecc = _QrCode.reedSolomonComputeRemainder(dat, rsDiv);
+        if (i < numShortBlocks)
+          dat.push(0);
+        blocks.push(dat.concat(ecc));
+      }
+      let result = [];
+      for (let i = 0; i < blocks[0].length; i++) {
+        blocks.forEach((block, j) => {
+          if (i != shortBlockLen - blockEccLen || j >= numShortBlocks)
+            result.push(block[i]);
+        });
+      }
+      assert(result.length == rawCodewords);
+      return result;
+    }
+    // Draws the given sequence of 8-bit codewords (data and error correction) onto the entire
+    // data area of this QR Code. Function modules need to be marked off before this is called.
+    drawCodewords(data) {
+      if (data.length != Math.floor(_QrCode.getNumRawDataModules(this.version) / 8))
+        throw new RangeError("Invalid argument");
+      let i = 0;
+      for (let right = this.size - 1; right >= 1; right -= 2) {
+        if (right == 6)
+          right = 5;
+        for (let vert = 0; vert < this.size; vert++) {
+          for (let j = 0; j < 2; j++) {
+            const x = right - j;
+            const upward = (right + 1 & 2) == 0;
+            const y = upward ? this.size - 1 - vert : vert;
+            if (!this.isFunction[y][x] && i < data.length * 8) {
+              this.modules[y][x] = getBit(data[i >>> 3], 7 - (i & 7));
+              i++;
+            }
+          }
+        }
+      }
+      assert(i == data.length * 8);
+    }
+    // XORs the codeword modules in this QR Code with the given mask pattern.
+    // The function modules must be marked and the codeword bits must be drawn
+    // before masking. Due to the arithmetic of XOR, calling applyMask() with
+    // the same mask value a second time will undo the mask. A final well-formed
+    // QR Code needs exactly one (not zero, two, etc.) mask applied.
+    applyMask(mask) {
+      if (mask < 0 || mask > 7)
+        throw new RangeError("Mask value out of range");
+      for (let y = 0; y < this.size; y++) {
+        for (let x = 0; x < this.size; x++) {
+          let invert;
+          switch (mask) {
+            case 0:
+              invert = (x + y) % 2 == 0;
+              break;
+            case 1:
+              invert = y % 2 == 0;
+              break;
+            case 2:
+              invert = x % 3 == 0;
+              break;
+            case 3:
+              invert = (x + y) % 3 == 0;
+              break;
+            case 4:
+              invert = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 == 0;
+              break;
+            case 5:
+              invert = x * y % 2 + x * y % 3 == 0;
+              break;
+            case 6:
+              invert = (x * y % 2 + x * y % 3) % 2 == 0;
+              break;
+            case 7:
+              invert = ((x + y) % 2 + x * y % 3) % 2 == 0;
+              break;
+            default:
+              throw new Error("Unreachable");
+          }
+          if (!this.isFunction[y][x] && invert)
+            this.modules[y][x] = !this.modules[y][x];
+        }
+      }
+    }
+    // Calculates and returns the penalty score based on state of this QR Code's current modules.
+    // This is used by the automatic mask choice algorithm to find the mask pattern that yields the lowest score.
+    getPenaltyScore() {
+      let result = 0;
+      for (let y = 0; y < this.size; y++) {
+        let runColor = false;
+        let runX = 0;
+        let runHistory = [0, 0, 0, 0, 0, 0, 0];
+        for (let x = 0; x < this.size; x++) {
+          if (this.modules[y][x] == runColor) {
+            runX++;
+            if (runX == 5)
+              result += _QrCode.PENALTY_N1;
+            else if (runX > 5)
+              result++;
+          } else {
+            this.finderPenaltyAddHistory(runX, runHistory);
+            if (!runColor)
+              result += this.finderPenaltyCountPatterns(runHistory) * _QrCode.PENALTY_N3;
+            runColor = this.modules[y][x];
+            runX = 1;
+          }
+        }
+        result += this.finderPenaltyTerminateAndCount(runColor, runX, runHistory) * _QrCode.PENALTY_N3;
+      }
+      for (let x = 0; x < this.size; x++) {
+        let runColor = false;
+        let runY = 0;
+        let runHistory = [0, 0, 0, 0, 0, 0, 0];
+        for (let y = 0; y < this.size; y++) {
+          if (this.modules[y][x] == runColor) {
+            runY++;
+            if (runY == 5)
+              result += _QrCode.PENALTY_N1;
+            else if (runY > 5)
+              result++;
+          } else {
+            this.finderPenaltyAddHistory(runY, runHistory);
+            if (!runColor)
+              result += this.finderPenaltyCountPatterns(runHistory) * _QrCode.PENALTY_N3;
+            runColor = this.modules[y][x];
+            runY = 1;
+          }
+        }
+        result += this.finderPenaltyTerminateAndCount(runColor, runY, runHistory) * _QrCode.PENALTY_N3;
+      }
+      for (let y = 0; y < this.size - 1; y++) {
+        for (let x = 0; x < this.size - 1; x++) {
+          const color = this.modules[y][x];
+          if (color == this.modules[y][x + 1] && color == this.modules[y + 1][x] && color == this.modules[y + 1][x + 1])
+            result += _QrCode.PENALTY_N2;
+        }
+      }
+      let dark = 0;
+      for (const row of this.modules)
+        dark = row.reduce((sum, color) => sum + (color ? 1 : 0), dark);
+      const total = this.size * this.size;
+      const k = Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1;
+      assert(0 <= k && k <= 9);
+      result += k * _QrCode.PENALTY_N4;
+      assert(0 <= result && result <= 2568888);
+      return result;
+    }
+    /*-- Private helper functions --*/
+    // Returns an ascending list of positions of alignment patterns for this version number.
+    // Each position is in the range [0,177), and are used on both the x and y axes.
+    // This could be implemented as lookup table of 40 variable-length lists of integers.
+    getAlignmentPatternPositions() {
+      if (this.version == 1)
+        return [];
+      else {
+        const numAlign = Math.floor(this.version / 7) + 2;
+        const step = Math.floor((this.version * 8 + numAlign * 3 + 5) / (numAlign * 4 - 4)) * 2;
+        let result = [6];
+        for (let pos = this.size - 7; result.length < numAlign; pos -= step)
+          result.splice(1, 0, pos);
+        return result;
+      }
+    }
+    // Returns the number of data bits that can be stored in a QR Code of the given version number, after
+    // all function modules are excluded. This includes remainder bits, so it might not be a multiple of 8.
+    // The result is in the range [208, 29648]. This could be implemented as a 40-entry lookup table.
+    static getNumRawDataModules(ver) {
+      if (ver < _QrCode.MIN_VERSION || ver > _QrCode.MAX_VERSION)
+        throw new RangeError("Version number out of range");
+      let result = (16 * ver + 128) * ver + 64;
+      if (ver >= 2) {
+        const numAlign = Math.floor(ver / 7) + 2;
+        result -= (25 * numAlign - 10) * numAlign - 55;
+        if (ver >= 7)
+          result -= 36;
+      }
+      assert(208 <= result && result <= 29648);
+      return result;
+    }
+    // Returns the number of 8-bit data (i.e. not error correction) codewords contained in any
+    // QR Code of the given version number and error correction level, with remainder bits discarded.
+    // This stateless pure function could be implemented as a (40*4)-cell lookup table.
+    static getNumDataCodewords(ver, ecl) {
+      return Math.floor(_QrCode.getNumRawDataModules(ver) / 8) - _QrCode.ECC_CODEWORDS_PER_BLOCK[ecl.ordinal][ver] * _QrCode.NUM_ERROR_CORRECTION_BLOCKS[ecl.ordinal][ver];
+    }
+    // Returns a Reed-Solomon ECC generator polynomial for the given degree. This could be
+    // implemented as a lookup table over all possible parameter values, instead of as an algorithm.
+    static reedSolomonComputeDivisor(degree) {
+      if (degree < 1 || degree > 255)
+        throw new RangeError("Degree out of range");
+      let result = [];
+      for (let i = 0; i < degree - 1; i++)
+        result.push(0);
+      result.push(1);
+      let root = 1;
+      for (let i = 0; i < degree; i++) {
+        for (let j = 0; j < result.length; j++) {
+          result[j] = _QrCode.reedSolomonMultiply(result[j], root);
+          if (j + 1 < result.length)
+            result[j] ^= result[j + 1];
+        }
+        root = _QrCode.reedSolomonMultiply(root, 2);
+      }
+      return result;
+    }
+    // Returns the Reed-Solomon error correction codeword for the given data and divisor polynomials.
+    static reedSolomonComputeRemainder(data, divisor) {
+      let result = divisor.map((_) => 0);
+      for (const b of data) {
+        const factor = b ^ result.shift();
+        result.push(0);
+        divisor.forEach((coef, i) => result[i] ^= _QrCode.reedSolomonMultiply(coef, factor));
+      }
+      return result;
+    }
+    // Returns the product of the two given field elements modulo GF(2^8/0x11D). The arguments and result
+    // are unsigned 8-bit integers. This could be implemented as a lookup table of 256*256 entries of uint8.
+    static reedSolomonMultiply(x, y) {
+      if (x >>> 8 != 0 || y >>> 8 != 0)
+        throw new RangeError("Byte out of range");
+      let z = 0;
+      for (let i = 7; i >= 0; i--) {
+        z = z << 1 ^ (z >>> 7) * 285;
+        z ^= (y >>> i & 1) * x;
+      }
+      assert(z >>> 8 == 0);
+      return z;
+    }
+    // Can only be called immediately after a light run is added, and
+    // returns either 0, 1, or 2. A helper function for getPenaltyScore().
+    finderPenaltyCountPatterns(runHistory) {
+      const n = runHistory[1];
+      assert(n <= this.size * 3);
+      const core = n > 0 && runHistory[2] == n && runHistory[3] == n * 3 && runHistory[4] == n && runHistory[5] == n;
+      return (core && runHistory[0] >= n * 4 && runHistory[6] >= n ? 1 : 0) + (core && runHistory[6] >= n * 4 && runHistory[0] >= n ? 1 : 0);
+    }
+    // Must be called at the end of a line (row or column) of modules. A helper function for getPenaltyScore().
+    finderPenaltyTerminateAndCount(currentRunColor, currentRunLength, runHistory) {
+      if (currentRunColor) {
+        this.finderPenaltyAddHistory(currentRunLength, runHistory);
+        currentRunLength = 0;
+      }
+      currentRunLength += this.size;
+      this.finderPenaltyAddHistory(currentRunLength, runHistory);
+      return this.finderPenaltyCountPatterns(runHistory);
+    }
+    // Pushes the given value to the front and drops the last value. A helper function for getPenaltyScore().
+    finderPenaltyAddHistory(currentRunLength, runHistory) {
+      if (runHistory[0] == 0)
+        currentRunLength += this.size;
+      runHistory.pop();
+      runHistory.unshift(currentRunLength);
+    }
+  };
+  /*-- Constants and tables --*/
+  // The minimum version number supported in the QR Code Model 2 standard.
+  __publicField(_QrCode, "MIN_VERSION", 1);
+  // The maximum version number supported in the QR Code Model 2 standard.
+  __publicField(_QrCode, "MAX_VERSION", 40);
+  // For use in getPenaltyScore(), when evaluating which mask is best.
+  __publicField(_QrCode, "PENALTY_N1", 3);
+  __publicField(_QrCode, "PENALTY_N2", 3);
+  __publicField(_QrCode, "PENALTY_N3", 40);
+  __publicField(_QrCode, "PENALTY_N4", 10);
+  __publicField(_QrCode, "ECC_CODEWORDS_PER_BLOCK", [
+    // Version: (note that index 0 is for padding, and is set to an illegal value)
+    //0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40    Error correction level
+    [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    // Low
+    [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+    // Medium
+    [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    // Quartile
+    [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+    // High
+  ]);
+  __publicField(_QrCode, "NUM_ERROR_CORRECTION_BLOCKS", [
+    // Version: (note that index 0 is for padding, and is set to an illegal value)
+    //0, 1, 2, 3, 4, 5, 6, 7, 8, 9,10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40    Error correction level
+    [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+    // Low
+    [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+    // Medium
+    [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+    // Quartile
+    [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+    // High
+  ]);
+  let QrCode2 = _QrCode;
+  qrcodegen2.QrCode = _QrCode;
+  function appendBits(val, len, bb) {
+    if (len < 0 || len > 31 || val >>> len != 0)
+      throw new RangeError("Value out of range");
+    for (let i = len - 1; i >= 0; i--)
+      bb.push(val >>> i & 1);
+  }
+  function getBit(x, i) {
+    return (x >>> i & 1) != 0;
+  }
+  function assert(cond) {
+    if (!cond)
+      throw new Error("Assertion error");
+  }
+  const _QrSegment = class _QrSegment {
+    /*-- Constructor (low level) and fields --*/
+    // Creates a new QR Code segment with the given attributes and data.
+    // The character count (numChars) must agree with the mode and the bit buffer length,
+    // but the constraint isn't checked. The given bit buffer is cloned and stored.
+    constructor(mode, numChars, bitData) {
+      __publicField(this, "mode", mode);
+      __publicField(this, "numChars", numChars);
+      __publicField(this, "bitData", bitData);
+      if (numChars < 0)
+        throw new RangeError("Invalid argument");
+      this.bitData = bitData.slice();
+    }
+    /*-- Static factory functions (mid level) --*/
+    // Returns a segment representing the given binary data encoded in
+    // byte mode. All input byte arrays are acceptable. Any text string
+    // can be converted to UTF-8 bytes and encoded as a byte mode segment.
+    static makeBytes(data) {
+      let bb = [];
+      for (const b of data)
+        appendBits(b, 8, bb);
+      return new _QrSegment(_QrSegment.Mode.BYTE, data.length, bb);
+    }
+    // Returns a segment representing the given string of decimal digits encoded in numeric mode.
+    static makeNumeric(digits) {
+      if (!_QrSegment.isNumeric(digits))
+        throw new RangeError("String contains non-numeric characters");
+      let bb = [];
+      for (let i = 0; i < digits.length; ) {
+        const n = Math.min(digits.length - i, 3);
+        appendBits(parseInt(digits.substring(i, i + n), 10), n * 3 + 1, bb);
+        i += n;
+      }
+      return new _QrSegment(_QrSegment.Mode.NUMERIC, digits.length, bb);
+    }
+    // Returns a segment representing the given text string encoded in alphanumeric mode.
+    // The characters allowed are: 0 to 9, A to Z (uppercase only), space,
+    // dollar, percent, asterisk, plus, hyphen, period, slash, colon.
+    static makeAlphanumeric(text) {
+      if (!_QrSegment.isAlphanumeric(text))
+        throw new RangeError("String contains unencodable characters in alphanumeric mode");
+      let bb = [];
+      let i;
+      for (i = 0; i + 2 <= text.length; i += 2) {
+        let temp = _QrSegment.ALPHANUMERIC_CHARSET.indexOf(text.charAt(i)) * 45;
+        temp += _QrSegment.ALPHANUMERIC_CHARSET.indexOf(text.charAt(i + 1));
+        appendBits(temp, 11, bb);
+      }
+      if (i < text.length)
+        appendBits(_QrSegment.ALPHANUMERIC_CHARSET.indexOf(text.charAt(i)), 6, bb);
+      return new _QrSegment(_QrSegment.Mode.ALPHANUMERIC, text.length, bb);
+    }
+    // Returns a new mutable list of zero or more segments to represent the given Unicode text string.
+    // The result may use various segment modes and switch modes to optimize the length of the bit stream.
+    static makeSegments(text) {
+      if (text == "")
+        return [];
+      else if (_QrSegment.isNumeric(text))
+        return [_QrSegment.makeNumeric(text)];
+      else if (_QrSegment.isAlphanumeric(text))
+        return [_QrSegment.makeAlphanumeric(text)];
+      else
+        return [_QrSegment.makeBytes(_QrSegment.toUtf8ByteArray(text))];
+    }
+    // Returns a segment representing an Extended Channel Interpretation
+    // (ECI) designator with the given assignment value.
+    static makeEci(assignVal) {
+      let bb = [];
+      if (assignVal < 0)
+        throw new RangeError("ECI assignment value out of range");
+      else if (assignVal < 1 << 7)
+        appendBits(assignVal, 8, bb);
+      else if (assignVal < 1 << 14) {
+        appendBits(2, 2, bb);
+        appendBits(assignVal, 14, bb);
+      } else if (assignVal < 1e6) {
+        appendBits(6, 3, bb);
+        appendBits(assignVal, 21, bb);
+      } else
+        throw new RangeError("ECI assignment value out of range");
+      return new _QrSegment(_QrSegment.Mode.ECI, 0, bb);
+    }
+    // Tests whether the given string can be encoded as a segment in numeric mode.
+    // A string is encodable iff each character is in the range 0 to 9.
+    static isNumeric(text) {
+      return _QrSegment.NUMERIC_REGEX.test(text);
+    }
+    // Tests whether the given string can be encoded as a segment in alphanumeric mode.
+    // A string is encodable iff each character is in the following set: 0 to 9, A to Z
+    // (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
+    static isAlphanumeric(text) {
+      return _QrSegment.ALPHANUMERIC_REGEX.test(text);
+    }
+    /*-- Methods --*/
+    // Returns a new copy of the data bits of this segment.
+    getData() {
+      return this.bitData.slice();
+    }
+    // (Package-private) Calculates and returns the number of bits needed to encode the given segments at
+    // the given version. The result is infinity if a segment has too many characters to fit its length field.
+    static getTotalBits(segs, version) {
+      let result = 0;
+      for (const seg of segs) {
+        const ccbits = seg.mode.numCharCountBits(version);
+        if (seg.numChars >= 1 << ccbits)
+          return Infinity;
+        result += 4 + ccbits + seg.bitData.length;
+      }
+      return result;
+    }
+    // Returns a new array of bytes representing the given string encoded in UTF-8.
+    static toUtf8ByteArray(str) {
+      str = encodeURI(str);
+      let result = [];
+      for (let i = 0; i < str.length; i++) {
+        if (str.charAt(i) != "%")
+          result.push(str.charCodeAt(i));
+        else {
+          result.push(parseInt(str.substring(i + 1, i + 3), 16));
+          i += 2;
+        }
+      }
+      return result;
+    }
+  };
+  /*-- Constants --*/
+  // Describes precisely all strings that are encodable in numeric mode.
+  __publicField(_QrSegment, "NUMERIC_REGEX", /^[0-9]*$/);
+  // Describes precisely all strings that are encodable in alphanumeric mode.
+  __publicField(_QrSegment, "ALPHANUMERIC_REGEX", /^[A-Z0-9 $%*+.\/:-]*$/);
+  // The set of all legal characters in alphanumeric mode,
+  // where each character value maps to the index in the string.
+  __publicField(_QrSegment, "ALPHANUMERIC_CHARSET", "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:");
+  let QrSegment = _QrSegment;
+  qrcodegen2.QrSegment = _QrSegment;
+})(qrcodegen || (qrcodegen = {}));
+((qrcodegen2) => {
+  let QrCode2;
+  ((QrCode3) => {
+    const _Ecc = class _Ecc {
+      // The QR Code can tolerate about 30% erroneous codewords
+      /*-- Constructor and fields --*/
+      constructor(ordinal, formatBits) {
+        __publicField(this, "ordinal", ordinal);
+        __publicField(this, "formatBits", formatBits);
+      }
+    };
+    /*-- Constants --*/
+    __publicField(_Ecc, "LOW", new _Ecc(0, 1));
+    // The QR Code can tolerate about  7% erroneous codewords
+    __publicField(_Ecc, "MEDIUM", new _Ecc(1, 0));
+    // The QR Code can tolerate about 15% erroneous codewords
+    __publicField(_Ecc, "QUARTILE", new _Ecc(2, 3));
+    // The QR Code can tolerate about 25% erroneous codewords
+    __publicField(_Ecc, "HIGH", new _Ecc(3, 2));
+    let Ecc = _Ecc;
+    QrCode3.Ecc = _Ecc;
+  })(QrCode2 = qrcodegen2.QrCode || (qrcodegen2.QrCode = {}));
+})(qrcodegen || (qrcodegen = {}));
+((qrcodegen2) => {
+  let QrSegment;
+  ((QrSegment2) => {
+    const _Mode = class _Mode {
+      /*-- Constructor and fields --*/
+      constructor(modeBits, numBitsCharCount) {
+        __publicField(this, "modeBits", modeBits);
+        __publicField(this, "numBitsCharCount", numBitsCharCount);
+      }
+      /*-- Method --*/
+      // (Package-private) Returns the bit width of the character count field for a segment in
+      // this mode in a QR Code at the given version number. The result is in the range [0, 16].
+      numCharCountBits(ver) {
+        return this.numBitsCharCount[Math.floor((ver + 7) / 17)];
+      }
+    };
+    /*-- Constants --*/
+    __publicField(_Mode, "NUMERIC", new _Mode(1, [10, 12, 14]));
+    __publicField(_Mode, "ALPHANUMERIC", new _Mode(2, [9, 11, 13]));
+    __publicField(_Mode, "BYTE", new _Mode(4, [8, 16, 16]));
+    __publicField(_Mode, "KANJI", new _Mode(8, [8, 10, 12]));
+    __publicField(_Mode, "ECI", new _Mode(7, [0, 0, 0]));
+    let Mode = _Mode;
+    QrSegment2.Mode = _Mode;
+  })(QrSegment = qrcodegen2.QrSegment || (qrcodegen2.QrSegment = {}));
+})(qrcodegen || (qrcodegen = {}));
+const { QrCode } = qrcodegen;
+const origin="https://lazyest-hyun.github.io/lazyest-skills/";
+const languages=["ko","en","zh-hant","ja","zh-hans","id"];
+const names={"ko":"한국어","en":"English","ja":"日本語","zh-hant":"繁體中文","zh-hans":"简体中文","id":"Bahasa Indonesia"};
+const options={"b":["ko","en","zh-hant","ja","zh-hans","id"],"j":["ko","en","zh-hant","ja","zh-hans","id"],"g":["ko","en","zh-hant","ja","zh-hans","id"],"d":["ko","en","zh-hant","ja","zh-hans","id"],"s":["ko","en","zh-hant","ja","zh-hans","id"],"p":["ko","en","zh-hant","ja","zh-hans","id"],"h":["ko","en","zh-hant","ja","zh-hans","id"],"c":["ko","en","zh-hant","ja","zh-hans","id"],"t":["ko","en","zh-hant","ja","zh-hans","id"],"k":["ko","en","zh-hant","ja","zh-hans","id"],"a":["ko","en","zh-hant","ja","zh-hans","id"],"l":["ko","en","zh-hant","ja","zh-hans","id"],"q":["ko","zh-hans"],"f":["ko","en","zh-hant","ja","zh-hans","id"],"i":["ko","en","zh-hant","ja","zh-hans","id"],"m":["ko","en"],"o":["ko"],"r":["ko"],"e":["ko","en","zh-hant","ja","zh-hans","id"],"n":["ko","en","ja","zh-hant","zh-hans","id"]};
+const words={"ko":{"cta":"두 언어로 QR 카드 만들기","nav":"두 언어 QR 카드","title":"한 목록을 두 언어로","deck":"왼쪽과 오른쪽 중 원하는 언어의 QR을 찍으면 같은 도구가 같은 순서로 열립니다.","ui":"화면 언어","left":"왼쪽 언어","right":"오른쪽 언어","flip":"양쪽 바꾸기","example":"다른 목록 보기","original":"처음 목록","korea":"한국 여행","hotel":"일본 호텔","screen":"사진과 PDF","settings":"카드 언어","save":"이미지 저장","print":"카드 인쇄","hint":"인쇄하기 전에 두 QR을 각각 읽어 보세요. 안내서를 열려면 인터넷이 필요합니다.","back":"도구 고르기","edit":"목록과 순서 바꾸기","editHint":"도구 모음에서 순서를 바꾸거나 더 담은 뒤 두 언어 QR 카드를 다시 여세요. 최대 8개까지 담을 수 있습니다.","missing":"KO 표시는 해당 도구가 한국어로 열리는 경우입니다.","disclosure":"같은 번호의 도구를 맞춰 보세요. 연결한 원문이나 일부 기능은 한국어일 수 있습니다.","direct":"이 기기에서 열기","rows":"카드에 담은 도구","scan":"카메라로 열기","fallback":"두 주소를 직접 열 수 있습니다.","error":"카드를 만들지 못했습니다.","invalid":"카드 주소를 읽을 수 없습니다. 도구 모음에서 목록을 다시 선택하세요.","new":"예시로 시작하기","privacy":"카드와 주소에는 고른 공개 도구와 언어가 표시됩니다. 검색어와 입력값은 담지 않습니다. GitHub는 페이지를 열 때 IP 주소를 기록할 수 있습니다.","opened":"이미지를 준비했습니다. 다운로드 목록을 확인하세요.","failed":"저장하지 못했습니다. 카드 인쇄를 이용해 보세요.","wait":"이미지 만드는 중","show":"카드 주소 보기","copy":"주소를 복사하면 두 언어와 순서가 유지됩니다.","count":"항목 수","next":"이미지로 바로 이동","reset":"기본 예시로"},"en":{"cta":"Make a QR card in two languages","nav":"Bilingual QR card","title":"One list, two languages","deck":"Scan either code for the same tools in the same order. The language changes with the code.","ui":"Display language","left":"Left side","right":"Right side","flip":"Swap sides","example":"Try another list","original":"Original list","korea":"Korea trip","hotel":"Hotels in Japan","screen":"Photos and PDF","settings":"Card languages","save":"Save image","print":"Print card","hint":"Test both codes before printing. Opening the guide requires an internet connection.","back":"Choose tools","edit":"Edit list and order","editHint":"Reorder or add up to eight tools in the guide, then open the bilingual card again.","missing":"KO marks a tool that opens in Korean.","disclosure":"Match tools by number. Some features and linked articles may be in Korean.","direct":"Open on this device","rows":"Tools on the card","scan":"Scan to open","fallback":"You can use the two links instead.","error":"Could not create the card.","invalid":"This card link is invalid. Choose your list again in the guide.","new":"Start with an example","privacy":"The card and links reveal your tools and languages. Search terms and form inputs stay out. GitHub may log IP addresses when pages load.","opened":"Image ready. Check downloads.","failed":"Could not save. Try printing the card.","wait":"Preparing image","show":"Show card link","copy":"Copy this link to keep both languages and the list order.","count":"Total tools","next":"Skip to card","reset":"Default example"},"ja":{"cta":"2言語のQRカードを作る","nav":"2言語のQRカード","title":"ひとつのリストを2言語で","deck":"左右どちらかのコードを読み取ると、それぞれの言語で同じ順にツールが開きます。","ui":"表示言語","left":"左の言語","right":"右の言語","flip":"左右を入れ替える","example":"別のリストを見る","original":"最初のリスト","korea":"韓国旅行","hotel":"日本のホテル","screen":"写真とPDF","settings":"カードの言語","save":"画像を保存","print":"カードを印刷","hint":"印刷前に両方のコードを確認してください。ガイドを開くには通信が必要です。","back":"ツールを選ぶ","edit":"項目と順番を変える","editHint":"ガイドで最大8件まで選択し、並べ替えたら、再び2言語のQRカードを開いてください。","missing":"KO の付いたツールは韓国語で開きます。","disclosure":"同じ番号のツールを見比べてください。一部の機能や記事は韓国語で開きます。","direct":"この端末で開く","rows":"カードの内容","scan":"カメラで開く","fallback":"2つのリンクからも開けます。","error":"カードを作成できませんでした。","invalid":"このカードのリンクは無効です。ガイドでリストを選び直してください。","new":"例から始める","privacy":"カードとリンクには選んだツールと言語が表示されます。検索語や入力内容は含みません。閲覧時に GitHub が IP アドレスを記録する場合があります。","opened":"画像を用意しました。ダウンロードをご確認ください。","failed":"保存できませんでした。カードの印刷をお試しください。","wait":"画像を作成中","show":"カードのリンクを表示","copy":"リンクをコピーすると両方の言語と順番を維持できます。","count":"項目数","next":"カードへ移動","reset":"基本の例へ"},"zh-hant":{"cta":"製作雙語 QR 卡","nav":"雙語 QR 卡","title":"一份清單，兩種語言","deck":"掃描想用的語言，兩邊都會依相同順序開啟工具。","ui":"介面語言","left":"左側語言","right":"右側語言","flip":"左右對調","example":"看看其他清單","original":"原本的清單","korea":"韓國旅行","hotel":"日本飯店","screen":"相片和 PDF","settings":"卡片語言","save":"儲存圖片","print":"列印卡片","hint":"列印前請分別試掃兩個 QR 碼。開啟指南需要網路。","back":"選擇工具","edit":"調整清單與順序","editHint":"回到指南可增減或調整最多 8 項工具，再開啟雙語 QR 卡。","missing":"標示 KO 的工具會以韓文開啟。","disclosure":"可用編號對照工具。部分功能或文章可能以韓文顯示。","direct":"在這台裝置開啟","rows":"卡片內容","scan":"掃描開啟","fallback":"也可直接開啟兩個連結。","error":"無法製作卡片。","invalid":"這個卡片連結無效，請在指南中重新選擇清單。","new":"從範例開始","privacy":"卡片和連結會顯示所選的工具和語言，不含搜尋字詞或輸入值。開啟網頁時 GitHub 可能記錄 IP 位址。","opened":"圖片已產生，請查看下載項目。","failed":"無法儲存，請試試列印卡片。","wait":"正在產生圖片","show":"顯示卡片連結","copy":"複製此連結可保留兩種語言和清單順序。","count":"項目數","next":"跳到卡片","reset":"預設範例"},"zh-hans":{"cta":"制作双语二维码卡","nav":"双语二维码卡","title":"一份清单，两种语言","deck":"扫描想用的语言，两侧都会按相同顺序打开工具。","ui":"界面语言","left":"左侧语言","right":"右侧语言","flip":"左右互换","example":"看看其他清单","original":"原始清单","korea":"韩国旅行","hotel":"日本酒店","screen":"照片和 PDF","settings":"卡片语言","save":"保存图片","print":"打印卡片","hint":"打印前请分别试扫两个二维码。打开指南需要联网。","back":"选择工具","edit":"调整清单和顺序","editHint":"回到指南可增减或调整最多 8 项工具，再打开双语二维码卡。","missing":"标有 KO 的工具将以韩语打开。","disclosure":"可用编号对照工具。部分功能或文章可能以韩语显示。","direct":"在此设备打开","rows":"卡片内容","scan":"扫码打开","fallback":"也可直接打开两个链接。","error":"无法制作卡片。","invalid":"此卡片链接无效，请在指南中重新选择清单。","new":"从示例开始","privacy":"卡片和链接会显示所选的工具和语言，不含搜索词或输入值。打开网页时 GitHub 可能记录 IP 地址。","opened":"图片已生成，请查看下载列表。","failed":"无法保存，请试试打印卡片。","wait":"正在生成图片","show":"显示卡片链接","copy":"复制此链接可保留两种语言和清单顺序。","count":"项目数","next":"跳到卡片","reset":"默认示例"},"id":{"cta":"Buat kartu QR dua bahasa","nav":"Kartu QR dua bahasa","title":"Satu daftar, dua bahasa","deck":"Pindai salah satu kode untuk membuka alat dalam urutan yang sama. Setiap kode memakai satu bahasa.","ui":"Bahasa tampilan","left":"Bahasa kiri","right":"Bahasa kanan","flip":"Tukar sisi","example":"Coba daftar lain","original":"Daftar awal","korea":"Wisata Korea","hotel":"Hotel di Jepang","screen":"Foto dan PDF","settings":"Bahasa kartu","save":"Simpan gambar","print":"Cetak kartu","hint":"Uji kedua kode sebelum mencetak. Internet diperlukan untuk membuka panduan.","back":"Pilih alat","edit":"Ubah daftar dan urutan","editHint":"Atur urutan atau pilih hingga delapan alat di panduan, lalu buka lagi kartu dua bahasa.","missing":"KO menandai alat yang terbuka dalam bahasa Korea.","disclosure":"Cocokkan alat menurut nomornya. Sebagian fitur dan artikel mungkin dalam bahasa Korea.","direct":"Buka di sini","rows":"Isi kartu","scan":"Pindai untuk buka","fallback":"Kedua tautan bisa dibuka langsung.","error":"Kartu tidak dapat dibuat.","invalid":"Tautan kartu tidak valid. Pilih ulang daftar di panduan.","new":"Mulai dari contoh","privacy":"Kartu dan tautan menunjukkan alat dan bahasa pilihan tanpa kata pencarian atau data isian. GitHub dapat mencatat alamat IP saat halaman dibuka.","opened":"Gambar siap. Periksa unduhan.","failed":"Gagal menyimpan. Coba cetak kartu.","wait":"Menyiapkan gambar","show":"Lihat tautan kartu","copy":"Salin tautan ini untuk menyimpan kedua bahasa dan urutannya.","count":"Jumlah alat","next":"Ke kartu","reset":"Contoh awal"}};
+const captions={"b":{"ko":"맡긴 짐 찾기","en":"Collect bags","ja":"荷物の受け取り","zh-hant":"取回行李","zh-hans":"取回行李","id":"Ambil barang"},"j":{"ko":"전주 숙소와 주차","en":"Jeonju parking","ja":"全州の宿と駐車場","zh-hant":"全州住宿與停車","zh-hans":"全州住宿与停车","id":"Parkir di Jeonju"},"g":{"ko":"강릉 버스","en":"Gangneung bus","ja":"江陵のバス","zh-hant":"江陵公車","zh-hans":"江陵公交","id":"Bus Gangneung"},"d":{"ko":"서문시장 여는 날","en":"Seomun Market","ja":"西門市場の営業日","zh-hant":"西門市場營業日","zh-hans":"西门市场营业日","id":"Pasar Seomun"},"s":{"ko":"어린이박물관","en":"Children’s Museum","ja":"子ども博物館","zh-hant":"兒童博物館","zh-hans":"儿童博物馆","id":"Museum Anak"},"p":{"ko":"부산 시장 휴무","en":"Busan markets","ja":"釜山の市場の休業日","zh-hant":"釜山市場公休","zh-hans":"釜山市场休市","id":"Pasar di Busan"},"h":{"ko":"토요코인 청소","en":"Toyoko Inn cleaning","ja":"東横インの清掃","zh-hant":"東橫 INN 清掃","zh-hans":"东横 INN 清扫","id":"Kebersihan kamar"},"c":{"ko":"토요코인 취소","en":"Toyoko Inn changes","ja":"東横インの取消","zh-hant":"東橫 INN 取消","zh-hans":"东横 INN 取消","id":"Batal menginap"},"t":{"ko":"일본 호텔 짐 보관","en":"Hotel bags in Japan","ja":"ホテルの荷物預かり","zh-hant":"日本飯店寄放行李","zh-hans":"日本酒店寄存行李","id":"Titip di hotel"},"k":{"ko":"긴시초 보관료","en":"Kinshicho bag fees","ja":"錦糸町の預かり料金","zh-hant":"錦糸町寄放費用","zh-hans":"锦糸町寄存费","id":"Biaya di Kinshicho"},"a":{"ko":"토요코인 짐 보관","en":"Toyoko Inn bags","ja":"東横インの荷物預かり","zh-hant":"東橫 INN 寄放行李","zh-hans":"东横 INN 寄存行李","id":"Titip di Toyoko Inn"},"l":{"ko":"2027년 근무일","en":"Korea workdays","ja":"韓国の勤務日","zh-hant":"韓國工作日","zh-hans":"韩国工作日","id":"Hari kerja Korea"},"q":{"ko":"큐넷 필기 접수","en":"Q-Net exam","ja":"Q-Net 筆記試験","zh-hant":"Q-Net 筆試報名","zh-hans":"Q-Net 笔试报名","id":"Ujian Q-Net"},"f":{"ko":"PDF 비교","en":"Compare PDFs","ja":"PDF の比較","zh-hant":"比對 PDF","zh-hans":"比较 PDF","id":"Bandingkan PDF"},"i":{"ko":"JPG 저장과 방향","en":"JPG orientation","ja":"JPG の向き","zh-hant":"JPG 方向","zh-hans":"JPG 方向","id":"Orientasi JPG"},"m":{"ko":"가린 PNG 확인","en":"Check redactions","ja":"PNG の目隠し確認","zh-hant":"確認 PNG 遮蔽","zh-hans":"检查 PNG 遮挡","id":"Cek sensor PNG"},"o":{"ko":"거래 CSV 검산","en":"Audit a CSV","ja":"取引 CSV の検算","zh-hant":"核對交易 CSV","zh-hans":"核对交易 CSV","id":"Periksa CSV"},"r":{"ko":"원장 금액 대조","en":"Compare ledgers","ja":"台帳の金額照合","zh-hant":"比對帳冊金額","zh-hans":"比对账簿金额","id":"Cek buku besar"},"e":{"ko":"아이폰 충전 시간","en":"iPhone charging","ja":"iPhone の充電時間","zh-hant":"iPhone 充電時間","zh-hans":"iPhone 充电时间","id":"Isi daya iPhone"},"n":{"ko":"서울에서 이틀","en":"Two days in Seoul","ja":"ソウルで過ごす2日間","zh-hant":"首爾兩日行程","zh-hans":"首尔两日行程","id":"Dua hari di Seoul"}};
+function homeLang(s){
+ const l=String(s||'').toLowerCase();
+ if(/^zh-(hant|tw|hk|mo)(-|$)/.test(l))return 'zh-hant';
+ if(/^zh(-|$)/.test(l))return 'zh-hans';
+ const a=l.split('-')[0];
+ return languages.includes(a)?a:'en';
+}
+// Only public task codes and languages are allowed on either side of a card.
+const Ticket = (() => {
+  'use strict';
+  const examples=Object.freeze({korea:'ngdp',hotel:'ahcb',screen:'ifm'});
+  const listOK=s=>typeof s==='string'&&s.length>=1&&s.length<=8&&new Set(s).size===s.length&&
+    [...s].every(c=>Object.prototype.hasOwnProperty.call(options,c)&&c.length===1);
+  const valid=x=>!!x&&languages.includes(x.left)&&languages.includes(x.right)&&x.left!==x.right&&listOK(x.list);
+  function key(x){
+    if(!valid(x))throw new RangeError('Card');
+    return '#c1.'+x.left+'.'+x.right+'.'+x.list;
+  }
+  function sample(l){
+    if(!languages.includes(l))throw new RangeError('Language');
+    return {left:l,right:l==='ko'?'en':'ko',list:examples.korea};
+  }
+  function parse(hash,l){
+    if(hash==='')return sample(l);
+    if(typeof hash!=='string'||hash.length>30)return null;
+    const f=hash.split('.');
+    if(f.length!==4)return null;
+    const r={left:f[1],right:f[2],list:f[3]};
+    return valid(r)&&key(r)===hash?r:null;
+  }
+  function change(s,k,v){
+    if(!valid(s))throw new RangeError('Card');
+    if(k==='list'&&listOK(v))return {...s,list:v};
+    if(k!=='left'&&k!=='right'||!languages.includes(v))throw new RangeError('Choice');
+    const other=k==='left'?'right':'left';
+    return {...s,[k]:v,[other]:s[other]===v?s[k]:s[other]};
+  }
+  function book(s){
+    if(!valid(s))throw new RangeError('Card');
+    const columns=[s.left,s.right].map(lang=>{
+      const rows=[...s.list].map((k,i)=>({k,i:i+1,label:captions[k][lang],korean:!options[k].includes(lang)}));
+      const suffix='#v1.'+lang+'.'+s.list;
+      return {lang,title:names[lang],rows,url:origin+suffix,suffix};
+    });
+    const fallback=columns.some(c=>c.rows.some(r=>r.korean));
+    return {key:key(s),href:origin+'card.html'+key(s),n:s.list.length,columns,fallback};
+  }
+  return Object.freeze({valid,sample,examples,key,parse,change,book});
+})();
+// One painting procedure for the on-screen image, local PNG and the print view.
+function paint(model) {
+ const width=1200, height=876+model.n*104;
+ const ink='#113c34', pine='#0b5245', yellow='#fbea8c', paper='#fffdf5', white='#ffffff', dark='#122f28';
+ const colors=['#c2edda','#ffde9d'];
+ const marks=[];
+ function rect(x,y,w,h,c){marks.push({type:'rect',x,y,w,h,c})}
+ function dot(x,y,r,c){marks.push({type:'dot',x,y,r,c})}
+ function polygon(p,c){marks.push({type:'path',p,c})}
+ function line(value,x,y,w,size,weight,c=ink,align='center',lang='en',mono=false) {
+   marks.push({type:'text',value,x,y,w,size,weight,c,align,lang,mono});
+ }
+ function logo(x,y){
+   rect(x,y,55,53,paper);
+   rect(x+10,y,4,53,ink);
+   rect(x+26,y,16,33,ink);
+   polygon([[x+26,y+33],[x+34,y+24],[x+42,y+33]],paper);
+   polygon([[x+26,y],[x+42,y],[x+42,y+26],[x+34,y+19],[x+26,y+26]],yellow);
+ }
+ function code(col,x,y){
+   const q=QrCode.encodeText(col.url,QrCode.Ecc.QUARTILE);
+   const u=Math.floor(444/(q.size+8)),side=(q.size+8)*u;
+   if (u<7)throw new RangeError('Code size');
+   const left=x-Math.floor(side/2),top=y-Math.floor(side/2),black=[];
+   rect(left,top,side,side,white);
+   for(let j=0;j<q.size;j++)for(let i=0;i<q.size;i++)if(q.getModule(i,j))black.push([i+4,j+4]);
+   marks.push({type:'qr',x:left,y:top,u,black,c:'#000000'});
+ }
+ rect(0,0,width,height,paper);
+ rect(0,0,width,106,ink);
+ logo(50,27);
+ line('lazyest Guide',126,73,410,53,730,paper,'left');
+ // Two people, one itinerary.
+ dot(1034,41,16,yellow);dot(1120,41,16,paper);
+ rect(1007,65,54,13,yellow);rect(1093,65,54,13,paper);
+ for(const a of [1070,1084])dot(a,41,3.8,paper);
+ for(let i=0;i<2;i++){
+   const col=model.columns[i],x=i?900:300,lang=col.lang;
+   rect(i*600,106,600,658,colors[i]);
+   line(col.title,x,187,537,56,715,ink,'center',lang);
+   code(col,x,436);
+   line(words[lang].scan,x,718,533,42,650,ink,'center',lang);
+ }
+
+ for(let j=0;j<model.n;j++){
+   const y=782+j*104;
+   if(j>0){rect(45,y,502,2,'#d6ddd5');rect(653,y,502,2,'#d6ddd5')}
+   if(j<model.n-1)rect(597,y+58,6,95,'#c3d9cc');
+   dot(600,y+50,31,ink);
+   line(String(j+1),600,y+63,46,36,730,white);
+   for(let i=0;i<2;i++){
+     const col=model.columns[i],r=col.rows[j];
+     const label=r.label+(r.korean?' · KO':'');
+     line(label,i?900:300,y+65,500,47,665,dark,'center',col.lang);
+   }
+ }
+ rect(0,height-76,1200,76,pine);
+ line(origin.slice(8),42,height-26,879,35,620,white,'left','en',true);
+ if(model.fallback)line('KO = 한국어',1158,height-26,221,33,650,yellow,'right','ko');
+ return {width,height,marks};
+}
+function renderCard(canvas,drawing) {
+ canvas.width=drawing.width;canvas.height=drawing.height;
+ const ctx=canvas.getContext('2d',{alpha:false});
+ if(!ctx) throw new Error('Canvas');
+ for (const m of drawing.marks){
+   ctx.fillStyle=m.c;
+   switch(m.type){
+    case 'rect':ctx.fillRect(m.x,m.y,m.w,m.h);break;
+    case 'dot':ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,2*Math.PI);ctx.fill();break;
+    case 'path':ctx.beginPath();m.p.forEach(([x,y],i)=>{if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.closePath();ctx.fill();break;
+    case 'qr':for(const [a,b]of m.black)ctx.fillRect(m.x+a*m.u,m.y+b*m.u,m.u,m.u);break;
+    case 'text':{
+      canvas.lang=m.lang;
+      if('lang' in ctx)ctx.lang=m.lang;
+      const local={ko:'"Apple SD Gothic Neo","Noto Sans CJK KR"',ja:'"Hiragino Sans","Yu Gothic","Noto Sans CJK JP"',
+        'zh-hans':'"PingFang SC","Microsoft YaHei","Noto Sans CJK SC"','zh-hant':'"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC"'}[m.lang];
+      ctx.textBaseline='alphabetic';ctx.textAlign=m.align;
+      ctx.font=m.weight+' '+m.size+'px '+(m.mono?'ui-monospace,Menlo,monospace':(local?local+',':'')+'system-ui,sans-serif');
+      ctx.fillText(m.value,m.x,m.y,m.w);
+      break;
+    }
+   }
+ }
+}
+// No network or storage. Printed links contain public tool codes only.
+const $=id=>document.getElementById(id);
+const set=(id,v)=>{$(id).textContent=v};
+const updateSelect=(id,v)=>{
+  for(const q of $(id).options)if(q.value===v){q.selected=true;return}
+};
+const t=Ticket;
+let view,initial,lang,word,model,ready=false,revision=0;
+function localize(){
+  word=words[lang];
+  document.documentElement.lang=lang;
+  document.title=word.title+' · Lazyest Guide';
+  $('language').setAttribute('aria-label',word.ui);
+  updateSelect('language',lang);
+  for(const el of document.querySelectorAll('[data-i]'))el.textContent=word[el.dataset.i];
+  $('language').hidden=false;
+  const dest='./#lang.'+lang;
+  $('start').href=dest;$('home').href=dest;
+}
+function wipe(){
+  ready=false;revision++;
+  $('download').disabled=$('print').disabled=true;
+  $('link').hidden=$('problem').hidden=$('canvas').hidden=true;
+  $('url').value='';
+  $('canvas').width=1200;
+  for(const k of ['first','second','edit']){
+    $(k).removeAttribute('href');
+    if(k!=='edit')set(k,'');
+  }
+  set('state','');set('problem','');set('feedback','');
+  $('items').replaceChildren();
+}
+function render(){
+  wipe();localize();
+  $('broken').hidden=!!view;
+  $('skip').hidden=$('card').hidden=!view;
+  model=null;
+  if(!view)return;
+  model=t.book(view);
+  for(const key of ['left','right'])updateSelect(key,view[key]);
+  $('original').hidden=Object.values(t.examples).includes(initial);
+  for(const [k,v]of Object.entries({...t.examples,original:initial})){
+    $(k).setAttribute('aria-pressed',String(v===view.list));
+  }
+  const [a,b]=model.columns;
+  const state=a.title+' · '+b.title+' · '+word.count+' '+model.n;
+  set('state',state);
+  $('one').hidden=!model.fallback;
+  $('edit').href=origin+model.key;
+  for(const [i,col]of model.columns.entries()){
+    const el=$(i?'second':'first');el.href=col.url;el.lang=col.lang;el.textContent=col.title;
+  }
+  const rowList=[];
+  for(let i=0;i<model.n;i++){
+    const li=document.createElement('li'),pair=document.createElement('div'),label=[];
+    for(const col of model.columns){
+      const r=col.rows[i],span=document.createElement('span');
+      const copy=r.label+(r.korean?' · KO':'');
+      label.push(copy);
+      span.textContent=copy;span.lang=col.lang;pair.append(span);
+    }
+    rowList.push(label.join(' / '));li.append(pair);$('items').append(li);
+  }
+  const canvas=$('canvas');
+  try{
+    const drawing=paint(model);
+    renderCard(canvas,drawing);
+    canvas.lang=lang;
+    canvas.setAttribute('aria-label',word.nav+' · '+rowList.join(', '));
+    canvas.hidden=false;
+    ready=true;
+    $('print').disabled=typeof window.print!=='function';
+    $('download').disabled=typeof canvas.toBlob!=='function';
+    if($('download').disabled)set('feedback',word.failed);
+  }catch{
+    canvas.hidden=true;
+    set('problem',word.error+' '+word.fallback);
+    $('problem').hidden=false;$('rows').open=true;
+  }
+}
+function start(){
+  const native=homeLang(navigator.language);
+  view=t.parse(window.location.hash,native);
+  lang=view?.left||native;
+  initial=view?.list||'';
+  render();$('plain').hidden=true;
+}
+function apply(x){
+  if(!t.valid(x))return;
+  view=x;
+  render();
+  try{window.history.replaceState(null,'',t.key(view))}catch{}
+}
+$('language').addEventListener('change',()=>{
+  if(!languages.includes($('language').value))return;
+  lang=$('language').value;
+  render();
+});
+for(const side of ['left','right'])$(side).addEventListener('change',()=>{
+  if(view&&languages.includes($(side).value))apply(t.change(view,side,$(side).value));
+});
+$('swap').addEventListener('click',()=>{if(view)apply(t.change(view,'left',view.right))});
+for(const id of ['original',...Object.keys(t.examples)])$(id).addEventListener('click',()=>{
+  if(!view)return;
+  const list=id==='original'?initial:t.examples[id];
+  if(list!==view.list)apply(t.change(view,'list',list));
+});
+$('skip').addEventListener('click',e=>{e.preventDefault();if(view)$('piece').focus()});
+$('restart').addEventListener('click',()=>{
+  if(view)return;
+  const q=t.sample(lang);
+  initial=q.list;apply(q);$('left').focus();
+});
+$('share').addEventListener('click',()=>{
+  if(!model)return;
+  $('url').value=model.href;
+  $('link').hidden=false;
+  $('url').focus();$('url').select();
+});
+$('print').addEventListener('click',()=>{
+  if(!ready||!model||$('print').disabled)return;
+  try{window.print()}catch{set('feedback',word.fallback)}
+});
+$('download').addEventListener('click',()=>{
+  if(!ready||!model||$('download').disabled)return;
+  const id=revision;
+  const name='lazyest-guide-'+view.left+'-'+view.right+'-'+view.list+'.png';
+  $('download').disabled=true;set('feedback',word.wait);
+  let finished=false;
+  function done(file){
+    if(id!==revision||finished)return;
+    finished=true;
+    let url,a;
+    try{
+      if(!file||file.type!=='image/png'||!file.size)throw new Error('Image');
+      url=URL.createObjectURL(file);
+      a=document.createElement('a');a.download=name;a.href=url;
+      a.hidden=true;document.body.append(a);a.click();
+      set('feedback',word.opened);
+    }catch{set('feedback',word.failed)}
+    finally{
+      if(a)a.remove();
+      if(url)setTimeout(()=>URL.revokeObjectURL(url),45000);
+      $('download').disabled=false;
+    }
+  }
+  try{$('canvas').toBlob(done,'image/png')}catch{done(null)}
+});
+window.addEventListener('hashchange',start);
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+start();
+
+})();</script></body></html>
