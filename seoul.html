@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c9//YsqQ3j6ReOqy19/9K293QRmi5wxMAeoVT2XuXfg='; style-src 'sha256-YKLGdOMaG/iHM/gLaYBGmLyK4XdBO3hUivezzY2j92E='; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c9//YsqQ3j6ReOqy19/9K293QRmi5wxMAeoVT2XuXfg='; style-src 'sha256-zSSQGAVfUD85lAp1mTU5PRz0iWjPaKMOtUX/oEA/VSU='; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>서울에서 보내는 이틀 · 2027 창덕궁 후원 당일권과 어린이박물관 예약 | Lazyest Guide</title>
@@ -171,7 +171,12 @@ footer p{margin:0!important;max-width:41rem}
  .clockline{grid-template-columns:1fr 1fr}
  .clockline,.visit,article{break-inside:avoid}
  .watches{grid-column:auto}
-}</style>
+}
+@media screen{
+ .mark{min-height:44px}
+ footer a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+}
+</style>
 </head><body>
 <a class="skip" href="#detail" data-t="jump" id="skip">일정으로 이동</a>
 <header><a id="home" class="mark" href="./" lang="en" rel="noreferrer">

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nZd9tamL5kAZL1P3MlFVtYMW9e7ED90lnRAaC8lECvQ='; style-src 'sha256-tDebm6FtCROG3wM3QiMzwj07caUvQJm0qQ7Lf4dQNAk='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nZd9tamL5kAZL1P3MlFVtYMW9e7ED90lnRAaC8lECvQ='; style-src 'sha256-roLSIEZa2DHNHZEdya7Z+LxYlrNShAu+SOgW7mngk4Y='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -229,6 +229,12 @@ footer a{display:inline-flex;align-items:center;min-height:38px;margin-right:1em
  .cards li{gap:2mm;padding:2.6mm 0;grid-template-columns:6rem minmax(0,1fr)}
  .cards .extra a{min-height:5mm}
  .cards .primary{font-size:11pt}
+}
+
+@media screen{
+ .mark,#reset,#start-over,footer a{min-height:44px}
+ .cards .primary{display:block;min-height:44px;padding-block:.21em}
+ .cards .extra a{min-height:44px;margin-bottom:0}
 }
 </style></head><body>
 <a class="skip" href="#main">본문으로</a>
