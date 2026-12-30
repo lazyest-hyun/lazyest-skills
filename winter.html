@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AKX72eYJLBMaYzuXkTUM29Tps+Q10uro7qbgy7/T138='; style-src 'sha256-7AYJ0YEJ9n1fQTTnNIOTGz54pVYc3Ti3CEojki0Nb+I='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'none'">
+<title>한강 눈썰매장 운영 시간과 입장료 비교 · 뚝섬과 여의도 | Lazyest Guide</title>
+<meta name="description" content="서울 시각으로 썰매장 도착과 출발 시각을 넣으면 두 곳의 정비 시간과 마감, 1월 1~3일 뚝섬 야간 개장을 반영합니다. 지하철 출구, 준비물과 당일 한강버스 할인도 확인하세요.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/winter.html">
+<meta property="og:title" content="한강 눈썰매, 몇 분 탈 수 있을까?">
+<meta property="og:description" content="뚝섬과 여의도의 같은 날 같은 시간을 비교하고 함께 갈 사람에게 메모를 보여 주세요.">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/winter.html">
+<meta property="og:type" content="website">
+<style>*{box-sizing:border-box}
+:root{font:106.25%/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#102840;background:#f2f6f7;--muted:#405d73;--sea:#005ba7;--tint:#eaf6ff;--edge:#bed0da;--ink:#102840;--tt:#005c99;--yy:#07624f}
+body{margin:0;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+p,h1,h2,h3,blockquote,dl,dt,dd{margin:0}
+[hidden]{display:none!important}
+a,button,input,select{font:inherit;min-width:0;max-width:100%;min-height:44px;color:inherit}
+a,button,select{cursor:pointer}
+a{display:inline-flex;align-items:center;justify-content:flex-start;min-width:min(44px,100%);font-weight:680;color:var(--sea);text-underline-offset:.22em;padding:.35rem 0}
+a:hover{text-decoration-thickness:.15rem;color:#063b6d}
+input,button,select{appearance:auto;background:white;border:1px solid #7995ac;border-radius:.46rem;padding:.45rem .59rem}
+button{font-weight:660;line-height:1.36}
+button:hover:not(:disabled){border-color:#065c98;background:var(--tint)}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled),button#note{background:#005ba7;color:#fff;border-color:#00457e}
+button#note:hover:not(:disabled){background:#073b70}
+:disabled{opacity:.6;cursor:default}
+input,select{font-variant-numeric:tabular-nums;width:100%;height:2.93rem}
+input::-webkit-date-and-time-value{text-align:left;min-width:0}
+input::-webkit-datetime-edit{min-width:0;padding:0}
+:focus-visible{outline:3px solid #bc4800;outline-offset:3px}
+.shell{width:min(66rem,94%);margin:auto;container:frame / inline-size}
+.sr,#skip:not(:focus){position:absolute;inset-inline-start:0;top:0;overflow:hidden;clip-path:inset(50%);height:1px;width:1px;min-width:1px;min-height:1px;padding:0}
+#skip:focus{position:absolute;top:1rem;left:1rem;background:#fff;padding:.4rem;z-index:8}
+h1,h2,h3{line-height:1.25;letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(1.67rem,3.6vw,2.6rem)}
+h2{font-size:1.36rem}
+h3{font-size:1.28rem}
+.row,.line,.top-notice,.examples,.brow,nav,.inputs label,.rail>div{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem}
+.row,.split,.top-notice,.inputs label{justify-content:space-between}
+header{padding:.5rem 0;border-bottom:1px solid var(--edge)}
+#home{font-size:1rem;gap:.42rem;text-decoration:none;color:var(--ink)}
+#home b{font-size:1.26rem;font-weight:830;letter-spacing:-.05em;color:var(--sea)}
+#langbox{max-width:100%}
+#language{height:2.6rem;font-size:.97rem;min-width:min(8.2rem,100%)}
+.mast{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(13rem,17rem);gap:1.65rem;padding:1.55rem 0 1.05rem}
+.brow{font-weight:700;color:var(--sea);letter-spacing:.02em;margin-bottom:.43rem}
+.mast p{margin-top:.51rem}
+.season{border-left:3px solid #1671b7;padding-left:1rem;font-size:.95rem}
+.season b{font-size:1.03rem;font-variant-numeric:tabular-nums}
+.top-notice{font-size:.93rem;line-height:1.4;gap:.05rem .9rem;margin-bottom:.74rem;background:#fff0d5;padding:0 .85rem;border-radius:.42rem;color:#623701}
+.top-notice span{padding:.45rem 0}
+.top-notice a{color:inherit}
+#plan{scroll-margin-top:.6rem}
+.panel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border:1px solid var(--edge);background:white;border-radius:.85rem;container:panel / inline-size}
+.primary>div,.fees>div{padding:clamp(1rem,2.35vw,1.56rem);min-width:0}
+.entry,.fees>div:first-child{background:#fafdff;border-radius:.85rem 0 0 .85rem;border-right:1px solid var(--edge)}
+.examples{gap:.4rem;margin:.9rem 0 .52rem}
+.examples button{font-size:.91rem;border-radius:1.4rem;flex:1 1 45%;padding:.4rem .6rem}
+label,.tag{font-weight:680;line-height:1.43}
+.tag,.times{margin-top:.91rem}
+.split{gap:.3rem .55rem}
+.subtle,.subtle:hover:not(:disabled){padding:.2rem;border:0;font-size:.91rem;font-weight:670;color:var(--sea);text-decoration:underline;text-underline-offset:.18em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.switch{margin-top:.34rem}
+.switch button{font-size:.96rem}
+.times label{display:flex;justify-content:space-between;flex-direction:column;font-size:.94rem;gap:.29rem;min-width:0}
+.times input{font-size:1rem;padding-inline:.34rem}
+.muted,#approach,.flag,.sources span,.hours,.result .row:last-child{color:var(--muted);font-size:.9rem}
+.entry>p,.staff>p{margin-top:.6rem}
+.result{font-variant-numeric:tabular-nums}
+.flag{font-weight:620}
+.when{margin-top:.44rem;letter-spacing:.012em}
+.park{border-top:1px solid var(--edge);margin-top:.77rem;padding-block:.62rem .18rem;--accent:var(--tt)}
+#yy{--accent:var(--yy)}
+.park h3,.minutes{color:var(--accent);font-weight:760}
+.minutes{line-height:1.24}
+.minutes b{font-size:2.02rem;letter-spacing:-.037em}
+.duration{font-weight:700;margin:.18rem auto .45rem;font-size:1.07rem}
+.ruler{display:flex;justify-content:space-between;font-size:.82rem;gap:.4rem;margin-top:.22rem;color:var(--muted)}
+svg{max-width:100%}
+.timeline{display:block;width:100%;height:1.05rem}
+.bar{fill:var(--accent)}
+.gap{stroke:#536981;stroke-width:2.6}
+.hours{line-height:1.4;margin-top:.18rem}
+.legend{margin-top:.42rem}
+.cap{margin-top:.35rem;font-size:.94rem}
+.warn,.kids{background:#fff0d5;padding:.75rem;border-radius:.36rem;color:#643400;margin:.55rem 0}
+.advice{margin:1.5rem 0}
+.rail{gap:.86rem;margin:.72rem 0}
+.rail>div{border-top:2px solid var(--sea);padding:.73rem 0 .28rem;gap:.34rem .7rem}
+.rail>div+div{border-color:var(--yy)}
+.rail b{color:var(--tt);font-size:1.15rem}
+.rail>div+div b{color:var(--yy)}
+.rail p{flex:1 0 100%}
+.rail p[lang]{flex:1 1 auto;font-weight:660}
+.advice>p{margin-top:.44rem;color:var(--muted)}
+.fees{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rates{margin:.62rem 0}
+.inputs label{margin:.75rem 0;gap:.35rem .96rem}
+.inputs span{flex:1 1 9rem}
+.inputs select{width:min(5rem,100%);height:2.65rem}
+dl{margin-top:.8rem}
+dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.15rem .8rem;flex-wrap:wrap;border-top:1px solid var(--edge);padding:.65rem 0 .45rem}
+dd{font-weight:740;font-size:1.2rem;font-variant-numeric:tabular-nums}
+dl div:nth-child(2) dd{color:var(--yy)}
+blockquote{font-size:1.13rem;font-weight:690;letter-spacing:-.015em;line-height:1.44;border-left:3px solid var(--sea);padding-left:.84rem;margin-top:.92rem}
+#actions{padding:1.05rem 0}
+#actions .line{margin-bottom:.35rem}
+#actions button{padding:.63rem 1.15rem}
+.sources{border-block:1px solid var(--edge);padding:1.2rem 0 .8rem}
+.sources p,footer p{margin-top:.64rem}
+nav{margin-top:.65rem;gap:.15rem 1.24rem}
+footer{font-size:.9rem;color:var(--muted);padding:.5rem 0 1.85rem}
+@container frame (max-width:56rem){
+ .primary{grid-template-columns:minmax(0,1fr)}
+ .entry{border:0;border-bottom:1px solid var(--edge);border-radius:.85rem .85rem 0 0}
+ .examples button{flex:1 1 20%}
+ .times{gap:.91rem}
+}
+@container frame (max-width:44rem){
+ .mast,.fees{grid-template-columns:minmax(0,1fr)}
+ .mast{gap:.65rem;padding:.99rem 0 .77rem}
+ .season{border-left:0;padding:0}
+ .season p{margin-top:.17rem}
+ .fees>div:first-child{border:0;border-bottom:1px solid var(--edge);border-radius:.85rem .85rem 0 0}
+ .examples button{flex:1 1 45%}
+}
+@container frame (max-width:28rem){
+ .rail{grid-template-columns:minmax(0,1fr)}
+ .top-notice{line-height:1.3;padding-inline:.65rem}
+ .top-notice span{padding-bottom:0}
+ .primary>div,.fees>div{padding:.9rem .76rem}
+ .ruler{font-size:.75rem}
+ h1{font-size:1.52rem}
+ h2{font-size:1.24rem}
+ .times{gap:.4rem}
+ .examples{margin-top:.55rem}
+}
+@container frame (max-width:21rem){
+ .times{grid-template-columns:minmax(0,1fr)}
+ .times label{display:grid;grid-template-columns:minmax(0,1fr) minmax(8.25rem,1.47fr);align-items:center}
+ .ruler{font-size:.74rem}
+}
+@container frame (max-width:16rem){
+ .switch,.times label{grid-template-columns:minmax(0,1fr)}
+ .examples button{flex:1 1 100%}
+ .ruler{display:none}
+ .season b{line-height:1.5}
+ input,select{font-size:clamp(16px,11cqw,1rem);padding:.22rem .15rem}
+}
+#jump,#edit{display:none}
+#jump{color:#074e84;background:#e7f4ff;text-align:left;width:100%;border:0;padding:.65rem .74rem;margin:.27rem 0 .4rem}
+#quick{display:block;font-variant-numeric:tabular-nums;margin-bottom:.18rem}
+#jump[data-bad]{background:#fff0d5;color:#623701}
+#title{scroll-margin-top:1.6rem}
+@container frame (max-width:56rem){#jump,#edit{display:block}}
+@media forced-colors:active{button[aria-pressed=true]{border:3px solid Highlight}.bar{fill:Highlight}}
+@media print{
+ :root{font:10pt/1.36 system-ui,sans-serif;background:white;color:black}
+ .shell{width:100%;container:none}
+ header,#actions,.entry,.brow,.examples,.inputs,footer,.sr,#skip,svg,.legend,.ruler,.top-notice a,.sources nav{display:none!important}
+ .mast,.primary,.fees,.rail{display:block}
+ .panel{border:0}
+ .primary>div,.fees>div,.rail>div{border:0;background:white;padding:.2rem 0}
+ .park,blockquote,.rail>div,#value,.staff{break-inside:avoid}
+ h1{font-size:17pt}h2{font-size:13pt}
+ .season{border:0;padding:0;margin-top:.35rem}
+ .top-notice,.warn,.kids{color:black;padding:0}
+ .result,.advice,.sources{padding:.3rem 0;margin:.4rem 0;border-block:1px solid #999}
+ .park{display:inline-block;width:46%;margin:.5rem 2% .1rem 0;vertical-align:top}
+ .minutes b{font-size:1.35rem}
+ .rail>div p,.staff>p{margin:.16rem 0}
+ .rail>div,.rail p,.rail b{display:inline}
+ .rail>div:after{content:"";display:block;margin-bottom:.26rem}
+ dl div{gap:.5rem;justify-content:flex-start;padding:.16rem 0}
+ dl div dd{font-size:1rem}
+ #counts[hidden]{display:block!important}
+ .sources:after{content:"hangang.seoul.go.kr · 2026–27"}
+}
+</style></head>
+<body>
+<a id="skip" href="#plan" data-t="skip">시간 비교로 이동</a>
+<header class="row shell"><a id="home" href="./" rel="noreferrer"><b>Lazyest</b> <span data-t="home">도구 모음</span></a>
+<label id="langbox" hidden><span data-t="language" class="sr">언어 선택</span><select id="language" autocomplete="off"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-hant" lang="zh-hant">繁體中文</option><option value="zh-hans" lang="zh-hans">简体中文</option><option value="id" lang="id">Bahasa Indonesia</option></select></label>
+</header>
+<main class="shell">
+<section class="mast">
+<div><div class="brow"><svg viewBox="0 0 54 26" width="54" height="26" aria-hidden="true"><path d="M3 21q13-11 18-11t11 5 19-11M4 25q12-10 18-9t12 4 17-9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="11" cy="5" r="4" fill="#b64e0d"/></svg><span data-t="place">서울 한강공원</span></div>
+<h1 data-t="title">한강 눈썰매, 몇 분 탈 수 있을까?</h1>
+<p data-t="intro">뚝섬과 여의도의 슬로프 일정을 비교합니다. 낮 12시부터 한 시간은 정비 시간이에요.</p></div>
+<div class="season"><b>2026.12.31 – 2027.02.14</b><p data-t="extended">1월 1~3일은 뚝섬만 20시까지 연장합니다.</p></div>
+</section>
+<div class="top-notice"><span data-t="snapshot">예정 시간표 · 당일 운영은 따로 확인하세요.</span><a href="https://hangang.seoul.go.kr/www/contents/757.do?mid=50" rel="noreferrer" hreflang="ko" data-t="public">오늘 운영 공지 확인</a></div>
+<div id="plan" tabindex="-1">
+<noscript><p>두 곳 모두 09:00~12:00와 13:00~17:00에 슬로프를 운영할 예정입니다. 2027년 1월 1~3일 뚝섬은 오후 8시까지입니다. 날짜별 비교에는 자바스크립트가 필요합니다.</p></noscript>
+<div id="dynamic" hidden>
+<p id="bad" role="status" class="warn" data-t="invalid" hidden></p>
+<div class="panel primary">
+<div class="entry">
+<h2 data-t="plan"></h2>
+<span class="sr" id="samples" data-t="examples"></span>
+<div class="examples" role="group" aria-labelledby="samples"><button type="button" data-demo="noon" data-t="noon" aria-pressed="false"></button><button type="button" data-demo="night" data-t="night" aria-pressed="false"></button><button type="button" data-demo="walk" data-t="walk" aria-pressed="false"></button><button type="button" data-demo="lunch" data-t="lunch" aria-pressed="false"></button></div>
+<button type="button" id="jump"><span id="quick"></span><span data-t="jump"></span><span aria-hidden="true"> ↓</span></button>
+<div class="line split"><label for="day" data-t="date"></label><button class="subtle" id="today" type="button" data-t="today"></button></div>
+<input type="date" min="2026-12-31" max="2027-02-14" id="day" autocomplete="off">
+<div id="basis" data-t="basis" class="tag"></div>
+<div class="two switch" role="group" aria-labelledby="basis"><button type="button" id="slope" data-t="slope" aria-pressed="true"></button><button type="button" id="exit" data-t="exit" aria-pressed="false"></button></div>
+<div class="two times">
+<label><span data-t="arrive"></span><input id="arr" type="time" step="60" autocomplete="off"></label>
+<label><span data-t="depart"></span><input id="dep" type="time" step="60" autocomplete="off"></label>
+</div>
+<p class="muted" data-t="local"></p><p data-t="approach" id="approach" hidden></p>
+</div>
+<div class="result">
+<p id="stale" class="warn" data-t="stale" hidden></p>
+<div class="row"><h2 id="title" tabindex="-1" data-t="estimate"></h2><span class="flag" id="sample"></span></div>
+<p class="when" id="summary"></p>
+<p class="sr" role="status" id="announcer" aria-atomic="true"></p>
+<p class="warn" id="error" hidden></p>
+<div id="both">
+<div class="park" id="tt">
+<div class="row"><h3 data-t="tt"></h3><span class="minutes"><b id="tt-value"></b> <span data-t="unit"></span></span></div>
+<p class="duration" id="tt-interval"></p>
+<svg class="timeline" aria-hidden="true" viewBox="0 0 660 18" preserveAspectRatio="none">
+<defs><pattern id="tt-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line class="gap" x1="0" y1="0" x2="0" y2="8"/></pattern></defs>
+<rect x="0" y="0" height="18" width="660" fill="#edf1f4"/><rect id="tt-hours" x="0" y="0" height="18" width="480" fill="#c9dce9"/>
+<rect x="180" width="60" height="18" fill="url(#tt-hatch)"/>
+<rect class="bar" id="tt-bar-0" x="0" width="0" height="18"/><rect class="bar" id="tt-bar-1" x="0" width="0" height="18"/>
+</svg><div class="ruler" aria-hidden="true"><span>09:00</span><span>20:00</span></div>
+<p class="hours" id="tt-when"></p></div>
+<div class="park" id="yy">
+<div class="row"><h3 data-t="yy"></h3><span class="minutes"><b id="yy-value"></b> <span data-t="unit"></span></span></div>
+<p class="duration" id="yy-interval"></p>
+<svg class="timeline" aria-hidden="true" viewBox="0 0 660 18" preserveAspectRatio="none">
+<defs><pattern id="yy-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line class="gap" x1="0" y1="0" x2="0" y2="8"/></pattern></defs>
+<rect x="0" y="0" height="18" width="660" fill="#edf1f4"/><rect id="yy-hours" x="0" y="0" height="18" width="480" fill="#c9dce9"/>
+<rect x="180" width="60" height="18" fill="url(#yy-hatch)"/>
+<rect class="bar" id="yy-bar-0" x="0" width="0" height="18"/><rect class="bar" id="yy-bar-1" x="0" width="0" height="18"/>
+</svg><div class="ruler" aria-hidden="true"><span>09:00</span><span>20:00</span></div>
+<p class="hours" id="yy-when"></p></div>
+<p class="legend muted" data-t="legend"></p>
+<p class="cap" data-t="cap"></p>
+</div>
+<button type="button" class="subtle" id="edit" data-t="edit"></button>
+</div>
+</div>
+</div>
+</div>
+<section class="advice">
+<h2 data-t="directions">지하철에서 걸어가기</h2>
+<div class="two rail">
+<div><b data-t="tt">뚝섬</b><p lang="ko" data-station="tt">자양역 2번 출구</p><p data-t="routeT">7호선 자양역 2번 출구 · 약 5분</p></div>
+<div><b data-t="yy">여의도</b><p lang="ko" data-station="yy">국회의사당역 1번 출구</p><p data-t="routeY">9호선 국회의사당역 1번 출구 · 약 15분</p></div>
+</div>
+<p data-t="warning">날씨와 미세먼지로 중단될 수 있습니다. 출발 전에 공지와 마지막 입장 시각을 확인하세요.</p>
+<p data-t="ban">자전거와 킥보드는 안에 가져갈 수 없습니다. 접이식 자전거도 마찬가지입니다.</p>
+</section>
+<section class="panel fees">
+<div><h2 data-t="fare">입장료를 나눠 계산해요</h2>
+<p class="rates" data-t="rates">일반 6,000원 · 한강버스 할인 시 3,000원. 배 운임·다른 교통비·체험비·다른 감면은 제외합니다.</p>
+<p class="kids" data-t="admission">만 36개월 미만은 증빙 시 무료 입장입니다. 슬로프는 이용할 수 없습니다.</p>
+<div id="cost" hidden>
+<div class="inputs"><label><span data-t="party"></span><select id="paid" autocomplete="off"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+<label><span data-t="proof"></span><select id="proof" autocomplete="off"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label></div>
+<div id="value" role="status" aria-atomic="true">
+<p id="fee-error" class="warn" data-t="priceError" hidden></p>
+<p id="counts" hidden></p><dl id="totals"><div><dt data-t="standard"></dt><dd id="full"></dd></div><div><dt data-t="applied"></dt><dd id="lower"></dd></div><div><dt data-t="save"></dt><dd id="saved"></dd></div></dl>
+</div></div></div>
+<div class="staff">
+<h2 data-t="ask">매표소에 보여 주세요</h2>
+<blockquote lang="ko">오늘 슬로프는 몇 시까지 이용할 수 있나요? 마지막 입장은 몇 시인가요?</blockquote><p class="muted" data-gloss="gatePhrase"></p>
+<blockquote lang="ko">한강버스 할인은 승선권과 선착장 스탬프 중 무엇을 보여 드리면 될까요?</blockquote><p class="muted" data-gloss="proofPhrase"></p>
+<p data-t="condition">행사 안내에는 선착장 스탬프, 시설 안내에는 당일 승선권이 적혀 있습니다. 승선권을 보관하고 선착장에서 스탬프를 받은 뒤 매표소에서 확인하세요.</p>
+<p data-t="ports">1월부터 선착장별 공사로 배가 서지 않을 수 있습니다. 해당 날짜의 운항을 따로 확인하세요.</p>
+</div>
+</section>
+<div id="actions" hidden>
+<div class="line"><button type="button" id="note" data-t="download"></button><button type="button" id="print" data-t="print"></button></div>
+<p data-t="contains" class="muted"></p><p role="status" id="save-error" class="warn" data-t="noteFail" hidden></p>
+</div>
+<section class="sources">
+<div class="row"><h2 data-t="evidence">근거와 확인할 곳</h2><span><span data-t="check">확인일</span> 2026.12.31</span></div>
+<p data-t="opening">안내문의 개장일이 다릅니다. 서울시 연기 공지와 한국어 시설 안내에 따라 12월 31일부터 계산합니다.</p>
+<nav><a href="https://hangang.seoul.go.kr/www/contents/757.do?mid=50" data-t="visit" rel="noreferrer" hreflang="ko">시설과 당일 공지</a><a href="https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=501&amp;mid=538&amp;srchType=list" data-t="event" rel="noreferrer" hreflang="ko">행사와 할인</a><a href="https://global.seoul.go.kr/hmpg/sinf/snew/pres/bordContDetail.do?bbs_no=10&amp;pst_no=632E620B486EECF0E06325A1A8C04186" data-t="change" rel="noreferrer" hreflang="ko">서울시 개장 연기 공지</a><a href="https://hangang.seoul.go.kr/www/bbsPost/17/711/detail.do?mid=980" data-t="bus" rel="noreferrer" hreflang="ko">한강버스 동절기 공지</a><a href="https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/" data-t="inspiration" rel="noreferrer" hreflang="ko">Pick 뚝섬 눈썰매 안내</a><a rel="noreferrer" id="route" href="./seoul.html" data-t="more">창덕궁과 어린이박물관 일정</a></nav>
+</section></main>
+<footer class="shell"><p data-t="private">입력한 값은 이 도구에서 전송하거나 자동으로 저장하지 않습니다. GitHub Pages는 보안을 위해 접속 IP를 기록합니다.</p><a lang="en" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub Pages</a></footer>
+<script>(()=>{
+'use strict';
+const translations={"ko":{"jump":"계산 결과 보기","edit":"시간 바꾸기","title":"한강 눈썰매, 몇 분 탈 수 있을까?","place":"서울 한강공원","home":"도구 모음","skip":"시간 비교로 이동","language":"언어 선택","tt":"뚝섬","yy":"여의도","guide":"한강 눈썰매장 시간 비교","intro":"뚝섬과 여의도의 슬로프 일정을 비교합니다. 낮 12시부터 한 시간은 정비 시간이에요.","public":"오늘 운영 공지 확인","warning":"날씨와 미세먼지로 중단될 수 있습니다. 출발 전에 공지와 마지막 입장 시각을 확인하세요.","plan":"방문 계획","examples":"예시로 비교","noon":"점심 전후","night":"1월 2일 저녁","walk":"역에서 출발","lunch":"정비 시간만","date":"방문일","today":"서울 오늘 날짜","local":"서울 시각 · 같은 날","basis":"도착 시각의 기준","slope":"탈 준비 완료","exit":"각 역 출구","arrive":"시작 시각","depart":"썰매장 떠날 시각","approach":"각 역 출구에 같은 시각에 도착한다고 보고 갈 때만 뚝섬 5분, 여의도 15분을 더합니다.","cap":"일정상 최대 시간입니다. 매표·대기·장비 준비 시간은 따로 빼세요.","estimate":"슬로프 이용 가능 시간","unit":"분","close":"운영 종료","onfoot":"도보 반영","pause":"정비 시간과 겹칩니다. 13시에 다시 시작합니다.","early":"09시 시작 전입니다.","late":"도착하면 운영이 끝납니다.","short":"도보 이동 후 남는 시간이 없습니다.","break":"정비로 빠지는 시간","legend":"진한 색은 이용 구간, 사선은 정비 시간입니다.","extended":"1월 1~3일은 뚝섬만 20시까지 연장합니다.","custom":"직접 입력한 일정","used":"예시","stale":"서울 기준 지난 날짜입니다. 당시의 예정표만 보여 줍니다.","seasonError":"공고 범위 밖입니다. 2026년 12월 31일~2027년 2월 14일 중에서 골라 주세요.","dateError":"방문일을 확인하세요.","timeError":"시작과 끝 시각을 분 단위로 입력하세요.","orderError":"떠날 시각은 같은 날 시작 시각보다 늦어야 합니다.","invalid":"예시 주소가 잘못돼 기본 예시를 열었습니다.","fare":"입장료를 나눠 계산해요","standard":"일반 입장","applied":"증빙 인정 시","party":"유료 입장 인원","proof":"그중 당일 한강버스 이용자","rates":"일반 6,000원 · 한강버스 할인 시 3,000원. 배 운임·다른 교통비·체험비·다른 감면은 제외합니다.","admission":"만 36개월 미만은 증빙 시 무료 입장입니다. 슬로프는 이용할 수 없습니다.","condition":"행사 안내에는 선착장 스탬프, 시설 안내에는 당일 승선권이 적혀 있습니다. 승선권을 보관하고 선착장에서 스탬프를 받은 뒤 매표소에서 확인하세요.","save":"아낄 수 있는 금액","priceError":"할인 인원은 유료 인원 이내로 선택하세요.","ports":"1월부터 선착장별 공사로 배가 서지 않을 수 있습니다. 해당 날짜의 운항을 따로 확인하세요.","ask":"매표소에 보여 주세요","proofPhrase":"한강버스 할인은 승선권과 선착장 스탬프 중 무엇을 보여 드리면 될까요?","gatePhrase":"오늘 슬로프는 몇 시까지 이용할 수 있나요? 마지막 입장은 몇 시인가요?","directions":"지하철에서 걸어가기","routeT":"7호선 자양역 2번 출구 · 약 5분","routeY":"9호선 국회의사당역 1번 출구 · 약 15분","ban":"자전거와 킥보드는 안에 가져갈 수 없습니다. 접이식 자전거도 마찬가지입니다.","download":"동행 메모 저장","contains":"텍스트 파일에 날짜·시각·인원과 두 장소의 결과가 들어갑니다. 다른 사람에게 보내기 전에 확인하세요.","print":"인쇄","noteFail":"저장할 수 없습니다. 인쇄하거나 화면을 직접 저장해 주세요.","opening":"안내문의 개장일이 다릅니다. 서울시 연기 공지와 한국어 시설 안내에 따라 12월 31일부터 계산합니다.","evidence":"근거와 확인할 곳","event":"행사와 할인","visit":"시설과 당일 공지","change":"서울시 개장 연기 공지","bus":"한강버스 동절기 공지","inspiration":"Pick 뚝섬 눈썰매 안내","more":"창덕궁과 어린이박물관 일정","check":"확인일","snapshot":"예정 시간표 · 당일 운영은 따로 확인하세요.","private":"입력한 값은 이 도구에서 전송하거나 자동으로 저장하지 않습니다. GitHub Pages는 보안을 위해 접속 IP를 기록합니다."},"en":{"jump":"See results","edit":"Edit times","title":"How much time is there to sled?","place":"Seoul · Hangang Parks","home":"Tools","skip":"Skip to the comparison","language":"Language","tt":"Ttukseom","yy":"Yeouido","guide":"Compare Hangang sledding hours","intro":"Compare Ttukseom and Yeouido. Both hills pause for an hour at noon.","public":"Check for closures","warning":"Weather or air pollution can close the slopes. Check the notice and last admission time before leaving.","plan":"Plan a visit","examples":"Try a visit","noon":"Across noon","night":"2 Jan evening","walk":"From the metro","lunch":"Break only","date":"Visit date","today":"Today in Seoul","local":"Seoul time · Same day","basis":"Where will you start?","slope":"Ready to sled","exit":"At each exit","arrive":"Start","depart":"Leave the hill","approach":"From each exit at the same time, allow about 5 minutes to Ttukseom or 15 to Yeouido. One way only.","cap":"These are upper limits. Allow extra time for tickets, queues and gear.","estimate":"Scheduled slope time","unit":"min","close":"Closes","onfoot":"After walk","pause":"Maintenance until 13:00.","early":"Before the 09:00 opening.","late":"The slope closes by the time you arrive.","short":"No time remains after the walk.","break":"Maintenance overlap","legend":"Dark bars show your time. Stripes mark maintenance.","extended":"Only Ttukseom stays open until 20:00 on 1–3 Jan.","custom":"Your times","used":"Example","stale":"This date has passed in Seoul. The results use the published schedule.","seasonError":"Outside the season. Choose 31 Dec 2026 through 14 Feb 2027.","dateError":"Check the date.","timeError":"Enter start and end times to the minute.","orderError":"Leave later than the start time on the same day.","invalid":"This example link is invalid. Showing the first example.","fare":"Compare admission costs","standard":"Standard total","applied":"If accepted","party":"Paid visitors","proof":"Of those, same-day Hangang Bus riders","rates":"6,000 KRW per person, or 3,000 with the river bus discount. Excludes transport, activities and other discounts.","admission":"Under 36 months, admission is free with proof of age. Children under 36 months cannot use the slopes.","condition":"The event page asks for a pier stamp and the facility page mentions a same-day ticket. Keep your ticket, get the stamp at the pier and ask at the ticket booth.","save":"Possible savings","priceError":"Select no more riders than paid visitors.","ports":"Pier works starting in January may suspend some stops. Check service for your date.","ask":"Show at the ticket booth","proofPhrase":"For the river bus discount, should I show the ticket, the pier stamp or both?","gatePhrase":"When do the slopes close today and when is last admission?","directions":"Walk from the metro","routeT":"Line 7 · Jayang Station · Exit 2 · about 5 min","routeY":"Line 9 · National Assembly Station · Exit 1 · about 15 min","ban":"No bicycles or kick scooters inside, including folding bikes.","download":"Save a trip note","contains":"The text file includes your date, times, group size and both results. Review it before sharing.","print":"Print","noteFail":"Could not save. Print or save the screen instead.","opening":"The opening dates differ. This uses 31 Dec, following the city’s postponement notice and Korean facility page.","evidence":"Sources and updates","event":"Event and discount","visit":"Facilities and daily notices","change":"City postponement notice","bus":"Winter ferry notice","inspiration":"Pick guide to Ttukseom (Korean)","more":"Palace and museum dates","check":"Checked","snapshot":"Planned hours. Check on the day.","private":"This tool does not send or auto-save your inputs. GitHub Pages logs IP addresses for security."},"ja":{"jump":"計算結果へ","edit":"時間を変更","title":"漢江で何分そり遊びができる？","place":"ソウル・漢江公園","home":"ツール","skip":"時間を比較する","language":"言語","tt":"トゥクソム","yy":"ヨイド","guide":"漢江のそり場の時間を比較","intro":"トゥクソムとヨイドを比較します。どちらも正午から1時間は整備中です。","public":"本日の運営状況を確認","warning":"天候や大気汚染で休止することがあります。出発前にお知らせと最終入場時刻をご確認ください。","plan":"訪問予定","examples":"例を選ぶ","noon":"昼を挟む","night":"1月2日の夕方","walk":"駅から出発","lunch":"整備中のみ","date":"訪問日","today":"ソウルの今日","local":"ソウル時間・同日","basis":"到着時刻の基準","slope":"準備完了","exit":"各駅の出口","arrive":"開始時刻","depart":"そり場を出る時刻","approach":"各駅の出口に同時刻に着くと仮定し、行きだけトゥクソムは約5分、ヨイドは約15分を加えます。","cap":"予定上の最長時間です。購入、行列、準備にかかる時間を別に差し引いてください。","estimate":"コースの利用可能時間","unit":"分","close":"終了","onfoot":"徒歩を含む到着","pause":"13時まで整備中です。","early":"9時の開始前です。","late":"到着時には終了しています。","short":"歩いて着くと時間が残りません。","break":"整備と重なる時間","legend":"濃い色は利用時間、斜線は整備時間です。","extended":"1月1〜3日はトゥクソムのみ20時まで延長します。","custom":"入力した予定","used":"例","stale":"ソウルでは過去の日付です。当初の予定表を表示しています。","seasonError":"期間外です。2026年12月31日〜2027年2月14日から選んでください。","dateError":"日付を確認してください。","timeError":"開始・終了を分単位で入力してください。","orderError":"同日の開始より後に終了時刻を設定してください。","invalid":"リンクを読み取れず、最初の例を表示しました。","fare":"入場料を比べる","standard":"通常料金","applied":"証明が認められた場合","party":"有料の入場者","proof":"うち当日に漢江バスに乗った人","rates":"1人6,000ウォン、漢江バス割引適用時は3,000ウォン。船賃・他の交通費・体験料・他の割引は含みません。","admission":"36か月未満は年齢証明で入場無料です。36か月未満はコースを利用できません。","condition":"イベント案内には船着場のスタンプ、施設案内には当日の乗船券とあります。券を保管し、船着場でスタンプをもらい、窓口で確認してください。","save":"割引額の目安","priceError":"割引の人数は有料人数以内で選んでください。","ports":"1月からの工事で一部の船着場に停まらない場合があります。当日の運航状況をご確認ください。","ask":"窓口で見せてください","proofPhrase":"漢江バス割引には乗船券、船着場のスタンプ、または両方が必要ですか？","gatePhrase":"今日は何時まで滑れますか？最終入場は何時ですか？","directions":"地下鉄から歩く","routeT":"7号線 紫陽駅 2番出口・約5分","routeY":"9号線 国会議事堂駅 1番出口・約15分","ban":"折りたたみ式を含む自転車、キックボードの持ち込みは禁止です。","download":"同行メモを保存","contains":"テキストに日付、時間、人数と両施設の結果が含まれます。共有前に確認してください。","print":"印刷","noteFail":"保存できません。印刷または画面の保存をお試しください。","opening":"案内で開始日が異なります。ソウル市の延期発表と韓国語の施設案内に従い、12月31日から計算します。","evidence":"根拠と最新情報","event":"イベントと割引","visit":"施設案内と当日情報","change":"ソウル市の延期発表","bus":"冬の漢江バス","inspiration":"Pick トゥクソム案内（韓国語）","more":"昌徳宮と子ども博物館の日程","check":"確認日","snapshot":"公表された予定です。リアルタイムの情報ではありません。","private":"このツールは入力を送信・自動保存しません。GitHub Pages はセキュリティのため IP を記録します。"},"zh-hant":{"jump":"查看結果","edit":"修改時間","title":"漢江雪橇能玩多久？","place":"首爾漢江公園","home":"工具","skip":"跳至時間比較","language":"語言","tt":"纛島","yy":"汝矣島","guide":"比較漢江雪橇場時間","intro":"比較纛島與汝矣島。兩地中午 12 點起都會整備一小時。","public":"查看當日開放公告","warning":"天氣或空氣污染可能導致暫停開放。出發前請確認公告與最後入場時間。","plan":"到訪計畫","examples":"試算範例","noon":"午間前後","night":"1 月 2 日傍晚","walk":"從地鐵出發","lunch":"只有整備時間","date":"到訪日","today":"首爾今天","local":"首爾時間・同一天","basis":"抵達時間的起點","slope":"已準備好","exit":"各站出口","arrive":"開始時間","depart":"離開雪橇場","approach":"假設同一時間抵達各站出口，只計去程步行。纛島約 5 分鐘，汝矣島約 15 分鐘。","cap":"這是時刻表上的上限，請另扣購票、排隊和準備裝備的時間。","estimate":"可玩雪橇的時段","unit":"分鐘","close":"結束","onfoot":"步行後抵達","pause":"整備至 13:00。","early":"尚未到 09:00 開放時間。","late":"抵達時已結束。","short":"扣掉步行後沒有剩餘時間。","break":"整備重疊時間","legend":"深色是可用時段，斜線是整備時間。","extended":"1 月 1 至 3 日只有纛島延長至 20:00。","custom":"自訂時間","used":"範例","stale":"這天在首爾已過，僅顯示公告上的時段。","seasonError":"請選擇 2026 年 12 月 31 日至 2027 年 2 月 14 日。","dateError":"請檢查日期。","timeError":"請填入開始和結束時間，精確到分。","orderError":"離開時間必須晚於當天的開始時間。","invalid":"連結無效，已開啟第一個範例。","fare":"比較入場費","standard":"原價總額","applied":"證明獲認可時","party":"付費人數","proof":"其中當天搭乘漢江巴士者","rates":"每人 6,000 韓元，漢江巴士優惠價 3,000 韓元。不包含船資、其他交通、體驗費或其他減免。","admission":"未滿 36 個月可憑年齡證明免費入場，不可使用滑道。","condition":"活動公告寫的是碼頭蓋章，設施說明提到當日船票。請保留船票並在碼頭蓋章，再到售票處確認。","save":"可省金額","priceError":"優惠人數不可超過付費人數。","ports":"1 月起部分碼頭可能因施工暫停靠泊。請另查當天航班。","ask":"請出示給售票處","proofPhrase":"漢江巴士優惠要出示船票、碼頭蓋章，還是兩者都要？","gatePhrase":"今天滑道開放到幾點？最晚幾點能入場？","directions":"從地鐵站步行","routeT":"7 號線紫陽站 2 號出口・約 5 分鐘","routeY":"9 號線國會議事堂站 1 號出口・約 15 分鐘","ban":"禁止攜帶自行車、摺疊自行車和滑板車入場。","download":"儲存同行備忘","contains":"文字檔包含日期、時間、人數及兩地結果，分享前請確認。","print":"列印","noteFail":"無法儲存，請列印或自行儲存畫面。","opening":"公告中的開放日不同，依首爾市延期公告與韓文設施說明，從 12 月 31 日起計算。","evidence":"來源與最新公告","event":"活動與優惠","visit":"設施與當天公告","change":"首爾市延期公告","bus":"漢江巴士冬季公告","inspiration":"Pick 纛島指南（韓文）","more":"昌德宮與兒童博物館行程","check":"查核日","snapshot":"依公告計算，沒有即時營運資料。","private":"工具不傳送或自動儲存輸入內容。GitHub Pages 基於安全考量記錄 IP。"},"zh-hans":{"jump":"查看结果","edit":"修改时间","title":"汉江雪橇能玩多久？","place":"首尔汉江公园","home":"工具","skip":"跳到时间对比","language":"语言","tt":"纛岛","yy":"汝矣岛","guide":"对比汉江雪橇场时间","intro":"对比纛岛与汝矣岛。两地中午 12 点起都要维护一小时。","public":"查看当天开放公告","warning":"天气或空气污染可能导致暂停开放。出发前请查看公告和最后入场时间。","plan":"到访计划","examples":"试算示例","noon":"午间前后","night":"1 月 2 日傍晚","walk":"从地铁出发","lunch":"只有维护时段","date":"到访日","today":"首尔今天","local":"首尔时间・同一天","basis":"到达时间的起点","slope":"已准备好","exit":"各站出口","arrive":"开始时间","depart":"离开雪橇场","approach":"假设同一时间抵达各站出口，只计去程步行。纛岛约 5 分钟，汝矣岛约 15 分钟。","cap":"这是时刻表上的上限，请另扣购票、排队和装备准备时间。","estimate":"可玩雪橇的时段","unit":"分钟","close":"结束","onfoot":"步行后抵达","pause":"维护至 13:00。","early":"还未到 09:00 开放时间。","late":"抵达时已结束。","short":"扣除步行后没有剩余时间。","break":"维护重叠时间","legend":"深色为可用时段，斜线为维护时间。","extended":"1 月 1 至 3 日仅纛岛延长至 20:00。","custom":"自定义时间","used":"示例","stale":"这天在首尔已过，仅显示公告上的时段。","seasonError":"请选择 2026 年 12 月 31 日至 2027 年 2 月 14 日。","dateError":"请检查日期。","timeError":"请填入开始和结束时间，精确到分。","orderError":"离开时间必须晚于当天的开始时间。","invalid":"链接无效，已打开第一个示例。","fare":"比较入场费","standard":"原价总额","applied":"证明获认可时","party":"付费人数","proof":"其中当天乘坐汉江巴士者","rates":"每人 6,000 韩元，汉江巴士优惠价 3,000 韩元。不含船费、其他交通、体验费或其他优惠。","admission":"未满 36 个月可凭年龄证明免费入场，不可使用滑道。","condition":"活动公告写的是码头盖章，设施说明提到当日船票。请保留船票并在码头盖章，再到售票处确认。","save":"可省金额","priceError":"优惠人数不可超过付费人数。","ports":"1 月起部分码头可能因施工暂停靠泊。请另查当天航班。","ask":"请出示给售票处","proofPhrase":"汉江巴士优惠要出示船票、码头盖章，还是两者都要？","gatePhrase":"今天滑道开放到几点？最晚几点能入场？","directions":"从地铁站步行","routeT":"7 号线紫阳站 2 号出口・约 5 分钟","routeY":"9 号线国会议事堂站 1 号出口・约 15 分钟","ban":"禁止携带自行车、折叠自行车和滑板车入场。","download":"保存同行备忘","contains":"文本文件包含日期、时间、人数及两地结果，分享前请确认。","print":"打印","noteFail":"无法保存，请打印或自行保存屏幕。","opening":"公告中的开放日不同，根据首尔市延期公告和韩文设施说明，从 12 月 31 日起计算。","evidence":"来源与最新公告","event":"活动与优惠","visit":"设施与当天公告","change":"首尔市延期公告","bus":"汉江巴士冬季公告","inspiration":"Pick 纛岛指南（韩文）","more":"昌德宫与儿童博物馆行程","check":"核实日期","snapshot":"按公告计算，没有实时运营数据。","private":"工具不发送或自动保存输入内容。GitHub Pages 出于安全考虑记录 IP。"},"id":{"jump":"Lihat hasil","edit":"Ubah waktu","title":"Berapa lama bisa bermain seluncur salju?","place":"Seoul · Taman Hangang","home":"Alat","skip":"Ke perbandingan waktu","language":"Bahasa","tt":"Ttukseom","yy":"Yeouido","guide":"Bandingkan jam seluncur salju di Hangang","intro":"Bandingkan Ttukseom dan Yeouido. Kedua lintasan tutup satu jam mulai pukul 12.00.","public":"Cek pengumuman penutupan","warning":"Cuaca atau polusi udara dapat menutup lintasan. Periksa pengumuman dan batas waktu masuk sebelum berangkat.","plan":"Rencana kunjungan","examples":"Coba contoh","noon":"Sekitar siang","night":"Sore 2 Jan","walk":"Dari stasiun","lunch":"Saat jeda","date":"Tanggal","today":"Hari ini di Seoul","local":"Waktu Seoul · Hari yang sama","basis":"Titik awal waktu","slope":"Siap meluncur","exit":"Pintu keluar stasiun","arrive":"Mulai","depart":"Tinggalkan arena","approach":"Anggap waktu tiba di setiap pintu keluar sama. Jalan kaki satu arah sekitar 5 menit ke Ttukseom atau 15 menit ke Yeouido.","cap":"Ini batas maksimum sesuai jadwal. Kurangi waktu membeli tiket, antre dan menyiapkan perlengkapan.","estimate":"Waktu sesuai jadwal","unit":"menit","close":"Tutup","onfoot":"Setelah berjalan","pause":"Perawatan sampai 13.00.","early":"Sebelum buka pukul 09.00.","late":"Saat tiba, lintasan sudah tutup.","short":"Waktu habis untuk berjalan.","break":"Waktu perawatan yang terpotong","legend":"Warna gelap berarti waktu bermain. Garis miring berarti perawatan.","extended":"Pada 1–3 Januari hanya Ttukseom yang buka sampai 20.00.","custom":"Waktu pilihan Anda","used":"Contoh","stale":"Tanggal di Seoul sudah lewat. Hasil hanya berdasarkan jadwal yang diumumkan.","seasonError":"Di luar musim. Pilih 31 Desember 2026 hingga 14 Februari 2027.","dateError":"Periksa tanggal.","timeError":"Isi waktu mulai dan selesai hingga menit.","orderError":"Waktu selesai harus setelah waktu mulai pada hari yang sama.","invalid":"Tautan salah. Contoh pertama ditampilkan.","fare":"Bandingkan tiket masuk","standard":"Total biasa","applied":"Jika bukti diterima","party":"Pengunjung berbayar","proof":"Yang naik Hangang Bus pada hari itu","rates":"6.000 won per orang, atau 3.000 dengan diskon Hangang Bus. Tarif kapal, transportasi lain, aktivitas dan diskon lain tidak dihitung.","admission":"Anak di bawah 36 bulan boleh masuk gratis dengan bukti usia dan tidak boleh menggunakan lintasan.","condition":"Halaman acara menyebut stempel dermaga. Halaman fasilitas menyebut tiket hari itu. Simpan tiket, minta stempel di dermaga dan tanyakan di loket.","save":"Potensi hemat","priceError":"Jumlah penumpang tidak boleh melebihi pengunjung berbayar.","ports":"Mulai Januari, kapal mungkin tidak singgah di beberapa dermaga karena pekerjaan konstruksi. Cek jadwal untuk tanggal Anda.","ask":"Tunjukkan di loket","proofPhrase":"Untuk diskon Hangang Bus, apakah perlu tiket, stempel dermaga atau keduanya?","gatePhrase":"Pukul berapa lintasan ditutup hari ini dan kapan batas masuk terakhir?","directions":"Jalan kaki dari stasiun","routeT":"Jalur 7 · Stasiun Jayang · Pintu 2 · sekitar 5 menit","routeY":"Jalur 9 · Stasiun National Assembly · Pintu 1 · sekitar 15 menit","ban":"Sepeda, termasuk sepeda lipat, dan skuter tendang dilarang masuk.","download":"Simpan catatan","contains":"Berkas teks memuat tanggal, waktu, jumlah orang dan kedua hasil. Periksa sebelum berbagi.","print":"Cetak","noteFail":"Tidak dapat menyimpan. Cetak atau simpan tampilan layar.","opening":"Tanggal buka berbeda antarhalaman. Kami memakai 31 Desember sesuai pengumuman penundaan kota dan panduan fasilitas berbahasa Korea.","evidence":"Sumber dan kabar terbaru","event":"Acara dan diskon","visit":"Fasilitas dan pengumuman","change":"Pengumuman penundaan kota","bus":"Kapal musim dingin","inspiration":"Panduan Pick untuk Ttukseom (bahasa Korea)","more":"Jadwal istana dan museum","check":"Diperiksa","snapshot":"Berdasarkan pengumuman, tanpa status langsung.","private":"Alat ini tidak mengirim atau menyimpan masukan secara otomatis. GitHub Pages mencatat alamat IP untuk keamanan."}},base="https://lazyest-hyun.github.io/lazyest-skills/",origins={"visit":"https://hangang.seoul.go.kr/www/contents/757.do?mid=50","event":"https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=501\u0026mid=538\u0026srchType=list","change":"https://global.seoul.go.kr/hmpg/sinf/snew/pres/bordContDetail.do?bbs_no=10\u0026pst_no=632E620B486EECF0E06325A1A8C04186","bus":"https://hangang.seoul.go.kr/www/bbsPost/17/711/detail.do?mid=980","inspiration":"https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/"};
+const winterLanguages=['ko','en','ja','zh-hant','zh-hans','id'];
+const winterDemos=Object.freeze({
+ noon:['2026-12-31','11:40','14:15','slope'],
+ night:['2027-01-02','16:30','19:00','slope'],
+ walk:['2027-01-04','16:45','17:15','exit'],
+ lunch:['2027-01-03','12:10','12:50','slope']
+});
+const winterBegin='2026-12-31',winterEnd='2027-02-14';
+function winterDay(day){
+ if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return false;
+ const date=new Date(day+'T00:00:00Z');
+ return day.slice(0,4)!=='0000'&&Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===day;
+}
+function winterTime(text){
+ if(typeof text!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(text))return -1;
+ return Number(text.slice(0,2))*60+Number(text.slice(3));
+}
+function winterClock(min){
+ if(!Number.isSafeInteger(min)||min<0||min>=1440)return '';
+ return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0');
+}
+function winterToday(ms){
+ return new Date(ms+32400000).toISOString().slice(0,10);
+}
+function winterLanguage(raw){
+ const pick=String(raw||'').toLowerCase();
+ if(/^zh-(hant|hk|tw|mo)(?:-|$)/.test(pick))return 'zh-hant';
+ if(/^zh(?:-|$)/.test(pick))return 'zh-hans';
+ const l=pick.split('-')[0];return winterLanguages.includes(l)?l:'en';
+}
+function winterLink(raw,language){
+ const fallback={lang:winterLanguage(language),preset:'noon',invalid:false};
+ if(!raw||raw==='#plan')return fallback;
+ const m=/^#(ko|en|ja|zh-hant|zh-hans|id)(?:\.(noon|night|walk|lunch))?$/.exec(raw);
+ if(!m)return {...fallback,invalid:true};
+ return {lang:m[1],preset:m[2]||'noon',invalid:false};
+}
+function winterSize(raw){
+ return typeof raw==='string'&&/^[0-8]$/.test(raw)?Number(raw):null;
+}
+function winterPrice(paid,proof){
+ const p=winterSize(paid),q=winterSize(proof);
+ if(p===null||p<1||q===null||q>p)return null;
+ return {paid:p,proof:q,full:p*6000,lower:p*6000-q*3000,saved:q*3000};
+}
+function winterWindow(start,leave,walk,close){
+ const ready=start+walk;
+ const ranges=[];
+ let total=0;
+ for(const [a,b] of [[540,720],[780,close]]){
+  const left=Math.max(a,ready),right=Math.min(b,leave);
+  if(right>left){ranges.push([left,right]);total+=right-left;}
+ }
+ const maintenance=Math.max(0,Math.min(leave,780)-Math.max(720,ready));
+ let reason='';
+ if(!total){
+  if(leave<=ready)reason='short';
+  else if(leave<=540)reason='early';
+  else if(ready>=close)reason='late';
+  else reason='pause';
+ }
+ return {ready,walk,close,ranges,total,maintenance,reason};
+}
+function winterCompare(day,arr,dep,from){
+ if(!winterDay(day))return {error:'dateError'};
+ if(day<winterBegin||day>winterEnd)return {error:'seasonError'};
+ const a=winterTime(arr),b=winterTime(dep);
+ if(a===-1||b===-1||!['exit','slope'].includes(from))return {error:'timeError'};
+ if(a>=b)return {error:'orderError'};
+ const night=day>='2027-01-01'&&day<='2027-01-03';
+ const go=from==='exit';
+ const tt=winterWindow(a,b,go?5:0,night?1200:1020);
+ const yy=winterWindow(a,b,go?15:0,1020);
+ return {day,arr,dep,from,night,tt,yy};
+}
+const $=id=>document.getElementById(id);
+const all=q=>Array.from(document.querySelectorAll(q));
+const demoButtons=all('[data-demo]');
+const init=winterLink(window.location.hash,navigator.language);
+let language=init.lang,example=init.preset,from='slope',words;
+const text=(node,t)=>{if(node.textContent!==t)node.textContent=t};
+const fill=(key,v)=>text($(key),v);
+const sayTime=m=>m+(['en','id'].includes(language)?' ':'')+words.unit;
+const won=n=>n.toLocaleString('en-US')+' KRW';
+const today=()=>winterToday(Date.now());
+function localize(){
+ words=translations[language];
+ document.documentElement.lang=language;
+ document.title=words.title+' · '+words.place+' | Lazyest Guide';
+ for(const node of all('[data-t]'))text(node,words[node.dataset.t]);
+ for(const node of all('[data-gloss]')){
+  node.hidden=language==='ko';
+  text(node,words[node.dataset.gloss]);
+ }
+ for(const node of all('[data-station]'))node.hidden=language==='ko';
+ for(const option of $('language').options)if(option.value===language){option.selected=true;break}
+ $('home').href='./#lang.'+language;
+ $('route').href='./seoul.html#'+language;
+}
+function interval(plan){
+ return plan.ranges.map(([a,b])=>winterClock(a)+'–'+winterClock(b)).join(' · ')||words[plan.reason];
+}
+function park(id,p){
+ fill(id+'-value',String(p.total));
+ fill(id+'-interval',interval(p));
+ const bits=[];
+ if(p.walk&&p.ready<1440)bits.push(words.onfoot+' '+winterClock(p.ready));
+ bits.push(words.close+' '+winterClock(p.close));
+ if(p.maintenance)bits.push(words.break+' '+sayTime(p.maintenance));
+ fill(id+'-when',bits.join(' · '));
+ $(id+'-hours').setAttribute('width',String(p.close-540));
+ for(let i=0;i<2;i++){
+  const bar=$(id+'-bar-'+i);
+  const [a,b]=p.ranges[i]||[540,540];
+  bar.setAttribute('x',String(a-540));bar.setAttribute('width',String(b-a));
+ }
+}
+function raw(id){
+ const el=$(id);
+ return el.validity&&el.validity.badInput?'':el.value;
+}
+function plan(){return winterCompare(raw('day'),raw('arr'),raw('dep'),from)}
+function fee(){return winterPrice($('paid').value,$('proof').value)}
+function group(n){
+ return words.party+' '+n.paid+' · '+words.proof+' '+n.proof;
+}
+function ticket(n){
+ $('totals').hidden=!n;
+ $('fee-error').hidden=!!n;
+ for(const key of ['full','lower','saved'])fill(key,n?won(n[key]):'');
+ fill('counts',n?group(n):'');
+}
+function timing(w){
+ return w.day+' · '+w.arr+'–'+w.dep+' KST · '+words[w.from];
+}
+function repaint(){
+ const v=plan(),n=fee();
+ $('approach').hidden=from!=='exit';
+ for(const k of ['exit','slope'])$(k).setAttribute('aria-pressed',String(from===k));
+ for(const b of demoButtons)b.setAttribute('aria-pressed',String(b.dataset.demo===example));
+ fill('sample',example?words.used+' · '+words[example]:words.custom);
+ $('stale').hidden=!!v.error||v.day>=today();
+ $('error').hidden=!v.error;
+ $('both').hidden=!!v.error;
+ $('jump').toggleAttribute('data-bad',!!v.error);
+ $('save-error').hidden=true;
+ $('note').disabled=!!v.error||!n;
+ $('print').disabled=!!v.error||!n;
+ ticket(n);
+ let out;
+ if(v.error){
+  fill('error',words[v.error]);fill('summary','');
+  out=words[v.error];
+ }else{
+  fill('error','');
+  fill('summary',timing(v));
+  park('tt',v.tt);park('yy',v.yy);
+  out=words.tt+' '+sayTime(v.tt.total)+' · '+words.yy+' '+sayTime(v.yy.total);
+ }
+ fill('quick',out);fill('announcer',out);
+}
+function demo(key){
+ const d=winterDemos[key];
+ example=key;from=d[3];
+ $('day').value=d[0];$('arr').value=d[1];$('dep').value=d[2];
+ repaint();
+}
+function custom(){
+ $('bad').hidden=true;example='';repaint();
+}
+function noteText(v,n){
+ const z=['Lazyest Guide · '+words.place,words.title,timing(v),words.snapshot,words.check+' 2026-12-31',''];
+ if(v.day<today())z.push(words.stale,'');
+ for(const k of ['tt','yy']){
+  const p=v[k];
+  z.push(words[k]+' · '+sayTime(p.total),interval(p),$(k+'-when').textContent,words[k==='tt'?'routeT':'routeY']);
+  if(language!=='ko')z.push(k==='tt'?'자양역 2번 출구':'국회의사당역 1번 출구');
+  z.push('');
+ }
+ z.push(words.cap,words.warning,words.admission,words.ban,'',group(n),words.standard+' '+won(n.full),words.applied+' '+won(n.lower),words.rates,words.condition,words.ports,'',words.ask);
+ for(const k of ['gatePhrase','proofPhrase']){
+  z.push(translations.ko[k]);if(language!=='ko')z.push(words[k]);
+ }
+ z.push('',words.visit,origins.visit,words.event,origins.event,words.bus,origins.bus,words.change,origins.change,'',base+'winter.html#'+language);
+ return z.join('\r\n')+'\r\n';
+}
+function download(){
+ repaint();
+ const v=plan(),n=fee();
+ if(v.error||!n)return;
+ let url='',a=null;
+ try{
+  const content='\ufeff'+noteText(v,n);
+  const b=new Blob([content],{type:'text/plain;charset=utf-8'});
+  url=URL.createObjectURL(b);
+  a=document.createElement('a');a.download='lazyest-hangang-'+language+'.txt';
+  a.href=url;a.hidden=true;document.body.append(a);a.click();
+ }catch(e){$('save-error').hidden=false}
+ finally{if(a)a.remove();if(url)window.setTimeout(()=>URL.revokeObjectURL(url),18000)}
+}
+function opened(){
+ const ref=winterLink(window.location.hash,navigator.language);
+ language=ref.lang;localize();demo(ref.preset);$('bad').hidden=!ref.invalid;
+}
+$('language').addEventListener('change',()=>{
+ const l=$('language').value;if(!winterLanguages.includes(l))return;
+ language=l;localize();repaint();
+});
+for(const k of ['slope','exit'])$(k).addEventListener('click',()=>{if(from!==k){from=k;custom()}});
+for(const k of ['day','arr','dep'])for(const type of ['input','change'])$(k).addEventListener(type,custom);
+for(const k of ['proof','paid'])$(k).addEventListener('change',repaint);
+$('today').addEventListener('click',()=>{$('day').value=today();custom()});
+for(const b of demoButtons)b.addEventListener('click',()=>{$('bad').hidden=true;demo(b.dataset.demo)});
+$('jump').addEventListener('click',()=>{const target=$('title');target.focus({preventScroll:true});target.scrollIntoView({block:'start'})});
+$('edit').addEventListener('click',()=>{$('day').focus({preventScroll:true});$('plan').scrollIntoView({block:'start'})});
+$('note').addEventListener('click',download);
+$('print').addEventListener('click',()=>{repaint();if(!$('print').disabled)window.print()});
+window.addEventListener('hashchange',()=>{if(window.location.hash!=='#plan')opened()});
+window.addEventListener('pageshow',repaint);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)repaint()});
+for(const k of ['dynamic','cost','langbox','actions'])$(k).hidden=false;
+opened();
+})();</script></body></html>
