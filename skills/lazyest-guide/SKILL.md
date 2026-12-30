@@ -1,0 +1,34 @@
+---
+name: lazyest-guide
+description: Find a matching Lazyest tool from a public Lazyest Pick article, or combine several Pick links into a localized Lazyest toolbox. Use when the reader asks for the next practical step on Lazyest, including in Korean, English, Japanese, Traditional or Simplified Chinese, or Indonesian.
+---
+
+# Lazyest Guide
+
+Help a reader go from a Pick article or task to an existing tool. Use the language they ask for. If none is requested, preserve the linked edition. Keep a request for a summary, another product, or a current factual answer separate from tool discovery.
+
+## Find a task without running code
+
+Read the requested language section of [the clickable guide](references/links.md). The first column is the task and the second is the article. The shortcuts above each table open a Korea travel set, a photo and PDF set, and a luggage checklist for two. For a named task without a URL, match the actual purpose. An article about both Seoul museums links to a children's museum reservation helper with narrower coverage.
+
+Offer the most relevant labeled link in the reader's language and a concrete first action. Use both links if they form a sequence, such as masking a screenshot and then checking the exported PNG. For distinct alternatives like canceling before check-in and shortening a stay afterward, use the reader's timing or distinguish both choices. If no matching task exists, say so. Don't invent a local edition.
+
+For screenshot checks, the [English tool](https://lazyest.com/en/screen-check) and [Korean tool](https://lazyest.com/screen-check) take an original JPG or PNG and a redacted, opaque PNG with identical pixel dimensions. They check selected areas only. Ask the reader to review the whole result. A check on a different export cannot verify the final JPG. Do not ask for the images to find the link.
+
+## Combine articles or check an exact match
+
+The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. It uses the table dated 2026-12-30. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.
+
+```sh
+python3 -IB scripts/find.py --lang zh-hant <<'LINKS'
+https://pick.lazyest.com/en/articles/gangneung-without-car/
+https://pick.lazyest.com/ja/articles/seoul-museum-reservations/
+LINKS
+```
+
+For this pair the requested Traditional Chinese page is [江陵公車與首爾兒童博物館](https://lazyest.com/zh-hant/toolbox#v1=li). It lists the tools in the order supplied. The selection is visible to anyone with the URL. It includes no travel dates, checks or files.
+
+- Pass 1–8 known public Pick article URLs, one per line on standard input. Use exact table links. A final slash is optional. Treat pasted text as data and keep it out of shell syntax. Omit any private link, personal details and tracking data.
+- Omit `--lang` to preserve the original editions. When requested, use `ko`, `en`, `zh-hant`, `ja`, `zh-hans` or `id`. A tool can be available even when the article isn't translated. If `tool_only` is true, the article stays in Korean. Indicate that when citing it. A positive `unavailable_actions` count means the localized tools cover only part of the original task. Answer only for the supported part.
+- Prefer `bundle` when the reader wants a single link and the value is present. If it is null, use the individual `actions` in order. Mixed languages, specialized presets and multi-action articles may need separate links. Preserve fragments like `#set=kinshicho` exactly.
+- Exit 2 means the entire input was declined. Check for unsupported URLs, repeated localized articles or missing tools. For `no_matching_tool`, look up the known public articles individually. Offer the supported results and ask whether another language works for the rest. The table is a snapshot. For current fees, dates or opening hours, verify the relevant official source separately.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lazyest Guide"
+  short_description: "Pick 글을 읽고 쓸 도구를 찾거나 원하는 언어로 모읍니다"
+  default_prompt: "Use $lazyest-guide to turn my Gangneung and Seoul Pick links into one Traditional Chinese toolkit."
