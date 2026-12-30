@@ -21,6 +21,12 @@ For a missing, extra or possibly mixed-up bag, offer the reader the right [Japan
 
 For exact counts or two travelers using different languages, offer an unchanged copy of the [offline checklist](assets/luggage.html). They can open it locally, choose A and B, enter the two counts and show the Japanese sentence. A checks the count and B checks ownership. Equal numbers alone cannot complete the list. Printed copies include progress. The two JSON lists and public QR codes do not. The checklist does not store progress or sync across devices.
 
+## Check Jeonju stays and parking
+
+For the Jeonju hanok article or a question about 이화고택 or 이화원고택, use the reader's language in the [Jeonju guide](references/jeonju.md). These are different places. The article describes 이화고택 at 한지길 91. 이화원고택 is at 전주천동로 54-3. Offer the matching card only if both name and road address agree. If either is missing or conflicts, ask the reader to check with the host. Do not request their booking, plate or location.
+
+Match parking by street address. In the Japanese and Chinese tables the third row is 춘향로 5299. This is lot 4 in the Korean listing. Lot 3 is at 간납로 20. A general timetable does not say when a particular stop is served. Do not promise a place, ride, discount or permission to drive up to the property. Check the linked current notices for time-sensitive questions.
+
 ## Combine articles or check an exact match
 
 The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. It uses the table dated 2026-12-30. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.

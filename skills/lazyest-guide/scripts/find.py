@@ -9,8 +9,13 @@ from pathlib import Path
 
 LANGUAGES = ("ko", "en", "zh-hant", "ja", "zh-hans", "id")
 CATALOG = Path(__file__).resolve().parents[1] / "references" / "links.md"
-DIGEST = "0d620c1fe42fa4eda4e3764537795f431b50c8a0a1ef38ba52745751f8835f36"
+DIGEST = "7117fe33edc6b4f70a81ae84962cbc480e27f5c75d17e46335294f42f8e044c4"
 AS_OF = "2026-12-30"
+JEONJU = "jeonju-hanok-stay-location"
+GUIDE = (
+    "https://github.com/lazyest-hyun/lazyest-skills/"
+    "blob/main/skills/lazyest-guide/references/jeonju.md#"
+)
 SITE = "https://lazyest.com"
 PICK = "https://pick.lazyest.com/"
 LINK = re.compile(r"\[([^\[\]\r\n]+)\]\((https://[^\s()]+)\)")
@@ -37,8 +42,13 @@ def indexes():
         *tasks, article = LINK.findall(line)
         title, url = article
         language, _, key, _ = url[len(PICK):].split("/")
-        path = tasks[0][1].split("/")[3]
-        target = path if path in LANGUAGES else "ko"
+        # The Jeonju guide is a language section in this repository.
+        target_url = tasks[0][1]
+        if key == JEONJU and target_url.startswith(GUIDE):
+            target = language
+        else:
+            path = target_url.split("/")[3]
+            target = path if path in LANGUAGES else "ko"
         record = {
             "language": target, "article_language": language, "topic": key,
             "article": url, "title": title, "tool_only": target != language,
@@ -104,7 +114,8 @@ def resolve(text, lang=None):
         missing = len(entry["actions"]) - len(match["actions"])
         selected.append({"source": entry["article"], "unavailable_actions": missing, **match})
     bundle, why = combine(selected)
-    return {"as_of": AS_OF, "articles": selected, "bundle": bundle, "reason": why}
+    as_of = "2026-12-31" if any(row["topic"] == JEONJU for row in selected) else AS_OF
+    return {"as_of": as_of, "articles": selected, "bundle": bundle, "reason": why}
 
 
 def main():
