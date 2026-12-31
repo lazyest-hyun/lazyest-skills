@@ -10,7 +10,7 @@ from pathlib import Path
 
 LANGUAGES = ("ko", "en", "zh-hant", "ja", "zh-hans", "id")
 CATALOG = Path(__file__).resolve().parents[1] / "references" / "links.md"
-DIGEST = "31432d6e86bd32f40da95aa174f06685eb196d76238b200949d8145728456fc1"
+DIGEST = "bf5cc8bdddae469eb26ab78f069ceab63b52a4ca8f4698cf1b853e2fa26b7338"
 AS_OF = "2026-12-30"
 JEONJU = "jeonju-hanok-stay-location"
 GUIDE = (
@@ -54,6 +54,49 @@ WORK_PAGES = {
     "data-center-pages": ("4", "data-center", ("ko", "en")),
     "data-center-release": ("4", "data-center", ("ko", "en")),
 }
+# The public site uses case-sensitive codes for each fixed starting point.
+# Never append input or a free-form place name to a shared link.
+QA = "https://lazyest-hyun.github.io/lazyest-qa/"
+START_POINTS = {
+    "7": (WEB, "benefits", "", ("ko",)),
+    "8": (WEB, "pack-cost", "", LANGUAGES),
+    "9": (WEB, "place-card", "", LANGUAGES),
+    "0": (WEB, "type-korean", "", LANGUAGES),
+    "A": (WEB, "monitor", "#two", LANGUAGES),
+    "B": (WEB, "monitor", "#hub", LANGUAGES),
+    "C": (WEB, "clipboard", "#clear", LANGUAGES),
+    "D": (QA, "file-groups", "", ("ko", "en")),
+    "E": (WEB, "monitor", "#two.hh", LANGUAGES),
+    "F": (WEB, "monitor", "#two.hc", LANGUAGES),
+    "G": (WEB, "monitor", "#hub.60.any", LANGUAGES),
+    "H": (WEB, "clipboard", "#one", LANGUAGES),
+    "I": (WEB, "clipboard", "#keep", LANGUAGES),
+    "J": (WEB, "clipboard", "#sync", LANGUAGES),
+    "K": (WEB, "place-card", "#national", LANGUAGES),
+    "L": (WEB, "place-card", "#children", LANGUAGES),
+    "M": (WEB, "place-card", "#modern", LANGUAGES),
+    "N": (WEB, "place-card", "#chang", LANGUAGES),
+    "O": (WEB, "place-card", "#garden", LANGUAGES),
+    "P": (WEB, "place-card", "#royal", LANGUAGES),
+    "Q": (WEB, "place-card", "#jagalchi", LANGUAGES),
+    "R": (WEB, "place-card", "#shindonga", LANGUAGES),
+    "S": (WEB, "place-card", "#gukje", LANGUAGES),
+    "T": (WEB, "place-card", "#bupyeong", LANGUAGES),
+    "U": (WEB, "place-card", "#sokcho", LANGUAGES),
+    "V": (WEB, "place-card", "#gangneung", LANGUAGES),
+    "W": (WEB, "place-card", "#anmok", LANGUAGES),
+    "X": (WEB, "place-card", "#seomun", LANGUAGES),
+    "Y": (WEB, "place-card", "#dongmun", LANGUAGES),
+    "Z": (WEB, "place-card", "#seongsan", LANGUAGES),
+}
+ARTICLE_STARTS = {
+    "gov24-benefit-auto-application-pilot-2026": "7",
+    "milk-carton-portion-cost": "8",
+    "usb-c-hub-two-monitors": "A",
+    "usb-c-hub-display": "B",
+    "windows-clipboard-pinned-clear": "C",
+    "file-content-duplicate-sha256-real-test-2026": "D",
+}
 DIRECT = {
     "5": (WEB, "hangul", "한영 오타 변환하기 · dkssud → 안녕",
           "Fix a Korean keyboard mix-up · dkssud → 안녕"),
@@ -92,6 +135,7 @@ CARD_CODES = {
     **{topic: pair[0] for topic, pair in SHOP_AND_FAMILY.items()},
     **{topic: "e" for topic in CHARGING},
     **{topic: spec[0] for topic, spec in WORK_PAGES.items()},
+    **ARTICLE_STARTS,
 }
 
 
@@ -107,7 +151,17 @@ def travel_language(tasks, pages):
     raise LookupIssue("catalog_changed")
 
 
+def start_url(code, language):
+    root, page, fragment, available = START_POINTS[code]
+    if language not in available:
+        return None
+    suffix = "" if language == "ko" else "-" + language
+    return root + page + suffix + ".html" + fragment
+
+
 def guide_version(codes):
+    if any(code in START_POINTS for code in codes):
+        return 5
     if any(code in "3456" for code in codes):
         return 4
     if any(code in "12" for code in codes):
@@ -147,6 +201,15 @@ def indexes():
             expected_source = "ko" if code in ("u", "w") else target
             if (len(tasks) != 1 or target not in LANGUAGES or language != expected_source
                     or target_url != WEB + page + ".html#" + target):
+                raise LookupIssue("catalog_changed")
+        elif key in ARTICLE_STARTS:
+            code = ARTICLE_STARTS[key]
+            supported = START_POINTS[code][3]
+            editions = [lang for lang in supported if start_url(code, lang) == target_url]
+            if len(tasks) != 1 or len(editions) != 1:
+                raise LookupIssue("catalog_changed")
+            target = editions[0]
+            if language != (target if code == "C" else "ko"):
                 raise LookupIssue("catalog_changed")
         elif key in WORK_PAGES:
             _, page, editions = WORK_PAGES[key]
@@ -298,7 +361,7 @@ def resolve(text, lang=None, card_lang=None, guide_list=False):
         missing = len(entry["actions"]) - len(match["actions"])
         selected.append({"source": entry["article"], "unavailable_actions": missing, **match})
     bundle, why = combine(selected)
-    updates = (JEONJU, GARDEN, *CHARGING, *SHOP_AND_FAMILY, *TRAVEL_PAGES, *WORK_PAGES)
+    updates = (JEONJU, GARDEN, *CHARGING, *SHOP_AND_FAMILY, *TRAVEL_PAGES, *WORK_PAGES, *ARTICLE_STARTS)
     recent = any(row["topic"] in updates for row in selected)
     as_of = "2026-12-31" if recent else AS_OF
     result = {"as_of": as_of, "articles": selected, "bundle": bundle, "reason": why}
@@ -439,6 +502,246 @@ TASKS = {
         "화면 전후 비교", "Compare screenshots", "比較前後畫面",
         "画面の変更点", "比较前后画面", "Bandingkan layar",
     )),
+    "benefits": ("7", "gov24-benefit-auto-application-pilot-2026", (
+        "정부24 혜택",
+        "Gov24 services",
+        "政府24服務",
+        "政府24の給付",
+        "政府24服务",
+        "Layanan Gov24",
+    )),
+    "milk": ("8", "milk-carton-portion-cost", (
+        "우유 한 잔 값과 묶음 결제액 비교",
+        "Compare milk prices per glass and at checkout",
+        "比較每杯牛奶的價格與結帳金額",
+        "牛乳1杯の値段と支払額を比較",
+        "比较每杯牛奶的价格和实付金额",
+        "Bandingkan biaya per gelas susu dan total belanja",
+    )),
+    "directions": ("9", None, (
+        "한글 지명 찾기와 길 묻기 카드",
+        "Korean place names and directions cards",
+        "韓文地名查詢與問路卡",
+        "ハングル地名検索と道案内カード",
+        "韩文地名查询与问路卡",
+        "Nama tempat Korea dan kartu tanya arah",
+    )),
+    "type-korean": ("0", None, (
+        "한글 키보드와 타자 연습",
+        "Type and practice Korean",
+        "韓文輸入與練習",
+        "ハングルの入力と練習",
+        "韩文输入与练习",
+        "Ketik dan latih Hangeul",
+    )),
+    "displays": ("A", "usb-c-hub-two-monitors", (
+        "Mac mini M4 모니터 두 대 연결하기",
+        "Connect two displays to a Mac mini M4",
+        "用 Mac mini M4 連接兩部螢幕",
+        "Mac mini M4 にモニターを2台つなぐ",
+        "用 Mac mini M4 连接两台显示器",
+        "Hubungkan dua monitor ke Mac mini M4",
+    )),
+    "usb-hub": ("B", "usb-c-hub-display", (
+        "USB-C 허브와 케이블 구입비 비교",
+        "Compare USB-C hub and cable costs",
+        "比較 USB-C 集線器和線材價格",
+        "USB-C ハブとケーブルの合計額を比べる",
+        "比较 USB-C 扩展坞和线材费用",
+        "Bandingkan harga hub USB-C dan kabel",
+    )),
+    "clipboard": ("C", "windows-clipboard-pinned-clear", (
+        "클립보드 고정과 삭제 연습",
+        "Practise pinning and deleting in Windows",
+        "練習釘選和刪除剪貼簿項目",
+        "クリップボードのピン留めと削除を練習",
+        "练习固定和删除剪贴板项目",
+        "Latihan menyematkan dan menghapus item",
+    )),
+    "file-groups": ("D", "file-content-duplicate-sha256-real-test-2026", (
+        "중복 파일 찾기",
+        "File duplicates",
+        "重複檔案",
+        "重複ファイル",
+        "重复文件",
+        "Berkas ganda",
+    )),
+    "two-hdmi": ("E", None, (
+        "Mac mini M4 · HDMI 두 대",
+        "Mac mini M4 · HDMI × 2",
+        "Mac mini M4 · HDMI 兩台",
+        "Mac mini M4 · HDMI 2台",
+        "Mac mini M4 · HDMI 两台",
+        "Mac mini M4 · HDMI × 2",
+    )),
+    "hdmi-usbc": ("F", None, (
+        "Mac mini M4 · HDMI와 USB-C",
+        "Mac mini M4 · HDMI & USB-C",
+        "Mac mini M4 · HDMI 和 USB-C",
+        "Mac mini M4 · HDMI と USB-C",
+        "Mac mini M4 · HDMI 和 USB-C",
+        "Mac mini M4 · HDMI & USB-C",
+    )),
+    "hub-4k60": ("G", None, (
+        "USB-C · 4K 60Hz 허브",
+        "USB-C · 4K 60 Hz hub",
+        "USB-C · 4K 60 Hz 集線器",
+        "USB-C · 4K 60 Hz ハブ",
+        "USB-C · 4K 60 Hz 扩展坞",
+        "USB-C · Hub 4K 60 Hz",
+    )),
+    "delete-one": ("H", None, (
+        "클립보드 연습 문제 · 한 항목만 삭제",
+        "Clipboard exercise · Delete one item",
+        "剪貼簿練習 · 刪除一項",
+        "クリップボードの練習 · 1件だけ削除",
+        "剪贴板练习 · 删除一项",
+        "Latihan papan klip · Hapus satu item",
+    )),
+    "keep-pin": ("I", None, (
+        "클립보드 연습 문제 · 고정 항목 유지",
+        "Clipboard exercise · Keep a pin",
+        "剪貼簿練習 · 保留釘選項目",
+        "クリップボードの練習 · ピン留めして残す",
+        "剪贴板练习 · 保留固定项目",
+        "Latihan papan klip · Simpan sematan",
+    )),
+    "sync-choice": ("J", None, (
+        "클립보드 연습 문제 · 동기화 방식",
+        "Clipboard exercise · Sync options",
+        "剪貼簿練習 · 同步選項",
+        "クリップボードの練習 · 同期の選択",
+        "剪贴板练习 · 同步选项",
+        "Latihan papan klip · Opsi sinkronisasi",
+    )),
+    "ask-national": ("K", None, (
+        "길 묻기 · 국립중앙박물관",
+        "Ask directions · National Museum of Korea",
+        "問路 · 國立中央博物館",
+        "道を聞く · 国立中央博物館",
+        "问路 · 国立中央博物馆",
+        "Tanya arah · Museum Nasional Korea",
+    )),
+    "ask-children": ("L", None, (
+        "길 묻기 · 국립중앙박물관 어린이박물관",
+        "Ask directions · Children’s Museum at the National Museum of Korea",
+        "問路 · 國立中央博物館 兒童博物館",
+        "道を聞く · 国立中央博物館 子ども博物館",
+        "问路 · 国立中央博物馆 儿童博物馆",
+        "Tanya arah · Museum Anak di Museum Nasional Korea",
+    )),
+    "ask-modern": ("M", None, (
+        "길 묻기 · 국립현대미술관 서울",
+        "Ask directions · MMCA Seoul",
+        "問路 · 國立現代美術館 首爾館",
+        "道を聞く · 国立現代美術館 ソウル",
+        "问路 · 国立现代美术馆 首尔馆",
+        "Tanya arah · MMCA Seoul",
+    )),
+    "ask-chang": ("N", None, (
+        "길 묻기 · 창덕궁",
+        "Ask directions · Changdeokgung Palace",
+        "問路 · 昌德宮",
+        "道を聞く · 昌徳宮",
+        "问路 · 昌德宫",
+        "Tanya arah · Istana Changdeokgung",
+    )),
+    "ask-garden": ("O", None, (
+        "길 묻기 · 창덕궁 후원",
+        "Ask directions · Changdeokgung Secret Garden",
+        "問路 · 昌德宮 後苑",
+        "道を聞く · 昌徳宮 後苑",
+        "问路 · 昌德宫 后苑",
+        "Tanya arah · Taman Rahasia Changdeokgung",
+    )),
+    "ask-royal": ("P", None, (
+        "길 묻기 · 경복궁",
+        "Ask directions · Gyeongbokgung Palace",
+        "問路 · 景福宮",
+        "道を聞く · 景福宮",
+        "问路 · 景福宫",
+        "Tanya arah · Istana Gyeongbokgung",
+    )),
+    "ask-jagalchi": ("Q", None, (
+        "길 묻기 · 자갈치시장",
+        "Ask directions · Jagalchi Market",
+        "問路 · 札嘎其市場",
+        "道を聞く · チャガルチ市場",
+        "问路 · 札嘎其市场",
+        "Tanya arah · Pasar Jagalchi",
+    )),
+    "ask-shindonga": ("R", None, (
+        "길 묻기 · 신동아시장",
+        "Ask directions · Shindonga Market",
+        "問路 · 新東亞市場",
+        "道を聞く · 新東亜市場",
+        "问路 · 新东亚市场",
+        "Tanya arah · Pasar Shindonga",
+    )),
+    "ask-gukje": ("S", None, (
+        "길 묻기 · 국제시장",
+        "Ask directions · Gukje Market",
+        "問路 · 國際市場",
+        "道を聞く · 国際市場",
+        "问路 · 国际市场",
+        "Tanya arah · Pasar Gukje",
+    )),
+    "ask-bupyeong": ("T", None, (
+        "길 묻기 · 부평깡통시장",
+        "Ask directions · Bupyeong Kkangtong Market",
+        "問路 · 富平罐頭市場",
+        "道を聞く · 富平カントン市場",
+        "问路 · 富平罐头市场",
+        "Tanya arah · Pasar Bupyeong Kkangtong",
+    )),
+    "ask-sokcho": ("U", None, (
+        "길 묻기 · 속초관광수산시장",
+        "Ask directions · Sokcho Tourist & Fishery Market",
+        "問路 · 束草觀光水產市場",
+        "道を聞く · 束草観光水産市場",
+        "问路 · 束草观光水产市场",
+        "Tanya arah · Pasar Wisata dan Ikan Sokcho",
+    )),
+    "ask-gangneung": ("V", None, (
+        "길 묻기 · 강릉 중앙시장",
+        "Ask directions · Gangneung Jungang Market",
+        "問路 · 江陵中央市場",
+        "道を聞く · 江陵中央市場",
+        "问路 · 江陵中央市场",
+        "Tanya arah · Pasar Jungang Gangneung",
+    )),
+    "ask-anmok": ("W", None, (
+        "길 묻기 · 안목해변",
+        "Ask directions · Anmok Beach",
+        "問路 · 安木海灘",
+        "道を聞く · 安木海岸",
+        "问路 · 安木海滩",
+        "Tanya arah · Pantai Anmok",
+    )),
+    "ask-seomun": ("X", None, (
+        "길 묻기 · 서문시장",
+        "Ask directions · Seomun Market",
+        "問路 · 西門市場",
+        "道を聞く · 西門市場",
+        "问路 · 西门市场",
+        "Tanya arah · Pasar Seomun",
+    )),
+    "ask-dongmun": ("Y", None, (
+        "길 묻기 · 동문재래시장",
+        "Ask directions · Dongmun Traditional Market",
+        "問路 · 東門傳統市場",
+        "道を聞く · 東門在来市場",
+        "问路 · 东门传统市场",
+        "Tanya arah · Pasar Tradisional Dongmun",
+    )),
+    "ask-seongsan": ("Z", None, (
+        "길 묻기 · 성산일출봉",
+        "Ask directions · Seongsan Ilchulbong",
+        "問路 · 城山日出峰",
+        "道を聞く · 城山日出峰",
+        "问路 · 城山日出峰",
+        "Tanya arah · Seongsan Ilchulbong",
+    )),
 }
 
 # Search hints are never accepted as IDs or included in shared addresses.
@@ -449,6 +752,36 @@ HINTS = {
                    "grid impact assessment 데이터센터 투자 가이드",
     "hangul": "한영 키보드 두벌식 자판 변환 dkssud 한국어 영문 converter typo QWERTY",
     "screen-diff": "화면 사진 캡처 스크린샷 이미지 차이 픽셀 PNG 변경점 QA screenshot diff",
+    "benefits": "정부24 자동신청 지원 대상 지역 혜택알리미 공공서비스 Gov24 government benefits",
+    "milk": "멸균 우유 두유 1L 200mL 한 컵 가격 묶음 배송비 milk price per glass",
+    "directions": "한글 지명 길찾기 간판 한국 여행지 Korean place names ask directions",
+    "type-korean": "한글 입력 자판 타자 두벌식 키보드 연습 Korean typing Hangul keyboard Dubeolsik",
+    "displays": "맥미니 맥 미니 M4 모니터 2대 듀얼 연결 Mac mini dual display Thunderbolt",
+    "usb-hub": "USB-C 허브 가격 비교 벨킨 Belkin AVC009 INC009 4K hub costs USB C",
+    "clipboard": "클립보드 모두 지우기 고정 항목 기록 삭제 Windows 11 Win+V clear history",
+    "file-groups": "중복 파일 찾기 같은 내용 사진 이름 크기 비교 identical duplicate files",
+    "two-hdmi": "HDMI 모니터 2대 두대 맥 미니 Mac mini displays",
+    "hdmi-usbc": "HDMI USB-C 모니터 2대 맥 미니 Mac mini monitors",
+    "hub-4k60": "4K 60Hz 허브 모니터 케이블 hub display",
+    "delete-one": "클립보드 하나만 지우기 삭제 clipboard delete single note",
+    "keep-pin": "클립보드 재시작 고정 해제 남기는 방법 clipboard keep pinned restart",
+    "sync-choice": "클립보드 자동 수동 동기화 clipboard sync automatic manual",
+    "ask-national": "seoul NMK 한국 국립중앙박물관 韩国国立中央博物馆 韓國國立中央博物館 National Museum",
+    "ask-children": "seoul NMK Children Children's Museum Children Museum 어린이박물관 こども博物館 子供博物館 儿童馆 兒童館",
+    "ask-modern": "seoul National Museum of Modern and Contemporary Art MMCA 서울 현대미술관 서울관 서울관 MMCA ソウル館 서울현대미술관",
+    "ask-chang": "seoul Changdeok Palace チャンドックン 昌德宮 Changdeokgung",
+    "ask-garden": "seoul Huwon Secret Garden Changdeokgung Palace 비원 秘苑 秘密花園 秘密花园 后园 後園 チャンドックン 후원",
+    "ask-royal": "seoul Kyongbokkung Gyeongbok Palace キョンボックン",
+    "ask-jagalchi": "busan Jagalchi Fish Market Chagalchi 札嘎其水產市場 札嘎其水产市场 札嘎其魚市場 扎嘎其 札嘎其 자갈치수산시장 チャガルチ 자갈치",
+    "ask-shindonga": "busan Shindonga Fish Market Sindonga Sindong-a Shin Dong A 신동아수산시장 新東亞水產市場 新东亚水产市场 シンドンア",
+    "ask-gukje": "busan Kukje Market International Market クッチェ ククチェ",
+    "ask-bupyeong": "busan Kkangtong Market Bupyeong Market Bupyeong Tin Can Market 부평시장 깡통시장 富平市場 富平市场 富平罐頭夜市 富平罐头夜市 プピョン",
+    "ask-sokcho": "sokcho 중앙시장 속초중앙시장 Sokcho Jungang Market Sokcho Central Market Sokcho Tourist and Fishery Market Sokcho Fish Market 束草中央市場 束草中央市场 ソクチョ Pasar Jungang Sokcho",
+    "ask-gangneung": "gangneung 중앙시장 Gangneung Central Market カンヌン 江陵市場",
+    "ask-anmok": "gangneung Anmokhaebyeon Beach 안목해수욕장 安木海邊 安木海边 安木海水浴場 安木ビーチ アンモク",
+    "ask-seomun": "daegu 西門夜市 西门夜市 Seomun Night Market 서문야시장 서문시장야시장 ソムン市場",
+    "ask-dongmun": "jeju 동문시장 동문야시장 Dongmun Market Dongmun Night Market 東門市場 东门市场 東門夜市 东门夜市 東門傳統市場 トンムン",
+    "ask-seongsan": "seogwipo Seongsan Sunrise Peak Sunrise Peak Jeju Seongsan ソンサンイルチュルボン 城山日出峯",
 }
 
 
@@ -463,6 +796,10 @@ def task_row(key, language, localized):
     if code == "b":
         actions = [{"label": language_name, "url": WEB + "luggage.html#" + language}]
         status = "available"
+    elif code in START_POINTS:
+        target = start_url(code, language)
+        actions = [{"label": language_name, "url": target}] if target else []
+        status = "available" if actions else "unavailable"
     elif code in DIRECT:
         actions = []
         if language in ("ko", "en"):

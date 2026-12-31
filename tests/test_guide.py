@@ -87,12 +87,72 @@ class GuideTest(unittest.TestCase):
             with self.assertRaisesRegex(guide.LookupIssue, "unknown_task"):
                 guide.task_list(unsafe, "en")
 
+    def test_companions_see_the_same_market(self):
+        for lang in guide.LANGUAGES:
+            for peer in guide.LANGUAGES:
+                if peer == lang:
+                    continue
+                pair = guide.task_list("seomun\nask-seomun", lang, peer)
+                self.assertEqual(pair["card"]["url"], guide.WEB + f"card.html#c5.{lang}.{peer}.dX")
+                for key, code in (("guide_list", lang), ("right", peer)):
+                    side = pair[key] if key == "guide_list" else pair["card"][key]
+                    suffix = "" if code == "ko" else "-" + code
+                    self.assertEqual(side["url"], guide.WEB + f"#v5.{code}.dX")
+                    self.assertEqual(side["tasks"][1]["actions"][0]["url"],
+                                     guide.WEB + f"place-card{suffix}.html#seomun")
+
+    def test_two_markets_and_a_bus(self):
+        tasks = guide.task_list("ask-sokcho\nask-gangneung\ngangneung", "ja", "ko")
+        self.assertEqual(tasks["guide_list"]["url"], guide.WEB + "#v5.ja.UVg")
+        items = tasks["guide_list"]["tasks"]
+        self.assertEqual([t["actions"][0]["url"].split("#")[1] for t in items[:2]],
+                         ["sokcho", "gangneung"])
+        hits = {x["id"] for x in guide.browse("ko", "중앙시장")["tasks"]}
+        self.assertTrue({"ask-sokcho", "ask-gangneung"}.issubset(hits))
+
+    def test_new_articles_use_only_the_editions_offered(self):
+        addresses = [u for u, r in guide.catalog().items() if r["topic"] in guide.ARTICLE_STARTS]
+        self.assertEqual(len(addresses), 11)
+        count = 0
+        for url in addresses:
+            topic = guide.catalog()[url]["topic"]
+            key = guide.ARTICLE_STARTS[topic]
+            for lang in guide.LANGUAGES:
+                target = guide.start_url(key, lang)
+                if target is None:
+                    with self.assertRaisesRegex(guide.LookupIssue, "no_matching_tool"):
+                        guide.resolve(url, lang)
+                    continue
+                one = guide.resolve(url, lang, guide_list=True)
+                row = one["articles"][0]
+                self.assertEqual(row["source"], url)
+                self.assertEqual(row["actions"][0]["url"], target)
+                self.assertEqual(one["guide_list"]["url"], guide.WEB + f"#v5.{lang}.{key}")
+                count += 1
+        self.assertEqual(count, 57)
+
+    def test_clipboard_and_connections_keep_the_exercise(self):
+        tasks = guide.task_list("clipboard\ndelete-one\nkeep-pin\nsync-choice", "id", "en")
+        self.assertEqual(tasks["guide_list"]["url"], guide.WEB + "#v5.id.CHIJ")
+        items = tasks["guide_list"]["tasks"]
+        self.assertEqual([t["actions"][0]["url"].split("#")[1] for t in items],
+                         ["clear", "one", "keep", "sync"])
+        cables = guide.task_list("two-hdmi\nhdmi-usbc\nhub-4k60", "ko")
+        self.assertEqual([t["actions"][0]["url"].split("#")[1]
+                          for t in cables["guide_list"]["tasks"]],
+                         ["two.hh", "two.hc", "hub.60.any"])
+        fallback = guide.task_list("benefits\nfile-groups", "ko", "ja")
+        self.assertEqual(fallback["card"]["right"]["korean_tools"], [1, 2])
+        for value in ("ask-seomun?x", "ask-home", "ask-gangneung#other", "clipboard note"):
+            with self.assertRaisesRegex(guide.LookupIssue, "unknown_task"):
+                guide.task_list(value, "en")
+
     def test_real_catalog(self):
         rows = guide.catalog()
-        self.assertEqual(len(rows), 109)
-        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 118)
+        self.assertEqual(len(rows), 120)
+        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 129)
         self.assertEqual(Counter(x["language"] for x in rows.values()),
-                         {lang: 34 if lang == "ko" else 15 for lang in guide.LANGUAGES})
+                         {lang: 40 if lang == "ko" else 16 for lang in guide.LANGUAGES})
         for url, row in rows.items():
             data = guide.resolve(url.rstrip("/"))
             self.assertIsNone(data["bundle"])
@@ -273,13 +333,14 @@ class GuideTest(unittest.TestCase):
 
     def test_tools_without_an_article_in_that_language(self):
         entries, links = guide.indexes()
-        original = {k: v for k, v in links.items() if k[0] not in guide.WORK_PAGES}
+        original = {k: v for k, v in links.items() if k[0] not in guide.WORK_PAGES
+                    and k[0] not in guide.ARTICLE_STARTS}
         self.assertEqual(len(original), 168)
         self.assertEqual(sum(len(r["actions"]) for r in original.values()), 182)
         self.assertEqual(sum(r["tool_only"] for r in original.values()), 62)
-        self.assertEqual(len(links), 168 + 6 + 2 * 2)
-        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 182 + 10)
-        self.assertEqual(sum(v["tool_only"] for v in links.values()), 62 + 5 + 2)
+        self.assertEqual(len(links), 168 + 6 + 2 * 2 + 27)
+        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 182 + 10 + 27)
+        self.assertEqual(sum(v["tool_only"] for v in links.values()), 62 + 5 + 2 + 16)
         source = article("ko", REDACT)
         item = guide.resolve(source, "en")["articles"][0]
         self.assertEqual(item["article_language"], "ko")
@@ -369,8 +430,8 @@ class GuideTest(unittest.TestCase):
     def test_task_discovery_does_not_auto_choose(self):
         for lang in guide.LANGUAGES:
             items = guide.browse(lang)["tasks"]
-            self.assertEqual(len(items), 32)
-            self.assertEqual(len({v["id"] for v in items}), 32)
+            self.assertEqual(len(items), 62)
+            self.assertEqual(len({v["id"] for v in items}), 62)
             for row in items:
                 exact = guide.browse(lang, row["name"])["tasks"]
                 self.assertIn(row, exact)
@@ -431,7 +492,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual([x["id"] for x in json.loads(q.stdout)["tasks"]], ["jeju"])
         group = run(b"jeju\nwellness\n", "--lang", "ko", "--tasks", "--card-lang", "ja")
         self.assertEqual(json.loads(group.stdout)["card"]["url"], guide.WEB + "card.html#c3.ko.ja.v2")
-        self.assertEqual(len(json.loads(run(b"", "--browse", "--lang", "id").stdout)["tasks"]), 32)
+        self.assertEqual(len(json.loads(run(b"", "--browse", "--lang", "id").stdout)["tasks"]), 62)
 
 
 if __name__ == "__main__":

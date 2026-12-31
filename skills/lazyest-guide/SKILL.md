@@ -1,6 +1,6 @@
 ---
 name: lazyest-guide
-description: Find a Lazyest tool from a task, a public Pick article or a listed Pulse article. Use for Lazyest tool discovery, a checklist for work, travel or shopping, or a bilingual QR card in Korean, English, Japanese, Traditional Chinese, Simplified Chinese or Indonesian. Tasks include weekly meeting times across US clock changes, matching Korean and English pages in a data center guide, Korean keyboard mix-ups, screenshot comparison, hotel baggage, Jeju buses, palace fees, Japan mobile data and wellness trips in Korea.
+description: Find a Lazyest tool from a task, a public Pick article or a listed Pulse article. Use for Lazyest tool discovery, a checklist for work, travel or shopping, or a bilingual QR card in Korean, English, Japanese, Traditional Chinese, Simplified Chinese or Indonesian. Tasks include directions with Korean place names, checking Seomun Market closing days, display connections, clipboard practice, weekly meeting times across US clock changes, matching Korean and English pages in a data center guide, Korean keyboard mix-ups, screenshot comparison, hotel baggage, Jeju buses, palace fees, Japan mobile data and wellness trips in Korea.
 ---
 
 # Lazyest Guide
@@ -14,6 +14,17 @@ Read the requested language section of [the clickable guide](references/links.md
 Offer the most relevant labeled link in the reader's language and a concrete first action. Use both links if they form a sequence, such as masking a screenshot and then checking the exported PNG. For distinct alternatives like canceling before check-in and shortening a stay afterward, use the reader's timing or distinguish both choices. If no matching task exists, say so. Don't invent a local edition.
 
 For screenshot checks, the [English tool](https://lazyest.com/en/screen-check) and [Korean tool](https://lazyest.com/screen-check) take an original JPG or PNG and a redacted, opaque PNG with identical pixel dimensions. They check selected areas only. Ask the reader to review the whole result. A check on a different export cannot verify the final JPG. Do not ask for the images to find the link.
+
+## Give both readers the same starting point
+
+Use [the Seomun Market pair](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.ja.dX) to check the daytime closing dates and show the Korean destination. The night market has a separate notice. For a different pair of languages, use `seomun` and `ask-seomun` in task mode. Only the language and fixed choices travel with the card.
+
+If a reader says “Central Market”, ask which city they mean or offer [Sokcho and Gangneung side by side](https://lazyest-hyun.github.io/lazyest-skills/#v5.en.UV). Keep `ask-sokcho` and `ask-gangneung` separate. Use [the Korean place finder](https://lazyest-hyun.github.io/lazyest-skills/place-card-en.html) for another sign. No current location or hotel address is needed.
+
+- For a Korean keyboard, open [typing practice](https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html). For the Windows clipboard, use [one sample deletion](https://lazyest-hyun.github.io/lazyest-skills/clipboard-en.html#one) or [keep a pin through a simulated restart](https://lazyest-hyun.github.io/lazyest-skills/clipboard-en.html#keep). Leave real clipboard contents out.
+- For two HDMI displays on a Mac mini M4, begin with [the two HDMI inputs](https://lazyest-hyun.github.io/lazyest-skills/monitor-en.html#two.hh). Check the input on each display before comparing [4K 60 Hz hub options](https://lazyest-hyun.github.io/lazyest-skills/monitor-en.html#hub.60.any). Use current prices supplied by the reader.
+- For files with the same names or sizes, offer [content comparison](https://lazyest-hyun.github.io/lazyest-qa/file-groups-en.html). The reader selects files on their device and decides what to keep.
+- Use [milk cost per serving](https://lazyest-hyun.github.io/lazyest-skills/pack-cost-en.html) to compare quantities consumed and the checkout total. For a Gov24 auto-application question, the [Korean comparison](https://lazyest-hyun.github.io/lazyest-skills/benefits.html) links to the published announcement. Check the current official listing for the service and location before relying on it.
 
 ## Work with a colleague
 
