@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SeOMQszMx46nO2Nq9o98a20Fvt5UgQjGGgz+Jy5O1u0='; style-src 'sha256-dsme8zLEDIhlQDCINGtcwQhVX44Ep79Oj0LovMyIU+o='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8PwyW+EgxCSbButpJzz7WO1BPIfJt4Gkbp0Ruk5qAV0='; style-src 'sha256-dsme8zLEDIhlQDCINGtcwQhVX44Ep79Oj0LovMyIU+o='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>한국 여행지 한글 이름 찾기와 길 묻기 카드 | Lazyest Guide</title>
@@ -1157,6 +1157,7 @@ const press=(el,on)=>attr(el,'aria-pressed',on);
 const jump=id=>{$(id).focus({preventScroll:true});$(id).scrollIntoView({block:'nearest'})};
 const {places,cities}=directory;
 const local=lang==='ko'?'en':lang;
+const secondary=lang==='ko'?'en':'ko';
 const own=pages[lang];
 let active=null,question=1,typing=false;
 let copyId=0,padId=0,stamp=0,image='',busy=false;
@@ -1253,7 +1254,7 @@ function lookup(focus=false,unknown=false){
  for(const place of list){
   const item=document.createElement('button');item.type='button';
   attr(item,'data-pick',place.id);
-  for(const [tag,l,text]of [['span',lang,cities[place.city][lang]],['strong',lang,place.name[lang]],['span',local,place.name[local]]]){
+  for(const [tag,l,text]of [['span',lang,cities[place.city][lang]],['strong',lang,place.name[lang]],['span',secondary,place.name[secondary]]]){
    const b=document.createElement(tag);b.textContent=text;b.lang=l;item.appendChild(b);
   }
   item.addEventListener('click',()=>choose(place));out.appendChild(item);
