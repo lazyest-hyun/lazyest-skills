@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-c94wEzZS/0r8ud3nAVdR7sOiJfXGqruKU/7u6p14BqI='; script-src 'sha256-wgPxqfXACwJWmxM79tswNHaScKVNu9y/xsBR4Lx2keE='; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Korean keyboard converter · Fix just the selected text · Lazyest Guide</title>
+<meta name="description" content="Turn dkssud into 안녕 or ㅗ디ㅣㅐ into hello. Select a word or phrase and preview the change in context. This page processes text on your device.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/hangul.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html">
+<meta property="og:title" content="Korean keyboard converter · Fix just the selected text · Lazyest Guide">
+<meta property="og:description" content="Turn dkssud into 안녕 or ㅗ디ㅣㅐ into hello. Select a word or phrase and preview the change in context. This page processes text on your device.">
+<meta property="og:site_name" content="Lazyest Guide">
+<style>*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--ink:#142e28;--muted:#435e56;--pine:#095649;--hover:#0a4139;--faint:#e4f1e8;--sun:#f4e69b;--page:#faf9f4;--paper:#fff;--rule:#cad5ce;--edge:#819e94;--warn:#932c16;--ring:#035cc7;--gap:clamp(1rem,3.5vw,2rem);font:100%/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--page);color:var(--ink)}
+body,h1,h2,h3,p,ul,ol{margin:0}
+body,button,textarea{overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+:lang(en){word-break:normal}
+a{color:var(--pine);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:.15em}
+button,textarea{font:inherit;color:inherit}
+button,.language{appearance:none;min-width:min(2.75rem,100%);display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.875rem;padding:.55rem .92rem;max-width:100%;line-height:1.35;border:1px solid var(--edge);border-radius:.65rem;background:var(--paper);font-size:.94rem;font-weight:610;cursor:pointer;text-underline-offset:.22em;touch-action:manipulation}
+button:hover:not(:disabled),.language:hover{background:var(--faint);color:var(--ink);border-color:var(--pine)}
+button:disabled{cursor:auto;color:#6b7a77;background:transparent;border-color:var(--rule);font-weight:470}
+button[aria-pressed=true]{background:var(--faint);color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine);border-color:var(--pine)}
+button.primary{background:var(--pine);color:white;border-color:var(--pine)}
+button.primary:hover:not(:disabled){color:white;background:var(--hover)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.skip{position:absolute;left:.5rem;top:-20rem;padding:.6rem;background:var(--paper)}
+.skip:focus{top:.5rem}
+::selection{background:#bddde9;color:#0d3029}
+.wrap{width:min(100%,68rem);margin:auto;padding-inline:clamp(1rem,4.8vw,3rem)}
+.row,.actions,.line,.demo,.paging,header,.logo,.mode,.samples{display:flex;align-items:center;flex-wrap:wrap}
+.row,.line,header,.paging{justify-content:space-between;gap:.4rem .8rem}
+.actions,.demo,.samples{gap:.4rem}
+header{padding-block:1.05rem;border-bottom:1px solid var(--rule)}
+.logo{color:var(--ink);text-decoration:none;gap:.55rem;font-size:1.28rem;font-weight:800;letter-spacing:-.05em;min-height:2.8rem}
+.logo i{font-weight:540;font-style:normal;letter-spacing:-.035em}
+.logo svg{color:var(--pine);width:1.85rem;height:auto;flex-shrink:0}
+.language{padding:.55rem .94rem;font-size:.94rem;text-decoration:none;gap:.4rem}
+.hero{padding-block:clamp(1.5rem,4vw,2.8rem) 1.35rem}
+h1{font-size:clamp(1.8rem,4vw,2.65rem);font-weight:780;line-height:1.15;letter-spacing:-.044em;text-wrap:balance}
+.hero p{font-size:1.09rem;color:var(--muted);max-width:58ch;margin-top:.75rem}
+h2{font-size:clamp(1.13rem,2.4vw,1.32rem);line-height:1.35;letter-spacing:-.024em}
+h3{font-size:1.05rem;line-height:1.4}
+.small,.paging,.privacy{color:var(--muted);font-size:.89rem;line-height:1.53}
+.samples{gap:.55rem 1rem;margin-bottom:1rem}
+.samples strong{font-size:.94rem}
+.demo button{font-weight:560;padding:.5rem .9rem}
+#disabled{flex-basis:100%;font-size:.86rem;color:var(--muted)}
+.desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--paper);border:1px solid var(--rule);border-radius:1.3rem;box-shadow:0 .25rem 1rem #163a2a06}
+.side{display:flex;flex-direction:column;align-items:stretch;padding:clamp(1rem,2.6vw,1.6rem);gap:1rem}
+.result{background:#f1f6f0;border-inline-start:1px solid var(--rule);border-radius:0 1.3rem 1.3rem 0}
+.line{min-height:2.875rem}
+.line h2{display:flex;align-items:center;gap:.56rem}
+.line h2 svg{width:1.35rem;height:1.35rem;flex-shrink:0;color:var(--pine)}
+.link{color:var(--pine);background:transparent;border-color:transparent;padding-inline:.52rem;text-decoration:underline;font-weight:550}
+.actions{justify-content:flex-start;gap:.45rem}
+textarea{resize:vertical;display:block;width:100%;max-width:100%;min-height:8rem;padding:.9rem 1rem;border:1px solid var(--edge);border-radius:.78rem;letter-spacing:0;tab-size:4;background:#fff;color:var(--ink);line-height:1.7;font-size:1.08rem;word-break:normal}
+textarea::placeholder{color:#586e66;opacity:1}
+textarea:focus-visible{outline-offset:1px}
+#raw{margin-top:-.38rem}
+#guide{margin-top:.3rem;color:var(--muted)}
+#guide.warning{color:var(--warn)}
+#choices{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.48rem;margin-top:.04rem}
+#choices button{padding:.53rem .94rem;border-radius:2rem;word-break:break-all;white-space:pre-wrap}
+#choices [aria-pressed=true]::before,.demo [aria-pressed=true]::before{content:'✓';font-weight:700;margin-right:.35rem}
+.paging{margin-top:.65rem}
+.paging button{font-size:.88rem;padding-inline:.6rem}
+.mode{font-size:.92rem;color:var(--pine);font-weight:630;line-height:1.4}
+#route{display:flex;margin-top:-.4rem;align-items:center;flex-wrap:wrap;gap:.62rem;min-height:2.75rem;font-size:1.22rem;font-weight:680}
+#route bdi{display:block;max-height:6.25rem;max-width:100%;overflow:auto;white-space:pre-wrap;word-break:normal;padding:.26rem .6rem;border-radius:.43rem;scrollbar-width:thin}
+#pairFrom{background:#fff;box-shadow:inset 0 0 0 1px #c1cfc7;color:var(--muted);font-weight:500}
+#pairTo,mark{background:var(--sun);color:var(--ink)}
+#route svg{width:1.45rem;height:1.45rem;flex:none;color:var(--pine)}
+#preview{margin:0;font-size:clamp(1.2rem,2.3vw,1.53rem);letter-spacing:-.012em;line-height:1.68;max-height:16rem;overflow:auto;tab-size:4;white-space:pre-wrap;word-break:normal;unicode-bidi:plaintext}
+mark{padding:.04em .09em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#empty{padding:.45rem 0 .7rem;font-size:1rem;line-height:1.65}
+.actions.end{margin-top:auto;padding-top:.6rem}
+.end button{flex-grow:1;min-height:3.1rem}
+#undo{font-size:.9rem}
+#note{margin-top:-.3rem}
+#status{font-size:.93rem;line-height:1.5;font-weight:570;color:var(--pine);min-height:1.4em}
+#manualText{min-height:5rem}
+#manual label{display:block;margin-bottom:.25rem}
+#manual button{margin-top:.65rem}
+.privacy{padding:0 0 .2rem;display:flex;gap:.42rem;align-items:flex-start}
+.privacy svg{width:1.09rem;height:1.09rem;margin-top:.12rem;flex:none}
+.offline{padding:.85rem 0;display:flex;align-items:center;gap:.75rem 1.6rem;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.offline a,footer a,.routes a{display:inline-flex;align-items:center;min-height:max(44px,2.75rem);max-width:100%;overflow-wrap:anywhere;font-weight:600;font-size:.96rem;line-height:1.5;gap:.4rem}
+.offline a>span[aria-hidden],footer a>span[aria-hidden],.routes a>span[aria-hidden]{flex:0 0 auto}
+.offline p{max-width:60ch}
+details{border-bottom:1px solid var(--rule)}
+summary{font-size:1.02rem;font-weight:630;line-height:1.5;cursor:pointer;padding:1.15rem 0}
+details ol{padding:0 .65rem 1.6rem 1.35rem;color:var(--muted);max-width:78ch}
+details li+li{margin-top:.75rem}
+.routes{padding-block:2.3rem 1.6rem}
+.routes>h2{font-size:1.38rem;margin-bottom:.5rem}
+.routes>p{font-size:.97rem;color:var(--muted)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:1.55rem 0;border-block:1px solid var(--rule)}
+.paths section{display:flex;flex-direction:column;align-items:flex-start;padding:1.45rem 1.25rem .92rem}
+.paths section:first-child{padding-inline-start:0}
+.paths section+section{border-left:1px solid var(--rule)}
+.paths p{margin:.65rem 0 .8rem;font-size:.95rem;color:var(--muted);max-width:68ch}
+.paths a{margin-top:auto}
+footer{padding:1.2rem 0 2rem;border-top:1px solid var(--rule);margin-top:.45rem}
+footer nav{display:flex;align-items:center;gap:.1rem 1.3rem;flex-wrap:wrap}
+footer p{margin-top:.5rem}
+[hidden]{display:none!important}
+@media(max-width:50rem){
+ .desk,.paths{grid-template-columns:minmax(0,1fr)}
+ .side{gap:.88rem}
+ .result{border-left:0;border-block-start:1px solid var(--rule);border-radius:0 0 1.3rem 1.3rem}
+ #raw{min-height:5.45rem;padding:.65rem .8rem}
+ .hero{padding:1.55rem 0 1.15rem}
+ .hero p{font-size:1rem}
+ .end{padding-top:.25rem}
+ .paths section{padding:1.25rem 0 .7rem}
+ .paths section+section{border-left:0;border-top:1px solid var(--rule)}
+ .paths a{margin-top:0}
+ .paths p{margin:.44rem 0 .3rem}
+ .paths{margin-block:1.1rem}
+ .result .line{min-height:1.6rem}
+ .demo button{padding-inline:.64rem}
+}
+@media(max-width:35rem){
+ header{padding-block:.65rem}
+ .hero{padding-block:1.3rem 1rem}
+ .samples{gap:.4rem .8rem;margin-bottom:.82rem}
+ .samples strong{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #choices button{padding-inline:.7rem}
+ .demo{flex:1 1 100%;gap:.38rem}
+ .demo button{flex:1 1 auto;font-size:.89rem;padding:.48rem .4rem}
+ .side{padding:.93rem;gap:.72rem}
+ #raw{min-height:4.95rem;padding:.52rem .68rem}
+ .input{gap:.63rem}
+ .input .line{gap:.4rem}
+ #guide{margin-top:.16rem}
+ .hero p{line-height:1.46}
+ #selection{display:flex;gap:.4rem;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+ #wordLabel{font-size:.96rem}
+ .demo button{padding-inline:.57rem;font-size:.91rem}
+ #choices{gap:.38rem;margin-top:0}
+ #choices button{padding-inline:.72rem}
+ .hero{padding-block:1rem .78rem}
+ .hero p{margin-top:.55rem}
+ .samples{gap:.4rem;margin-bottom:.7rem}
+ .actions{gap:.25rem}
+ .actions .link{font-size:.87rem;padding-inline:.38rem}
+ .privacy,.small{font-size:.86rem}
+ .logo{font-size:1.1rem;gap:.34rem}
+ .logo svg{width:1.58rem}
+ .language{font-size:.9rem;padding:.5rem .65rem}
+ .offline{gap:.2rem}
+ #status:empty{display:none}
+}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}mark{border-bottom:2px solid currentColor}.desk,.paths,button{border-color:ButtonText}}
+@media print{header,.demo,button,.samples,.offline,footer,#manual,.skip,.paths,details,.routes,#status,.privacy{display:none!important}.desk{display:block;border:0}.side{padding:0;border:0}#raw,#preview,#route bdi{overflow:visible;max-height:none}}</style></head>
+<body><a class="skip" href="#converter">Skip to converter</a>
+<div class="wrap">
+<header>
+<a class="logo" href="https://lazyest-hyun.github.io/lazyest-skills/" target="_blank" lang="en" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 40 40" width="33" height="33" fill="none">
+<path d="M8 5h23a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z" fill="currentColor"/>
+<path stroke="var(--page)" stroke-width="2" d="M12 5v30"/>
+<path d="M20 5v16l5-4 5 4V5" fill="#dedf83"/>
+</svg>
+<span>lazyest <i>Guide</i></span></a>
+<a class="language" href="https://lazyest-hyun.github.io/lazyest-skills/hangul.html" lang="ko" hreflang="ko" target="_blank" rel="noopener noreferrer">한국어 <span aria-hidden="true">↗</span></a>
+</header>
+<main id="converter" tabindex="-1">
+<div class="hero"><h1>Korean keyboard converter</h1><p>Select just the mistyped part. Keep names and numbers intact.</p></div>
+<noscript>The converter needs JavaScript. You can still read the Mac input guide below.</noscript>
+<div id="app" hidden>
+<div class="samples"><strong id="samples">Try it</strong>
+<div class="demo" role="group" aria-labelledby="samples"><button type="button" id="sample1">ABC → 한글</button><button type="button" id="sample2">한글 → ABC</button><button type="button" id="sample3">A phrase</button></div>
+<p id="disabled" hidden>Clear your text before loading an example.</p></div>
+<div class="desk">
+<section class="side input" aria-labelledby="original">
+<div class="line"><h2 id="original"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20h16M4 16l1-4L16 1l4 4L9 16l-5 1zM13 4l4 4"/></svg><label for="raw">Original</label></h2><div class="actions"><button type="button" id="begin" class="primary">Start typing</button><button type="button" id="clear" class="link">Clear all</button></div></div>
+<textarea id="raw" dir="auto" rows="2" placeholder="Paste a sentence, then select the part you want to fix." aria-describedby="safe guide" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" translate="no" data-1p-ignore="" data-lpignore="true"></textarea>
+<div id="selection"><h3 id="wordLabel">Choose text</h3><p id="guide" class="small">Tap a word or select text above.</p></div>
+<div id="tokens" hidden><div id="choices" translate="no" role="group" aria-labelledby="wordLabel"></div>
+<div class="paging" id="pages" hidden><button type="button" id="prev">Previous words</button><span id="pos"></span><button type="button" id="next">Next words</button></div></div>
+<p class="privacy" id="safe"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 10h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2zM7 10V7a5 5 0 0 1 10 0v3M12 14v2"/></svg><span>Text stays on your device. Omit passwords and personal details.</span></p>
+</section>
+<section class="side result" aria-labelledby="resultTitle"><div class="line">
+<h2><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 12l6 6L21 6"/></svg><span id="resultTitle">Preview</span></h2><span class="mode" id="mode"></span></div>
+<div id="route" translate="no" hidden><bdi id="pairFrom" role="group" aria-label="Selected text" tabindex="0"></bdi><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 12h17M14 6l6 6-6 6"/></svg><bdi id="pairTo" role="group" aria-label="Replacement" tabindex="0"></bdi></div>
+<p id="empty">Choose an example or enter your text above.</p>
+<div aria-live="polite" aria-atomic="true"><p id="preview" translate="no" tabindex="0" hidden></p></div>
+<p id="note" class="small" hidden>Only the selection changes. Copy includes the whole sentence.</p>
+<div class="actions end"><button type="button" id="commit">Apply change</button><button type="button" id="undo" class="link">Undo</button><button type="button" id="copy" class="primary">Copy result</button></div>
+<p role="status" id="status"></p>
+<div id="manual" hidden><label for="manualText">Text to copy</label><textarea id="manualText" readonly rows="2" dir="auto" spellcheck="false" translate="no" autocomplete="off"></textarea><button type="button" id="hide" class="link">Close</button></div>
+</section>
+</div>
+</div>
+<div class="offline"><a id="download" href="https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html" rel="noreferrer" download="hangul-en.html"><span aria-hidden="true">↓</span>Save tool · HTML</a><p class="small" id="onlineNote">Save the original tool with examples for offline use. It does not include your text.</p><p class="small" id="localNote" hidden>This copy works offline. The links below require an internet connection.</p></div>
+<details><summary>Why might the result differ?</summary><ol><li>This uses the Korean two-set (Dubeolsik) and English QWERTY layouts. It does not translate or correct spelling. Three-set and romanized input are outside its scope.</li><li>Use Shift for tense consonants, ㅒ and ㅖ. R gives ㄲ while rr gives ㄱㄱ. Isolated consonants stay separate. Other input methods may combine letters differently.</li><li>Korean text cannot reveal the original capitalization or where a word was committed. The result uses capitals only where the layout requires them. Check it before copying.</li><li>Each button represents a run of letters in the same script. Select directly in the original to include spaces, numbers and punctuation. Keep composed characters together.</li><li>Undo covers up to ten applied changes. Typing clears that history. Clear all or leave the page to remove your input from this tool. Copies may remain on your clipboard.</li></ol></details>
+<section class="routes" aria-labelledby="mac"><h2 id="mac">Choose how to type on your Mac</h2><p>Nothing is needed to use this page. For your next writing session, choose the option that fits your Mac.</p>
+<div class="paths"><section><h3>Type in Korean</h3><p>Select 2-Set Korean from the Input menu. It comes with your Mac. If the option is missing, add a Korean input source in Keyboard settings.</p><a href="https://support.apple.com/en-gb/guide/korean-input-method/welcome/mac" hreflang="en" target="_blank" rel="noopener noreferrer"><span>Apple’s Korean input guide</span> <span aria-hidden="true">↗</span></a></section><section><h3>Switch with Right Command</h3><p>On Apple silicon with macOS 14 or later, select two input sources in the Lazyest Apps Input tool. Right Command may require Input Monitoring permission.</p><a href="https://github.com/lazyest-hyun/lazyest-apps-releases#optional-tools" hreflang="en" target="_blank" rel="noopener noreferrer"><span>Lazyest Apps settings</span> <span aria-hidden="true">↗</span></a></section><section><h3>Try a separate input method</h3><p>Lazyest Keyboard is a preview for Apple silicon Macs with macOS 13 or later. Its default shortcut is Shift + Space.</p><a href="https://github.com/lazyest-hyun/lazyest-keyboard-plugin#english" hreflang="en" target="_blank" rel="noopener noreferrer"><span>Setup and removal</span> <span aria-hidden="true">↗</span></a></section></div>
+<p>The converter runs independently of Mac input methods. It does not inspect installed software or monitor physical keystrokes. Reference links open in a new tab.</p></section>
+</main>
+<footer>
+<nav aria-label="Further reading"><a href="https://lazyest-hyun.github.io/lazyest-skills/" target="_blank" rel="noopener noreferrer"><span>All tools</span> <span aria-hidden="true">↗</span></a><a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/#G24646" hreflang="en" target="_blank" rel="noopener noreferrer"><span>Hangul syllables</span> <span aria-hidden="true">↗</span></a><a href="https://libhangul.github.io/libhangul-doc/0.1.0/group__hangulkeyboards.html" hreflang="en" target="_blank" rel="noopener noreferrer"><span>Korean layouts (in Korean)</span> <span aria-hidden="true">↗</span></a></nav>
+<p class="small">GitHub Pages may log the IP address used to request this page. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" hreflang="en" target="_blank" rel="noopener noreferrer"><span>GitHub Pages</span> <span aria-hidden="true">↗</span></a></p>
+</footer></div>
+<script>'use strict';
+// A public two-set keyboard, not an input method or a language detector.
+const TwoSet=(()=>{
+  const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const vowels='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  const finals='·ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+  const firstKeys='rRseEfaqQtTdwWczxvg'.split('');
+  const middleKeys='k o i O j p u P h hk ho hl y n nj np nl b m ml l'.split(' ');
+  const lastKeys=' r R rt s sw sg e f fr fa fq ft fx fv fg a q qt t T d w c z x v g'.split(' ');
+  const initial=new Map(firstKeys.map((key,i)=>[key,i]));
+  const middle=new Map(middleKeys.map((key,i)=>[key,i]));
+  const last=new Map(lastKeys.map((key,i)=>[key,i]));
+  const keys=new Map();
+  for(const [letters,layout]of [[initials,firstKeys],[vowels,middleKeys],[finals.slice(1),lastKeys.slice(1)]]){
+    Array.from(letters).forEach((ch,i)=>keys.set(ch,layout[i]));
+  }
+  const keyOf=ch=>'QWERTOP'.includes(ch)?ch:ch.toLowerCase();
+  function fromLatin(word){
+    // Reserve the next onset before consuming a final, including the second
+    // half of a two-key final. Repeated consonants do not imply Shift.
+    const k=word.replace(/[A-Z]/g,keyOf);
+    let text='';
+    for(let i=0;i<k.length;){
+      const lead=initial.get(k[i]);
+      if(lead!==undefined&&!middle.has(k[i+1])){
+        text+=initials[lead];i++;continue;
+      }
+      if(lead!==undefined)i++;
+      const pair=middle.get(k.slice(i,i+2));
+      const vowel=pair??middle.get(k[i]);
+      if(vowel===undefined)throw new RangeError('latin input');
+      i+=pair!==undefined&&middleKeys[pair].length===2?2:1;
+      if(lead===undefined){text+=vowels[vowel];continue;}
+      let tail=0;
+      if(last.has(k[i])&&!middle.has(k[i+1])){
+        const two=last.get(k.slice(i,i+2));
+        const both=two!==undefined&&lastKeys[two].length===2&&!middle.has(k[i+2]);
+        tail=both?two:last.get(k[i]);
+        i+=both?2:1;
+      }
+      text+=String.fromCharCode(0xac00+((lead*21+vowel)*28)+tail);
+    }
+    return text;
+  }
+  function toLatin(word){
+    let text='';
+    for(const ch of word.normalize('NFC')){
+      const n=ch.charCodeAt(0)-0xac00;
+      if(n>=0&&n<11172){
+        text+=firstKeys[Math.floor(n/588)]+middleKeys[Math.floor(n/28)%21]+lastKeys[n%28];
+      }else if(keys.has(ch))text+=keys.get(ch);
+      else if(/^[\u1100-\u1112]$/.test(ch))text+=firstKeys[ch.charCodeAt(0)-0x1100];
+      else if(/^[\u1161-\u1175]$/.test(ch))text+=middleKeys[ch.charCodeAt(0)-0x1161];
+      else if(/^[\u11a8-\u11c2]$/.test(ch))text+=lastKeys[ch.charCodeAt(0)-0x11a7];
+      else throw new RangeError('hangul input');
+    }
+    return text;
+  }
+  const runs=/[a-zA-Z]+|[가-힣ㄱ-ㅎㅏ-ㅣ\u1100-\u1112\u1161-\u1175\u11a8-\u11c2]+/gu;
+  function pieces(value){
+    return Array.from(value.matchAll(runs),m=>({
+      start:m.index,end:m.index+m[0].length,latin:/^[A-Za-z]/.test(m[0]),value:m[0]
+    }));
+  }
+  function protectedRanges(value){
+    const found=[];
+    for(const part of value.matchAll(/\S+/gu)){
+      if(/:\/\/|www\.|@|^(?:file|mailto):/iu.test(part[0])){
+        found.push([part.index,part.index+part[0].length]);
+      }
+    }
+    return found;
+  }
+  function choices(value){
+    if(typeof value!=='string'||value.length>allowed)return [];
+    const protect=protectedRanges(value);
+    let i=0;
+    return pieces(value).filter(row=>{
+      while(i<protect.length&&protect[i][1]<=row.start)i++;
+      return !(i<protect.length&&protect[i][0]<row.end)&&!split(value,row.start)&&!split(value,row.end);
+    });
+  }
+  const allowed=8192;
+  const valid=a=>Number.isSafeInteger(a)&&a>=0;
+  // Do not cut through emoji, a combining mark or decomposed modern jamo.
+  function split(value,i){
+    if(i<=0||i>=value.length)return false;
+    const before=value[i-1],after=value[i];
+    return /[\uD800-\uDBFF\u200d]/.test(before)||/[\uDC00-\uDFFF\u200d]/.test(after)||
+      /\p{M}/u.test(String.fromCodePoint(value.codePointAt(i)))||
+      (/[\u1100-\u1112]/.test(before)&&/[\u1161-\u1175]/.test(after))||
+      (/[\u1161-\u1175]/.test(before)&&/[\u11a8-\u11c2]/.test(after))||
+      (/[가-힣]/.test(before)&&(before.charCodeAt(0)-0xac00)%28===0&&/[\u11a8-\u11c2]/.test(after));
+  }
+  function convert(value,start,end){
+    if(typeof value!=='string'||!valid(start)||!valid(end)||start>end||end>value.length)return {error:'bounds'};
+    if(value.length>allowed)return {error:'long'};
+    if(start===end)return {error:'empty'};
+    if(split(value,start)||split(value,end))return {error:'cluster'};
+    if(protectedRanges(value).some(([a,b])=>a<end&&b>start))return {error:'unsafe'};
+    const pick=value.slice(start,end);
+    // Keep links, addresses and letters outside this keyboard out of a selection.
+    if(/[:/]{2}|[\\@]|\p{M}|\p{Cf}|[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(pick))return {error:'unsafe'};
+    const spans=pieces(pick);
+    if(!spans.length)return {error:'empty'};
+    if(/\p{L}/u.test(pick.replace(runs,'')))return {error:'script'};
+    const latin=spans[0].latin;
+    if(spans.some(x=>x.latin!==latin))return {error:'mixed'};
+    const next=pick.replace(runs,latin?fromLatin:toLatin);
+    const result=value.slice(0,start)+next+value.slice(end);
+    if(result.length>allowed)return {error:'resultLong'};
+    return {start,end,latin,pick,next,result,count:spans.length};
+  }
+  return Object.freeze({convert,choices,allowed});
+})();
+
+// Selection is an explicit range of the editable sentence. No key listeners,
+// submitted forms, saved drafts, automatic clipboard reads or outgoing requests.
+(()=>{
+ const by=id=>document.getElementById(id);
+ const lang=document.documentElement.lang;
+ const strings={"prev":"Previous words","next":"Next words","tip":"Tap a word or select text above.","words":"Choose text","start":"Choose an example or enter your text above.","pick":"Choose a word or select part of the original.","ready":"Current text","result":"Preview","mode0":"Two-set","mode1":"ABC → 한글","mode2":"한글 → ABC","after":"Change applied. Fix another part or copy the text.","manual":"Select this box and copy the text manually.","ok":"Copied the complete text.","reverted":"Restored the previous text.","edit":"Ready for your text.","clean":"Text and undo history cleared.","position":"Word ","errors":{"mixed":"Select either Korean or Latin letters, one keyboard at a time.","bounds":"The original changed. Select the text again.","cluster":"The selection cuts through a character. Select whole characters.","empty":"Select Latin or Korean letters. Numbers and punctuation stay as they are.","unsafe":"Choose ordinary text outside links, email addresses or invisible controls.","script":"Select modern Korean or the letters A–Z.","long":"Split long passages into parts shorter than 8,192 characters. Emoji can use several spaces.","resultLong":"The converted text would be too long. Work on a smaller section."},"copy":"Copy result","copyRaw":"Copy text"};
+ const sample=lang==='ko'?[
+  ['KTX 12호차에서 aksskdy.','aksskdy'],
+  ['첫 줄에 ‘ㅗ디ㅣㅐ’를 넣어 주세요.','ㅗ디ㅣㅐ'],
+  ['Jeju 2027 · tkdtp dlfwjd','tkdtp dlfwjd']
+ ]:[
+  ['Gate 2 · dkssudgktpdy!','dkssudgktpdy'],
+  ['Type ㅗ디ㅣㅐ above the picture.','ㅗ디ㅣㅐ'],
+  ['Jeju 2027 · tkdtp dlfwjd','tkdtp dlfwjd']
+ ];
+ if(globalThis.location?.protocol==='file:'){
+   by('download').hidden=by('onlineNote').hidden=true;
+   by('localNote').hidden=false;
+ }
+ const area=by('raw'), chips=by('choices'), output=by('preview');
+ const tests=[by('sample1'),by('sample2'),by('sample3')];
+ const size=8;
+ let stage=null,seen='',original=-1,offset=0,serial=0,composing=false;
+ let chunks=[],history=[],recent=false;
+ const message=text=>{by('status').textContent=text;};
+ // Keep samples independent from the current sentence.
+ function resetCopy(){
+   serial++;
+   by('manual').hidden=true;
+   by('manualText').value='';
+   message('');
+ }
+ function tip(value,bad=false){
+   by('guide').textContent=value;
+   by('guide').classList.toggle('warning',bad);
+ }
+ function word(label){
+   return label.length>20?Array.from(label).slice(0,18).join('')+'…':label;
+ }
+ function controls(){
+   const own=original<0&&!!area.value;
+   tests.forEach((node,i)=>{
+     node.disabled=own;
+     node.setAttribute('aria-pressed',String(original===i));
+   });
+   by('disabled').hidden=!own;
+   by('begin').hidden=own||(!area.value&&original<0);
+   by('clear').disabled=!area.value&&!history.length;
+   by('undo').disabled=!history.length;
+   by('commit').disabled=!stage;
+   by('copy').disabled=!stage&&!recent;
+   by('copy').textContent=stage?strings.copy:strings.copyRaw;
+   by('mode').textContent=!stage?strings.mode0:stage.latin?strings.mode1:strings.mode2;
+   by('resultTitle').textContent=stage?strings.result:strings.ready;
+   by('mode').hidden=!stage;
+   by('route').hidden=!stage;
+   by('note').hidden=!stage;
+   by('copy').hidden=!stage&&!recent;
+   by('commit').hidden=!stage;
+   by('undo').hidden=!history.length;
+   output.hidden=!stage&&!recent;
+   by('empty').hidden=!output.hidden;
+ }
+ function picked(){
+   for(const button of chips.querySelectorAll('button')){
+     const r=chunks[Number(button.dataset.index)];
+     button.setAttribute('aria-pressed',String(Boolean(stage&&r&&stage.start<=r.start&&stage.end>=r.end)));
+   }
+ }
+ function words(){
+   const block=document.createDocumentFragment();
+   const stop=Math.min(chunks.length,offset+size);
+   for(let i=offset;i<stop;i++){
+     const b=document.createElement('button');
+     b.type='button';b.dataset.index=String(i);b.dir='auto';
+     const name=word(chunks[i].value);
+     b.textContent=name;
+     b.setAttribute('aria-label',(lang==='ko'?(i+1)+strings.position:strings.position+(i+1))+' · '+name);
+     b.addEventListener('click',()=>{
+       if(composing||area.value!==seen||!chunks[i])return;
+       select(chunks[i].start,chunks[i].end);
+     });
+     block.append(b);
+   }
+   chips.replaceChildren(block);
+   by('tokens').hidden=chunks.length===0;
+   by('pages').hidden=chunks.length<=size;
+   by('pos').textContent=chunks.length?(offset+1)+'–'+stop+' / '+chunks.length:'';
+   by('prev').disabled=offset===0;
+   by('next').disabled=stop===chunks.length;
+   picked();
+ }
+ function blankOutput(){
+   stage=null;
+   output.replaceChildren();
+   by('pairFrom').textContent=by('pairTo').textContent='';
+   by('empty').textContent=area.value?strings.pick:strings.start;
+ }
+ function repaint(){
+   seen=area.value;
+   chunks=TwoSet.choices(seen);
+   resetCopy();
+   blankOutput();
+   offset=0;
+   if(recent)output.textContent=seen;
+   const tooLong=seen.length>TwoSet.allowed;
+   if(tooLong)by('empty').textContent=strings.errors.long;
+   tip(tooLong?strings.errors.long:recent?strings.after:strings.tip,tooLong);
+   words();controls();
+ }
+ function select(start,end){
+   if(composing||seen!==area.value)return;
+   if(stage&&stage.start===start&&stage.end===end)return;
+   recent=false;
+   const state=TwoSet.convert(seen,start,end);
+   resetCopy();
+   blankOutput();
+   if(state.error){
+     by('empty').textContent=strings.errors[state.error];
+     tip(strings.tip);picked();controls();return;
+   }
+   stage=state;
+   const mark=document.createElement('mark');
+   mark.textContent=state.next;
+   mark.lang=state.latin?'ko':'en';
+   output.append(document.createTextNode(seen.slice(0,start)),mark,document.createTextNode(seen.slice(end)));
+   by('pairFrom').textContent=state.pick;
+   by('pairTo').textContent=state.next;
+   by('pairFrom').lang=state.latin?'en':'ko';
+   by('pairTo').lang=state.latin?'ko':'en';
+   const first=chunks.findIndex(q=>q.end>start&&q.start<end);
+   if(first>=0&&(first<offset||first>=offset+size)){
+     offset=Math.floor(first/size)*size;
+     words();
+   }
+   tip(strings.tip);
+   picked();controls();
+ }
+ function change(){
+   original=-1;
+   recent=false;
+   history=[];
+   repaint();
+ }
+ function manualSelection(){
+   if(composing)return;
+   if(area.value!==seen)change();
+   const a=area.selectionStart,b=area.selectionEnd;
+   if(b>a)select(a,b);
+ }
+ function demo(i){
+   if(original<0&&area.value)return;
+   original=i;
+   recent=false;
+   history=[];
+   area.value=sample[i][0];
+   repaint();
+   const find=sample[i][1],left=seen.indexOf(find);
+   select(left,left+find.length);
+ }
+ function clean(focus){
+   area.value='';composing=false;change();
+   if(focus)area.focus();
+ }
+ tests.forEach((node,i)=>node.addEventListener('click',()=>demo(i)));
+ area.addEventListener('compositionstart',()=>{
+   composing=true;recent=false;
+   blankOutput();resetCopy();controls();
+ });
+ area.addEventListener('compositionend',()=>{composing=false;change()});
+ area.addEventListener('input',()=>{
+   if(composing){recent=false;blankOutput();resetCopy();controls();return;}
+   change();
+ });
+ area.addEventListener('select',manualSelection);
+ area.addEventListener('pointerup',manualSelection);
+ area.addEventListener('selectionchange',manualSelection);
+ by('begin').addEventListener('click',()=>{
+   if(original<0&&area.value)return;
+   clean(true);message(strings.edit);
+ });
+ by('clear').addEventListener('click',()=>{
+   clean(true);message(strings.clean);
+ });
+ function turn(shift){
+   const next=offset+shift*size;
+   if(next<0||next>=chunks.length)return;
+   offset=next;
+   words();
+   const focus=chips.querySelector('button');if(focus)focus.focus();
+ }
+ by('next').addEventListener('click',()=>turn(1));
+ by('prev').addEventListener('click',()=>turn(-1));
+ by('commit').addEventListener('click',()=>{
+   if(!stage||composing||seen!==area.value)return;
+   history.push({text:seen,original,start:stage.start,end:stage.end});
+   if(history.length>10)history.shift();
+   const target=stage.start+stage.next.length;
+   area.value=stage.result;
+   original=-1;
+   recent=true;
+   repaint();
+   area.setSelectionRange(target,target);
+   message(strings.after);
+   by('undo').focus();
+ });
+ by('undo').addEventListener('click',()=>{
+   if(composing||!history.length||seen!==area.value)return;
+   const old=history.pop();
+   area.value=old.text;original=old.original;
+   recent=false;
+   repaint();
+   select(old.start,old.end);
+   message(strings.reverted);
+   by('commit').focus();
+ });
+ by('copy').addEventListener('click',async()=>{
+   if(composing||area.value!==seen||(!stage&&!recent))return;
+   const result=stage?stage.result:seen;
+   resetCopy();
+   const token=serial;
+   try{
+     await navigator.clipboard.writeText(result);
+     if(token===serial)message(strings.ok);
+   }catch{
+     if(token!==serial)return;
+     const box=by('manualText');box.value=result;
+     by('manual').hidden=false;box.focus();box.select();message(strings.manual);
+   }
+ });
+ by('hide').addEventListener('click',()=>{resetCopy();by('copy').focus()});
+ window.addEventListener('pagehide',()=>clean(false));
+ window.addEventListener('pageshow',event=>{if(event.persisted)clean(false)});
+ by('app').hidden=false;
+ demo(0);
+})();
+</script></body></html>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HoFimDIluwwxmpJcIc9ujkqO/lmuoW5ddDNOgJurX0E='; style-src 'sha256-6FPoQ0pZ6+cxzytW1ojDNFzz78zmSPkmlZIr7+5rGzQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TmU9ZmocDL2PQ3UYBrg5oZqz6X0cRwaqDVg6UaSrTCc='; style-src 'sha256-6FPoQ0pZ6+cxzytW1ojDNFzz78zmSPkmlZIr7+5rGzQ='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -233,7 +233,8 @@ html:not([lang="ko"]) main .editions{display:none}
 <p><a href="label.html">미국 영양표 · <span lang="en">US food labels</span></a></p>
 <p><a href="amenities.html">신라호텔 유아 물품 · <span lang="en">Shilla baby items</span></a></p>
 <p><a href="card.html">두 언어로 여는 도구 목록 · <span lang="en">Open a list in two languages</span></a></p>
-<a href="ask.html">여행 질문 15개와 확인할 곳</a> <a href="rates.html">숙박비 두 가지 비교</a> <a href="palaces.html">서울 고궁 입장료 계산</a> <a href="jeju-bus.html">제주공항과 고성리 사이 버스 찾기</a> <a href="jeju-stay.html">플레이스 캠프와 하도락 객실 정원 대조</a> <a href="japan-data.html" rel="noreferrer noopener">로밍·eSIM·에그 기본량 비교</a> <a href="korea-rest.html" rel="noreferrer noopener">2027 웰니스 관광지 88곳 찾기</a></noscript>
+<a href="ask.html">여행 질문 15개와 확인할 곳</a> <a href="rates.html">숙박비 두 가지 비교</a> <a href="palaces.html">서울 고궁 입장료 계산</a> <a href="jeju-bus.html">제주공항과 고성리 사이 버스 찾기</a> <a href="jeju-stay.html">플레이스 캠프와 하도락 객실 정원 대조</a> <a href="japan-data.html" rel="noreferrer noopener">로밍·eSIM·에그 기본량 비교</a> <a href="korea-rest.html" rel="noreferrer noopener">2027 웰니스 관광지 88곳 찾기</a>
+<p><a href="hangul.html">한영 오타 변환기</a> · <a lang="en" href="hangul-en.html">Fix a Korean keyboard mix-up</a></p></noscript>
 <main id="main" hidden>
 <button type="button" id="skip" class="skip" data-i="skip"></button>
 <header>
@@ -305,6 +306,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <button type="button" data-group="0" aria-pressed="true"></button><button type="button" data-group="1" aria-pressed="false"></button><button type="button" data-group="2" aria-pressed="false"></button><button type="button" data-group="3" aria-pressed="false"></button><button type="button" data-group="4" aria-pressed="false"></button>
 </div>
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a></div>
+<div id="typingTools" class="askLinks" hidden><a id="typingLink" lang="ko" href="hangul.html" rel="noreferrer">한영 오타 변환기 · dkssud → 안녕</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
 <div id="results" class="rows"></div>
 <p id="none" role="status" hidden></p>
@@ -1409,6 +1411,18 @@ function askResult(v,show){
  box.append(row);box.hidden=false;
 }
 
+
+// A separate utility. Only the language determines its destination.
+function typingOption(show,q,category){
+ const ko=locale==='ko',english=locale==='en';
+ const box=$('typingTools'),entry=$('typingLink');
+ const hit=!category&&q.length<=64&&/^(?:(?:한영|영한|한글영어|영어한글)(?:키보드|자판)?(?:오타|오타변환기?|오타복구|변환기?|전환기?|키|자판|입력|타자|타자변환기?|키보드)?|(?:한글|영문|자판|키보드)(?:오타|오타복구|오타변환기?|자판|변환기?)|두벌식(?:자판)?|koreankeyboard(?:converter|fix)?|(?:korean|hangul)(?:english|keyboard)?(?:typo(?:fix)?|converter)|dubeolsik|qwertyto(?:hangul|korean)|(?:hangul|korean)toqwerty|dkssud(?:gktpdy)?|ㅗ디ㅣㅐ)$/iu.test(q.trim().replace(/\s+/gu,''));
+ box.hidden=!(hit||(show&&(ko||english)));
+ entry.lang=ko?'ko':'en';
+ entry.href=ko?'hangul.html':'hangul-en.html';
+ entry.textContent=ko?'한영 오타 변환기 · dkssud → 안녕':'Fix a Korean keyboard mix-up · dkssud → 안녕';
+ return hit;
+}
 function result(){
  const q=$('query').value;
  const v=filter(q,category);
@@ -1437,9 +1451,10 @@ function result(){
  const items=v.hits.filter(k=>!(show&&(k==='b'||k==='j')));
  $('results').replaceChildren(...items.map(k=>renderEntry(k,0)));
  askResult(v,show);
- $('none').hidden=!!v.hits.length||!!v.answer;
+ const typing=typingOption(show,q,category);
+ $('none').hidden=!!v.hits.length||!!v.answer||typing;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(typing?1:0)));
  showBook();
 }
 let drawQr=false;
