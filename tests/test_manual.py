@@ -22,6 +22,11 @@ class ManualLinks(unittest.TestCase):
     def test_language_and_list_examples(self):
         start = targets((ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertCountEqual(start, [f"#lang.{code}" for code in LANGUAGES] + [
+            "jeju-bus.html#afternoon", "jeju-stay.html#four", "jeju-bus-en.html#afternoon",
+            "jeju-stay-en.html#four", "korea-rest.html#jeju", "korea-rest-en.html#jeju",
+            "japan-data.html#surge", "japan-data-en.html#surge", "palaces.html#family",
+            "palaces-en.html#family", "card.html#c3.ko.ja.v2", "card.html#c3.ko.ja.1b",
+            "#v3.en.v2", "#v3.en.1b",
             "card.html#c2.ko.en.xsnw", "amenities.html#ko.at3", "entry.html#ko.3",
             "winter.html#ko.night", "card.html#c2.ko.en.uy", "tea.html#ko.dec",
             "label.html#ko.dual", "#v2.en.xsnw", "#v2.en.uy",
@@ -35,6 +40,8 @@ class ManualLinks(unittest.TestCase):
         ])
         guide = targets((GUIDE / "SKILL.md").read_text(encoding="utf-8"))
         self.assertEqual(guide, [
+            "jeju-bus-en.html#afternoon", "jeju-stay-en.html#four", "korea-rest-en.html#jeju",
+            "japan-data-en.html#surge", "palaces-en.html#family", "card.html#c3.ko.ja.v2",
             "", "#v1.ko.jg", "jeonju.html#en", "luggage.html#en.ja",
             "card.html#c1.ko.en.ngdp", "card.html#c1.ko.ja.ahcb", "seoul.html#en",
             "card.html#c2.ko.en.xsnw", "entry.html#en", "amenities.html#en.at3",
@@ -54,6 +61,14 @@ class ManualLinks(unittest.TestCase):
             self.assertIn("30", intro)
             for name in ("amenities", "tea", "label", "winter"):
                 self.assertEqual(targets(table).count(name + ".html#" + code), 1)
+
+    def test_new_tasks_in_every_edition(self):
+        text = (GUIDE / "references/links.md").read_text(encoding="utf-8")
+        for code, section in zip(LANGUAGES, text.split("\n## ")[1:]):
+            tail = ".html" if code == "ko" else f"-{code}.html"
+            for item in ("palaces", "jeju-bus", "jeju-stay", "japan-data", "korea-rest"):
+                self.assertEqual(targets(section).count(item + tail), 2 if item in ("palaces", "korea-rest") else 1)
+            self.assertEqual(section.count("https://pulse.lazyest.com/"), 2)
 
     def test_travel_printout(self):
         pdf = GUIDE / "assets/Travel-QR.pdf"
