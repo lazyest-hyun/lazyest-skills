@@ -14,9 +14,16 @@
 [업무 도구 한·영 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.ko.en.3456)
 
 [한영 오타 변환](https://lazyest-hyun.github.io/lazyest-skills/hangul.html) · [화면 전후 비교](https://lazyest-hyun.github.io/lazyest-qa/screen-diff.html)
+[서문시장 · 휴무일과 길 묻기](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.en.dX) · [한글 키보드와 타자 연습](https://lazyest-hyun.github.io/lazyest-skills/type-korean.html) · [한글 지명 찾기와 길 묻기 카드](https://lazyest-hyun.github.io/lazyest-skills/place-card.html)
 
 | 하고 싶은 일 | 읽은 글 |
 | --- | --- |
+| [정부24 자동신청 · 지역별 발표와 실제 목록 대조](https://lazyest-hyun.github.io/lazyest-skills/benefits.html) | [정부24가 대신 신청하는 혜택 19개, 내 지역에 해당하는지부터 보세요](https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/) |
+| [우유 한 잔 값과 묶음 결제액 비교](https://lazyest-hyun.github.io/lazyest-skills/pack-cost.html) | [멸균우유 200mL와 1L: 배송비·남기는 양까지 계산](https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/) |
+| [Mac mini M4 모니터 두 대 연결하기](https://lazyest-hyun.github.io/lazyest-skills/monitor.html#two) | [맥 미니 M4 모니터 2대 연결: HDMI 두 대·USB-C 입력별 구성](https://pick.lazyest.com/ko/articles/usb-c-hub-two-monitors/) |
+| [USB-C 허브와 케이블 구입비 비교](https://lazyest-hyun.github.io/lazyest-skills/monitor.html#hub) | [USB-C 허브 비교: 벨킨 AVC009·INC009 가격과 4K 주사율](https://pick.lazyest.com/ko/articles/usb-c-hub-display/) |
+| [클립보드 고정과 삭제 연습](https://lazyest-hyun.github.io/lazyest-skills/clipboard.html#clear) | [Windows 11 클립보드: 모두 지워도 고정 항목이 남는 이유](https://pick.lazyest.com/ko/articles/windows-clipboard-pinned-clear/) |
+| [이름이 다른 파일도 내용으로 묶기](https://lazyest-hyun.github.io/lazyest-qa/file-groups.html) | [파일 이름과 크기가 같아도 지우면 안 되는 이유: 실제 중복 비교](https://pick.lazyest.com/ko/articles/file-content-duplicate-sha256-real-test-2026/) |
 | [서울·LA 정기회의 시차와 달력 파일 · 2027](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [데이터센터 가이드북 국문·영문 쪽수 대조](https://lazyest-hyun.github.io/lazyest-skills/data-center.html) | [데이터센터 투자 가이드북, 국문 11쪽은 영문 몇 쪽일까?](https://pulse.lazyest.com/curations/issue-069fb678038e8a5ef168/) |
 | [데이터센터 가이드북 국문·영문 쪽수 대조](https://lazyest-hyun.github.io/lazyest-skills/data-center.html) | [산업통상부, 과기정통부와 외국투자가용 한국 데이터센터 투자 가이드북 발간](https://pulse.lazyest.com/posts/3e4ad65433a10400a4e6c14/) |
@@ -64,9 +71,11 @@ For individual bookings at the Children’s Museum, enter within **20 minutes** 
 [Work tools in English and Korean](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.en.ko.3456)
 
 [Fix a Korean keyboard mix-up](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [Compare screenshots](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
+[Seomun · dates and directions](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.en.ko.dX) · [Type and practice Korean](https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html) · [Korean place names and directions cards](https://lazyest-hyun.github.io/lazyest-skills/place-card-en.html)
 
 | What to do next | Pick article |
 | --- | --- |
+| [Practise pinning and deleting in Windows](https://lazyest-hyun.github.io/lazyest-skills/clipboard-en.html#clear) | [Windows 11 clipboard: why pinned items survive clearing](https://pick.lazyest.com/en/articles/windows-clipboard-pinned-clear/) |
 | [Palace ticket costs](https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html) | [Seoul palace tickets: family ages, nationality and the Secret Garden](https://pick.lazyest.com/en/articles/palace-tickets-family/) |
 | [Palace ticket costs](https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html) | [Gyeongbokgung, Changdeokgung or Deoksugung: hours, closures and tickets](https://pick.lazyest.com/en/articles/seoul-palaces/) |
 | [Find buses between Jeju Airport and Goseong](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-en.html) · [Compare Playce Camp and Hadorak room capacity](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-en.html) | [East Jeju stays: Playce Camp in Seongsan or Hadorak in Gujwa?](https://pick.lazyest.com/en/articles/jeju-east-coast-stay/) |
@@ -87,6 +96,10 @@ For individual bookings at the Children’s Museum, enter within **20 minutes** 
 
 | What to do next | Korean article |
 | --- | --- |
+| [Compare milk prices per glass and at checkout](https://lazyest-hyun.github.io/lazyest-skills/pack-cost-en.html) | [멸균우유 200mL와 1L: 배송비·남기는 양까지 계산](https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/) |
+| [Connect two displays to a Mac mini M4](https://lazyest-hyun.github.io/lazyest-skills/monitor-en.html#two) | [맥 미니 M4 모니터 2대 연결: HDMI 두 대·USB-C 입력별 구성](https://pick.lazyest.com/ko/articles/usb-c-hub-two-monitors/) |
+| [Compare USB-C hub and cable costs](https://lazyest-hyun.github.io/lazyest-skills/monitor-en.html#hub) | [USB-C 허브 비교: 벨킨 AVC009·INC009 가격과 4K 주사율](https://pick.lazyest.com/ko/articles/usb-c-hub-display/) |
+| [Group files by content even if the names differ](https://lazyest-hyun.github.io/lazyest-qa/file-groups-en.html) | [파일 이름과 크기가 같아도 지우면 안 되는 이유: 실제 중복 비교](https://pick.lazyest.com/ko/articles/file-content-duplicate-sha256-real-test-2026/) |
 | [Weekly calls across time zones · 2027 calendar](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-en.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [Match Korean and English pages in the data center guide](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) | [데이터센터 투자 가이드북, 국문 11쪽은 영문 몇 쪽일까?](https://pulse.lazyest.com/curations/issue-069fb678038e8a5ef168/) |
 | [Match Korean and English pages in the data center guide](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) | [산업통상부, 과기정통부와 외국투자가용 한국 데이터센터 투자 가이드북 발간](https://pulse.lazyest.com/posts/3e4ad65433a10400a4e6c14/) |
@@ -118,9 +131,11 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 會議工具有繁體中文版。其餘三項提供英、韓文版，以下連結開啟英文版。
 
 [資料中心指南](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [修正韓英鍵盤誤打](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [比較兩張截圖](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
+[西門市場休市日與問路](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.zh-hant.ko.dX) · [韓文輸入與練習](https://lazyest-hyun.github.io/lazyest-skills/type-korean-zh-hant.html) · [韓文地名查詢與問路卡](https://lazyest-hyun.github.io/lazyest-skills/place-card-zh-hant.html)
 
 | 想做的事 | Pick 原文 |
 | --- | --- |
+| [練習釘選和刪除剪貼簿項目](https://lazyest-hyun.github.io/lazyest-skills/clipboard-zh-hant.html#clear) | [Windows 11剪貼簿：為什麼清除後釘選項目仍在](https://pick.lazyest.com/zh-hant/articles/windows-clipboard-pinned-clear/) |
 | [古宮票價試算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hant.html) | [首爾古宮門票：國籍、家庭年齡與昌德宮後苑](https://pick.lazyest.com/zh-hant/articles/palace-tickets-family/) |
 | [古宮票價試算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hant.html) | [景福宮、昌德宮、德壽宮：時間、休宮與預約比較](https://pick.lazyest.com/zh-hant/articles/seoul-palaces/) |
 | [查濟州機場往返古城的巴士](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-zh-hant.html) · [比較 Playce Camp 與 Hadorak 的房型與人數](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-zh-hant.html) | [濟州東部住宿：城山Playce Camp還是舊左Hadorak？](https://pick.lazyest.com/zh-hant/articles/jeju-east-coast-stay/) |
@@ -141,6 +156,9 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韓文原文 |
 | --- | --- |
+| [比較每杯牛奶的價格與結帳金額](https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hant.html) | [멸균우유 200mL와 1L: 배송비·남기는 양까지 계산](https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/) |
+| [用 Mac mini M4 連接兩部螢幕](https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hant.html#two) | [맥 미니 M4 모니터 2대 연결: HDMI 두 대·USB-C 입력별 구성](https://pick.lazyest.com/ko/articles/usb-c-hub-two-monitors/) |
+| [比較 USB-C 集線器和線材價格](https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hant.html#hub) | [USB-C 허브 비교: 벨킨 AVC009·INC009 가격과 4K 주사율](https://pick.lazyest.com/ko/articles/usb-c-hub-display/) |
 | [臺北與美國的每週例會 · 2027 年時差與行事曆](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-zh-hant.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [找 2027 年韓國 88 處康養景點](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hant.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [找 2027 年韓國 88 處康養景點](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hant.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
@@ -167,9 +185,11 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 会議の時間は日本語で確認できます。ほかの3つは英語と韓国語で利用でき、下のリンクから英語版が開きます。
 
 [データセンター資料](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [韓英の入力ミスを直す](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [画面の変更点を探す](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
+[西門市場の休業日と道案内](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ja.ko.dX) · [ハングルの入力と練習](https://lazyest-hyun.github.io/lazyest-skills/type-korean-ja.html) · [ハングル地名検索と道案内カード](https://lazyest-hyun.github.io/lazyest-skills/place-card-ja.html)
 
 | 次にしたいこと | Pick の記事 |
 | --- | --- |
+| [クリップボードのピン留めと削除を練習](https://lazyest-hyun.github.io/lazyest-skills/clipboard-ja.html#clear) | [Windows 11のクリップボード：全消去してもピン留めが残る理由](https://pick.lazyest.com/ja/articles/windows-clipboard-pinned-clear/) |
 | [古宮の入場料計算](https://lazyest-hyun.github.io/lazyest-skills/palaces-ja.html) | [ソウルの古宮入場料：国籍・家族の年齢と昌徳宮後苑](https://pick.lazyest.com/ja/articles/palace-tickets-family/) |
 | [古宮の入場料計算](https://lazyest-hyun.github.io/lazyest-skills/palaces-ja.html) | [景福宮・昌徳宮・徳寿宮：時間、休宮日と予約で選ぶ](https://pick.lazyest.com/ja/articles/seoul-palaces/) |
 | [済州空港と古城を結ぶバスを検索](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-ja.html) · [Playce Camp と Hadorak の客室定員を比較](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-ja.html) | [済州島東部の宿：城山のPlayce Campと旧左のHadorakを比較](https://pick.lazyest.com/ja/articles/jeju-east-coast-stay/) |
@@ -190,6 +210,9 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 次にしたいこと | 韓国語の元記事 |
 | --- | --- |
+| [牛乳1杯の値段と支払額を比較](https://lazyest-hyun.github.io/lazyest-skills/pack-cost-ja.html) | [멸균우유 200mL와 1L: 배송비·남기는 양까지 계산](https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/) |
+| [Mac mini M4 にモニターを2台つなぐ](https://lazyest-hyun.github.io/lazyest-skills/monitor-ja.html#two) | [맥 미니 M4 모니터 2대 연결: HDMI 두 대·USB-C 입력별 구성](https://pick.lazyest.com/ko/articles/usb-c-hub-two-monitors/) |
+| [USB-C ハブとケーブルの合計額を比べる](https://lazyest-hyun.github.io/lazyest-skills/monitor-ja.html#hub) | [USB-C 허브 비교: 벨킨 AVC009·INC009 가격과 4K 주사율](https://pick.lazyest.com/ko/articles/usb-c-hub-display/) |
 | [東京と米国の定例会議 · 2027年の時差とカレンダー](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-ja.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [韓国ウェルネス観光地88選を探す](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-ja.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [韓国ウェルネス観光地88選を探す](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-ja.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
@@ -216,9 +239,11 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 会议工具有简体中文版。其余三项提供英文和韩文版，下方链接打开英文版。
 
 [数据中心指南](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [修正韩英键盘误打](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [比较两张截图](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
+[西门市场休市日与问路](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.zh-hans.ko.dX) · [韩文输入与练习](https://lazyest-hyun.github.io/lazyest-skills/type-korean-zh-hans.html) · [韩文地名查询与问路卡](https://lazyest-hyun.github.io/lazyest-skills/place-card-zh-hans.html)
 
 | 想做的事 | Pick 原文 |
 | --- | --- |
+| [练习固定和删除剪贴板项目](https://lazyest-hyun.github.io/lazyest-skills/clipboard-zh-hans.html#clear) | [Windows 11剪贴板：为什么清空后固定项目仍在](https://pick.lazyest.com/zh-hans/articles/windows-clipboard-pinned-clear/) |
 | [古宫票价计算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hans.html) | [首尔古宫门票：国籍、家庭年龄与昌德宫后苑](https://pick.lazyest.com/zh-hans/articles/palace-tickets-family/) |
 | [古宫票价计算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hans.html) | [景福宫、昌德宫、德寿宫：时间、休宫与预约比较](https://pick.lazyest.com/zh-hans/articles/seoul-palaces/) |
 | [查询济州机场往返古城的巴士](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-zh-hans.html) · [比较 Playce Camp 与 Hadorak 的房型和人数](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-zh-hans.html) | [济州东部住宿：城山Playce Camp还是旧左Hadorak？](https://pick.lazyest.com/zh-hans/articles/jeju-east-coast-stay/) |
@@ -239,6 +264,9 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韩文原文 |
 | --- | --- |
+| [比较每杯牛奶的价格和实付金额](https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hans.html) | [멸균우유 200mL와 1L: 배송비·남기는 양까지 계산](https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/) |
+| [用 Mac mini M4 连接两台显示器](https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hans.html#two) | [맥 미니 M4 모니터 2대 연결: HDMI 두 대·USB-C 입력별 구성](https://pick.lazyest.com/ko/articles/usb-c-hub-two-monitors/) |
+| [比较 USB-C 扩展坞和线材费用](https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hans.html#hub) | [USB-C 허브 비교: 벨킨 AVC009·INC009 가격과 4K 주사율](https://pick.lazyest.com/ko/articles/usb-c-hub-display/) |
 | [上海与美国的每周例会 · 2027 年时差和日历](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-zh-hans.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [查找 2027 年韩国 88 处康养目的地](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [查找 2027 年韩国 88 处康养目的地](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
@@ -266,9 +294,11 @@ Untuk reservasi perorangan di Museum Anak, masuk dalam **20 menit** sejak sesi d
 Waktu rapat tersedia dalam bahasa Indonesia. Tiga alat lain tersedia dalam bahasa Inggris dan Korea. Tautan di bawah membuka versi Inggris.
 
 [Panduan pusat data](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [Perbaiki salah ketik Korea](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [Bandingkan tangkapan layar](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
+[Pasar Seomun · hari tutup dan arah](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.id.ko.dX) · [Ketik dan latih Hangeul](https://lazyest-hyun.github.io/lazyest-skills/type-korean-id.html) · [Nama tempat Korea dan kartu tanya arah](https://lazyest-hyun.github.io/lazyest-skills/place-card-id.html)
 
 | Langkah berikutnya | Artikel Pick |
 | --- | --- |
+| [Latihan menyematkan dan menghapus item](https://lazyest-hyun.github.io/lazyest-skills/clipboard-id.html#clear) | [Clipboard Windows 11: mengapa item tersemat tetap ada setelah dihapus](https://pick.lazyest.com/id/articles/windows-clipboard-pinned-clear/) |
 | [Hitung biaya tiket istana](https://lazyest-hyun.github.io/lazyest-skills/palaces-id.html) | [Tiket istana Seoul: usia keluarga, kewarganegaraan dan Secret Garden](https://pick.lazyest.com/id/articles/palace-tickets-family/) |
 | [Hitung biaya tiket istana](https://lazyest-hyun.github.io/lazyest-skills/palaces-id.html) | [Gyeongbokgung, Changdeokgung atau Deoksugung: jam dan reservasi](https://pick.lazyest.com/id/articles/seoul-palaces/) |
 | [Cari bus Bandara Jeju–Goseong](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-id.html) · [Bandingkan kapasitas kamar Playce Camp dan Hadorak](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-id.html) | [Menginap di timur Jeju: Playce Camp Seongsan atau Hadorak Gujwa?](https://pick.lazyest.com/id/articles/jeju-east-coast-stay/) |
@@ -289,6 +319,9 @@ Waktu rapat tersedia dalam bahasa Indonesia. Tiga alat lain tersedia dalam bahas
 
 | Langkah berikutnya | Artikel bahasa Korea |
 | --- | --- |
+| [Bandingkan biaya per gelas susu dan total belanja](https://lazyest-hyun.github.io/lazyest-skills/pack-cost-id.html) | [멸균우유 200mL와 1L: 배송비·남기는 양까지 계산](https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/) |
+| [Hubungkan dua monitor ke Mac mini M4](https://lazyest-hyun.github.io/lazyest-skills/monitor-id.html#two) | [맥 미니 M4 모니터 2대 연결: HDMI 두 대·USB-C 입력별 구성](https://pick.lazyest.com/ko/articles/usb-c-hub-two-monitors/) |
+| [Bandingkan harga hub USB-C dan kabel](https://lazyest-hyun.github.io/lazyest-skills/monitor-id.html#hub) | [USB-C 허브 비교: 벨킨 AVC009·INC009 가격과 4K 주사율](https://pick.lazyest.com/ko/articles/usb-c-hub-display/) |
 | [Jadwal rapat mingguan Jakarta–AS · Kalender 2027](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-id.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [Jelajahi 88 destinasi kebugaran Korea 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-id.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [Jelajahi 88 destinasi kebugaran Korea 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-id.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |

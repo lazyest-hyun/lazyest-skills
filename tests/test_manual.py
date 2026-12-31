@@ -22,6 +22,12 @@ class ManualLinks(unittest.TestCase):
     def test_language_and_list_examples(self):
         start = targets((ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertCountEqual(start, [f"#lang.{code}" for code in LANGUAGES] + [
+            "card.html#c5.ko.ja.dX", "#v5.en.dX",
+            "card.html#c5.ko.zh-hant.UVg", "card.html#c5.en.ko.UVg",
+            "card.html#c5.ko.en.05CHI", "#v5.en.05CHI",
+            "card.html#c5.ko.en.AB", "#v5.en.AB",
+            "card.html#c5.ko.en.8u", "#v5.en.8u",
+            "card.html#c5.ko.en.Dfm6", "#v5.en.Dfm6",
             "meeting-2027.html#w1.sel.lax.us.0106.1700.asia.30.0",
             "meeting-2027-en.html#w1.sel.lax.us.0106.1700.asia.30.0",
             "data-center.html#power",
@@ -50,6 +56,10 @@ class ManualLinks(unittest.TestCase):
         ])
         guide = targets((GUIDE / "SKILL.md").read_text(encoding="utf-8"))
         self.assertEqual(guide, [
+            "card.html#c5.ko.ja.dX", "#v5.en.UV", "place-card-en.html",
+            "type-korean-en.html", "clipboard-en.html#one", "clipboard-en.html#keep",
+            "monitor-en.html#two.hh", "monitor-en.html#hub.60.any",
+            "pack-cost-en.html", "benefits.html",
             "card.html#c4.ko.en.3456",
             "meeting-2027-en.html#w1.sel.lax.us.0106.1700.asia.30.0",
             "data-center-en.html#power",
@@ -74,6 +84,11 @@ class ManualLinks(unittest.TestCase):
             self.assertIn("entry.html#" + code, targets(intro))
             self.assertIn("20", intro)
             self.assertIn("30", intro)
+            peer = "en" if code == "ko" else "ko"
+            self.assertIn(f"card.html#c5.{code}.{peer}.dX", targets(intro))
+            suffix = ".html" if code == "ko" else f"-{code}.html"
+            for page in ("place-card", "type-korean"):
+                self.assertIn(page + suffix, targets(intro))
             for name in ("amenities", "tea", "label", "winter"):
                 self.assertEqual(targets(table).count(name + ".html#" + code), 1)
 

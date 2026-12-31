@@ -12,6 +12,18 @@
 
 설치 없이 필요한 도구를 8개까지 고르고 순서를 바꿔 보세요. 동행이나 동료가 같은 목록을 열 수 있도록 주소나 QR을 보여 주세요. 검색어와 짐 개수는 공유 주소에 들어가지 않습니다.
 
+### 서문시장으로 가는 날 · A day at Seomun Market
+
+[휴무일과 길 묻기 한·일 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.ja.dX)에서 동행과 각자 QR 하나를 여세요. 첫 항목에서 낮시장 정기휴무를 확인한 뒤 둘째 항목에서 한글로 길을 물을 수 있습니다. 야시장은 별도 공지를 확인하세요.
+
+[Open the English list](https://lazyest-hyun.github.io/lazyest-skills/#v5.en.dX) to check regular daytime market closures. Open the second item to show the Korean name and ask for directions. Check the night market separately.
+
+- [속초·강릉 중앙시장과 강릉 버스](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.zh-hant.UVg) · [Two markets and a bus](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.en.ko.UVg)
+- [한글 자판과 클립보드 연습](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.en.05CHI) · [Korean typing and clipboard practice](https://lazyest-hyun.github.io/lazyest-skills/#v5.en.05CHI)
+- [Mac mini M4 모니터 두 대 연결과 허브 비용](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.en.AB) · [Display connections and hub costs](https://lazyest-hyun.github.io/lazyest-skills/#v5.en.AB)
+- [우유 한 잔과 차 한 잔 가격](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.en.8u) · [Milk and tea per cup](https://lazyest-hyun.github.io/lazyest-skills/#v5.en.8u)
+- [파일 내용 비교와 공유 전 점검](https://lazyest-hyun.github.io/lazyest-skills/card.html#c5.ko.en.Dfm6) · [Compare files before sharing](https://lazyest-hyun.github.io/lazyest-skills/#v5.en.Dfm6)
+
 ### 글 주소 없이 시작하기 · Start with a task
 
 | 하고 싶은 일 | 바로 열기 | English |
@@ -37,12 +49,20 @@ Try the [four work tools in English](https://lazyest-hyun.github.io/lazyest-skil
 
 Python 3.9 이상에서 저장소 최상위 폴더를 열고 아래 예제를 실행해 보세요. 첫 명령은 한국어 목록, 둘째는 ‘제주 버스’의 검색 결과, 셋째는 선택한 두 주제의 한·일 카드 주소를 보여 줍니다.
 
-From the repository root, list the 32 tasks, look up Jeju buses, then build a card using the two task IDs. The commands read the local guide. Opening a result requires a connection.
+From the repository root, list all 62 choices, look up Jeju buses, then build a card using the two task IDs. The commands read the local guide. Opening a result requires a connection.
 
 ```sh
 python3 -IB skills/lazyest-guide/scripts/find.py --browse --lang ko
 printf '%s\n' '제주 버스' | python3 -IB skills/lazyest-guide/scripts/find.py --search --lang ko
 printf '%s\n' jeju wellness | python3 -IB skills/lazyest-guide/scripts/find.py --tasks --lang ko --card-lang ja
+```
+
+아래 한 줄은 서문시장 휴무일과 길 묻기를 차례로 담습니다. `seomun`은 날짜를, `ask-seomun`은 장소를 선택합니다. 실제 날짜와 검색어는 카드에 저장되지 않습니다.
+
+Use these two IDs to share the regular closing dates and the destination. The link leaves out the travel date and search text.
+
+```sh
+printf '%s\n' seomun ask-seomun | python3 -IB skills/lazyest-guide/scripts/find.py --tasks --lang ko --card-lang ja
 ```
 
 [사용법과 지원 언어](skills/lazyest-guide/SKILL.md) · [도구와 원문 목록](skills/lazyest-guide/references/links.md)

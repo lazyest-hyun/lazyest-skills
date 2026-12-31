@@ -1,4 +1,4 @@
 interface:
   display_name: "Lazyest Guide"
-  short_description: "여행·장보기·업무 도구를 찾아 두 언어의 QR 카드로 묶습니다"
-  default_prompt: "Use $lazyest-guide to make a Korean and Japanese QR card for Jeju airport buses, rooms and wellness destinations."
+  short_description: "여행지 길 묻기와 휴무일, 장보기와 업무 도구를 두 언어의 QR 카드로 묶습니다"
+  default_prompt: "Use $lazyest-guide to make a Korean and Japanese QR card for checking Seomun Market closing days and asking for directions."
