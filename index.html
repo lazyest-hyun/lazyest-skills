@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jw3NLvOpZ53h3lpoRv+4B7zPU5zTq3YvAn3ucgQlCD0='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YEE2bYFwFedmp/NXL1l32tAHU/JVSunaiit8CVDpIVY='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -242,6 +242,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <p><a href="card.html">두 언어로 여는 도구 목록 · <span lang="en">Open a list in two languages</span></a></p>
 <a href="ask.html">여행 질문 15개와 확인할 곳</a> <a href="rates.html">숙박비 두 가지 비교</a> <a href="palaces.html">서울 고궁 입장료 계산</a> <a href="jeju-bus.html">제주공항과 고성리 사이 버스 찾기</a> <a href="jeju-stay.html">플레이스 캠프와 하도락 객실 정원 대조</a> <a href="japan-data.html" rel="noreferrer noopener">로밍·eSIM·에그 기본량 비교</a> <a href="korea-rest.html" rel="noreferrer noopener">2027 웰니스 관광지 88곳 찾기</a>
 <p><a href="benefits.html">정부24 자동신청 지역별 비교</a></p>
+<p><a href="clipboard.html">클립보드 고정과 삭제 연습</a> · <a href="clipboard-en.html" lang="en">Windows clipboard practice</a></p>
 <p><a href="monitor.html">모니터 연결과 허브 비교</a> · <a href="monitor-en.html" lang="en">Plan display connections</a></p>
 <p><a href="type-korean.html">한글 키보드와 타자 연습</a> · <a href="type-korean-en.html" lang="en">Type and practice Korean</a></p>
 <p><a href="hangul.html">한영 오타 변환기</a> · <a lang="en" href="hangul-en.html">Fix a Korean keyboard mix-up</a></p>
@@ -321,6 +322,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
+<div id="clipboardResult" class="askLinks" hidden><a id="clipboardLink" class="goAnswer" href="clipboard.html" rel="noreferrer">클립보드 고정과 삭제 연습 →</a></div>
 <div id="monitorResult" class="askLinks" hidden><a id="monitorLink" class="goAnswer" href="monitor.html" rel="noreferrer">모니터 연결과 허브 비교 →</a></div>
 <div id="typeResult" class="askLinks" hidden><a id="typeLink" class="goAnswer" href="type-korean.html" rel="noreferrer">한글 키보드와 타자 연습 →</a></div>
 <div id="nameResult" class="askLinks" hidden><a id="nameLink" class="goAnswer" href="place-card.html" rel="noreferrer">한글 지명 찾기와 길 묻기 카드</a></div>
@@ -1536,6 +1538,24 @@ function showMonitor(q,group,lang){
  link.textContent=name+' →';
  return !box.hidden;
 }
+
+const clipboardPhrases={"클립보드":"#clear","윈도우 클립보드":"#clear","윈도우11 클립보드":"#clear","클립보드 모두 지우기":"#clear","클립보드 기록 삭제":"#clear","클립보드 하나만 지우기":"#one","클립보드 고정 항목 삭제":"#one","클립보드 고정 해제":"#keep","클립보드 고정":"#keep","클립보드 재시작":"#keep","클립보드 동기화":"#sync","기기 간 클립보드":"#sync","clipboard":"#clear","Windows clipboard history":"#clear","Windows 11 clipboard":"#clear","clear clipboard history":"#clear","why is my clipboard not empty":"#clear","delete one clipboard item":"#one","delete pinned clipboard item":"#one","unpin clipboard item":"#keep","pin clipboard history":"#keep","clipboard after restart":"#keep","clipboard cloud sync":"#sync","sync clipboard":"#sync","クリップボード":"#clear","Windowsのクリップボード":"#clear","Windows 11 クリップボード":"#clear","クリップボードをクリア":"#clear","クリップボードの履歴を消去":"#clear","クリップボードの個別削除":"#one","ピン留めした項目を削除":"#one","クリップボードのピンを外す":"#keep","クリップボードのピン留め":"#keep","再起動後のクリップボード":"#keep","クリップボードの同期":"#sync","デバイス間のクリップボード":"#sync","剪贴板":"#clear","Windows 剪贴板历史记录":"#clear","Windows11剪贴板":"#clear","清空剪贴板":"#clear","清除剪贴板历史记录":"#clear","单独删除剪贴板项目":"#one","删除剪贴板固定项":"#one","取消固定剪贴板项":"#keep","固定剪贴板项目":"#keep","重启后剪贴板":"#keep","剪贴板同步":"#sync","跨设备剪贴板":"#sync","剪貼簿":"#clear","Windows 剪貼簿歷程記錄":"#clear","Windows11剪貼簿":"#clear","清空剪貼簿":"#clear","清除剪貼簿歷程記錄":"#clear","個別刪除剪貼簿項目":"#one","刪除剪貼簿釘選項目":"#one","取消釘選剪貼簿項目":"#keep","釘選剪貼簿項目":"#keep","重新啟動後的剪貼簿":"#keep","剪貼簿同步":"#sync","跨裝置剪貼簿":"#sync","riwayat clipboard":"#clear","riwayat clipboard Windows":"#clear","clipboard Windows 11":"#clear","bersihkan clipboard":"#clear","hapus riwayat clipboard":"#clear","hapus satu item clipboard":"#one","hapus sematan clipboard":"#one","lepas sematan clipboard":"#keep","sematkan item clipboard":"#keep","clipboard setelah mulai ulang":"#keep","sinkronisasi clipboard":"#sync","clipboard antarperangkat":"#sync","Win+V":"#clear","Windows+V":"#clear","윈도우키 + V":"#clear","윈도우키 V":"#clear","Windows11 클립보드":"#clear","PC 클립보드 지우기":"#clear","클립보드 지웠는데":"#clear","클립보드 삭제 안됨":"#clear","clipboard history":"#clear","클립보드 고정과 삭제 연습":"#clear","Windows 11 클립보드에서 지워도 남는 항목":"#clear","Windows 11 클립보드: 모두 지워도 고정 항목이 남는 이유":"#clear","Practise pinning and deleting in Windows":"#clear","What stays in Windows 11 clipboard history?":"#clear","Windows 11 clipboard: why pinned items survive clearing":"#clear","クリップボードのピン留めと削除を練習":"#clear","Windows 11のクリップボードに残る項目":"#clear","Windows 11のクリップボード：全消去してもピン留めが残る理由":"#clear","练习固定和删除剪贴板项目":"#clear","Windows 11 剪贴板中哪些项目会保留？":"#clear","Windows 11剪贴板：为什么清空后固定项目仍在":"#clear","練習釘選和刪除剪貼簿項目":"#clear","Windows 11 剪貼簿會保留哪些項目？":"#clear","Windows 11剪貼簿：為什麼清除後釘選項目仍在":"#clear","Latihan menyematkan dan menghapus item":"#clear","Apa yang tersisa di riwayat clipboard Windows 11?":"#clear","Clipboard Windows 11: mengapa item tersemat tetap ada setelah dihapus":"#clear"};
+const clipboardRoutes={"ko":["clipboard.html","클립보드 고정과 삭제 연습"],"en":["clipboard-en.html","Practise pinning and deleting in Windows"],"ja":["clipboard-ja.html","クリップボードのピン留めと削除を練習"],"zh-hans":["clipboard-zh-hans.html","练习固定和删除剪贴板项目"],"zh-hant":["clipboard-zh-hant.html","練習釘選和刪除剪貼簿項目"],"id":["clipboard-id.html","Latihan menyematkan dan menghapus item"]};
+function showClipboard(q,group,lang){
+ const link=$('clipboardLink'),box=$('clipboardResult'),key=q.trim();
+ const clean=value=>value.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+ let hash;
+ if(!group||group===5){
+  if(!key&&group===5)hash='#clear';
+  if(key&&key.length<=112)hash=Object.entries(clipboardPhrases).find(([label])=>clean(label)===clean(key))?.[1];
+ }
+ box.hidden=!hash;
+ const [path,name]=clipboardRoutes[lang];
+ link.setAttribute('href',path+(hash||''));
+ link.lang=link.hreflang=lang;
+ link.textContent=name+' →';
+ return !box.hidden;
+}
 function result(){
  const q=$('query').value;
  const v=filter(q,category);
@@ -1572,10 +1592,11 @@ function result(){
  const nameCard=showNames(q,category,locale);
  const typing=showTyping(q,category,locale);
  const monitor=showMonitor(q,category,locale);
+ const clips=showClipboard(q,category,locale);
  $('benefitResult').hidden=!utility;
- $('none').hidden=!!v.hits.length||!!v.answer||utility||milk||nameCard||typing||monitor;
+ $('none').hidden=!!v.hits.length||!!v.answer||utility||milk||nameCard||typing||monitor||clips;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)+(nameCard?1:0)+(typing?1:0)+(monitor?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)+(nameCard?1:0)+(typing?1:0)+(monitor?1:0)+(clips?1:0)));
  showBook();
 }
 let drawQr=false;
