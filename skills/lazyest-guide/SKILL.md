@@ -1,6 +1,6 @@
 ---
 name: lazyest-guide
-description: Find a Lazyest tool from a task, a public Pick article or a listed Pulse article. Use for Lazyest tool discovery, a checklist for travel or shopping, or a bilingual QR card in Korean, English, Japanese, Traditional Chinese, Simplified Chinese or Indonesian. Tasks include hotel baggage, Jeju buses, palace fees, Japan mobile data and wellness trips in Korea.
+description: Find a Lazyest tool from a task, a public Pick article or a listed Pulse article. Use for Lazyest tool discovery, a checklist for work, travel or shopping, or a bilingual QR card in Korean, English, Japanese, Traditional Chinese, Simplified Chinese or Indonesian. Tasks include weekly meeting times across US clock changes, matching Korean and English pages in a data center guide, Korean keyboard mix-ups, screenshot comparison, hotel baggage, Jeju buses, palace fees, Japan mobile data and wellness trips in Korea.
 ---
 
 # Lazyest Guide
@@ -9,11 +9,22 @@ Help a reader go from a task or a listed Pick or Pulse page to an existing tool.
 
 ## Find a task without running code
 
-Read the requested language section of [the clickable guide](references/links.md). The first column is the task and the second is the article. The shortcuts above each table open a Korea travel set, a photo and PDF set, and a luggage checklist for two. For a named task without a URL, match the actual purpose. An article about both Seoul museums links to a children's museum reservation helper with narrower coverage.
+Read the requested language section of [the clickable guide](references/links.md). The first column is the task and the second is the article. The shortcuts above each table include work tools, a Korea travel set, a photo and PDF set and a luggage checklist for two. For a named task without a URL, match the actual purpose. An article about both Seoul museums links to a children's museum reservation helper with narrower coverage.
 
 Offer the most relevant labeled link in the reader's language and a concrete first action. Use both links if they form a sequence, such as masking a screenshot and then checking the exported PNG. For distinct alternatives like canceling before check-in and shortening a stay afterward, use the reader's timing or distinguish both choices. If no matching task exists, say so. Don't invent a local edition.
 
 For screenshot checks, the [English tool](https://lazyest.com/en/screen-check) and [Korean tool](https://lazyest.com/screen-check) take an original JPG or PNG and a redacted, opaque PNG with identical pixel dimensions. They check selected areas only. Ask the reader to review the whole result. A check on a different export cannot verify the final JPG. Do not ask for the images to find the link.
+
+## Work with a colleague
+
+Use the [Korean and English work card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.ko.en.3456) for all four tasks or open one tool. The links carry public choices. Leave individual schedules, text and screenshots on the reader's device.
+
+- `meeting` opens the [2027 weekly planner](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-en.html#w1.sel.lax.us.0106.1700.asia.30.0). Hold Seoul time fixed for the Los Angeles example, then switch the anchor and compare both cities. Offer a calendar file only when requested. The tool has all six editions.
+- `data-center` matches [pages in two editions](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html#power). The grid impact assessment starts on printed pages 11 and 18. Counting from the covers, the PDF pages are 13 and 20. Confirm the edition before giving the page number.
+- `hangul` opens the [keyboard converter](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html). Try `dkssud` and check for `안녕`. Select just the mistyped part.
+- `screen-diff` [compares two PNGs](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html). Use `screenshot` to check redaction first. The [screen review card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.en.ko.m6) keeps that order. A change map cannot establish that a picture is safe to share.
+
+The last three tools have Korean and English editions. If a language is missing, the QR list flags a Korean destination and offers a separate English link. In the command line tool choose a supported language first.
 
 ## Choose tools without a URL
 
@@ -32,7 +43,7 @@ printf '%s\n' jeju wellness | python3 -IB scripts/find.py --tasks --lang ko --ca
 - For task mode, pass the requested `--lang`. Search accepts one short line of public keywords. It returns choices without selecting any. Use only terms that describe the task. Leave personal details, URLs and documents out.
 - Choose one to eight distinct IDs or complete names from the list, one per line. Use the order the reader wants. A name can be in any of the six languages. Supply data via standard input, never as a shell command.
 - Share `guide_list.url` or `card.url`. Check the `status` of each task. If the primary language is unavailable, offer the supported items separately. On a card, explain any Korean fallback or missing action for the second reader. For a partial entry use only the actions returned.
-- The two listed Korean Pulse pages cover the same wellness tool. The two palace articles also share a tool. Keep the source links distinct when referencing the articles.
+- Each pair of Pulse articles leads to one tool for either wellness or data center pages. The two palace articles also share a tool. Keep each source when referencing the articles. Shared lists group repeated tools in order of first use.
 
 ## Open on a phone
 

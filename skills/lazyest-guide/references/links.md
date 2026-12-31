@@ -11,8 +11,15 @@
 [한국 여행 준비](https://lazyest.com/toolbox#v1=filmjn) · [사진·PDF 제출](https://lazyest.com/toolbox#v1=abcde) · [두 사람의 짐 찾기](https://github.com/lazyest-hyun/lazyest-going-out#%ED%95%9C%EA%B5%AD%EC%96%B4)
 어린이박물관 개인 예약은 회차 시작 뒤 **20분 이내**에 입장하세요. 기존 글의 30분 안내는 개인 예약에 더 이상 적용되지 않습니다. 단체는 30분입니다. [입장 시한과 잔여표 확인](https://lazyest-hyun.github.io/lazyest-skills/entry.html#ko)
 
+[업무 도구 한·영 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.ko.en.3456)
+
+[한영 오타 변환](https://lazyest-hyun.github.io/lazyest-skills/hangul.html) · [화면 전후 비교](https://lazyest-hyun.github.io/lazyest-qa/screen-diff.html)
+
 | 하고 싶은 일 | 읽은 글 |
 | --- | --- |
+| [서울·LA 정기회의 시차와 달력 파일 · 2027](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
+| [데이터센터 가이드북 국문·영문 쪽수 대조](https://lazyest-hyun.github.io/lazyest-skills/data-center.html) | [데이터센터 투자 가이드북, 국문 11쪽은 영문 몇 쪽일까?](https://pulse.lazyest.com/curations/issue-069fb678038e8a5ef168/) |
+| [데이터센터 가이드북 국문·영문 쪽수 대조](https://lazyest-hyun.github.io/lazyest-skills/data-center.html) | [산업통상부, 과기정통부와 외국투자가용 한국 데이터센터 투자 가이드북 발간](https://pulse.lazyest.com/posts/3e4ad65433a10400a4e6c14/) |
 | [2027 웰니스 관광지 88곳 찾기](https://lazyest-hyun.github.io/lazyest-skills/korea-rest.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [2027 웰니스 관광지 88곳 찾기](https://lazyest-hyun.github.io/lazyest-skills/korea-rest.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [고궁 입장료 계산](https://lazyest-hyun.github.io/lazyest-skills/palaces.html) | [서울 고궁 입장료: 국적·가족 나이와 창덕궁 후원으로 계산하기](https://pick.lazyest.com/ko/articles/palace-tickets-family/) |
@@ -54,6 +61,10 @@ Choose a tool on the left. Check current hours and booking terms with the venue.
 [Plan a trip in Korea](https://lazyest.com/en/toolbox#v1=filmjn) · [Prepare photos and PDFs](https://lazyest.com/en/toolbox#v1=abcde) · [Collect luggage together](https://github.com/lazyest-hyun/lazyest-going-out#english)
 For individual bookings at the Children’s Museum, enter within **20 minutes** of the start. The article predates this change. Groups still have 30 minutes. [Check the cutoff and remaining tickets](https://lazyest-hyun.github.io/lazyest-skills/entry.html#en)
 
+[Work tools in English and Korean](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.en.ko.3456)
+
+[Fix a Korean keyboard mix-up](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [Compare screenshots](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
+
 | What to do next | Pick article |
 | --- | --- |
 | [Palace ticket costs](https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html) | [Seoul palace tickets: family ages, nationality and the Secret Garden](https://pick.lazyest.com/en/articles/palace-tickets-family/) |
@@ -76,6 +87,9 @@ For individual bookings at the Children’s Museum, enter within **20 minutes** 
 
 | What to do next | Korean article |
 | --- | --- |
+| [Weekly calls across time zones · 2027 calendar](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-en.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
+| [Match Korean and English pages in the data center guide](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) | [데이터센터 투자 가이드북, 국문 11쪽은 영문 몇 쪽일까?](https://pulse.lazyest.com/curations/issue-069fb678038e8a5ef168/) |
+| [Match Korean and English pages in the data center guide](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) | [산업통상부, 과기정통부와 외국투자가용 한국 데이터센터 투자 가이드북 발간](https://pulse.lazyest.com/posts/3e4ad65433a10400a4e6c14/) |
 | [Explore Korea’s 88 wellness destinations for 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-en.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [Explore Korea’s 88 wellness destinations for 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-en.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [Compare Hangang sledding hours · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#en) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
@@ -99,6 +113,12 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 [韓國旅行準備](https://lazyest.com/zh-hant/toolbox#v1=filmjn) · [準備照片與 PDF](https://lazyest.com/zh-hant/toolbox#v1=abcde) · [兩人一起領回行李](https://github.com/lazyest-hyun/lazyest-going-out#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87)
 兒童博物館個人預約須在場次開始後 **20 分鐘內** 入場。原文刊於規定變更前。團體仍為 30 分鐘。[確認入場時限與餘票](https://lazyest-hyun.github.io/lazyest-skills/entry.html#zh-hant)
 
+[工作工具雙語卡](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.zh-hant.ko.3456)
+
+會議工具有繁體中文版。其餘三項提供英、韓文版，以下連結開啟英文版。
+
+[資料中心指南](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [修正韓英鍵盤誤打](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [比較兩張截圖](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
+
 | 想做的事 | Pick 原文 |
 | --- | --- |
 | [古宮票價試算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hant.html) | [首爾古宮門票：國籍、家庭年齡與昌德宮後苑](https://pick.lazyest.com/zh-hant/articles/palace-tickets-family/) |
@@ -121,6 +141,7 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韓文原文 |
 | --- | --- |
+| [臺北與美國的每週例會 · 2027 年時差與行事曆](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-zh-hant.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [找 2027 年韓國 88 處康養景點](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hant.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [找 2027 年韓國 88 處康養景點](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hant.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [比較漢江雪橇場時間 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#zh-hant) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
@@ -140,6 +161,12 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 [韓国旅行の準備](https://lazyest.com/ja/toolbox#v1=filmjn) · [写真と PDF の提出準備](https://lazyest.com/ja/toolbox#v1=abcde) · [二人で荷物を受け取る](https://github.com/lazyest-hyun/lazyest-going-out#%E6%97%A5%E6%9C%AC%E8%AA%9E)
 子ども博物館の個人予約は、各回の開始から **20分以内** に入場してください。記事の掲載後に期限が変わりました。団体は引き続き30分です。[入場期限と残り枠を確認](https://lazyest-hyun.github.io/lazyest-skills/entry.html#ja)
+
+[仕事の道具を2言語で共有](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.ja.ko.3456)
+
+会議の時間は日本語で確認できます。ほかの3つは英語と韓国語で利用でき、下のリンクから英語版が開きます。
+
+[データセンター資料](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [韓英の入力ミスを直す](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [画面の変更点を探す](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
 
 | 次にしたいこと | Pick の記事 |
 | --- | --- |
@@ -163,6 +190,7 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 次にしたいこと | 韓国語の元記事 |
 | --- | --- |
+| [東京と米国の定例会議 · 2027年の時差とカレンダー](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-ja.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [韓国ウェルネス観光地88選を探す](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-ja.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [韓国ウェルネス観光地88選を探す](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-ja.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [漢江のそり場の時間を比較 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#ja) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
@@ -182,6 +210,12 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 [韩国旅行准备](https://lazyest.com/zh-hans/toolbox#v1=filmjn) · [准备照片和 PDF](https://lazyest.com/zh-hans/toolbox#v1=abcde) · [两人一起取回行李](https://github.com/lazyest-hyun/lazyest-going-out#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)
 儿童博物馆个人预约须在场次开始后 **20 分钟内** 入场。原文发表于规定变更前。团体仍为 30 分钟。[查看入场时限和余票](https://lazyest-hyun.github.io/lazyest-skills/entry.html#zh-hans)
+
+[工作工具双语卡](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.zh-hans.ko.3456)
+
+会议工具有简体中文版。其余三项提供英文和韩文版，下方链接打开英文版。
+
+[数据中心指南](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [修正韩英键盘误打](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [比较两张截图](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
 
 | 想做的事 | Pick 原文 |
 | --- | --- |
@@ -205,6 +239,7 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韩文原文 |
 | --- | --- |
+| [上海与美国的每周例会 · 2027 年时差和日历](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-zh-hans.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [查找 2027 年韩国 88 处康养目的地](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [查找 2027 年韩国 88 处康养目的地](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [对比汉江雪橇场时间 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#zh-hans) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
@@ -225,6 +260,12 @@ Buka alat di kolom kiri. Periksa jam buka dan syarat reservasi terbaru di situs 
 
 [Rencanakan wisata di Korea](https://lazyest.com/id/toolbox#v1=filmjn) · [Siapkan foto dan PDF](https://lazyest.com/id/toolbox#v1=abcde) · [Ambil bagasi berdua](https://github.com/lazyest-hyun/lazyest-going-out#bahasa-indonesia)
 Untuk reservasi perorangan di Museum Anak, masuk dalam **20 menit** sejak sesi dimulai. Aturannya berubah setelah artikel terbit. Batas untuk rombongan tetap 30 menit. [Cek batas masuk dan sisa tiket](https://lazyest-hyun.github.io/lazyest-skills/entry.html#id)
+
+[Kartu alat kerja](https://lazyest-hyun.github.io/lazyest-skills/card.html#c4.id.ko.3456)
+
+Waktu rapat tersedia dalam bahasa Indonesia. Tiga alat lain tersedia dalam bahasa Inggris dan Korea. Tautan di bawah membuka versi Inggris.
+
+[Panduan pusat data](https://lazyest-hyun.github.io/lazyest-skills/data-center-en.html) · [Perbaiki salah ketik Korea](https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html) · [Bandingkan tangkapan layar](https://lazyest-hyun.github.io/lazyest-qa/screen-diff-en.html)
 
 | Langkah berikutnya | Artikel Pick |
 | --- | --- |
@@ -248,6 +289,7 @@ Untuk reservasi perorangan di Museum Anak, masuk dalam **20 menit** sejak sesi d
 
 | Langkah berikutnya | Artikel bahasa Korea |
 | --- | --- |
+| [Jadwal rapat mingguan Jakarta–AS · Kalender 2027](https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-id.html) | [2027년 미국 팀과 정기회의를 잡으면, 52회 중 34회의 시각이 달라진다](https://pick.lazyest.com/ko/articles/seoul-la-recurring-meeting-dst-2027/) |
 | [Jelajahi 88 destinasi kebugaran Korea 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-id.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
 | [Jelajahi 88 destinasi kebugaran Korea 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-id.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [Bandingkan jam seluncur salju di Hangang · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#id) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
