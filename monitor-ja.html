@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xRG1GhHM4H+IYTws1PrHGtd/wBJ/30TeMM5WJZsJ+2w='; style-src 'sha256-YMOo1/PJy84wuLIWqK9NxQSk7XCXmIfhLcai8hNrrds='; object-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>モニター接続と購入費の計算 · Lazyest Guide</title>
+<meta name="description" content="M4搭載Mac miniにモニターを2台接続するためのケーブルを調べます。ノートパソコンで1台使う場合は、BelkinのUSB-Cハブ2機種の端子と費用を比べられます。">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/monitor-ja.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/monitor.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/monitor-en.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/monitor-ja.html">
+<link rel="alternate" hreflang="zh-hans" href="https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hans.html">
+<link rel="alternate" hreflang="zh-hant" href="https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hant.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/monitor-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/monitor-en.html">
+<meta property="og:title" content="モニター接続と購入費の計算">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/monitor-ja.html">
+<meta property="og:description" content="M4搭載Mac miniにモニターを2台接続するためのケーブルを調べます。ノートパソコンで1台使う場合は、BelkinのUSB-Cハブ2機種の端子と費用を比べられます。">
+<style>:root{
+ color-scheme:light dark;
+ --paper:#f9faf9;
+ --face:#fff;
+ --ink:#14262f;
+ --minor:#4b606b;
+ --key:#144fb1;
+ --tint:#edf4ff;
+ --line:#c2cdd4;
+ --ok:#116745;
+ --error:#983b1e;
+ font:100%/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+ color:var(--ink);
+ background:var(--paper);
+ font-variant-numeric:tabular-nums;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#10191f;--face:#16232b;--ink:#f0f5f6;--minor:#b7c9d2;--line:#465964;--tint:#1c3346;--key:#9fc7ff;--ok:#94e5b9;--error:#ffb69c}
+}
+*{box-sizing:border-box;min-inline-size:0}
+body{margin:0;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all;line-break:strict}
+:lang(ja),:lang(zh){line-break:strict;word-break:normal}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,pre,figure{margin:0}
+h1,h2,h3{font-weight:720;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.8rem,3.7vw,2.6rem);letter-spacing:-.035em}
+h2{font-size:1.31rem;letter-spacing:-.02em}
+h3{font-size:1.03rem}
+a,button,summary{cursor:pointer;color:var(--key);font-weight:640}
+a{text-decoration-thickness:.08em;text-underline-offset:.2em}
+button,select,input,textarea{font:inherit;font-size:1rem;color:inherit;border:1px solid var(--line);border-radius:.5rem;background:var(--face);padding:.55rem .72rem}
+button,select,input:not([type=checkbox]),a,summary{min-width:44px;min-height:46px}
+button{font-weight:650;line-height:1.4;white-space:normal;text-wrap:balance}
+button[aria-pressed=true]{background:var(--ink);color:var(--face);border-color:var(--ink)}
+button:hover,summary:hover,select:hover,input:not([disabled]):hover{border-color:var(--key)}
+:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+select,input[type=text],textarea{display:block;width:100%;margin-top:.24rem;max-width:100%}
+input[type=text]{text-align:right;letter-spacing:.015em}
+select{padding-inline-end:.24rem}
+input[disabled]{opacity:.58;background:var(--paper)}
+input[aria-invalid=true]{border-color:var(--error)}
+input[type=checkbox]{margin:0;flex:none;width:1.32rem;height:1.32rem;accent-color:var(--key)}
+a{display:inline-flex;align-items:center;padding:.55rem 0}
+summary{padding:.65rem 0}
+label{display:block;font-weight:550;line-height:1.55}
+select,input,textarea{font-weight:440}
+label span{display:block}
+:where(p,small){color:var(--minor)}
+small,.minor{font-size:.91rem}
+.warn{color:var(--error);font-weight:620}
+label small{display:block}
+.wrap{margin-inline:auto;width:min(70rem,92%)}
+header{background:var(--face);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem 1.2rem;flex-wrap:wrap;padding-block:.38rem}
+.brand{font-size:1.05rem;letter-spacing:-.025em;font-weight:780;color:var(--ink);text-decoration:none}
+header details{flex:0 1 auto}
+header details[open]{flex-basis:100%}
+nav,.actions,.inline{display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center}
+nav a{justify-content:center}
+#skip:not(:focus),.sr{position:absolute;width:1px;min-width:0;height:1px;min-height:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+#skip:focus{position:absolute;z-index:1;top:1rem;left:4%;max-width:90%}
+main{padding:clamp(1.5rem,3vw,2.3rem) 0}
+.intro p{max-width:62ch;margin-top:.4rem}
+.mode,.pair{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.mode{margin-block:1.35rem 1rem}
+.mode button{display:grid;gap:.15rem;text-align:left;line-height:1.34;padding:.78rem 1.1rem;align-content:center;border-radius:.66rem}
+.mode b{font-size:1.18rem}
+.mode small{font-size:.92rem;font-weight:520;color:inherit}
+.choose,.stack,.sheet,.more{display:grid;align-content:start;gap:.9rem}
+.work{display:grid;border-block:1px solid var(--line);background:var(--face);grid-template-columns:minmax(17rem,30%) 1fr}
+.choose{padding:1.45rem 1.25rem;border-inline-end:1px solid var(--line)}
+.sheet{padding:1.55rem clamp(1rem,3vw,2.25rem);gap:1.2rem}
+#heading{font-size:clamp(1.27rem,2.15vw,1.65rem);scroll-margin-top:1rem}
+#scheme{display:grid;gap:1.1rem}
+.rail{display:grid;grid-template-columns:1fr 1.45fr 1.15fr;gap:0;align-items:center}
+.socket,.screen{display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.socket{align-items:flex-start;text-align:start;font-size:.95rem}
+.socket small{color:var(--minor)}
+.socket svg{width:3.65rem;max-width:100%;height:auto;color:var(--key);margin-block:.23rem}
+[data-socket=tb] .hdmi,[data-socket=hdmi] .tb{display:none}
+.screen{font-size:.9rem}
+.screenBox{border:.16rem solid currentColor;border-radius:.33rem;background:var(--tint);color:var(--key);padding:.72rem .3rem;display:flex;align-items:center;justify-content:center;min-height:4.2rem;width:95%;line-height:1.35}
+.screen::after{content:"";width:35%;border-block-end:.2rem solid var(--key);margin-top:.24rem}
+.screen b{margin-bottom:.25rem}
+.wire{display:grid;gap:.4rem;padding:.25rem .85rem .25rem .45rem;align-items:center;justify-items:center;text-align:center;font-size:.92rem;line-height:1.45}
+.wire::before{order:1;content:"";width:100%;height:.8rem;background:var(--key);clip-path:polygon(0 42%,94% 42%,94% 0,100% 50%,94% 100%,94% 58%,0 58%)}
+.rail+.rail{border-block-start:1px dashed var(--line);padding-block-start:1.1rem}
+.spec{border-top:3px solid var(--line);display:grid;gap:.38rem;padding:.88rem .12rem;align-content:start}
+.spec[data-fit=true]{border-color:var(--ok)}
+.spec[data-fit=true] strong{color:var(--ok)}
+.spec[data-fit=false] strong{color:var(--error)}
+.more details{border-top:1px solid var(--line)}
+.more p+p{margin-top:.5rem}
+.cost{margin-block:1.75rem}
+.bill{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;padding:.9rem 1rem;background:var(--tint);border-left:.24rem solid var(--key)}
+.bill b{font-size:1.25rem;color:var(--key)}
+.part{display:grid;grid-template-columns:1.35fr minmax(4.5rem,.45fr) minmax(4rem,.48fr) minmax(8.5rem,1fr) minmax(6rem,1fr);gap:.85rem;padding-block:.88rem;align-items:center;border-block-start:1px solid var(--line)}
+.part p{color:inherit}
+.part strong,.part b{display:block}
+.part h3+span{font-size:.94rem;margin-top:.24rem;display:block;color:var(--minor)}
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.prices>div{background:var(--face);padding:1rem;border:1px solid var(--line);border-radius:.6rem;display:grid;align-content:space-between;gap:.65rem}
+.prices b{font-size:1.16rem}
+.option{display:flex;gap:.6rem;align-items:center;min-height:46px;cursor:pointer}
+.estimate{padding-top:.7rem;border-top:1px solid var(--line);display:grid;gap:.44rem}
+.estimate p{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:.38rem}
+.estimate p span{display:block;font-size:.94rem}
+.estimate p b{font-size:1.25rem;justify-self:end;color:var(--ink)}
+.save{padding-top:1.35rem;border-top:1px solid var(--line)}
+.actions{gap:.6rem}
+.actions a{background:var(--ink);color:var(--face);padding:.65rem .9rem;border-radius:.5rem;text-decoration:none}
+.actions a:hover{box-shadow:0 0 0 2px var(--key)}
+#paper{overflow-wrap:anywhere;white-space:pre-wrap;font:inherit;margin-block:.4rem;padding:1rem;background:var(--face);border:1px solid var(--line);font-size:.96rem}
+footer{border-top:1px solid var(--line);padding:1.3rem 0 2.5rem}
+footer nav,.other{gap:.25rem 1.25rem}
+footer div+div{margin-top:.8rem}
+footer a,.other a{display:block}
+footer h3{margin-top:1rem}
+@media(max-width:60rem){
+ .work{grid-template-columns:1fr}
+ .choose{border-inline-end:none;border-bottom:1px solid var(--line);padding:1.2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .choose>h2,.choose>p,.choose label:last-child{grid-column:1/-1}
+ .sheet{padding:1.25rem}
+ .prices{grid-template-columns:1fr 1fr}
+ .part{grid-template-columns:1.4fr .52fr .5fr 1.4fr 1fr}
+}
+@media(max-width:46rem){
+ .part{grid-template-columns:.95fr .65fr 1.45fr}
+ .part div:first-child{grid-column:1/-1}
+ .part>strong{grid-column:1/-1}
+ .intro p,.minor,small{line-height:1.52}
+ .mode button{padding:.63rem}
+ .mode b{font-size:1.04rem}
+ #scheme{gap:.92rem}
+ .rail+.rail{padding-block-start:1rem}
+}
+@media(max-width:38rem){
+ .choose{grid-template-columns:1fr;gap:.72rem}
+ .choose,.sheet{padding:1rem .68rem}
+ .prices{grid-template-columns:1fr}
+ #options,.estimate p{grid-template-columns:1fr;gap:.12rem}
+ .estimate p b{justify-self:auto}
+ .estimate p{padding-block:.4rem}
+ .rail{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:.3rem .7rem}
+ .wire{grid-row:2;grid-column:1/-1;display:flex;gap:.6rem;justify-content:flex-start;text-align:start;padding:.35rem 0 0}
+ .wire::before{order:0;flex:none;width:1.72rem;height:.56rem;clip-path:polygon(0 37%,72% 37%,72% 0,100% 50%,72% 100%,72% 63%,0 63%)}
+ #heading{font-size:1.23rem}
+ .screenBox{min-height:3.5rem}
+}
+@media(max-width:28rem){
+ .mode,.pair{grid-template-columns:1fr}
+ .mode{margin-block:.95rem}
+ .mode button{display:flex;justify-content:space-between;align-items:center;gap:.3rem;flex-wrap:wrap}
+ .part{grid-template-columns:1fr 1fr}
+ .part>label:last-of-type{grid-column:1/-1}
+ .rate{font-size:1rem}
+}
+@media(max-width:18rem){
+ .rail,.part{grid-template-columns:1fr}
+ .wire{grid-row:auto}
+ .screenBox{width:100%}
+ .part>strong{grid-column:1}
+ .socket{align-items:center;text-align:center}
+ button,select,input,textarea{padding-inline:.28rem}
+}
+@media print{
+ @page{margin:16mm}
+ :root{color-scheme:light;color:#000;background:#fff;font-size:10pt}
+ header,footer,.intro,#ready>:not(.save),.save>:not(#memo),summary{display:none!important}
+ main,.wrap{width:100%;margin:0;padding:0}
+ #memo,#paper{display:block!important;border:0!important;margin:0!important;padding:0!important}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a href="https://lazyest-hyun.github.io/lazyest-skills/#lang.ja" class="brand" rel="noreferrer" lang="en">Lazyest Guide</a>
+ <details id="languages"><summary>言語</summary><nav aria-label="言語"><a lang="ko" hreflang="ko" href="monitor.html" data-local="monitor.html">한국어</a><a lang="en" hreflang="en" href="monitor-en.html" data-local="monitor-en.html">English</a><a lang="zh-hans" hreflang="zh-hans" href="monitor-zh-hans.html" data-local="monitor-zh-hans.html">简体中文</a><a lang="zh-hant" hreflang="zh-hant" href="monitor-zh-hant.html" data-local="monitor-zh-hant.html">繁體中文</a><a lang="id" hreflang="id" href="monitor-id.html" data-local="monitor-id.html">Bahasa Indonesia</a></nav><p class="minor">価格と所持数はこの画面と保存したメモにのみ含まれます。言語を変えるとリセットされます。</p></details>
+</div></header>
+<main class="wrap">
+ <div class="intro"><h1>モニターをつなぐ</h1><p>モニターの入力端子を選ぶと、つなぎ方と買い足すものがわかります。</p></div>
+ <noscript>
+  <section class="stack">
+   <p>構成の変更と計算にはJavaScriptが必要です。例と仕様は下にあります。</p>
+   <h2>HDMIを2台つなぐ例</h2>
+   <p>Mac mini M4 (2024) · Mac mini 背面</p>
+   <ol><li>HDMI → HDMIケーブル → HDMI</li><li>Thunderbolt 4 → USB-C → HDMI ケーブル → HDMI</li></ol>
+   <p>2024年の標準M4チップ搭載モデルで、各画面を最大4K 60Hzでつなぐ例です。背面のThunderbolt 4またはHDMIを使います。前面のUSB-Cは映像出力に使えません。 本体の上限はAppleの仕様でご確認ください。入力端子、ケーブル、アダプタがすべて目標の解像度とリフレッシュレートに対応する必要があります。</p>
+   <h2>Belkinの2機種を比較</h2>
+   <p>AVC009btSGY · HDMI出力1つ、最大 4K 30 Hz · 3.5mm オーディオ</p>
+   <p>INC009btSGY · HDMI出力1つ、最大 4K 60 Hz · 有線LAN</p>
+   <p>ノートPCの仕様でUSB-Cの映像出力を確認してください。 4K 60HzにはノートPCの出力、HDMIケーブル、モニターの入力も同じモードに対応する必要があります。HDMI端子は各1つです。 INC009のHDMIは韓国製品ページでは1.4、FAQでは2.0です。両方で確認できる最大4K 60Hzで比較しています。LAN速度と充電出力は型番ごとにご確認ください。</p>
+  </section>
+ </noscript>
+ <div id="ready" hidden>
+  <button type="button" id="skip" >接続方法へ</button>
+  <div class="mode" role="group" aria-label="どの機器を使いますか？">
+   <button type="button" id="two" aria-pressed="true"><b>Mac mini · M4 (2024)</b><small>モニター2台</small></button>
+   <button type="button" id="hub" aria-pressed="false"><b>ノートPCとUSB-Cハブ</b><small>HDMIモニター1台</small></button>
+  </div>
+  <p role="alert" class="warn" id="invalid" hidden>リンクを読み取れないため最初の例を表示しています。</p>
+  <p role="status" class="sr" id="status" aria-atomic="true"></p>
+  <div class="work">
+   <section class="choose" id="choose-two">
+    <h2>モニターの入力端子</h2><p class="minor">入力が複数ある場合、今回使う端子を1つ選びます。最初はHDMI 2台の例です。</p>
+    <label><span>モニター 1</span><select id="first" autocomplete="off" ><option value="h" selected>HDMI</option><option value="c">USB-C 映像入力</option><option value="d">DisplayPort</option><option value="u">未確認</option></select></label><label><span>モニター 2</span><select id="next" autocomplete="off" ><option value="h" selected>HDMI</option><option value="c">USB-C 映像入力</option><option value="d">DisplayPort</option><option value="u">未確認</option></select></label>
+    <label id="choose-bridge"><span>2台目のHDMI接続</span><select id="bridge" autocomplete="off" ><option value="one" selected>変換ケーブル1本</option><option value="adapter">アダプタとHDMIケーブル</option></select></label>
+   </section>
+   <section class="choose" id="choose-one" hidden>
+    <h2>1台をつなぐ条件</h2>
+    <label><span>ノートPCのUSB-Cは映像出力に対応していますか？</span><select id="videoCheck" autocomplete="off" ><option value="check" selected>未確認</option><option value="yes">映像出力に対応</option><option value="no">充電・データ専用</option></select></label>
+    <label><span>4Kで使いたいリフレッシュレート</span><select id="rate" autocomplete="off" ><option value="30">30 Hz</option><option value="60" selected>60 Hz</option></select></label>
+    <label><span>ハブに必要な端子</span><select id="need" autocomplete="off" ><option value="any" selected>追加条件なし</option><option value="lan">有線LAN</option><option value="audio">3.5mm オーディオ</option><option value="both">有線LANと3.5mmの両方</option></select></label>
+   </section>
+   <section class="sheet" aria-labelledby="heading">
+    <h2 id="heading" tabindex="-1"></h2>
+    <div id="plan">
+     <p id="unread" hidden>両方の入力端子を確認してください。充電専用のUSB-Cでは映像を入力できません。</p>
+     <div id="scheme" role="group" aria-label="接続図"><div class="rail">
+       <div class="socket" data-socket="hdmi"><small>Mac mini 背面</small>
+        <svg class="hdmi" aria-hidden="true" viewBox="0 0 84 29" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 3H82V17L73 26H11L2 17Z"/><path d="M13 13H71" stroke-width="5"/></svg>
+        <svg class="tb" aria-hidden="true" viewBox="0 0 84 29" fill="none" stroke="currentColor" stroke-width="3"><rect x="2" y="3" width="73" height="23" rx="11.5"/><path d="M13 14.5H64" stroke-width="4"/></svg>
+        <b id="out1"></b></div>
+       <b class="wire" id="wire1"></b>
+       <div class="screen"><b>モニター 1</b><strong id="input1" class="screenBox"></strong></div>
+      </div><div class="rail">
+       <div class="socket" data-socket="hdmi"><small>Mac mini 背面</small>
+        <svg class="hdmi" aria-hidden="true" viewBox="0 0 84 29" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 3H82V17L73 26H11L2 17Z"/><path d="M13 13H71" stroke-width="5"/></svg>
+        <svg class="tb" aria-hidden="true" viewBox="0 0 84 29" fill="none" stroke="currentColor" stroke-width="3"><rect x="2" y="3" width="73" height="23" rx="11.5"/><path d="M13 14.5H64" stroke-width="4"/></svg>
+        <b id="out2"></b></div>
+       <b class="wire" id="wire2"></b>
+       <div class="screen"><b>モニター 2</b><strong id="input2" class="screenBox"></strong></div>
+      </div></div>
+    </div>
+    <div id="options" class="pair" hidden><section id="spec-a" class="spec"><h3>AVC009btSGY</h3><p>HDMI出力1つ、最大 4K 30 Hz</p><p>3.5mm オーディオ</p><strong id="fit-a"></strong></section><section id="spec-b" class="spec"><h3>INC009btSGY</h3><p>HDMI出力1つ、最大 4K 60 Hz</p><p>有線LAN</p><strong id="fit-b"></strong></section></div>
+    <div id="two-more" class="more"><p class="minor">2024年の標準M4チップ搭載モデルで、各画面を最大4K 60Hzでつなぐ例です。背面のThunderbolt 4またはHDMIを使います。前面のUSB-Cは映像出力に使えません。</p>
+     <details><summary>仕様の見方</summary><p>本体の上限はAppleの仕様でご確認ください。入力端子、ケーブル、アダプタがすべて目標の解像度とリフレッシュレートに対応する必要があります。</p><p>USB-CはDisplayPortの映像入力に対応したモニターと映像用ケーブルが前提です。変換ケーブルはMacからモニターへの方向を確認してください。</p></details>
+    </div>
+    <div id="hub-more" class="more" hidden><p class="minor">4K 60HzにはノートPCの出力、HDMIケーブル、モニターの入力も同じモードに対応する必要があります。HDMI端子は各1つです。</p>
+     <details><summary>仕様の見方</summary><p>INC009のHDMIは韓国製品ページでは1.4、FAQでは2.0です。両方で確認できる最大4K 60Hzで比較しています。LAN速度と充電出力は型番ごとにご確認ください。</p></details>
+    </div>
+   </section>
+  </div>
+  <section id="cart" class="stack cost">
+   <h2>買い足すものと費用 · KRW</h2>
+   <p>手元の対応品の数を選び、足りない分の単価だけ入力します。 韓国ウォンで0～9,999,999の整数を入力します。不明な価格は空欄にしてください。送料と割引は含みません。</p>
+   <div><div class="part" id="row-hd" hidden>
+     <div><h3>HDMIケーブル</h3><span>必要数 <b id="qty-hd"></b></span></div>
+     <label><span>手元にある数</span><select id="stock-hd" autocomplete="off" aria-label="HDMIケーブル · 手元にある数"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+     <p>買い足す数 <b id="gap-hd"></b></p>
+     <label><span>単価</span><input id="cost-hd" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="HDMIケーブル · 単価 (KRW)" aria-describedby="cost-hd-warn"><small id="cost-hd-warn" class="warn" hidden></small></label>
+     <strong id="total-hd"></strong>
+    </div><div class="part" id="row-plug" hidden>
+     <div><h3>USB-C → HDMI アダプタ</h3><span>必要数 <b id="qty-plug"></b></span></div>
+     <label><span>手元にある数</span><select id="stock-plug" autocomplete="off" aria-label="USB-C → HDMI アダプタ · 手元にある数"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+     <p>買い足す数 <b id="gap-plug"></b></p>
+     <label><span>単価</span><input id="cost-plug" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="USB-C → HDMI アダプタ · 単価 (KRW)" aria-describedby="cost-plug-warn"><small id="cost-plug-warn" class="warn" hidden></small></label>
+     <strong id="total-plug"></strong>
+    </div><div class="part" id="row-direct" hidden>
+     <div><h3>USB-C → HDMI ケーブル</h3><span>必要数 <b id="qty-direct"></b></span></div>
+     <label><span>手元にある数</span><select id="stock-direct" autocomplete="off" aria-label="USB-C → HDMI ケーブル · 手元にある数"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+     <p>買い足す数 <b id="gap-direct"></b></p>
+     <label><span>単価</span><input id="cost-direct" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="USB-C → HDMI ケーブル · 単価 (KRW)" aria-describedby="cost-direct-warn"><small id="cost-direct-warn" class="warn" hidden></small></label>
+     <strong id="total-direct"></strong>
+    </div><div class="part" id="row-video" hidden>
+     <div><h3>USB-C 映像ケーブル</h3><span>必要数 <b id="qty-video"></b></span></div>
+     <label><span>手元にある数</span><select id="stock-video" autocomplete="off" aria-label="USB-C 映像ケーブル · 手元にある数"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+     <p>買い足す数 <b id="gap-video"></b></p>
+     <label><span>単価</span><input id="cost-video" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="USB-C 映像ケーブル · 単価 (KRW)" aria-describedby="cost-video-warn"><small id="cost-video-warn" class="warn" hidden></small></label>
+     <strong id="total-video"></strong>
+    </div><div class="part" id="row-dp" hidden>
+     <div><h3>USB-C → DisplayPort ケーブル</h3><span>必要数 <b id="qty-dp"></b></span></div>
+     <label><span>手元にある数</span><select id="stock-dp" autocomplete="off" aria-label="USB-C → DisplayPort ケーブル · 手元にある数"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+     <p>買い足す数 <b id="gap-dp"></b></p>
+     <label><span>単価</span><input id="cost-dp" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="USB-C → DisplayPort ケーブル · 単価 (KRW)" aria-describedby="cost-dp-warn"><small id="cost-dp-warn" class="warn" hidden></small></label>
+     <strong id="total-dp"></strong>
+    </div></div>
+   <div class="bill"><span>買い足す数 <strong id="buying"></strong></span><span id="estimate"></span><b id="cash"></b></div>
+  </section>
+  <section id="hub-prices" class="stack cost" hidden>
+   <h2>機種別の費用 · KRW</h2>
+   <div role="group" class="pair" aria-label="品目の価格">
+    <button type="button" id="mine" aria-pressed="true">価格を入力</button><button type="button" id="historic" aria-pressed="false">2026年10月17日の価格例</button>
+   </div>
+   <p id="history-note" class="warn" hidden>Pick掲載時の韓国での価格です。現在の価格は手入力してください。</p>
+   <p id="prices-note">韓国ウォンで0～9,999,999の整数を入力します。不明な価格は空欄にしてください。送料と割引は含みません。</p>
+   <div>
+    <p>買い足す付属品だけ選ぶと、各機種の合計に1つずつ加えます。</p>
+    <div class="inline"><label class="option"><input id="add-hd" type="checkbox" autocomplete="off">HDMIケーブル</label><label class="option"><input id="add-pd" type="checkbox" autocomplete="off">充電器とUSB-Cケーブルのセット</label></div>
+   </div>
+   <div class="prices"><div id="fee-row-a">
+      <label><span>AVC009btSGY</span><span id="live-a"><input id="fee-a" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="AVC009btSGY (KRW)" aria-describedby="fee-a-warn"><small id="fee-a-warn" class="warn" hidden></small></span></label>
+      <b id="example-a" hidden></b>
+     </div><div id="fee-row-b">
+      <label><span>INC009btSGY</span><span id="live-b"><input id="fee-b" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="INC009btSGY (KRW)" aria-describedby="fee-b-warn"><small id="fee-b-warn" class="warn" hidden></small></span></label>
+      <b id="example-b" hidden></b>
+     </div><div id="fee-row-hd">
+      <label><span>HDMIケーブル</span><span id="live-hd"><input id="fee-hd" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="HDMIケーブル (KRW)" aria-describedby="fee-hd-warn"><small id="fee-hd-warn" class="warn" hidden></small></span></label>
+      <b id="example-hd" hidden></b>
+     </div><div id="fee-row-pd">
+      <label><span>充電器とUSB-Cケーブルのセット</span><span id="live-pd"><input id="fee-pd" type="text" inputmode="numeric" autocomplete="off" placeholder="₩" spellcheck="false" aria-label="充電器とUSB-Cケーブルのセット (KRW)" aria-describedby="fee-pd-warn"><small id="fee-pd-warn" class="warn" hidden></small></span></label>
+      <b id="example-pd" hidden></b>
+     </div></div>
+   <div class="estimate">
+    <h3>合計 · <span id="cost-source"></span></h3>
+    <p><strong>AVC009btSGY<span id="match-a"></span></strong><b id="bill-a"></b></p><p><strong>INC009btSGY<span id="match-b"></span></strong><b id="bill-b"></b></p>
+    <div id="cheaper" class="bill" hidden></div>
+   </div>
+   <p class="minor">金額の比較です。接続の可否は上の条件で確認してください。</p>
+  </section>
+  <section class="stack save">
+   <div class="actions"><a id="save" hidden>リストを保存 · TXT ↓</a><button type="button" id="print" >リストを印刷</button><button type="button" id="link" >接続条件のリンクをコピー</button></div>
+   <p class="minor">リンクに含まれるのは接続条件のみです。PCの映像出力は受け取った方が確認します。 価格と所持数はこの画面と保存したメモにのみ含まれます。言語を変えるとリセットされます。</p>
+   <p id="copied" role="status"></p>
+   <label id="manual" hidden>アドレスを選択してコピーしてください。<textarea id="plain" dir="ltr" readonly autocomplete="off" rows="3"></textarea></label>
+   <details id="memo"><summary>構成メモ</summary><pre id="paper"></pre></details>
+  </section>
+ </div>
+</main>
+<footer><div class="wrap">
+ <h2>製品仕様と記事</h2>
+ <div id="two-sources">
+  <h3>Mac mini · M4 (2024)</h3>
+  <nav aria-label="Apple"><a href="https://support.apple.com/en-euro/148271" rel="noreferrer" target="_blank" hreflang="en">画面数と解像度 · EN ↗</a><a href="https://support.apple.com/en-us/102477" rel="noreferrer" target="_blank" hreflang="en">ケーブルとアダプタ · EN ↗</a><a href="https://support.apple.com/en-us/109523" rel="noreferrer" target="_blank" hreflang="en">Macのポート · EN ↗</a><a href="https://support.apple.com/en-us/121555" rel="noreferrer" target="_blank" hreflang="en">Mac mini (2024) · EN ↗</a><a href="https://pick.lazyest.com/ko/articles/usb-c-hub-two-monitors/" rel="noreferrer" target="_blank" hreflang="ko">Pick · Mac miniの接続例 · KO ↗</a></nav>
+ </div>
+ <div id="hub-sources">
+  <h3>Belkin</h3>
+  <nav aria-label="Belkin"><a href="https://www.belkin.com/support-article/?articleNum=318374" rel="noreferrer" target="_blank" hreflang="en">AVC009 FAQ · EN ↗</a><a href="https://www.belkin.com/sg/support-article/?articleNum=335023" rel="noreferrer" target="_blank" hreflang="en">INC009 FAQ · EN ↗</a><a href="https://www.belkin.com/kr/p/usb-c-7-in-1-%EB%A9%80%ED%8B%B0%ED%8F%AC%ED%8A%B8-%ED%97%88%EB%B8%8C/AVC009btSGY.html" rel="noreferrer" target="_blank" hreflang="ko">AVC009btSGY · KO ↗</a><a href="https://www.belkin.com/kr/p/usb-c-7-in-1-%EB%A9%80%ED%8B%B0%ED%8F%AC%ED%8A%B8-%EC%96%B4%EB%8C%91%ED%84%B0/INC009btSGY.html" rel="noreferrer" target="_blank" hreflang="ko">INC009btSGY · KO ↗</a><a href="https://pick.lazyest.com/ko/articles/usb-c-hub-display/" rel="noreferrer" target="_blank" hreflang="ko">Pick · ハブの価格例 · KO ↗</a></nav>
+ </div>
+ <div class="other inline"><a href="https://lazyest-hyun.github.io/lazyest-skills/monitor-ja.html" download="monitor-ja.html" rel="noreferrer">オフライン用ページを保存 ↓</a><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer" target="_blank" hreflang="en">ホスティングとアクセス記録 · EN ↗</a></div>
+</div></footer>
+<script>(()=>{
+'use strict';
+const Monitor=(()=>{
+ const sizes=['30','60'],port=['h','c','d','u'],extras=['any','lan','audio','both'];
+ const e=Object.freeze({a:59900,b:119000,hd:39000,pd:39900});
+ const ids=['hd','plug','direct','video','dp'],hubIds=['a','b','hd','pd'];
+ const guard=ok=>{if(!ok)throw Error('setting')};
+ function amount(data){
+   if(typeof data!=='string')return {issue:'wrong'};
+   const s=data.trim().replace(/[０-９]/g,ch=>String(ch.charCodeAt(0)-65296)).replaceAll('，',',');
+   if(!s)return {issue:'empty'};
+   if(!/^(?:[0-9]+|[1-9][0-9]{0,2}(?:,[0-9]{3})+)$/.test(s))return {issue:'wrong'};
+   const digits=s.replaceAll(',','');
+   if(digits.length>7)return {issue:'wrong'};
+   return {cost:Number(digits)};
+ }
+ function parse(x){
+   const base={mode:'two',ports:'hh',adapter:false,hz:'60',extra:'any'};
+   if(x===''||x==='#two')return base;
+   if(x==='#hub')return {...base,mode:'hub'};
+   if(typeof x!=='string'||x.length>20||x.trim()!==x)return null;
+   const duo=/^#two\.([hcdu]{2})(\.adapter)?$/.exec(x);
+   if(duo){
+     if(duo[2]&&duo[1]!=='hh')return null;
+     return {...base,ports:duo[1],adapter:!!duo[2]};
+   }
+   const hub=/^#hub\.(30|60)\.(any|lan|audio|both)$/.exec(x);
+   return hub?{...base,mode:'hub',hz:hub[1],extra:hub[2]}:null;
+ }
+ function address(set){
+   const hash=set.mode==='two'?'#two.'+set.ports+(set.ports==='hh'&&set.adapter?'.adapter':''):'#hub.'+set.hz+'.'+set.extra;
+   guard(parse(hash)?.mode===set.mode);
+   return hash;
+ }
+ // Each cable starts at a different rear port. The numbers describe the two
+ // displays in the user's list, regardless of their position on the desk.
+ function plan(ports,adapter=false){
+   guard(typeof ports==='string'&&ports.length===2&&[...ports].every(p=>port.includes(p))&&typeof adapter==='boolean');
+   if(ports.includes('u'))return null;
+   let hdmi=0,tb=0;
+   const links=[...ports].map((input,i)=>{
+     const hd=input==='h'&&hdmi===0;
+     if(hd)hdmi=1;
+     const out=hd?'hdmi':'tb';
+     if(!hd)tb++;
+     const needs=hd?['hd']:input==='h'?(adapter?['plug','hd']:['direct']):input==='c'?['video']:['dp'];
+     return {screen:i+1,input,out,tb:hd?0:tb,needs};
+   });
+   const all=links.flatMap(x=>x.needs);
+   const count=Object.fromEntries(ids.map(k=>[k,all.filter(key=>key===k).length]));
+   return {links,count,usedHD:hdmi>0?1:0,usedTB:tb};
+ }
+ function budget(order,owned,quotes){
+   const lines=[];
+   let subtotal=0;
+   for(const id of ids){
+     const n=order.count[id];
+     if(!n)continue;
+     const have=Math.min(n,owned[id]??0);
+     guard(Number.isInteger(have)&&have>=0&&n<=2);
+     const gap=n-have,parsed=gap?amount(quotes[id]):{};
+     const sum=gap?(parsed.issue?null:parsed.cost*gap):0;
+     lines.push({id,n,have,gap,...parsed,sum});
+     if(sum!==null)subtotal+=sum;
+   }
+   const missing=lines.filter(x=>x.issue).length;
+   return {lines,missing,subtotal,total:missing?null:subtotal,items:lines.reduce((n,v)=>n+v.gap,0)};
+ }
+ function single(config,quotes){
+   const {video,hz,extra,hd,pd,example}=config;
+   guard(['check','yes','no'].includes(video)&&sizes.includes(hz)&&extras.includes(extra));
+   guard([hd,pd,example].every(b=>typeof b==='boolean'));
+   const lines={};
+   for(const id of hubIds){
+     if((id==='hd'&&!hd)||(id==='pd'&&!pd))continue;
+     lines[id]=example?{cost:e[id]}:amount(quotes[id]);
+   }
+   const specs=['a','b'].map(id=>{
+     const mismatches=[];
+     if(id==='a'&&hz==='60')mismatches.push('slow');
+     if(id==='a'&&['lan','both'].includes(extra))mismatches.push('lanMissing');
+     if(id==='b'&&['audio','both'].includes(extra))mismatches.push('audioMissing');
+     const list=[id,...(hd?['hd']:[]),...(pd?['pd']:[])];
+     const missing=list.filter(k=>lines[k].issue).length;
+     const usable=video==='yes'&&!mismatches.length;
+     const total=missing?null:list.reduce((v,k)=>v+lines[k].cost,0);
+     return {id,usable,mismatches,list,missing,total};
+   });
+   const fits=specs.filter(a=>a.usable);
+   const diff=fits.length===2&&!specs.some(s=>s.missing)?specs[1].total-specs[0].total:null;
+   const message=video!=='yes'?video:fits.length===0?'neither':fits.length===2?'pair':fits[0].id;
+   return {specs,lines,message,diff};
+ }
+ return Object.freeze({amount,plan,budget,single,parse,address,ids,hubIds,port,extras,example:e});
+})();
+
+const canonical="https://lazyest-hyun.github.io/lazyest-skills/monitor-ja.html";
+const lang="ja";
+const W={"title":"モニター接続と購入費の計算","dir":"モニター接続とハブの比較","desc":"M4搭載Mac miniにモニターを2台接続するためのケーブルを調べます。ノートパソコンで1台使う場合は、BelkinのUSB-Cハブ2機種の端子と費用を比べられます。","heading":"モニターをつなぐ","lead":"モニターの入力端子を選ぶと、つなぎ方と買い足すものがわかります。","language":"言語","skip":"接続方法へ","switch":"どの機器を使いますか？","two":"モニター2台","hub":"HDMIモニター1台","laptop":"ノートPCとUSB-Cハブ","errorLink":"リンクを読み取れないため最初の例を表示しています。","inputs":"モニターの入力端子","instruction":"入力が複数ある場合、今回使う端子を1つ選びます。最初はHDMI 2台の例です。","monitor":"モニター","unknown":"未確認","usb":"USB-C 映像入力","instead":"2台目のHDMI接続","oneCable":"変換ケーブル1本","withAdapter":"アダプタとHDMIケーブル","rear":"Mac mini 背面","path":"接続図","manual":"両方の入力端子を確認してください。充電専用のUSB-Cでは映像を入力できません。","together":"1台ずつ直接つなげば、ハブは不要です。","second":"別のポート","rule":"2024年の標準M4チップ搭載モデルで、各画面を最大4K 60Hzでつなぐ例です。背面のThunderbolt 4またはHDMIを使います。前面のUSB-Cは映像出力に使えません。","limit":"本体の上限はAppleの仕様でご確認ください。入力端子、ケーブル、アダプタがすべて目標の解像度とリフレッシュレートに対応する必要があります。","videoNote":"USB-CはDisplayPortの映像入力に対応したモニターと映像用ケーブルが前提です。変換ケーブルはMacからモニターへの方向を確認してください。","hd":"HDMIケーブル","plug":"USB-C → HDMI アダプタ","direct":"USB-C → HDMI ケーブル","video":"USB-C 映像ケーブル","dp":"USB-C → DisplayPort ケーブル","spec":"1台をつなぐ条件","ask":"ノートPCのUSB-Cは映像出力に対応していますか？","yes":"映像出力に対応","no":"充電・データ専用","rate":"4Kで使いたいリフレッシュレート","need":"ハブに必要な端子","any":"追加条件なし","lan":"有線LAN","audio":"3.5mm オーディオ","both":"有線LANと3.5mmの両方","compare":"Belkinの2機種を比較","checkFirst":"ノートPCの仕様でUSB-Cの映像出力を確認してください。","noVideo":"どちらのハブでも、この端子から映像を出せません。","neither":"両方とも条件を満たしません。","pair":"どちらも選んだ条件に合います。","fits":"選んだ仕様に対応","pending":"ノートPCの確認が必要","incompatible":"映像出力不可","slow":"4K 60Hz非対応","lanMissing":"有線LANなし","audioMissing":"3.5mm端子なし","max":"HDMI出力1つ、最大","support":"4K 60HzにはノートPCの出力、HDMIケーブル、モニターの入力も同じモードに対応する必要があります。HDMI端子は各1つです。","conflict":"INC009のHDMIは韓国製品ページでは1.4、FAQでは2.0です。両方で確認できる最大4K 60Hzで比較しています。LAN速度と充電出力は型番ごとにご確認ください。","why":"仕様の見方","money":"買い足すものと費用","stock":"手元の対応品の数を選び、足りない分の単価だけ入力します。","priceHelp":"韓国ウォンで0～9,999,999の整数を入力します。不明な価格は空欄にしてください。送料と割引は含みません。","qty":"必要数","own":"手元にある数","buy":"買い足す数","unit":"単価","sum":"合計","included":"購入不要","missing":"未入力の価格","empty":"価格未入力","wrong":"金額を確認してください","partial":"入力済みの金額のみ","models":"機種別の費用","common":"買い足す付属品だけ選ぶと、各機種の合計に1つずつ加えます。","pd":"充電器とUSB-Cケーブルのセット","ownPrices":"価格を入力","example":"2026年10月17日の価格例","historic":"Pick掲載時の韓国での価格です。現在の価格は手入力してください。","warning":"金額の比較です。接続の可否は上の条件で確認してください。","less":"安い","equal":"どちらも同額です。","save":"リストを保存","memo":"構成メモ","print":"リストを印刷","link":"接続条件のリンクをコピー","copied":"リンクをコピーしました。","manualCopy":"アドレスを選択してコピーしてください。","private":"価格と所持数はこの画面と保存したメモにのみ含まれます。言語を変えるとリセットされます。","only":"リンクに含まれるのは接続条件のみです。PCの映像出力は受け取った方が確認します。","offline":"オフライン用ページを保存","sources":"製品仕様と記事","portGuide":"Macのポート","table":"画面数と解像度","adapt":"ケーブルとアダプタ","story":"ハブの価格例","article":"Mac miniの接続例","privacy":"ホスティングとアクセス記録","noscript":"構成の変更と計算にはJavaScriptが必要です。例と仕様は下にあります。","exampleTwo":"HDMIを2台つなぐ例","prices":"品目の価格"};
+const M=Monitor,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const text=(id,v)=>{$(id).textContent=String(v)};
+const show=(id,ok)=>{$(id).hidden=!ok};
+const value=id=>$(id).value;
+const active=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
+const label=s=>s==='a'?'AVC009btSGY':s==='b'?'INC009btSGY':W[s];
+const money=n=>'₩'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const ins={h:'HDMI',c:'USB-C',d:'DisplayPort',u:W.unknown};
+let mode='two',sample=false,run=0,file='',share='',note='',stockHD=null;
+function full(){
+ const inputs=value('first')+value('next');
+ return {mode,ports:inputs,adapter:inputs==='hh'&&value('bridge')==='adapter',
+  hz:value('rate'),extra:value('need'),video:value('videoCheck'),hd:$('add-hd').checked,pd:$('add-pd').checked,example:sample};
+}
+function resetShare(){
+ run++;text('copied','');show('manual',false);$('plain').value='';
+}
+function drop(){
+ if(file)URL.revokeObjectURL(file);
+ file='';$('save').removeAttribute('href');show('save',false);
+}
+function store(lines){
+ note=lines.join('\n');
+ text('paper',note);
+ drop();
+ try{
+  file=URL.createObjectURL(new Blob(['\uFEFF'+note.replaceAll('\n','\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'}));
+  $('save').setAttribute('href',file);
+  $('save').setAttribute('download','Lazyest-'+(mode==='two'?'Mac-mini':'USB-C')+'-'+lang+'.txt');
+  show('save',true);
+ }catch{}
+}
+async function copy(){
+ const target=share,before=run;
+ let done=false;
+ try{await navigator.clipboard.writeText(target);done=true;}catch{}
+ if(before!==run||share!==target)return;
+ show('manual',!done);
+ text('copied',done?W.copied:'');
+ if(!done){
+  $('plain').value=target;
+  $('plain').focus();
+  $('plain').select();
+ }
+}
+function feedback(id,result){
+ const invalid=result?.issue==='wrong';
+ $(id).setAttribute('aria-invalid',String(invalid));
+ text(id+'-warn',invalid?W.wrong:'');
+ show(id+'-warn',invalid);
+}
+function dual(state,lines){
+ const plan=M.plan(state.ports,state.adapter);
+ show('choose-bridge',state.ports==='hh');
+ show('scheme',!!plan);show('cart',!!plan);show('unread',!plan);
+ text('heading',plan?W.together:W.inputs);
+ lines.push('Mac mini · M4 (2024) · '+W.two,'');
+ if(!plan){
+   lines.push(W.manual,'',W.rule,W.videoNote);
+   text('cash','');text('estimate','');text('status',W.manual);
+   return;
+ }
+ for(const d of plan.links){
+  const prefix='out'+d.screen;
+  const port=d.out==='hdmi'?'HDMI':'Thunderbolt 4'+(d.tb===2?' · '+W.second:'');
+  const wire=d.needs.map(label).join(' + ');
+  text(prefix,port);text('wire'+d.screen,wire);text('input'+d.screen,ins[d.input]);
+  $(prefix).parentElement.dataset.socket=d.out;
+  lines.push(W.monitor+' '+d.screen+' · '+ins[d.input],W.rear+' · '+port+' → '+wire,'');
+ }
+ lines.push(W.rule,W.limit,W.videoNote,'',W.money);
+ const owned={},prices={};
+ for(const id of M.ids){
+   const n=plan.count[id];
+   show('row-'+id,n!==0);
+   if(!n)continue;
+   const select=$('stock-'+id);
+   select.querySelector('option[value="2"]').disabled=n!==2;
+   if(id==='hd'&&stockHD!==null&&n===2){
+     select.value=stockHD;stockHD=null;
+   }
+   if(+select.value>n){
+     if(id==='hd')stockHD=select.value;
+     select.value=String(n);
+   }
+   owned[id]=Number(select.value);
+   prices[id]=value('cost-'+id);
+ }
+ const result=M.budget(plan,owned,prices);
+ for(const {id,n,have,gap,cost,issue,sum} of result.lines){
+  text('qty-'+id,n);text('gap-'+id,gap);
+  $('cost-'+id).disabled=gap===0;
+  feedback('cost-'+id,{issue});
+  const detail=!gap?W.included:issue?W[issue]:money(sum);
+  text('total-'+id,detail);
+  lines.push(label(id)+' · '+W.qty+' '+n+' · '+W.own+' '+have+' · '+W.buy+' '+gap);
+  if(gap)lines.push(issue?detail:money(cost)+' × '+gap+' = '+money(sum));
+ }
+ const total=result.total===null?W.missing+' '+result.missing:money(result.total);
+ const bill=result.total===null?W.partial+' '+money(result.subtotal):result.items?W.sum:W.included;
+ text('cash',total);text('estimate',bill);text('buying',result.items);
+ text('status',W.buy+' '+result.items+' · '+total);
+ lines.push('',W.buy+' '+result.items,bill+' · '+total,W.priceHelp);
+}
+function single(state,lines){
+ const user=Object.fromEntries(M.hubIds.map(id=>[id,value('fee-'+id)]));
+ const result=M.single(state,user);
+ const head={check:W.checkFirst,no:W.noVideo,neither:W.neither,pair:W.pair}[result.message]||
+   label(result.message)+' · '+W.fits;
+ text('heading',head);text('status',head);
+ const lead=sample?W.example:W.ownPrices;
+ lines.push(W.laptop+' · '+W.hub,'4K '+state.hz+' Hz · '+W[state.extra],W[state.video==='check'?'unknown':state.video],head,'',lead);
+ active('historic',sample);active('mine',!sample);
+ show('history-note',sample);show('prices-note',!sample);
+ text('cost-source',lead);
+ for(const id of M.hubIds){
+  const record=result.lines[id];
+  show('fee-row-'+id,!!record);
+  show('live-'+id,!sample);
+  show('example-'+id,sample);
+  $('fee-'+id).disabled=sample||!record;
+  feedback('fee-'+id,record);
+  if(!record)continue;
+  const line=record.issue?W[record.issue]:money(record.cost);
+  text('example-'+id,sample?line:'');
+  lines.push(label(id)+' · '+line);
+ }
+ for(const opt of result.specs){
+   const {id,total,usable,mismatches,missing}=opt;
+   const fit=[...(state.video==='check'?[W.pending]:state.video==='no'?[W.incompatible]:[]),...mismatches.map(label)].join(' · ')||W.fits;
+   text('fit-'+id,fit);
+   $('spec-'+id).dataset.fit=String(usable);
+   const amount=missing?W.missing+' '+missing:money(total);
+   text('bill-'+id,amount);
+   text('match-'+id,fit);
+   lines.push('',label(id)+' · '+W.max+' 4K '+(id==='a'?'30':'60')+' Hz · '+(id==='a'?W.audio:W.lan),fit,W.sum+' · '+amount);
+ }
+ const delta=result.diff;
+ show('cheaper',delta!==null);
+ const trend=delta===null?'':delta===0?W.equal:label(delta>0?'a':'b')+' · '+money(Math.abs(delta))+' '+W.less;
+ text('cheaper',trend);
+ if(trend)lines.push('',trend);
+ if(sample)lines.push(W.historic);
+ lines.push(W.warning,W.support,W.conflict,W.priceHelp);
+}
+function render(write=true){
+ const state=full(),isTwo=mode==='two';
+ const hash=M.address(state);
+ const next=canonical+hash;
+ if(share!==next){resetShare();share=next}
+ if(write&&location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
+ active('two',isTwo);active('hub',!isTwo);
+ for(const k of ['choose-two','plan','two-more','two-sources'])show(k,isTwo);
+ for(const k of ['choose-one','options','hub-prices','hub-more','hub-sources'])show(k,!isTwo);
+ const lines=['Lazyest Guide · '+W.heading];
+ if(isTwo)dual(state,lines);
+ else{show('cart',false);single(state,lines)}
+ lines.push('',W.only,share);
+ for(const link of all('[data-local]'))link.setAttribute('href',link.dataset.local+hash);
+ store(lines);
+}
+function restore(){
+ const x=M.parse(location.hash||'');
+ const state=x||M.parse('');
+ show('invalid',!x);
+ mode=state.mode;
+ $('first').value=state.ports[0];$('next').value=state.ports[1];
+ $('bridge').value=state.adapter?'adapter':'one';
+ $('need').value=state.extra;
+ $('rate').value=state.hz;
+ $('videoCheck').value='check';
+ render(false);
+}
+function edited(event){
+ if(event?.target?.id==='stock-hd')stockHD=null;
+ show('invalid',false);
+ render();
+}
+for(const id of ['two','hub'])$(id).addEventListener('click',()=>{mode=id;edited()});
+for(const id of ['historic','mine'])$(id).addEventListener('click',()=>{sample=id==='historic';edited()});
+for(const e of all('select, input[type=checkbox]'))e.addEventListener('change',edited);
+for(const e of all('input[type=text]'))e.addEventListener('input',edited);
+$('link').addEventListener('click',copy);
+$('skip').addEventListener('click',()=>{$('heading').focus();$('heading').scrollIntoView({block:'start'})});
+let memoOpen=false;
+window.addEventListener('beforeprint',()=>{memoOpen=$('memo').open;$('memo').open=true});
+window.addEventListener('afterprint',()=>{$('memo').open=memoOpen});
+$('print').addEventListener('click',()=>window.print());
+window.addEventListener('hashchange',restore);
+window.addEventListener('pagehide',()=>{resetShare();drop()});
+window.addEventListener('pageshow',e=>{if(e.persisted)render(false)});
+$('ready').hidden=false;
+restore();
+
+})();
+</script>
+</body>
+</html>

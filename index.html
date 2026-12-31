@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nL7qyUOe0O0cUgUiEqjdW8ewC1kbHINaTzSS3HkaoJ0='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jw3NLvOpZ53h3lpoRv+4B7zPU5zTq3YvAn3ucgQlCD0='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -242,6 +242,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <p><a href="card.html">두 언어로 여는 도구 목록 · <span lang="en">Open a list in two languages</span></a></p>
 <a href="ask.html">여행 질문 15개와 확인할 곳</a> <a href="rates.html">숙박비 두 가지 비교</a> <a href="palaces.html">서울 고궁 입장료 계산</a> <a href="jeju-bus.html">제주공항과 고성리 사이 버스 찾기</a> <a href="jeju-stay.html">플레이스 캠프와 하도락 객실 정원 대조</a> <a href="japan-data.html" rel="noreferrer noopener">로밍·eSIM·에그 기본량 비교</a> <a href="korea-rest.html" rel="noreferrer noopener">2027 웰니스 관광지 88곳 찾기</a>
 <p><a href="benefits.html">정부24 자동신청 지역별 비교</a></p>
+<p><a href="monitor.html">모니터 연결과 허브 비교</a> · <a href="monitor-en.html" lang="en">Plan display connections</a></p>
 <p><a href="type-korean.html">한글 키보드와 타자 연습</a> · <a href="type-korean-en.html" lang="en">Type and practice Korean</a></p>
 <p><a href="hangul.html">한영 오타 변환기</a> · <a lang="en" href="hangul-en.html">Fix a Korean keyboard mix-up</a></p>
 <p><a lang="ko" href="data-center.html">데이터센터 가이드북 쪽 찾기</a> · <a lang="en" href="data-center-en.html">Data center guide page finder</a></p>
@@ -320,6 +321,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
+<div id="monitorResult" class="askLinks" hidden><a id="monitorLink" class="goAnswer" href="monitor.html" rel="noreferrer">모니터 연결과 허브 비교 →</a></div>
 <div id="typeResult" class="askLinks" hidden><a id="typeLink" class="goAnswer" href="type-korean.html" rel="noreferrer">한글 키보드와 타자 연습 →</a></div>
 <div id="nameResult" class="askLinks" hidden><a id="nameLink" class="goAnswer" href="place-card.html" rel="noreferrer">한글 지명 찾기와 길 묻기 카드</a></div>
 <div id="packResult" class="askLinks" hidden><a id="packLink" class="goAnswer" href="pack-cost.html" rel="noreferrer">우유 한 잔 값과 묶음 결제액 비교</a></div>
@@ -1516,6 +1518,24 @@ function showTyping(q,group,lang){
  link.textContent=label+' →';
  return !box.hidden;
 }
+
+const monitorPhrases={"M4 맥 미니 모니터 2대":"#two","맥미니 듀얼 모니터":"#two","맥 미니 모니터 두 대":"#two","맥 미니 HDMI 두 대":"#two.hh","맥 미니 HDMI와 USB-C":"#two.hc","맥미니 M4 듀얼모니터":"#two","USB-C 허브 비교":"#hub","벨킨 USB-C 허브":"#hub","HDMI 허브":"#hub","노트북 4K 허브":"#hub","허브 가격 비교":"#hub","4K 60Hz 허브":"#hub.60.any","M4 Mac mini dual monitors":"#two","Mac mini two displays":"#two","Connect two monitors to Mac mini":"#two","Two HDMI monitors on Mac mini":"#two.hh","Mac mini HDMI and USB-C":"#two.hc","M4 Mac mini dual displays":"#two","Compare USB-C hubs":"#hub","Laptop USB-C hub":"#hub","Belkin 4K hub":"#hub","Compare HDMI hubs":"#hub","Laptop HDMI hub":"#hub","4K 60Hz USB-C hub":"#hub.60.any","Mac mini モニター2台":"#two","Mac mini デュアルモニター":"#two","M4 Mac mini 外部ディスプレイ2台":"#two","Mac mini HDMI 2台":"#two.hh","Mac mini HDMI と USB-C":"#two.hc","Mac mini 接続図":"#two","USB-Cハブ比較":"#hub","ノートPCのUSB-Cハブ":"#hub","ベルキンハブ比較":"#hub","HDMIハブ比較":"#hub","4Kモニター用ハブ":"#hub","4K 60Hz ハブ":"#hub.60.any","Mac mini 双显示器":"#two","M4 Mac mini 双屏":"#two","Mac mini 接两台显示器":"#two","Mac mini 双 HDMI":"#two.hh","Mac mini HDMI 和 USB-C":"#two.hc","Mac mini 显示器接线图":"#two","USB-C 扩展坞比较":"#hub","笔记本 USB-C 扩展坞":"#hub","贝尔金扩展坞":"#hub","HDMI 扩展坞":"#hub","笔记本外接显示器":"#hub","4K 60Hz 扩展坞":"#hub.60.any","Mac mini 雙螢幕":"#two","M4 Mac mini 雙螢幕":"#two","Mac mini 接兩台螢幕":"#two","Mac mini 兩個 HDMI":"#two.hh","Mac mini HDMI 與 USB-C":"#two.hc","Mac mini 螢幕接線圖":"#two","USB-C 集線器比較":"#hub","筆電 USB-C 集線器":"#hub","Belkin 集線器":"#hub","HDMI 集線器":"#hub","筆電外接螢幕":"#hub","4K 60Hz 集線器":"#hub.60.any","Mac mini dua monitor":"#two","Dua layar Mac mini":"#two","Dua monitor Mac mini M4":"#two","Dua HDMI Mac mini":"#two.hh","Mac mini HDMI dan USB-C":"#two.hc","Skema monitor Mac mini":"#two","Bandingkan hub USB-C":"#hub","Hub USB-C laptop":"#hub","Hub Belkin":"#hub","Hub HDMI laptop":"#hub","Hub monitor 4K":"#hub","Hub 4K 60Hz":"#hub.60.any","맥 미니 모니터 2대 연결":"#two","모니터 연결과 허브 비교":"#two","모니터 연결과 구입비 계산":"#two","Plan display connections":"#two","Monitor cables and USB-C hub costs":"#two","モニター接続とハブの比較":"#two","モニター接続と購入費の計算":"#two","显示器连接与扩展坞比较":"#two","显示器连接与购置费用":"#two","螢幕連接與集線器比較":"#two","螢幕連接與購買費用":"#two","Sambungan monitor dan perbandingan hub":"#two","Kabel monitor dan biaya hub USB-C":"#two","AVC009":"#hub","INC009":"#hub","AVC009btSGY":"#hub","INC009btSGY":"#hub","AVC009 INC009":"#hub","USB-C 허브 비교: 벨킨 AVC009·INC009 가격과 4K 주사율":"#hub","맥 미니 M4 모니터 2대 연결: HDMI 두 대·USB-C 입력별 구성":"#two"};
+const monitorRoutes={"ko":["monitor.html","모니터 연결과 허브 비교"],"en":["monitor-en.html","Plan display connections"],"ja":["monitor-ja.html","モニター接続とハブの比較"],"zh-hans":["monitor-zh-hans.html","显示器连接与扩展坞比较"],"zh-hant":["monitor-zh-hant.html","螢幕連接與集線器比較"],"id":["monitor-id.html","Sambungan monitor dan perbandingan hub"]};
+function showMonitor(q,group,lang){
+ const link=$('monitorLink'),box=$('monitorResult'),key=q.trim();
+ const clean=value=>value.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+ let hash;
+ if(!group||group===5){
+  if(!key&&group===5)hash='#two';
+  if(key&&key.length<=112)hash=Object.entries(monitorPhrases).find(([label])=>clean(label)===clean(key))?.[1];
+ }
+ box.hidden=!hash;
+ const [path,name]=monitorRoutes[lang];
+ link.setAttribute('href',path+(hash||''));
+ link.lang=link.hreflang=lang;
+ link.textContent=name+' →';
+ return !box.hidden;
+}
 function result(){
  const q=$('query').value;
  const v=filter(q,category);
@@ -1551,10 +1571,11 @@ function result(){
  const milk=showMilk(q,category,locale);
  const nameCard=showNames(q,category,locale);
  const typing=showTyping(q,category,locale);
+ const monitor=showMonitor(q,category,locale);
  $('benefitResult').hidden=!utility;
- $('none').hidden=!!v.hits.length||!!v.answer||utility||milk||nameCard||typing;
+ $('none').hidden=!!v.hits.length||!!v.answer||utility||milk||nameCard||typing||monitor;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)+(nameCard?1:0)+(typing?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)+(nameCard?1:0)+(typing?1:0)+(monitor?1:0)));
  showBook();
 }
 let drawQr=false;
