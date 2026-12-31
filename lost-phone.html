@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M8LV1GBfLxgumGM/hwaVcg5GdHGjsqKsHTFHIJ9VvtI='; style-src 'sha256-8t/m5IYj+YvizFiRQTuCvTSFQBEQHyQNIFM8ELtUtAs='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1ahkijE9f7fHIcblJPz+ZPTXhHyeRiLKoL5PhrZhZQY='; style-src 'sha256-8t/m5IYj+YvizFiRQTuCvTSFQBEQHyQNIFM8ELtUtAs='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Android 휴대폰을 잃어버렸을 때 · Lazyest Guide</title>
@@ -224,6 +224,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 const languages=["ko","en","ja","zh-hans","zh-hant","id"];
 const phrases={"ko":{"desk":"안내 데스크","station":"역·터미널","taxi":"택시 안내소","stay":"숙소","qDesk":"휴대폰을 잃어버렸습니다. 여기에 들어온 휴대폰이 있나요?","qStation":"역이나 차 안에 휴대폰을 두고 온 것 같습니다. 접수된 휴대폰이 있나요?","qTaxi":"택시에 휴대폰을 두고 내린 것 같습니다. 기사님이 맡긴 휴대폰이 있나요?","qStay":"객실이나 로비에 휴대폰을 두고 온 것 같습니다. 보관 중인 휴대폰이 있나요?","point":"답을 가리켜 주세요.","replyA":"보관 중인 휴대폰이 있습니다. 주인 확인이 필요합니다.","replyB":"아직 접수된 휴대폰이 없습니다.","replyC":"다른 곳에 문의해 주세요.","replyD":"확인할 동안 잠시 기다려 주세요.","proof":"주인임을 어떻게 확인하면 될까요?","later":"나중에 다시 확인하려면 어디에 문의하면 될까요?","address":"어디로 가면 되는지 알려 주시겠어요?","wait":"어디에서 기다리면 될까요?"},"en":{"desk":"Information desk","station":"Station or terminal","taxi":"Taxi information","stay":"Hotel","qDesk":"I lost my phone. Has a phone been handed in here?","qStation":"I may have left my phone at the station or on board. Has anyone handed one in?","qTaxi":"I may have left my phone in a taxi. Has a driver handed one in?","qStay":"I may have left my phone in a room or the lobby. Has one been turned in?","point":"Please point to a reply.","replyA":"We have a phone. We need to check ownership.","replyB":"No phone has been handed in yet.","replyC":"Please check with another office.","replyD":"Please wait while we check.","proof":"How can I show that the phone is mine?","later":"Who can I check with later?","address":"Could you show me where to go?","wait":"Where should I wait?"},"ja":{"desk":"案内所","station":"駅・ターミナル","taxi":"タクシー案内所","stay":"宿泊先","qDesk":"スマホをなくしました。こちらにスマホの届け出はありますか？","qStation":"駅か車内にスマホを忘れたようです。スマホの届け出はありますか？","qTaxi":"タクシーにスマホを忘れたようです。運転手さんからスマホの届け出はありますか？","qStay":"客室かロビーにスマホを忘れたようです。フロントで預かっているスマホはありますか？","point":"お答えを指さしてください。","replyA":"スマホをお預かりしています。持ち主の確認が必要です。","replyB":"まだスマホの届け出はありません。","replyC":"別の窓口にお問い合わせください。","replyD":"確認しますので少々お待ちください。","proof":"自分のスマホだとどう確認すればよいですか？","later":"後で確認するにはどこに問い合わせればよいですか？","address":"どこへ行けばよいか教えていただけますか？","wait":"どこで待てばよいですか？"},"zh-hans":{"desk":"服务台","station":"车站或客运站","taxi":"出租车服务台","stay":"住宿处","qDesk":"我的手机丢了。有人把捡到的手机交到这里吗？","qStation":"我可能把手机落在车站或车上了。有人上交手机吗？","qTaxi":"我可能把手机落在出租车上了。有司机上交手机吗？","qStay":"我可能把手机落在房间或大堂了。前台有收到手机吗？","point":"请指出合适的回答。","replyA":"我们收到了一部手机，需要核实机主身份。","replyB":"暂时没有收到手机。","replyC":"请向其他窗口咨询。","replyD":"我们查一下，请稍等。","proof":"我该如何证明手机是我的？","later":"稍后我可以向哪里查询？","address":"能告诉我该去哪里吗？","wait":"我应该在哪里等候？"},"zh-hant":{"desk":"服務台","station":"車站或轉運站","taxi":"計程車服務台","stay":"住宿處","qDesk":"我的手機不見了。有人把撿到的手機交到這裡嗎？","qStation":"我可能把手機忘在車站或車上了。有人交回手機嗎？","qTaxi":"我可能把手機忘在計程車上了。有司機交回手機嗎？","qStay":"我可能把手機忘在房間或大廳了。櫃檯有收到手機嗎？","point":"請指一下合適的回答。","replyA":"我們收到一支手機，需要確認機主身分。","replyB":"目前還沒收到手機。","replyC":"請洽其他窗口。","replyD":"我們查一下，請稍候。","proof":"我該如何證明手機是我的？","later":"晚點可以向哪裡查詢？","address":"可以告訴我該去哪裡嗎？","wait":"我該在哪裡等候？"},"id":{"desk":"Meja informasi","station":"Stasiun atau terminal","taxi":"Informasi taksi","stay":"Penginapan","qDesk":"Ponsel saya hilang. Apakah ada yang menyerahkan ponsel di sini?","qStation":"Ponsel saya mungkin tertinggal di stasiun atau di kendaraan. Apakah ada yang menyerahkan ponsel?","qTaxi":"Ponsel saya mungkin tertinggal di taksi. Apakah ada pengemudi yang menyerahkan ponsel?","qStay":"Ponsel saya mungkin tertinggal di kamar atau lobi. Apakah ada ponsel yang dititipkan?","point":"Mohon tunjuk jawabannya.","replyA":"Ada ponsel yang diserahkan. Kami perlu memeriksa kepemilikannya.","replyB":"Belum ada yang menyerahkan ponsel.","replyC":"Silakan tanyakan ke loket lain.","replyD":"Mohon tunggu sebentar, kami periksa dulu.","proof":"Bagaimana cara membuktikan ponsel itu milik saya?","later":"Nanti saya bisa bertanya lagi ke mana?","address":"Bisa tunjukkan saya harus pergi ke mana?","wait":"Saya harus menunggu di mana?"}};
 const words={"ok":"다운로드 목록에서 이미지를 확인하세요.","error":"화면으로 보여주거나 화면을 캡처하세요."};
+const faces={
+ ko:'"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Gulim"',
+ ja:'"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP","Heiti TC"',
+ 'zh-hans':'"PingFang SC","Hiragino Sans GB","Heiti SC","Heiti TC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC"',
+ 'zh-hant':'"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC"',
+ en:'"Helvetica Neue",Arial,Roboto'
+};
 const pick=(set,k,fallback)=>set.includes(k)?k:fallback;
 const locations=['desk','station','taxi','stay'];
 const prompts=['qDesk','qStation','qTaxi','qStay'];
@@ -247,9 +254,10 @@ function makePair(lang,staff,site,step){
 function layout(pair,ctx){
  const w=1200,left=70,safe=1060,lines=[];
  let y=78;
- const face=(size,weight)=>weight+' '+size+'px system-ui, -apple-system, "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", "Noto Sans", sans-serif';
- function wrap(str,width,size,weight){
-  ctx.font=face(size,weight);
+ const face=(size,weight,locale)=>weight+' '+size+'px '+(faces[locale]||faces.en)+',system-ui,sans-serif';
+ function wrap(str,width,size,weight,locale){
+  if('lang'in ctx)ctx.lang=locale;
+  ctx.font=face(size,weight,locale);
   const tokens=/[\u3040-\u30ff\u3400-\u9fff]/u.test(str)?Array.from(str):str.match(/\S+\s*|\s+/gu)||[];
   const out=[];let line='';
   const push=()=>{if(line.trim())out.push(line.trim());line='';};
@@ -270,8 +278,8 @@ function layout(pair,ctx){
  }
  function words(text,x,size,weight,color,lang){
   const width=w-left-x;
-  for(const run of wrap(text,width,size,weight)){
-   lines.push({text:run,x,y,font:face(size,weight),size,color,lang,width});
+  for(const run of wrap(text,width,size,weight,lang)){
+   lines.push({text:run,x,y,font:face(size,weight,lang),size,color,lang,width});
    y+=Math.ceil(size*1.4);
   }
  }
