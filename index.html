@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R3SSfJ641uZ98zQ2kGWz24NERmRGr5mswQHvRMCB/iI='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pmSjcbaI+XSYaClGiP0Vu+g9GLgK/GdZM9RWfIdFXkg='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -232,6 +232,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/links.md">그 밖의 도구 · <span lang="en">Other tools</span></a></li></ul>
 <p><a href="charge.html#ko">출발 전 아이폰 충전 확인 · <span lang="en">iPhone charging</span></a></p>
 <nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
+<p><a href="place-card.html">한글 지명과 길 묻기 · <span lang="en">Korean place names</span></a></p>
 <p><a href="seoul.html">서울에서 보내는 이틀 · <span lang="en">Two days in Seoul</span></a></p>
 <p><a href="winter.html">한강 눈썰매장 · <span lang="en">Hangang sledding hours</span></a></p>
 <p><a href="pack-cost.html">우유 한 잔 값 · <span lang="en">Milk prices</span></a></p>
@@ -318,6 +319,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
+<div id="nameResult" class="askLinks" hidden><a id="nameLink" class="goAnswer" href="place-card.html" rel="noreferrer">한글 지명 찾기와 길 묻기 카드</a></div>
 <div id="packResult" class="askLinks" hidden><a id="packLink" class="goAnswer" href="pack-cost.html" rel="noreferrer">우유 한 잔 값과 묶음 결제액 비교</a></div>
 <div id="benefitResult" class="askLinks" lang="ko" hidden><a class="goAnswer" rel="noreferrer" href="benefits.html">정부24 자동신청 · 지역별 발표와 실제 목록 대조</a><a class="moreAnswer" href="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/" rel="noreferrer">신청 절차 읽기</a></div>
 <div id="results" class="rows"></div>
@@ -1482,6 +1484,21 @@ function showMilk(q,group,lang){
  link.textContent=label+' →';
  return !box.hidden;
 }
+
+// Typed text is used only for comparison. The link contains the selected language.
+const namePhrases=["한글 지명","길 묻기","길묻기 카드","목적지 카드","한국어 길 묻기","간판 입력","중앙시장","강릉 중앙시장","속초 중앙시장","ㄱㅂㄱ","Hangul keyboard","Korean place names","ask for directions","ask for directions in Korean","Korean directions card","Jungang Market","韓国の地名","ハングル地名","道を尋ねる","中央市場","中央市场","問路","问路","韓文地名","韩文地名","韓語問路","韩语问路","Tanya arah","Ketik Hangeul","Nama tempat Korea","한글 지명 찾기와 길 묻기 카드","한글로 길 묻기","한국 여행지 한글 이름 찾기와 길 묻기 카드","Korean place names and directions cards","Ask for directions in Korean","Korean place names and directions cards for 16 sights","ハングル地名検索と道案内カード","ハングルで道を尋ねる","韓国の地名をハングルで検索・道を尋ねるカード","韩文地名查询与问路卡","用韩语问路","韩国地名韩文查询与问路卡","韓文地名查詢與問路卡","用韓語問路","韓國地名韓文查詢與問路卡","Nama tempat Korea dan kartu tanya arah","Tanya arah dalam bahasa Korea","Cari nama tempat dalam Hangeul dan buat kartu tanya arah"];
+const nameRoutes={"ko":["place-card.html","한글 지명 찾기와 길 묻기 카드"],"en":["place-card-en.html","Korean place names and directions cards"],"ja":["place-card-ja.html","ハングル地名検索と道案内カード"],"zh-hans":["place-card-zh-hans.html","韩文地名查询与问路卡"],"zh-hant":["place-card-zh-hant.html","韓文地名查詢與問路卡"],"id":["place-card-id.html","Nama tempat Korea dan kartu tanya arah"]};
+function showNames(q,group,lang){
+ const link=$('nameLink'),box=$('nameResult'),input=q.trim();
+ const clean=value=>value.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+ const hit=(!group||group===1)&&input&&input.length<=116&&namePhrases.some(k=>clean(input)===clean(k));
+ box.hidden=!(hit||group===1&&!input);
+ const [path,label]=nameRoutes[lang];
+ link.setAttribute('href',path);
+ link.lang=link.hreflang=lang;
+ link.textContent=label+' →';
+ return !box.hidden;
+}
 function result(){
  const q=$('query').value;
  const v=filter(q,category);
@@ -1515,10 +1532,11 @@ function result(){
  askResult(v,show);
  const utility=findBenefit(q,category);
  const milk=showMilk(q,category,locale);
+ const nameCard=showNames(q,category,locale);
  $('benefitResult').hidden=!utility;
- $('none').hidden=!!v.hits.length||!!v.answer||utility||milk;
+ $('none').hidden=!!v.hits.length||!!v.answer||utility||milk||nameCard;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)+(nameCard?1:0)));
  showBook();
 }
 let drawQr=false;
