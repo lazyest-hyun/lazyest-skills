@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u3LI6pYOTG8diAaAftwYgFgT3Khwg2WJ45UqzTiDegY='; style-src 'sha256-OwrGW+H1wdGzG5N6KLgqYoyr66eEYoFGj4V3DyfaREY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VKMKwLcOG07rtLPj76YhN1sjIKEwV1EKMBsTP80zzVM='; style-src 'sha256-OwrGW+H1wdGzG5N6KLgqYoyr66eEYoFGj4V3DyfaREY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -244,7 +244,9 @@ html:not([lang="ko"]) main .editions a:not(#updates-link){display:none}
 <li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/links.md">그 밖의 도구 · <span lang="en">Other tools</span></a></li></ul>
 <p><a href="charge.html#ko">출발 전 아이폰 충전 확인 · <span lang="en">iPhone charging</span></a></p>
 <ul>
+<li><a href="grok-cost.html" lang="ko" hreflang="ko" rel="noreferrer">Grok 5 베타 API 요금 계산기 · 256k 경계와 캐시</a></li>
 <li><a href="updates.html" lang="ko" hreflang="ko" rel="noreferrer">새 도구와 구독 · 한국어</a></li>
+<li><a href="grok-cost-en.html" lang="en" hreflang="en" rel="noreferrer">Grok 5 Beta API cost calculator for the 256k threshold and cache hits</a></li>
 <li><a href="updates-en.html" lang="en" hreflang="en" rel="noreferrer">New tools & RSS · English</a></li>
 <li><a href="updates-ja.html" lang="ja" hreflang="ja" rel="noreferrer">新しいツールと購読 · 日本語</a></li>
 <li><a href="updates-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" rel="noreferrer">新工具与订阅 · 简体中文</a></li>
@@ -405,6 +407,7 @@ html:not([lang="ko"]) main .editions a:not(#updates-link){display:none}
 <button type="button" data-group="0" aria-pressed="true"></button><button type="button" data-group="1" aria-pressed="false"></button><button type="button" data-group="2" aria-pressed="false"></button><button type="button" data-group="3" aria-pressed="false"></button><button type="button" data-group="4" aria-pressed="false"></button><button type="button" data-group="5" aria-pressed="false"></button>
 </div>
 <div id="dayBox" class="askLinks" hidden><a id="dayLink" class="goAnswer" href="korea-day.html" rel="noreferrer">1월 나들이 비교 →</a></div>
+<div id="grokBox" class="askLinks" hidden><a id="grokLink" class="goAnswer" href="grok-cost.html" rel="noreferrer">Grok 5 베타 요금 계산기 →</a></div>
 <div id="deviceBox" class="askLinks" hidden><a id="deviceLink" class="goAnswer" href="device-note.html" rel="noreferrer">수리 전 상담 카드 →</a></div>
 <div id="quoteResult" class="askLinks" lang="ko" hidden><a id="quoteLink" class="goAnswer" href="checkout.html" rel="noreferrer">가전 견적과 구독 총액 비교 →</a></div>
 <div id="lostResult" class="askLinks" hidden><a id="lostLink" class="goAnswer" href="lost-phone.html#help" rel="noreferrer">휴대폰 분실 안내와 대화 카드 →</a></div>
@@ -1713,13 +1716,28 @@ function deviceResult(hit,q,group,lang){
 
 const deviceInfo={"variants":{"ko":{"file":"device-note.html","title":{"cloth":"Mac 화면 청소 · 수리 접수 전","mag":"MagSafe 3 표시등 · 수리 접수 전","bud":"AirPods 점검·분실 · 수리 접수 전","all":"Mac 화면·MagSafe 3·AirPods 수리 전 상담 카드"}},"en":{"file":"device-note-en.html","title":{"cloth":"Mac screen care · At the service desk","mag":"MagSafe 3 light · At the service desk","bud":"AirPods service or loss · At the service desk","all":"Mac screen, MagSafe 3 and AirPods service cards"}},"ja":{"file":"device-note-ja.html","title":{"cloth":"Macの画面の手入れ · 修理の受付で","mag":"MagSafe 3のランプ · 修理の受付で","bud":"AirPodsの点検・紛失 · 修理の受付で","all":"Macの画面・MagSafe 3・AirPodsの修理相談カード"}},"zh-hans":{"file":"device-note-zh-hans.html","title":{"cloth":"Mac 屏幕清洁 · 维修咨询","mag":"MagSafe 3 指示灯 · 维修咨询","bud":"AirPods 检修或遗失 · 维修咨询","all":"Mac 屏幕、MagSafe 3 和 AirPods 维修咨询卡"}},"zh-hant":{"file":"device-note-zh-hant.html","title":{"cloth":"Mac 螢幕清潔 · 維修諮詢","mag":"MagSafe 3 指示燈 · 維修諮詢","bud":"AirPods 檢修或遺失 · 維修諮詢","all":"Mac 螢幕、MagSafe 3 和 AirPods 維修詢問卡"}},"id":{"file":"device-note-id.html","title":{"cloth":"Membersihkan layar Mac · Di tempat servis","mag":"Lampu MagSafe 3 · Di tempat servis","bud":"Servis atau kehilangan AirPods · Di tempat servis","all":"Kartu konsultasi servis layar Mac, MagSafe 3, dan AirPods"}}},"aliases":{"all":["수리 전 상담 카드","기기 수리 견적","수리비 비교","수리할까 새로 살까","맥 수리 견적","수리비 계산기","repair or replace","service estimate","修理見積もり","修理と買い替え","维修报价","維修估價","biaya servis"],"cloth":["맥 화면 청소","맥북 화면 닦기","맥북 액정 청소","맥 화면 닦는 천","맥 디스플레이 청소","스튜디오 디스플레이 청소","나노 텍스처 청소","Mac screen cleaning","Studio Display cleaning","nano-texture","Macの画面の手入れ","Mac 画面 掃除","Mac 屏幕清洁","Mac 螢幕清潔","membersihkan layar Mac"],"mag":["맥세이프 3","맥세이프 황색 점멸","맥세이프 깜빡임","맥세이프 주황불","맥북 주황불 깜빡임","MagSafe 3","MagSafe flashing amber","MagSafe 3 blinking","MagSafe 3 点滅","MagSafe 橙色","MagSafe 琥珀色闪烁","MagSafe 琥珀色閃爍","MagSafe berkedip"],"bud":["에어팟 분실 교체","에어팟 한쪽 분실","에어팟 충전 안 됨","에어팟 배터리 교체","에어팟 배터리 서비스","에어팟 수리비","AirPods service","AirPods battery","lost AirPod","AirPods 紛失","AirPods バッテリー","AirPods 电池","AirPods 遗失","AirPods 電池","AirPods 遺失","servis baterai AirPods","AirPods hilang"]},"langs":["ko","en","ja","zh-hans","zh-hant","id"],"reads":[["맥 디스플레이 청소: 일반 글래스와 Nano-texture의 천 선택","https://pick.lazyest.com/ko/articles/mac-display-cleaning-cloth/","ko","cloth"],["Mac MagSafe 3 황색 점멸: 다시 연결하기 전 확인할 순서","https://pick.lazyest.com/ko/articles/mac-magsafe-amber-flashing/","ko","mag"],["AirPods 사용 시간이 짧아졌을 때: 배터리 서비스와 분실 교체 구분","https://pick.lazyest.com/ko/articles/airpods-battery-service-options/","ko","bud"],["Mac MagSafe 3 flashing amber: what to check before reconnecting","https://pick.lazyest.com/en/articles/mac-magsafe-amber-flashing/","en","mag"],["AirPods battery service: separate AppleCare conditions, symptoms and lost parts","https://pick.lazyest.com/en/articles/airpods-battery-service-options/","en","bud"],["MacのMagSafe 3がオレンジ色に点滅するとき：接続し直す前の確認順","https://pick.lazyest.com/ja/articles/mac-magsafe-amber-flashing/","ja","mag"],["AirPodsのバッテリーサービス：AppleCareの条件・症状・紛失を分ける","https://pick.lazyest.com/ja/articles/airpods-battery-service-options/","ja","bud"],["Mac MagSafe 3反复闪烁琥珀色：重新连接前的检查顺序","https://pick.lazyest.com/zh-hans/articles/mac-magsafe-amber-flashing/","zh-hans","mag"],["AirPods电池服务：分清AppleCare条件、症状和部件遗失","https://pick.lazyest.com/zh-hans/articles/airpods-battery-service-options/","zh-hans","bud"],["Mac MagSafe 3反覆閃爍琥珀色：重新連接前的檢查順序","https://pick.lazyest.com/zh-hant/articles/mac-magsafe-amber-flashing/","zh-hant","mag"],["AirPods電池服務：分清AppleCare條件、症狀和部件遺失","https://pick.lazyest.com/zh-hant/articles/airpods-battery-service-options/","zh-hant","bud"],["MagSafe 3 Mac berkedip kuning: urutan pemeriksaan sebelum memasang ulang","https://pick.lazyest.com/id/articles/mac-magsafe-amber-flashing/","id","mag"],["Servis baterai AirPods: bedakan syarat AppleCare, gejala dan komponen hilang","https://pick.lazyest.com/id/articles/airpods-battery-service-options/","id","bud"]]};
 const findDevice=januaryEntry(deviceInfo);
+
+const grokData={"langs":["ko","en"],"aliases":{"edge":["Grok 5","Grok 5 beta","grok-5-beta","Grok 5 cost","Grok 5 API","Grok 5 price","Grok 5 가격","Grok 5 계산기","Grok 5 베타 요금 계산기","Grok API 요금","그록 5","그록 5 베타","그록 5 API 비용","Grok 5 beta API cost","Grok 5 Beta cost calculator","Grok 5 Beta API cost calculator","Grok 5 베타 API 요금 계산기","Grok 5 베타","Grok 5 요금","Grok 5 비용 계산","Grok 5 베타 API 요금 계산기 · 256k 경계와 캐시","Grok 5 Beta API cost calculator for the 256k threshold and cache hits"],"mix":["Grok 256k","Grok 5 256k","256k 토큰 요금","Grok 5 입력 토큰"],"cache":["grok cached tokens","Grok 5 cache","Grok 5 캐시","그록 캐시 입력","그록 5 캐시"],"tiny":["125 token example","Grok 비용 예시","Grok 5 호출당 비용"]},"reads":[["SpaceX Super Intelligence, Grok 5 신청형 베타 공개","https://pulse.lazyest.com/posts/0639d57b8ed9309f870cdd9/","ko","edge"]],"variants":{"ko":["grok-cost.html","Grok 5 베타 요금 계산기"],"en":["grok-cost-en.html","Grok 5 Beta cost calculator"]}};
+const matchGrok=januaryEntry(grokData);
+function grokResult(hit,q,category,locale){
+ const box=$('grokBox'),a=$('grokLink');
+ const lang=hit?.lang||locale;
+ box.hidden=!hit&&(!!q.trim()||!grokData.langs.includes(lang)||![0,5].includes(category));
+ const [file,title]=grokData.variants[lang]||grokData.variants.en;
+ const url=file+(hit?'#'+hit.place:'');
+ box.lang=a.lang=a.hreflang=grokData.variants[lang]?lang:'en';
+ a.setAttribute('href',url);
+ a.textContent=title+' →';
+}
 function result(){
  const q=$('query').value;
  const lost=lostMatch(q);
  const section=quoteHash(q);
  const january=lost||section?null:findJanuary(q,locale);
  const device=lost||section||january?null:findDevice(q,locale);
- const v=lost||section||january||device?{hits:[],exact:true}:filter(q,category);
+ const grok=lost||section||january||device?null:matchGrok(q,locale);
+ const v=lost||section||january||device||grok?{hits:[],exact:true}:filter(q,category);
+ grokResult(grok,q,category,locale);
  deviceResult(device,q,category,locale);
  januaryResult(january,q,category,locale);
  quoteEntry(section,q,category,locale);
@@ -1755,9 +1773,9 @@ function result(){
  const items=v.hits.filter(k=>!(show&&(k==='b'||k==='j')));
  $('results').replaceChildren(...items.map(k=>renderEntry(k,0)));
  askResult(v,show);
- $('none').hidden=!!device||!!january||!!section||!!lost||!!v.hits.length||!!v.answer;
+ $('none').hidden=!!grok||!!device||!!january||!!section||!!lost||!!v.hits.length||!!v.answer;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(lost?1:0)+(section?1:0)+(january?1:0)+(device?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(lost?1:0)+(section?1:0)+(january?1:0)+(device?1:0)+(grok?1:0)));
  showBook();
 }
 let drawQr=false;
