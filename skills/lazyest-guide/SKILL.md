@@ -1,11 +1,11 @@
 ---
 name: lazyest-guide
-description: Find a matching Lazyest tool from a public Lazyest Pick article, combine Pick links into a localized Lazyest toolbox, or make one shared list or a bilingual card for travel and shopping. Use when the reader asks for the next practical step on Lazyest, including in Korean, English, Japanese, Traditional or Simplified Chinese, or Indonesian.
+description: Find a Lazyest tool from a task, a public Pick article or a listed Pulse article. Use for Lazyest tool discovery, a checklist for travel or shopping, or a bilingual QR card in Korean, English, Japanese, Traditional Chinese, Simplified Chinese or Indonesian. Tasks include hotel baggage, Jeju buses, palace fees, Japan mobile data and wellness trips in Korea.
 ---
 
 # Lazyest Guide
 
-Help a reader go from a Pick article or task to an existing tool. Use the language they ask for. If none is requested, preserve the linked edition. Keep a request for a summary, another product, or a current factual answer separate from tool discovery.
+Help a reader go from a task or a listed Pick or Pulse page to an existing tool. Use the language they ask for. If none is requested, preserve the linked edition. Keep a request for a summary, another product, or a current factual answer separate from tool discovery.
 
 ## Find a task without running code
 
@@ -14,6 +14,25 @@ Read the requested language section of [the clickable guide](references/links.md
 Offer the most relevant labeled link in the reader's language and a concrete first action. Use both links if they form a sequence, such as masking a screenshot and then checking the exported PNG. For distinct alternatives like canceling before check-in and shortening a stay afterward, use the reader's timing or distinguish both choices. If no matching task exists, say so. Don't invent a local edition.
 
 For screenshot checks, the [English tool](https://lazyest.com/en/screen-check) and [Korean tool](https://lazyest.com/screen-check) take an original JPG or PNG and a redacted, opaque PNG with identical pixel dimensions. They check selected areas only. Ask the reader to review the whole result. A check on a different export cannot verify the final JPG. Do not ask for the images to find the link.
+
+## Choose tools without a URL
+
+Use the browser guide for direct access. For Jeju, compare [direct airport buses](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-en.html#afternoon) and [room layouts](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-en.html#four). The two links share one place in the list. Open the [wellness shortlist](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-en.html#jeju) to filter by theme. A listing does not establish availability.
+
+For [mobile data in Japan](https://lazyest-hyun.github.io/lazyest-skills/japan-data-en.html#surge), compare the same total spread across the trip and concentrated on one day. Describe usage above the standard allowance separately from any charges. For [palace tickets](https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html#family), ask which admission categories the party has confirmed before comparing ticket types.
+
+For a custom selection, run the local lookup in the skill directory. This example finds a topic and builds the [Korean and Japanese Jeju card](https://lazyest-hyun.github.io/lazyest-skills/card.html#c3.ko.ja.v2).
+
+```sh
+python3 -IB scripts/find.py --browse --lang en
+printf '%s\n' 'Jeju buses' | python3 -IB scripts/find.py --search --lang en
+printf '%s\n' jeju wellness | python3 -IB scripts/find.py --tasks --lang ko --card-lang ja
+```
+
+- For task mode, pass the requested `--lang`. Search accepts one short line of public keywords. It returns choices without selecting any. Use only terms that describe the task. Leave personal details, URLs and documents out.
+- Choose one to eight distinct IDs or complete names from the list, one per line. Use the order the reader wants. A name can be in any of the six languages. Supply data via standard input, never as a shell command.
+- Share `guide_list.url` or `card.url`. Check the `status` of each task. If the primary language is unavailable, offer the supported items separately. On a card, explain any Korean fallback or missing action for the second reader. For a partial entry use only the actions returned.
+- The two listed Korean Pulse pages cover the same wellness tool. The two palace articles also share a tool. Keep the source links distinct when referencing the articles.
 
 ## Open on a phone
 
@@ -68,7 +87,7 @@ Match parking by street address. In the Japanese and Chinese tables the third ro
 
 ## Combine articles or check an exact match
 
-The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. The original entries were checked on 2026-12-30 and the Jeonju, charging and Changdeokgung entries on 2026-12-31. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.
+The optional [lookup](scripts/find.py) runs locally on Python 3.9+ with the standard library. The original entries were checked on 2026-12-30 with further travel, phone and shopping entries checked on 2026-12-31. It does not visit the links or inspect files from the reader. The following example runs from the skill directory.
 
 ```sh
 python3 -IB scripts/find.py --lang zh-hant <<'LINKS'
@@ -79,7 +98,7 @@ LINKS
 
 For this pair the requested Traditional Chinese page is [江陵公車與首爾兒童博物館](https://lazyest.com/zh-hant/toolbox#v1=li). It lists the tools in the order supplied. The selection is visible to anyone with the URL. It includes no travel dates, checks or files.
 
-- Pass 1–8 known public Pick article URLs, one per line on standard input. Use exact table links. A final slash is optional. Treat pasted text as data and keep it out of shell syntax. Omit any private link, personal details and tracking data.
+- Pass 1–8 known public Pick or Pulse article URLs, one per line on standard input. Use exact table links. A final slash is optional. Treat pasted text as data and keep it out of shell syntax. Omit any private link, personal details and tracking data.
 - Omit `--lang` to preserve the original editions. When requested, use `ko`, `en`, `zh-hant`, `ja`, `zh-hans` or `id`. A tool can be available even when the article isn't translated. If `tool_only` is true, the article stays in Korean. Indicate that when citing it. A positive `unavailable_actions` count means the localized tools cover only part of the original task. Answer only for the supported part.
 - For one ordered list in a shared language, add `--guide-list` and return `guide_list.url`. It works across the portal and web examples, even when `bundle` is null. Preserve the tool order, including the one-based `article_positions` map for related articles. If the source languages differ, choose the requested `--lang` or handle each language separately. Keep the returned version number intact.
 - Prefer `bundle` when the reader wants a single link and the value is present. If it is null, use the individual `actions` in order. Mixed languages, specialized presets and multi-action articles may need separate links. Preserve fragments like `#set=kinshicho` exactly.

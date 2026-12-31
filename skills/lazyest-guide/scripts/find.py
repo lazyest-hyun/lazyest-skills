@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Match public Pick links locally. Read one UTF-8 URL per line from standard input."""
+"""Find a Lazyest tool offline by task or by public Pick and Pulse links."""
 import argparse
 import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 LANGUAGES = ("ko", "en", "zh-hant", "ja", "zh-hans", "id")
 CATALOG = Path(__file__).resolve().parents[1] / "references" / "links.md"
-DIGEST = "0f940a4e9f632ae331bd45ddad0d927ade9e81e9135f0528734ac70673678437"
+DIGEST = "0cc24c6eb15a95ec9c2a642eb78523a02db73df94b815b81ecbed509b5635beb"
 AS_OF = "2026-12-30"
 JEONJU = "jeonju-hanok-stay-location"
 GUIDE = (
@@ -33,6 +34,18 @@ SHOP_AND_FAMILY = {
 SITE = "https://lazyest.com"
 PICK = "https://pick.lazyest.com/"
 LINK = re.compile(r"\[([^\[\]\r\n]+)\]\((https://[^\s()]+)\)")
+PULSE = {
+    "https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/": "wellness-jeju",
+    "https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/": "wellness-korea",
+}
+TRAVEL_PAGES = {
+    "palace-tickets-family": ("z", ("palaces",)),
+    "seoul-palaces": ("z", ("palaces",)),
+    "jeju-east-coast-stay": ("v", ("jeju-bus", "jeju-stay")),
+    "japan-mobile-data-options": ("1", ("japan-data",)),
+    "wellness-jeju": ("2", ("korea-rest",)),
+    "wellness-korea": ("2", ("korea-rest",)),
+}
 # Only plain, single tools with a lossless public toolbox key are eligible.
 KEYS = {
     "photo-fit": "a", "pdf-check": "e", "seoul-museum": "i",
@@ -61,6 +74,7 @@ CARD_CODES = {
     "toyoko-cancel-time-window": "c",
     "toyoko-luggage-before-checkin": "a",
     GARDEN: "n",
+    **{key: pair[0] for key, pair in TRAVEL_PAGES.items()},
     **{topic: pair[0] for topic, pair in SHOP_AND_FAMILY.items()},
     **{topic: "e" for topic in CHARGING},
 }
@@ -68,6 +82,20 @@ CARD_CODES = {
 
 class LookupIssue(Exception):
     """A short stable code, without the input."""
+
+
+def travel_language(tasks, pages):
+    for lang in LANGUAGES:
+        ending = ".html" if lang == "ko" else f"-{lang}.html"
+        if [dest for _, dest in tasks] == [WEB + page + ending for page in pages]:
+            return lang
+    raise LookupIssue("catalog_changed")
+
+
+def guide_version(codes):
+    if any(code in "12" for code in codes):
+        return 3
+    return 2 if any(code in "uyxwzv" for code in codes) else 1
 
 
 def indexes():
@@ -80,7 +108,14 @@ def indexes():
             continue
         *tasks, article = LINK.findall(line)
         title, url = article
-        language, _, key, _ = url[len(PICK):].split("/")
+        if url in PULSE:
+            language, key = "ko", PULSE[url]
+        elif url.startswith(PICK):
+            language, segment, key, end = url[len(PICK):].split("/")
+            if language not in LANGUAGES or segment != "articles" or end:
+                raise LookupIssue("catalog_changed")
+        else:
+            raise LookupIssue("catalog_changed")
         # The Jeonju guide is a language section in this repository.
         target_url = tasks[0][1]
         if key == JEONJU and target_url.startswith(GUIDE):
@@ -95,6 +130,11 @@ def indexes():
             expected_source = "ko" if code in ("u", "w") else target
             if (len(tasks) != 1 or target not in LANGUAGES or language != expected_source
                     or target_url != WEB + page + ".html#" + target):
+                raise LookupIssue("catalog_changed")
+        elif key in TRAVEL_PAGES:
+            _, pages = TRAVEL_PAGES[key]
+            target = travel_language(tasks, pages)
+            if url not in PULSE and language != target:
                 raise LookupIssue("catalog_changed")
         elif key in CHARGING:
             # The article stays Korean. Only the tool language changes.
@@ -111,7 +151,11 @@ def indexes():
             "article": url, "title": title, "tool_only": target != language,
             "actions": [{"label": label, "url": value} for label, value in tasks],
         }
+        if (key, target) in tools:
+            raise LookupIssue("catalog_changed")
         if target == language:
+            if url in originals:
+                raise LookupIssue("catalog_changed")
             originals[url] = record
         tools[(key, target)] = record
     return originals, tools
@@ -174,7 +218,7 @@ def guide_links(entries, localized, languages):
         }
 
     sequence = "".join(codes)
-    version = 2 if any(t in SHOP_AND_FAMILY for t in topics) else 1
+    version = guide_version(sequence)
     return positions, version, sequence, [side(lang) for lang in languages]
 
 
@@ -230,7 +274,7 @@ def resolve(text, lang=None, card_lang=None, guide_list=False):
         missing = len(entry["actions"]) - len(match["actions"])
         selected.append({"source": entry["article"], "unavailable_actions": missing, **match})
     bundle, why = combine(selected)
-    recent = any(row["topic"] in (JEONJU, GARDEN, *CHARGING, *SHOP_AND_FAMILY) for row in selected)
+    recent = any(row["topic"] in (JEONJU, GARDEN, *CHARGING, *SHOP_AND_FAMILY, *TRAVEL_PAGES) for row in selected)
     as_of = "2026-12-31" if recent else AS_OF
     result = {"as_of": as_of, "articles": selected, "bundle": bundle, "reason": why}
     if card_lang is not None:
@@ -240,19 +284,256 @@ def resolve(text, lang=None, card_lang=None, guide_list=False):
     return result
 
 
+# Task ID, list code, corresponding local topic and names in LANGUAGES order.
+TASKS = {
+    "bag-count": ("b", None, (
+        "짐 수량", "Bag count", "行李件數",
+        "荷物の個数", "行李件数", "Jumlah bagasi",
+    )),
+    "jeonju": ("j", "jeonju-hanok-stay-location", (
+        "전주 한옥 주차", "Jeonju parking", "全州韓屋停車",
+        "全州の韓屋と駐車場", "全州韩屋停车", "Parkir hanok Jeonju",
+    )),
+    "gangneung": ("g", "gangneung-without-car", (
+        "강릉 버스", "Gangneung buses", "江陵公車",
+        "江陵のバス", "江陵公交", "Bus Gangneung",
+    )),
+    "seomun": ("d", "daegu-seomun-market-night", (
+        "서문시장", "Seomun Market", "西門市場",
+        "西門市場", "西门市场", "Pasar Seomun",
+    )),
+    "museum": ("s", "seoul-museum-reservations", (
+        "어린이박물관", "Children’s Museum", "兒童博物館",
+        "子ども博物館", "儿童博物馆", "Museum Anak",
+    )),
+    "busan": ("p", "busan-fish-market-closed-days", (
+        "부산 수산시장", "Busan fish markets", "釜山魚市",
+        "釜山の魚市場", "釜山鱼市", "Pasar ikan Busan",
+    )),
+    "housekeeping": ("h", "hotel-long-stay-cleaning", (
+        "토요코인 청소", "Toyoko Inn cleaning", "東橫INN清掃",
+        "東横インの清掃", "东横INN清扫", "Pembersihan kamar Toyoko Inn",
+    )),
+    "cancellation": ("c", "toyoko-cancel-time-window", (
+        "토요코인 취소", "Toyoko Inn cancellation", "取消東橫INN訂房",
+        "東横インの予約キャンセル", "取消东横INN预订", "Pembatalan Toyoko Inn",
+    )),
+    "hotel-bags": ("t", "hotel-luggage-before-checkin", (
+        "일본 호텔 짐 보관", "Luggage storage in Japan", "日本飯店寄放行李",
+        "日本のホテルに荷物を預ける", "日本酒店行李寄存", "Titip bagasi di hotel Jepang",
+    )),
+    "kinshicho": ("k", "lotte-kinshicho-checkout-luggage-cost", (
+        "긴시초 짐 보관료", "Kinshicho luggage fees", "錦糸町行李寄放費",
+        "錦糸町の荷物預かり料金", "锦糸町行李寄存费", "Biaya titip bagasi di Kinshicho",
+    )),
+    "toyoko-bags": ("a", "toyoko-luggage-before-checkin", (
+        "토요코인 짐 보관", "Toyoko Inn luggage", "東橫INN行李寄放",
+        "東横インの荷物預かり", "东横INN行李寄存", "Titip bagasi di Toyoko Inn",
+    )),
+    "leave": ("l", "annual-leave-calendar-2027-rest-blocks", (
+        "2027년 연차", "Korea leave planner 2027", "韓國2027年特休",
+        "韓国の2027年の有給休暇", "韩国2027年年假", "Cuti di Korea 2027",
+    )),
+    "qnet": ("q", "ai-qnet-2027-schedule-revision-test", (
+        "큐넷 일정", "Q-Net dates", "Q-Net考試日期",
+        "Q-Net試験日", "Q-Net考试日期", "Jadwal Q-Net",
+    )),
+    "pdf": ("f", "pdf-compress-retain-search-links-real-test-2026", (
+        "PDF 검사", "PDF checks", "PDF檢查",
+        "PDFの確認", "PDF检查", "Periksa PDF",
+    )),
+    "photo": ("i", "photo-exif-strip-orientation-real-test-2026", (
+        "증명사진", "ID photo", "證件照",
+        "証明写真", "证件照", "Pasfoto",
+    )),
+    "screenshot": ("m", "ai-screenshot-redaction-real-test-2026", (
+        "화면 가리기", "Screenshot checks", "截圖遮蔽檢查",
+        "スクリーンショットの確認", "截图遮盖检查", "Periksa tangkapan layar",
+    )),
+    "csv": ("o", "ai-csv-settlement-real-test-2026", (
+        "CSV 정산", "CSV reconciliation", "CSV對帳",
+        "CSVの照合", "CSV对账", "Rekonsiliasi CSV",
+    )),
+    "ledger": ("r", "ledger-payout-matching-grain-real-test-2026", (
+        "장부 대조", "Payout matching", "核對撥款",
+        "入金と台帳の照合", "核对付款", "Pencocokan pencairan dana",
+    )),
+    "iphone": ("e", "iphone-charge-80-limit", (
+        "아이폰 충전", "iPhone charging", "iPhone充電",
+        "iPhoneの充電", "iPhone充电", "Pengisian daya iPhone",
+    )),
+    "seoul": ("n", "changdeok-garden-reservation-plan", (
+        "서울 이틀 일정", "Two days in Seoul", "首爾兩日行程",
+        "ソウル2日間の予定", "首尔两日行程", "Dua hari di Seoul",
+    )),
+    "tea": ("u", "tea-bag-leaf-tea", (
+        "잎차와 티백", "Loose tea or tea bags", "茶葉與茶包",
+        "茶葉とティーバッグ", "茶叶与茶包", "Teh seduh atau teh celup",
+    )),
+    "nutrition": ("y", "nutrition-label-serving-versus-package", (
+        "영양표", "Nutrition labels", "營養標示",
+        "栄養表示", "营养标签", "Label gizi",
+    )),
+    "baby": ("x", "seoul-shilla-baby-cot-request", (
+        "신라호텔 유아용품", "Shilla baby items", "新羅飯店嬰兒用品",
+        "新羅ホテルのベビー用品", "新罗酒店婴儿用品", "Perlengkapan bayi di Shilla",
+    )),
+    "sledding": ("w", "ttukseom-sledding-hangang-bus-stamp-2026", (
+        "한강 눈썰매", "Hangang sledding", "漢江雪橇",
+        "漢江の雪そり", "汉江雪橇", "Seluncur salju di Hangang",
+    )),
+    "palaces": ("z", "palace-tickets-family", (
+        "고궁 입장료", "Seoul palace tickets", "首爾宮殿門票",
+        "ソウルの古宮の入場料", "首尔宫殿门票", "Tiket istana Seoul",
+    )),
+    "jeju": ("v", "jeju-east-coast-stay", (
+        "제주 버스와 숙소", "Jeju buses and rooms", "濟州公車與住宿",
+        "済州のバスと宿", "济州公交与住宿", "Bus dan penginapan di Jeju",
+    )),
+    "japan-data": ("1", "japan-mobile-data-options", (
+        "일본 데이터", "Mobile data in Japan", "日本上網用量",
+        "日本でのデータ通信量", "日本上网流量", "Data seluler di Jepang",
+    )),
+    "wellness": ("2", "wellness-jeju", (
+        "웰니스 관광지", "Korea wellness trips", "韓國療癒旅遊",
+        "韓国のウェルネス旅行", "韩国康养旅行", "Wisata kebugaran di Korea",
+    )),
+}
+
+
+def fold(value):
+    """Normalize only for local task discovery. Article matching stays exact."""
+    return " ".join(unicodedata.normalize("NFKC", value).casefold().replace("’", "'").split())
+
+
+def task_row(key, language, localized):
+    code, topic, names = TASKS[key]
+    language_name = names[LANGUAGES.index(language)]
+    if code == "b":
+        actions = [{"label": language_name, "url": WEB + "luggage.html#" + language}]
+        status = "available"
+    else:
+        edition = localized.get((topic, language))
+        actions = edition["actions"] if edition else []
+        status = "unavailable" if not edition else "available"
+        if edition and len(actions) < len(localized[topic, "ko"]["actions"]):
+            status = "partial"
+        if code == "j" and edition:
+            actions = [{"label": language_name, "url": WEB + "jeonju.html#" + language}]
+    return {"id": key, "name": language_name, "language": language, "status": status,
+            "actions": actions}
+
+
+def selected_language(language):
+    if language is None:
+        raise LookupIssue("choose_task_language")
+    if language not in LANGUAGES:
+        raise LookupIssue("unsupported_language")
+    return language
+
+
+def browse(language, query=None):
+    """Return matching public choices, even when the requested edition is incomplete."""
+    selected_language(language)
+    _, localized = indexes()
+    terms = []
+    if query is not None:
+        line = query.removesuffix("\n").removesuffix("\r")
+        if not 1 <= len(line) <= 96 or not line.isprintable() or not fold(line):
+            raise LookupIssue("expected_one_keyword_line")
+        terms = fold(line).split()
+    choices = []
+    for key, (_, _, names) in TASKS.items():
+        item = task_row(key, language, localized)
+        labels = [t["label"] for t in item["actions"]]
+        search = fold(" ".join([key, key.replace("-", " "), *names, *labels]))
+        if all(term in search for term in terms):
+            choices.append(item)
+    return {"language": language, "tasks": choices}
+
+
+def task_list(text, language, card_lang=None):
+    """Build a list only for exact task names. A keyword search never selects on its own."""
+    selected_language(language)
+    if card_lang is not None:
+        selected_language(card_lang)
+        if language == card_lang:
+            raise LookupIssue("same_card_language")
+    lines = text.replace("\r\n", "\n").removesuffix("\n").split("\n")
+    if not 1 <= len(lines) <= 8 or not lines[0]:
+        raise LookupIssue("expected_one_to_eight")
+    names = {}
+    for key, (_, _, labels) in TASKS.items():
+        for label in (key, *labels):
+            if names.setdefault(fold(label), key) != key:
+                raise LookupIssue("catalog_changed")
+    selected = []
+    for line in lines:
+        key = names.get(fold(line))
+        if not key or not line.isprintable() or len(line) > 96:
+            raise LookupIssue("unknown_task")
+        if key in selected:
+            raise LookupIssue("repeated_task")
+        selected.append(key)
+
+    _, localized = indexes()
+    sequence = "".join(TASKS[key][0] for key in selected)
+    version = guide_version(sequence)
+
+    def side(code):
+        choices = [task_row(key, code, localized) for key in selected]
+        # The web list can show Korean when an edition is missing.
+        # Require a supported first side. Report every gap on the other side.
+        fallback = [i for i, task in enumerate(choices, 1) if task["status"] == "unavailable"]
+        partial = [i for i, task in enumerate(choices, 1) if task["status"] == "partial"]
+        return {"language": code, "url": WEB + f"#v{version}.{code}.{sequence}",
+                "korean_tools": fallback, "partial_tools": partial, "tasks": choices}
+
+    first = side(language)
+    if first["korean_tools"]:
+        raise LookupIssue("no_matching_tool")
+    result = {"guide_list": first}
+    if card_lang is not None:
+        result["card"] = {
+            "url": WEB + f"card.html#c{version}.{language}.{card_lang}.{sequence}",
+            "left": {k: v for k, v in first.items() if k != "tasks"},
+            "right": side(card_lang),
+        }
+    return result
+
+
+def read_input():
+    raw = sys.stdin.buffer.read(4097)
+    if len(raw) > 4096:
+        raise LookupIssue("input_too_long")
+    return raw
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--lang", help="Request an edition: " + ", ".join(LANGUAGES))
     parser.add_argument("--card-lang", help="Add a bilingual QR card link with a second language")
-    parser.add_argument("--guide-list", action="store_true", help="Add one ordered web list in a shared language")
+    parser.add_argument("--guide-list", action="store_true", help="Include an ordered list for articles")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--browse", action="store_true", help="List task names and availability")
+    mode.add_argument("--search", action="store_true", help="Look up keywords on one UTF-8 line")
+    mode.add_argument("--tasks", action="store_true", help="Build a list from 1 to 8 task IDs or names")
     args = parser.parse_args()
     try:
-        raw = sys.stdin.buffer.read(4097)
-        if len(raw) > 4096:
-            raise LookupIssue("input_too_long")
-        if not raw.isascii():
-            raise LookupIssue("unlisted_address")
-        result = resolve(raw.decode("ascii"), args.lang, args.card_lang, args.guide_list)
+        if args.browse or args.search:
+            if args.card_lang is not None or args.guide_list:
+                raise LookupIssue("choose_tasks_first")
+            result = browse(args.lang, read_input().decode("utf-8") if args.search else None)
+        elif args.tasks:
+            result = task_list(read_input().decode("utf-8"), args.lang, args.card_lang)
+        else:
+            raw = read_input()
+            if not raw.isascii():
+                raise LookupIssue("unlisted_address")
+            result = resolve(raw.decode("ascii"), args.lang, args.card_lang, args.guide_list)
+    except UnicodeDecodeError:
+        print(json.dumps({"error": "invalid_utf8"}))
+        return 2
     except (OSError, ValueError, LookupIssue) as exc:
         error = str(exc) if isinstance(exc, LookupIssue) else "catalog_unavailable"
         print(json.dumps({"error": error}))

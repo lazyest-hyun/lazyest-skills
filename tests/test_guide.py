@@ -30,10 +30,10 @@ def run(data, *args):
 class GuideTest(unittest.TestCase):
     def test_real_catalog(self):
         rows = guide.catalog()
-        self.assertEqual(len(rows), 80)
-        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 83)
+        self.assertEqual(len(rows), 106)
+        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 115)
         self.assertEqual(Counter(x["language"] for x in rows.values()),
-                         {lang: 25 if lang == "ko" else 11 for lang in guide.LANGUAGES})
+                         {lang: 31 if lang == "ko" else 15 for lang in guide.LANGUAGES})
         for url, row in rows.items():
             data = guide.resolve(url.rstrip("/"))
             self.assertIsNone(data["bundle"])
@@ -214,9 +214,9 @@ class GuideTest(unittest.TestCase):
 
     def test_tools_without_an_article_in_that_language(self):
         entries, links = guide.indexes()
-        self.assertEqual(len(links), 132)
-        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 140)
-        self.assertEqual(sum(v["tool_only"] for v in links.values()), 27 + 5 * (len(guide.LANGUAGES) - 1))
+        self.assertEqual(len(links), 168)
+        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 182)
+        self.assertEqual(sum(v["tool_only"] for v in links.values()), 27 + 7 * (len(guide.LANGUAGES) - 1))
         source = article("ko", REDACT)
         item = guide.resolve(source, "en")["articles"][0]
         self.assertEqual(item["article_language"], "ko")
@@ -271,6 +271,104 @@ class GuideTest(unittest.TestCase):
             self.assertEqual(result.stderr, b"")
             self.assertEqual(list(json.loads(result.stdout)), ["error"])
             self.assertNotIn(b"demo", result.stdout)
+
+    def test_travel_articles_and_pulse(self):
+        palace = article("en", "seoul-palaces")
+        fees = article("ko", "palace-tickets-family")
+        jeju = article("ja", "jeju-east-coast-stay")
+        mobile = article("ko", "japan-mobile-data-options")
+        story, source = guide.PULSE
+        items = [palace, jeju, fees, story, mobile, source]
+        for lang in guide.LANGUAGES:
+            other = "ja" if lang == "ko" else "ko"
+            result = guide.resolve("\n".join(items), lang, other, True)
+            rows = result["articles"]
+            self.assertEqual([x["source"] for x in rows], items)
+            self.assertEqual([len(x["actions"]) for x in rows], [1, 2, 1, 1, 1, 1])
+            self.assertEqual([x["article"] for x in rows[3::2]], [story, source])
+            self.assertEqual([x["tool_only"] for x in rows[3::2]], [lang != "ko"] * 2)
+            self.assertEqual(result["card"]["url"], guide.WEB + f"card.html#c3.{lang}.{other}.zv21")
+            self.assertEqual(result["guide_list"]["article_positions"], [1, 2, 1, 3, 4, 3])
+            self.assertEqual(guide.resolve(jeju, lang, other)["card"]["url"],
+                             guide.WEB + f"card.html#c2.{lang}.{other}.v")
+            self.assertEqual(result["guide_list"]["url"], guide.WEB + f"#v3.{lang}.zv21")
+            self.assertEqual(result["articles"][0]["actions"], result["articles"][2]["actions"])
+            self.assertIsNone(result["bundle"])
+
+    def test_only_known_pulse_links(self):
+        source = next(iter(guide.PULSE))
+        for text in [source + "?data=example", source + "#alias", source.replace("pulse.", "pick."),
+                     source.replace("https:", "http:"), source.replace("issue-", "other-"),
+                     "https://pulse.lazyest.com/posts/", source + "another"]:
+            with self.assertRaisesRegex(guide.LookupIssue, "unlisted_address"):
+                guide.resolve(text)
+
+    def test_task_discovery_does_not_auto_choose(self):
+        for lang in guide.LANGUAGES:
+            items = guide.browse(lang)["tasks"]
+            self.assertEqual(len(items), 28)
+            self.assertEqual(len({v["id"] for v in items}), 28)
+            for row in items:
+                exact = guide.browse(lang, row["name"])["tasks"]
+                self.assertIn(row, exact)
+                if row["status"] == "unavailable":
+                    self.assertEqual(row["actions"], [])
+                    with self.assertRaisesRegex(guide.LookupIssue, "no_matching_tool"):
+                        guide.task_list(row["id"], lang)
+                else:
+                    self.assertEqual(guide.task_list(row["id"], lang), guide.task_list(row["name"], lang))
+        self.assertEqual([x["id"] for x in guide.browse("en", "제주 버스")["tasks"]], ["jeju"])
+        self.assertGreater(len(guide.browse("ja", "荷物")["tasks"]), 1)
+        self.assertEqual(guide.browse("ko", "imaginary-sample-task")["tasks"], [])
+        with self.assertRaisesRegex(guide.LookupIssue, "unknown_task"):
+            guide.task_list("荷物", "ja")
+
+    def test_mixed_task_names_and_scripts(self):
+        answer = guide.task_list("jeju\n웰니스 관광지\nMobile data in Japan\n荷物の個数", "ko", "ja")
+        self.assertEqual(answer["card"]["url"], guide.WEB + "card.html#c3.ko.ja.v21b")
+        self.assertEqual(answer["card"]["right"]["url"], guide.WEB + "#v3.ja.v21b")
+        self.assertEqual(answer["guide_list"]["url"], guide.WEB + "#v3.ko.v21b")
+        self.assertEqual(answer["guide_list"]["tasks"][-1]["actions"][0]["url"], guide.WEB + "luggage.html#ko")
+        self.assertEqual(answer["card"]["right"]["korean_tools"], [])
+        self.assertEqual(guide.task_list("jeonju\nbag-count", "en")["guide_list"]["url"],
+                         guide.WEB + "#v1.en.jb")
+        gaps = guide.task_list("csv\nscreenshot\nleave", "ko", "en")["card"]["right"]
+        self.assertEqual(gaps["korean_tools"], [1])
+        self.assertEqual(gaps["partial_tools"], [2, 3])
+        self.assertEqual(gaps["tasks"][0]["actions"], [])
+        self.assertEqual(guide.task_list("palaces\njeju", "ko")["guide_list"]["url"],
+                         guide.WEB + "#v2.ko.zv")
+
+    def test_task_limits_and_omitted_input(self):
+        for text, reason in [
+            ("", "expected_one_to_eight"), ("tea\n잎차와 티백", "repeated_task"),
+            ("jeju\nwellness\nseoul\ntea\nbusan\nmuseum\nphoto\niphone\nleave", "expected_one_to_eight"),
+            ("jeju\n\ntea", "unknown_task"), ("jeju\u200b", "unknown_task"),
+            ("https://pick.lazyest.com/ko/articles/not-a-task/", "unknown_task"),
+            ("jeju\nprivate-query-example", "unknown_task"),
+        ]:
+            raw = run(text.encode(), "--lang", "ko", "--tasks")
+            self.assertEqual((raw.returncode, raw.stderr), (2, b""))
+            self.assertEqual(json.loads(raw.stdout), {"error": reason})
+        for raw, args, message in [
+            (b"jeju", ["--tasks"], "choose_task_language"),
+            (b"tea", ["--tasks", "--lang", "en", "--card-lang", "en"], "same_card_language"),
+            (b"tea", ["--search", "--lang", "xx"], "unsupported_language"),
+            (b"jeju\ntea", ["--search", "--lang", "ja"], "expected_one_keyword_line"),
+            (b"tea", ["--search", "--lang", "en", "--card-lang", "ko"], "choose_tasks_first"),
+            (b"\xff", ["--tasks", "--lang", "ko"], "invalid_utf8"),
+            (b"a" * 4097, ["--search", "--lang", "ko"], "input_too_long"),
+        ]:
+            result = run(raw, *args)
+            self.assertEqual((result.returncode, result.stderr), (2, b""))
+            self.assertEqual(json.loads(result.stdout), {"error": message})
+
+    def test_task_examples_from_another_directory(self):
+        q = run("제주 버스\n".encode(), "--lang", "ko", "--search")
+        self.assertEqual([x["id"] for x in json.loads(q.stdout)["tasks"]], ["jeju"])
+        group = run(b"jeju\nwellness\n", "--lang", "ko", "--tasks", "--card-lang", "ja")
+        self.assertEqual(json.loads(group.stdout)["card"]["url"], guide.WEB + "card.html#c3.ko.ja.v2")
+        self.assertEqual(len(json.loads(run(b"", "--browse", "--lang", "id").stdout)["tasks"]), 28)
 
 
 if __name__ == "__main__":

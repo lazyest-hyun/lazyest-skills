@@ -12,6 +12,33 @@
 
 설치 없이 필요한 도구를 8개까지 고르고 순서를 바꿔 보세요. 동행이 같은 목록을 열 수 있도록 주소나 QR을 보여 주세요. 검색어와 짐 개수는 공유 주소에 들어가지 않습니다.
 
+### 글 주소 없이 시작하기 · Start with a task
+
+| 하고 싶은 일 | 바로 열기 | English |
+| --- | --- | --- |
+| 제주공항에서 성산으로 가서 네 명이 묵기 | [도착이 빠른 버스](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus.html#afternoon) · [침실과 정원](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay.html#four) | [Buses](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-en.html#afternoon) · [Rooms](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-en.html#four) |
+| 숙박과 명상이 가능한 제주 여행지 고르기 | [11곳에서 3곳으로](https://lazyest-hyun.github.io/lazyest-skills/korea-rest.html#jeju) | [Three stays in Jeju](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-en.html#jeju) |
+| 일본에서 두 사람의 데이터 사용량 비교하기 | [하루에 몰아 쓴 경우](https://lazyest-hyun.github.io/lazyest-skills/japan-data.html#surge) | [Daily or trip allowance](https://lazyest-hyun.github.io/lazyest-skills/japan-data-en.html#surge) |
+| 가족의 서울 고궁 입장료 비교하기 | [나이별 표 고르기](https://lazyest-hyun.github.io/lazyest-skills/palaces.html#family) | [Palace tickets](https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html#family) |
+
+[제주 교통·숙소와 웰니스 한·일 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c3.ko.ja.v2) 한 장을 동행에게 보여 주세요. 일본 여행을 준비할 때는 [데이터 비교와 짐 찾기](https://lazyest-hyun.github.io/lazyest-skills/card.html#c3.ko.ja.1b)를 함께 열 수 있습니다. 링크를 아는 사람은 선택한 도구와 순서를 볼 수 있습니다.
+
+[Open the Jeju list in English](https://lazyest-hyun.github.io/lazyest-skills/#v3.en.v2) or [open the Japan list in English](https://lazyest-hyun.github.io/lazyest-skills/#v3.en.1b). Each reader can change the language. Confirm current schedules, room policies and plan terms with the provider.
+
+**내 기기에서 찾기 · Local lookup**
+
+Python 3.9 이상에서 저장소 최상위 폴더를 열고 아래 예제를 실행해 보세요. 첫 명령은 한국어 목록, 둘째는 ‘제주 버스’의 검색 결과, 셋째는 선택한 두 주제의 한·일 카드 주소를 보여 줍니다.
+
+From the repository root, list the 28 tasks, look up Jeju buses, then build a card using the two task IDs. The commands read the local guide. Opening a result requires a connection.
+
+```sh
+python3 -IB skills/lazyest-guide/scripts/find.py --browse --lang ko
+printf '%s\n' '제주 버스' | python3 -IB skills/lazyest-guide/scripts/find.py --search --lang ko
+printf '%s\n' jeju wellness | python3 -IB skills/lazyest-guide/scripts/find.py --tasks --lang ko --card-lang ja
+```
+
+[사용법과 지원 언어](skills/lazyest-guide/SKILL.md) · [도구와 원문 목록](skills/lazyest-guide/references/links.md)
+
 **서울 가족 여행과 장보기 · Seoul with kids and grocery shopping**
 
 [아이와 서울 여행 한·영 카드](https://lazyest-hyun.github.io/lazyest-skills/card.html#c2.ko.en.xsnw) 한 장에서 숙소 준비, 입장 마감, 이틀 일정과 눈썰매장 운영 시간을 확인하세요.

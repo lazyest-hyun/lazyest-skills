@@ -1,4 +1,4 @@
 interface:
   display_name: "Lazyest Guide"
-  short_description: "Pick 글을 읽고 쓸 도구를 찾거나 원하는 언어로 모읍니다"
-  default_prompt: "Use $lazyest-guide to turn my Gangneung and Seoul Pick links into one Traditional Chinese toolkit."
+  short_description: "여행과 장보기에 쓸 도구를 찾아 두 언어의 QR 카드로 묶습니다"
+  default_prompt: "Use $lazyest-guide to make a Korean and Japanese QR card for Jeju airport buses, rooms and wellness destinations."

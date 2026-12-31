@@ -2,7 +2,7 @@
 
 [한국어](#%ED%95%9C%EA%B5%AD%EC%96%B4) · [English](#english) · [繁體中文](#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) · [日本語](#%E6%97%A5%E6%9C%AC%E8%AA%9E) · [简体中文](#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) · [Bahasa Indonesia](#bahasa-indonesia)
 
-[Lazyest Pick](https://pick.lazyest.com/) → [Lazyest Tools](https://lazyest.com/tools)　·　[2026-12-30](https://lazyest.com/resources.json)
+[Lazyest Pick](https://pick.lazyest.com/) · [Lazyest Pulse](https://pulse.lazyest.com/) → [Lazyest Tools](https://lazyest.com/tools)　·　[2026-12-30](https://lazyest.com/resources.json)
 
 ## 한국어
 
@@ -13,6 +13,12 @@
 
 | 하고 싶은 일 | 읽은 글 |
 | --- | --- |
+| [2027 웰니스 관광지 88곳 찾기](https://lazyest-hyun.github.io/lazyest-skills/korea-rest.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
+| [2027 웰니스 관광지 88곳 찾기](https://lazyest-hyun.github.io/lazyest-skills/korea-rest.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
+| [고궁 입장료 계산](https://lazyest-hyun.github.io/lazyest-skills/palaces.html) | [서울 고궁 입장료: 국적·가족 나이와 창덕궁 후원으로 계산하기](https://pick.lazyest.com/ko/articles/palace-tickets-family/) |
+| [고궁 입장료 계산](https://lazyest-hyun.github.io/lazyest-skills/palaces.html) | [경복궁, 창덕궁, 덕수궁 비교: 관람시간과 예약 조건으로 고르기](https://pick.lazyest.com/ko/articles/seoul-palaces/) |
+| [제주공항과 고성리 사이 버스 찾기](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus.html) · [플레이스 캠프와 하도락 객실 정원 대조](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay.html) | [제주 동쪽 숙소: 성산 플레이스 캠프와 구좌 하도락 비교](https://pick.lazyest.com/ko/articles/jeju-east-coast-stay/) |
+| [로밍·eSIM·에그 기본량 비교](https://lazyest-hyun.github.io/lazyest-skills/japan-data.html) | [일본 여행 데이터: 로밍·eSIM·와이파이의 용량과 사용일](https://pick.lazyest.com/ko/articles/japan-mobile-data-options/) |
 | [서울신라호텔 유아 물품 대여 문의](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#ko) | [서울신라호텔 아기 침대: 권장연령과 18시 준비 안내](https://pick.lazyest.com/ko/articles/seoul-shilla-baby-cot-request/) |
 | [한강 눈썰매장 시간 비교 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#ko) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
 | [미국 영양표를 같은 양으로 비교](https://lazyest-hyun.github.io/lazyest-skills/label.html#ko) | [미국 영양정보 읽기: 1회분과 한 포장, 같은 양으로 비교하기](https://pick.lazyest.com/ko/articles/nutrition-label-serving-versus-package/) |
@@ -50,6 +56,10 @@ For individual bookings at the Children’s Museum, enter within **20 minutes** 
 
 | What to do next | Pick article |
 | --- | --- |
+| [Palace ticket costs](https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html) | [Seoul palace tickets: family ages, nationality and the Secret Garden](https://pick.lazyest.com/en/articles/palace-tickets-family/) |
+| [Palace ticket costs](https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html) | [Gyeongbokgung, Changdeokgung or Deoksugung: hours, closures and tickets](https://pick.lazyest.com/en/articles/seoul-palaces/) |
+| [Find buses between Jeju Airport and Goseong](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-en.html) · [Compare Playce Camp and Hadorak room capacity](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-en.html) | [East Jeju stays: Playce Camp in Seongsan or Hadorak in Gujwa?](https://pick.lazyest.com/en/articles/jeju-east-coast-stay/) |
+| [Compare roaming, eSIM and shared Wi-Fi](https://lazyest-hyun.github.io/lazyest-skills/japan-data-en.html) | [Japan mobile data: roaming, eSIM and shared Wi-Fi limits](https://pick.lazyest.com/en/articles/japan-mobile-data-options/) |
 | [Ask about baby items at The Shilla Seoul](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#en) | [The Shilla Seoul baby cot: recommended age and preparation by 18:00](https://pick.lazyest.com/en/articles/seoul-shilla-baby-cot-request/) |
 | [Compare US labels at the same weight](https://lazyest-hyun.github.io/lazyest-skills/label.html#en) | [US Nutrition Facts: calculate a serving, the whole package and what you ate](https://pick.lazyest.com/en/articles/nutrition-label-serving-versus-package/) |
 | [Match two stays and the public parking addresses](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#english) | [Jeonju Ihwa Gotaek: rooms, shared bedding and public parking](https://pick.lazyest.com/en/articles/jeonju-hanok-stay-location/) |
@@ -66,6 +76,8 @@ For individual bookings at the Children’s Museum, enter within **20 minutes** 
 
 | What to do next | Korean article |
 | --- | --- |
+| [Explore Korea’s 88 wellness destinations for 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-en.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
+| [Explore Korea’s 88 wellness destinations for 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-en.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [Compare Hangang sledding hours · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#en) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
 | [Compare tea costs](https://lazyest-hyun.github.io/lazyest-skills/tea.html#en) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [Ask about canceling before check-in](https://lazyest.com/en/toyoko-stay#task=cancel) · [Ask about leaving early after check-in](https://lazyest.com/en/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
@@ -89,6 +101,10 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | Pick 原文 |
 | --- | --- |
+| [古宮票價試算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hant.html) | [首爾古宮門票：國籍、家庭年齡與昌德宮後苑](https://pick.lazyest.com/zh-hant/articles/palace-tickets-family/) |
+| [古宮票價試算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hant.html) | [景福宮、昌德宮、德壽宮：時間、休宮與預約比較](https://pick.lazyest.com/zh-hant/articles/seoul-palaces/) |
+| [查濟州機場往返古城的巴士](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-zh-hant.html) · [比較 Playce Camp 與 Hadorak 的房型與人數](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-zh-hant.html) | [濟州東部住宿：城山Playce Camp還是舊左Hadorak？](https://pick.lazyest.com/zh-hant/articles/jeju-east-coast-stay/) |
+| [比較漫遊、eSIM 和分享器](https://lazyest-hyun.github.io/lazyest-skills/japan-data-zh-hant.html) | [日本旅行上網：漫遊、eSIM與共享Wi-Fi的流量和使用天數](https://pick.lazyest.com/zh-hant/articles/japan-mobile-data-options/) |
 | [詢問首爾新羅飯店的嬰幼兒用品](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#zh-hant) | [首爾新羅飯店嬰兒床：建議月齡與18點前備妥說明](https://pick.lazyest.com/zh-hant/articles/seoul-shilla-baby-cot-request/) |
 | [等重比較美國營養標示](https://lazyest-hyun.github.io/lazyest-skills/label.html#zh-hant) | [美國Nutrition Facts：按一份、整包與實際食用量計算](https://pick.lazyest.com/zh-hant/articles/nutrition-label-serving-versus-package/) |
 | [核對兩家住宿與停車場地址](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87) | [全州梨花古宅：客房、寢具與公共停車場選擇](https://pick.lazyest.com/zh-hant/articles/jeonju-hanok-stay-location/) |
@@ -105,6 +121,8 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韓文原文 |
 | --- | --- |
+| [找 2027 年韓國 88 處康養景點](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hant.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
+| [找 2027 年韓國 88 處康養景點](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hant.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [比較漢江雪橇場時間 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#zh-hant) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
 | [比較茶葉與茶包花費](https://lazyest-hyun.github.io/lazyest-skills/tea.html#zh-hant) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [入住前詢問取消費用](https://lazyest.com/zh-hant/toyoko-stay#task=cancel) · [入住後詢問提早退房](https://lazyest.com/zh-hant/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
@@ -125,6 +143,10 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 次にしたいこと | Pick の記事 |
 | --- | --- |
+| [古宮の入場料計算](https://lazyest-hyun.github.io/lazyest-skills/palaces-ja.html) | [ソウルの古宮入場料：国籍・家族の年齢と昌徳宮後苑](https://pick.lazyest.com/ja/articles/palace-tickets-family/) |
+| [古宮の入場料計算](https://lazyest-hyun.github.io/lazyest-skills/palaces-ja.html) | [景福宮・昌徳宮・徳寿宮：時間、休宮日と予約で選ぶ](https://pick.lazyest.com/ja/articles/seoul-palaces/) |
+| [済州空港と古城を結ぶバスを検索](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-ja.html) · [Playce Camp と Hadorak の客室定員を比較](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-ja.html) | [済州島東部の宿：城山のPlayce Campと旧左のHadorakを比較](https://pick.lazyest.com/ja/articles/jeju-east-coast-stay/) |
+| [ローミング・eSIM・Wi-Fiの比較](https://lazyest-hyun.github.io/lazyest-skills/japan-data-ja.html) | [日本旅行の通信：ローミング・eSIM・Wi-Fiの容量と利用日数](https://pick.lazyest.com/ja/articles/japan-mobile-data-options/) |
 | [ソウル新羅ホテルのベビー用品を確認](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#ja) | [ソウル新羅ホテルのベビーベッド：推奨月齢と18時までの準備](https://pick.lazyest.com/ja/articles/seoul-shilla-baby-cot-request/) |
 | [米国の栄養表示を同じ重さで比較](https://lazyest-hyun.github.io/lazyest-skills/label.html#ja) | [米国Nutrition Factsの読み方：1回分・1包装・実際に食べた量](https://pick.lazyest.com/ja/articles/nutrition-label-serving-versus-package/) |
 | [宿2軒と駐車場の住所を照合](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E6%97%A5%E6%9C%AC%E8%AA%9E) | [全州イファ古宅：客室・寝具と公営駐車場の選び方](https://pick.lazyest.com/ja/articles/jeonju-hanok-stay-location/) |
@@ -141,6 +163,8 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 次にしたいこと | 韓国語の元記事 |
 | --- | --- |
+| [韓国ウェルネス観光地88選を探す](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-ja.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
+| [韓国ウェルネス観光地88選を探す](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-ja.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [漢江のそり場の時間を比較 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#ja) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
 | [茶葉とティーバッグの購入費](https://lazyest-hyun.github.io/lazyest-skills/tea.html#ja) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [チェックイン前にキャンセル料を確認する](https://lazyest.com/ja/toyoko-stay#task=cancel) · [チェックイン後に早めの退室について聞く](https://lazyest.com/ja/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
@@ -161,6 +185,10 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | Pick 原文 |
 | --- | --- |
+| [古宫票价计算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hans.html) | [首尔古宫门票：国籍、家庭年龄与昌德宫后苑](https://pick.lazyest.com/zh-hans/articles/palace-tickets-family/) |
+| [古宫票价计算](https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hans.html) | [景福宫、昌德宫、德寿宫：时间、休宫与预约比较](https://pick.lazyest.com/zh-hans/articles/seoul-palaces/) |
+| [查询济州机场往返古城的巴士](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-zh-hans.html) · [比较 Playce Camp 与 Hadorak 的房型和人数](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-zh-hans.html) | [济州东部住宿：城山Playce Camp还是旧左Hadorak？](https://pick.lazyest.com/zh-hans/articles/jeju-east-coast-stay/) |
+| [比较漫游、eSIM 和随身 Wi-Fi](https://lazyest-hyun.github.io/lazyest-skills/japan-data-zh-hans.html) | [日本旅行上网：漫游、eSIM与共享Wi-Fi的流量和计费天数](https://pick.lazyest.com/zh-hans/articles/japan-mobile-data-options/) |
 | [询问首尔新罗酒店的婴幼儿用品](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#zh-hans) | [首尔新罗酒店婴儿床：建议月龄与18点前准备说明](https://pick.lazyest.com/zh-hans/articles/seoul-shilla-baby-cot-request/) |
 | [按相同重量比较美国营养标签](https://lazyest-hyun.github.io/lazyest-skills/label.html#zh-hans) | [美国Nutrition Facts：按一份、整包与实际食用量计算](https://pick.lazyest.com/zh-hans/articles/nutrition-label-serving-versus-package/) |
 | [核对两家住宿和停车场的地址](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87) | [全州梨花古宅：客房、寝具与公共停车场选择](https://pick.lazyest.com/zh-hans/articles/jeonju-hanok-stay-location/) |
@@ -177,6 +205,8 @@ For screenshot checks, use an original JPG or PNG and an opaque redacted PNG of 
 
 | 想做的事 | 韩文原文 |
 | --- | --- |
+| [查找 2027 年韩国 88 处康养目的地](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
+| [查找 2027 年韩国 88 处康养目的地](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [对比汉江雪橇场时间 · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#zh-hans) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
 | [比较散茶和茶包的花费](https://lazyest-hyun.github.io/lazyest-skills/tea.html#zh-hans) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [入住前询问取消费用](https://lazyest.com/zh-hans/toyoko-stay#task=cancel) · [入住后询问提前退房](https://lazyest.com/zh-hans/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
@@ -198,6 +228,10 @@ Untuk reservasi perorangan di Museum Anak, masuk dalam **20 menit** sejak sesi d
 
 | Langkah berikutnya | Artikel Pick |
 | --- | --- |
+| [Hitung biaya tiket istana](https://lazyest-hyun.github.io/lazyest-skills/palaces-id.html) | [Tiket istana Seoul: usia keluarga, kewarganegaraan dan Secret Garden](https://pick.lazyest.com/id/articles/palace-tickets-family/) |
+| [Hitung biaya tiket istana](https://lazyest-hyun.github.io/lazyest-skills/palaces-id.html) | [Gyeongbokgung, Changdeokgung atau Deoksugung: jam dan reservasi](https://pick.lazyest.com/id/articles/seoul-palaces/) |
+| [Cari bus Bandara Jeju–Goseong](https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-id.html) · [Bandingkan kapasitas kamar Playce Camp dan Hadorak](https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-id.html) | [Menginap di timur Jeju: Playce Camp Seongsan atau Hadorak Gujwa?](https://pick.lazyest.com/id/articles/jeju-east-coast-stay/) |
+| [Bandingkan roaming, eSIM dan Wi-Fi bersama](https://lazyest-hyun.github.io/lazyest-skills/japan-data-id.html) | [Data untuk Jepang: batas roaming, eSIM dan Wi-Fi bersama](https://pick.lazyest.com/id/articles/japan-mobile-data-options/) |
 | [Tanyakan perlengkapan bayi di The Shilla Seoul](https://lazyest-hyun.github.io/lazyest-skills/amenities.html#id) | [Boks bayi The Shilla Seoul: usia anjuran dan persiapan hingga pukul 18.00](https://pick.lazyest.com/id/articles/seoul-shilla-baby-cot-request/) |
 | [Bandingkan label AS untuk berat yang sama](https://lazyest-hyun.github.io/lazyest-skills/label.html#id) | [Nutrition Facts AS: hitung satu sajian, seluruh kemasan dan jumlah yang dimakan](https://pick.lazyest.com/id/articles/nutrition-label-serving-versus-package/) |
 | [Cocokkan dua penginapan dan alamat parkir](https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md#bahasa-indonesia) | [Ihwa Gotaek di Jeonju: kamar, perlengkapan tidur dan parkir umum](https://pick.lazyest.com/id/articles/jeonju-hanok-stay-location/) |
@@ -214,6 +248,8 @@ Untuk reservasi perorangan di Museum Anak, masuk dalam **20 menit** sejak sesi d
 
 | Langkah berikutnya | Artikel bahasa Korea |
 | --- | --- |
+| [Jelajahi 88 destinasi kebugaran Korea 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-id.html) | [제주 웰니스 11곳 중 ‘스테이’와 ‘힐링·명상’이 겹치는 세 곳](https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/) |
+| [Jelajahi 88 destinasi kebugaran Korea 2027](https://lazyest-hyun.github.io/lazyest-skills/korea-rest-id.html) | [문화체육관광부, 2027 우수 웰니스 관광지 88곳 선정](https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/) |
 | [Bandingkan jam seluncur salju di Hangang · 12.31–02.14 (2026–27)](https://lazyest-hyun.github.io/lazyest-skills/winter.html#id) | [뚝섬 눈썰매장 12월 31일 개장 예정, 한강버스 왕복하면 얼마?](https://pick.lazyest.com/ko/articles/ttukseom-sledding-hangang-bus-stamp-2026/) |
 | [Bandingkan biaya teh](https://lazyest-hyun.github.io/lazyest-skills/tea.html#id) | [세작 잎차 vs 티백: 가격·분량·도구로 고르기](https://pick.lazyest.com/ko/articles/tea-bag-leaf-tea/) |
 | [Tanyakan biaya pembatalan sebelum check-in](https://lazyest.com/id/toyoko-stay#task=cancel) · [Tanyakan cara memperpendek masa inap setelah check-in](https://lazyest.com/id/toyoko-stay#task=shorten) | [토요코인 취소 수수료: 첫날 정오와 연박 단축 오전 10시](https://pick.lazyest.com/ko/articles/toyoko-cancel-time-window/) |
