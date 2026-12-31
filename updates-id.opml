@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Lazyest · Bahasa Indonesia</title>
+  </head>
+  <body>
+    <outline type="rss" text="Lazyest Guide · Alat baru" title="Lazyest Guide · Alat baru" language="id" xmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates-id.xml" htmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates-id.html"/>
+    <outline type="rss" text="Lazyest Pick" title="Lazyest Pick" language="id" xmlUrl="https://pick.lazyest.com/id/feed.xml" htmlUrl="https://pick.lazyest.com/id/travel/"/>
+  </body>
+</opml>

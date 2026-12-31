@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Lazyest · English</title>
+  </head>
+  <body>
+    <outline type="rss" text="Lazyest Guide · New tools" title="Lazyest Guide · New tools" language="en" xmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates-en.xml" htmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates-en.html"/>
+    <outline type="rss" text="Lazyest Pick" title="Lazyest Pick" language="en" xmlUrl="https://pick.lazyest.com/en/feed.xml" htmlUrl="https://pick.lazyest.com/en/travel/"/>
+  </body>
+</opml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Lazyest · 简体中文</title>
+  </head>
+  <body>
+    <outline type="rss" text="Lazyest Guide · 新工具（简体中文）" title="Lazyest Guide · 新工具（简体中文）" language="zh-Hans" xmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hans.xml" htmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hans.html"/>
+    <outline type="rss" text="Lazyest Pick" title="Lazyest Pick" language="zh-Hans" xmlUrl="https://pick.lazyest.com/zh-hans/feed.xml" htmlUrl="https://pick.lazyest.com/zh-hans/travel/"/>
+  </body>
+</opml>
