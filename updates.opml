@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Lazyest · 한국어</title>
+  </head>
+  <body>
+    <outline type="rss" text="Lazyest Guide · 새 도구" title="Lazyest Guide · 새 도구" language="ko" xmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates.xml" htmlUrl="https://lazyest-hyun.github.io/lazyest-skills/updates.html"/>
+    <outline type="rss" text="Lazyest Pick" title="Lazyest Pick" language="ko" xmlUrl="https://pick.lazyest.com/ko/feed.xml" htmlUrl="https://pick.lazyest.com/ko/"/>
+    <outline type="rss" text="Lazyest Pulse" title="Lazyest Pulse" language="ko" xmlUrl="https://pulse.lazyest.com/rss.xml" htmlUrl="https://pulse.lazyest.com/"/>
+    <outline type="rss" text="Lazyest 도구 사용법" title="Lazyest 도구 사용법" language="ko" xmlUrl="https://lazyest.com/rss.xml" htmlUrl="https://lazyest.com/practice"/>
+  </body>
+</opml>

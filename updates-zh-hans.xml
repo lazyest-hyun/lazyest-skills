@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Lazyest Guide · 新工具（简体中文）</title>
+    <link>https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hans.html</link>
+    <description>按日期查找简体中文的旅行、生活和工作工具。可以使用 RSS，也可以选择来源生成订阅列表。</description>
+    <language>zh-Hans</language>
+    <atom:link href="https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hans.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Thu, 31 Dec 2026 19:53:32 GMT</pubDate>
+    <item>
+      <title>Mac 屏幕、MagSafe 3 和 AirPods 维修咨询卡</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/device-note-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/device-note-zh-hans.html</guid>
+      <category>生活</category>
+      <description>根据实际情况选好症状，用六种语言之一询问报价。还可比较维修总价与拒绝维修后另购新品的总费用。</description>
+      <pubDate>Thu, 31 Dec 2026 19:53:32 GMT</pubDate>
+    </item>
+    <item>
+      <title>2027年1月韩国旅行 · 比较休馆日与门票</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/korea-day-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/korea-day-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>从顺天湾到统营，选择韩国九处目的地的两个日期，比较休息日、售票截止时间和票价，保存可以给工作人员看的韩语问句。</description>
+      <pubDate>Thu, 31 Dec 2026 19:09:04 GMT</pubDate>
+    </item>
+    <item>
+      <title>找不到 Android 手机时</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/lost-phone-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/lost-phone-zh-hans.html</guid>
+      <category>生活</category>
+      <description>了解 Google 查找中心的响铃、标记为丢失和恢复出厂设置有什么区别。用双语对话卡向工作人员询问遗失的手机。</description>
+      <pubDate>Thu, 31 Dec 2026 15:50:30 GMT</pubDate>
+    </item>
+    <item>
+      <title>Windows 11 剪贴板中哪些项目会保留？</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/clipboard-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/clipboard-zh-hans.html</guid>
+      <category>工作与输入</category>
+      <description>清除历史记录或重启电脑后，固定项目仍会保留。用三条示例对比清除记录和单独删除。</description>
+      <pubDate>Thu, 31 Dec 2026 13:46:48 GMT</pubDate>
+    </item>
+    <item>
+      <title>显示器连接与购置费用</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/monitor-zh-hans.html</guid>
+      <category>生活</category>
+      <description>查看 M4 Mac mini 连接两台显示器所需的线缆。笔记本电脑外接一台 HDMI 显示器时，可比较两款贝尔金 USB-C 扩展坞的接口和费用。</description>
+      <pubDate>Thu, 31 Dec 2026 12:49:57 GMT</pubDate>
+    </item>
+    <item>
+      <title>韩语键盘与韩文打字练习</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/type-korean-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/type-korean-zh-hans.html</guid>
+      <category>工作与输入</category>
+      <description>点击屏幕键盘输入和复制韩文。从第一个音节到问候语，通过 30 道练习熟悉韩语两套式键盘。</description>
+      <pubDate>Thu, 31 Dec 2026 12:10:21 GMT</pubDate>
+    </item>
+    <item>
+      <title>韩国地名韩文查询与问路卡</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/place-card-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/place-card-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>查询首尔国立中央博物馆、釜山札嘎其市场等 16 个地点的韩文名称。复制到地图，照着招牌输入韩文，或保存双语问路卡。</description>
+      <pubDate>Thu, 31 Dec 2026 11:19:19 GMT</pubDate>
+    </item>
+    <item>
+      <title>牛奶价格计算器 · 比较200毫升和1升装，计入运费与剩余量</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hans.html</guid>
+      <category>生活</category>
+      <description>比较每杯牛奶的价格和整组购买的实付金额，分开计算运费、未开封的盒数和每盒不用的量。</description>
+      <pubDate>Thu, 31 Dec 2026 10:46:37 GMT</pubDate>
+    </item>
+    <item>
+      <title>2027 年上海与洛杉矶每周例会时间和夏令时换算</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/meeting-2027-zh-hans.html</guid>
+      <category>工作与输入</category>
+      <description>如果按洛杉矶每周三 17 点开会，上海的时间会从周四 9 点变为 8 点。逐周比较 2027 年的两种安排，保存选定的日程。</description>
+      <pubDate>Thu, 31 Dec 2026 07:09:11 GMT</pubDate>
+    </item>
+    <item>
+      <title>日本旅行流量计算器 · 比较漫游、eSIM 和随身 Wi-Fi</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/japan-data-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/japan-data-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>比较日本旅行全程 3 GB、每天 3 GB 和每天共享 5 GB，按每部手机的用量计算超出日期。</description>
+      <pubDate>Thu, 31 Dec 2026 03:08:47 GMT</pubDate>
+    </item>
+    <item>
+      <title>2027 韩国 88 处康养旅游目的地 · 按地区和主题查找</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/korea-rest-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>按地区与主题筛选韩国文化体育观光部公布的 2027 年 88 处目的地。用一个二维码分享最多四个地点及韩文名称。</description>
+      <pubDate>Thu, 31 Dec 2026 03:08:47 GMT</pubDate>
+    </item>
+    <item>
+      <title>济州机场 ↔ 城山古城里巴士时刻表</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/jeju-bus-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>比较济州机场往返城山邑古城里的 111、101、111-1 和深夜 101。查找最早到达的班次或从到达机场的目标时间倒推。</description>
+      <pubDate>Thu, 31 Dec 2026 02:25:37 GMT</pubDate>
+    </item>
+    <item>
+      <title>济州东部住宿比较 · Playce Camp 和 Hadorak</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/jeju-stay-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>比较城山 Playce Camp 与旧左 Hadorak 的人数上限、基本床位和卧室数量，查看三人、四人或六人同住一间或分住两间的示例。</description>
+      <pubDate>Thu, 31 Dec 2026 02:25:37 GMT</pubDate>
+    </item>
+    <item>
+      <title>首尔古宫票价计算 · 联票还是单买门票</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>按年龄和人数比较首尔四大宫与宗庙的门票总额，看看 6,000 韩元的联票是否划算，另算昌德宫后苑费用。</description>
+      <pubDate>Thu, 31 Dec 2026 00:51:25 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

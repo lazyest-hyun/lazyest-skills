@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mU7KAHA1dPdBrzByK203YPsJizhflYeRGhQrQA4C3QM='; style-src 'sha256-wnw/s9s21ytkj3FUrqY8g5o4JiNTU234CoJ3eE9OV7k='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u3LI6pYOTG8diAaAftwYgFgT3Khwg2WJ45UqzTiDegY='; style-src 'sha256-OwrGW+H1wdGzG5N6KLgqYoyr66eEYoFGj4V3DyfaREY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -194,7 +194,7 @@ footer a{display:inline-block;padding:.45em 0}
 .editions{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.28rem;padding:2px 0;margin:-.22rem 0 .75rem;font-weight:640;color:var(--pine);border-bottom:1px solid var(--rule)}
 .editions a{display:inline-flex;align-items:center;min-height:43px;font-size:.9rem;letter-spacing:-.021em;color:inherit;text-underline-offset:.18em}
 .editions a:after{content:" →";white-space:pre;font-size:.82em}
-html:not([lang="ko"]) main .editions{display:none}
+html:not([lang="ko"]) main .editions a:not(#updates-link){display:none}
 @media print{.editions{display:none}}
 
 .stops{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.8rem}.stops a{min-width:0}#seoul,#palaces,#jeju{line-height:1.5;display:inline-flex;align-items:center;min-height:46px;padding:.7rem 0;font-weight:670;text-underline-offset:.22em;color:inherit}#seoul[hidden],#palaces[hidden],#jeju[hidden]{display:none!important}@media print{.stops{display:none}}
@@ -235,13 +235,22 @@ html:not([lang="ko"]) main .editions{display:none}
 .item:has(.choose) .act{padding-top:1.3rem}
 .item:has(.choose) h3{margin:0}
 @media(max-width:27rem){.item:has(.choose){position:relative;display:block}.item:has(.choose) .act{position:absolute;top:17px;right:0;padding:0}.item:has(.choose) .optionLabel{max-width:calc(100% - 60px)}.item:has(.choose) .meta{padding-inline-end:62px}.item:has(.choose) .content{min-width:0}}
-</style></head><body><noscript lang="ko">
+</style><link rel="alternate" type="application/rss+xml" title="Lazyest Guide · 새 도구" href="https://lazyest-hyun.github.io/lazyest-skills/updates.xml">
+</head><body><noscript lang="ko">
 <h1>Lazyest Guide</h1><p>아래 글은 JavaScript를 켜지 않아도 읽을 수 있습니다.</p>
 <p lang="en">Use these text guides without JavaScript.</p>
 <ul><li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/luggage.md">일본에서 짐 찾기 · <span lang="en">Luggage</span></a></li>
 <li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/jeonju.md">전주 숙소 주차 · <span lang="en">Jeonju</span></a></li>
 <li><a href="https://github.com/lazyest-hyun/lazyest-skills/blob/main/skills/lazyest-guide/references/links.md">그 밖의 도구 · <span lang="en">Other tools</span></a></li></ul>
 <p><a href="charge.html#ko">출발 전 아이폰 충전 확인 · <span lang="en">iPhone charging</span></a></p>
+<ul>
+<li><a href="updates.html" lang="ko" hreflang="ko" rel="noreferrer">새 도구와 구독 · 한국어</a></li>
+<li><a href="updates-en.html" lang="en" hreflang="en" rel="noreferrer">New tools & RSS · English</a></li>
+<li><a href="updates-ja.html" lang="ja" hreflang="ja" rel="noreferrer">新しいツールと購読 · 日本語</a></li>
+<li><a href="updates-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" rel="noreferrer">新工具与订阅 · 简体中文</a></li>
+<li><a href="updates-zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" rel="noreferrer">新工具與訂閱 · 繁體中文</a></li>
+<li><a href="updates-id.html" lang="id" hreflang="id" rel="noreferrer">Alat baru dan RSS · Bahasa Indonesia</a></li>
+</ul>
 <nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
 <p><a href="seoul.html">서울에서 보내는 이틀 · <span lang="en">Two days in Seoul</span></a></p>
 <p><a href="winter.html">한강 눈썰매장 · <span lang="en">Hangang sledding hours</span></a></p>
@@ -340,7 +349,7 @@ html:not([lang="ko"]) main .editions{display:none}
 </header>
 <div id="notice" role="status" hidden></div>
 <section id="finder" aria-labelledby="heading">
-<nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
+<nav id="updates-nav" aria-label="소식과 일정" lang="ko" class="editions"><a id="updates-link" href="updates.html" rel="noreferrer">새 도구와 구독</a><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
 <div class="stops"><a class="more" id="winter" href="./winter.html#ko" rel="noreferrer">한강 눈썰매장 시간 비교 · 12.31–02.14 →</a></div>
 <div id="hero">
 <h1 id="heading" tabindex="-1" data-i="title"></h1>
@@ -1425,6 +1434,10 @@ function speak(msg){set('notice',msg);$('notice').hidden=!msg}
 function chooseText(){
  word=copy[locale];
  document.documentElement.lang=locale;
+ const updates=$('updates-link'),news={"ko":["updates.html","새 도구와 구독"],"en":["updates-en.html","New tools & RSS"],"ja":["updates-ja.html","新しいツールと購読"],"zh-hans":["updates-zh-hans.html","新工具与订阅"],"zh-hant":["updates-zh-hant.html","新工具與訂閱"],"id":["updates-id.html","Alat baru dan RSS"]}[locale];
+ updates.href=news[0];updates.lang=locale;updates.hreflang=locale;updates.textContent=news[1];
+ $('updates-nav').lang=locale;
+ $('updates-nav').setAttribute('aria-label',news[1]);
  document.title=(expanded?word.show:word.title)+' · Lazyest Guide';
  for(const el of $('language').options)if(el.value===locale)el.selected=true;
  $('language').setAttribute('aria-label',word.lang);

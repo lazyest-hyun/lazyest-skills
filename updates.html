@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QcP365rTsvYG3E3zlXu2pSh2aqt95g+/g25BJgPDnWg='; style-src 'sha256-K6tCp4qyO5fhhCr1BQDS94QB+16WKqiTzfF2AAl5w5E='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<title>Lazyest Guide · 새 도구</title><meta name="description" content="한국어로 공개한 여행·생활·업무 도구를 날짜별로 찾고 RSS로 받아보세요. 원하는 매체만 골라 구독 목록을 만들 수 있습니다.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/updates.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/updates.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/updates-en.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/updates-ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hans.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hant.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/updates-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/updates.html">
+<link rel="alternate" type="application/rss+xml" title="Lazyest Guide · 새 도구" href="https://lazyest-hyun.github.io/lazyest-skills/updates.xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Lazyest Guide · 새 도구">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/updates.html"><meta property="og:description" content="한국어로 공개한 여행·생활·업무 도구를 날짜별로 찾고 RSS로 받아보세요. 원하는 매체만 골라 구독 목록을 만들 수 있습니다.">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+ --ink:#152e2a;--quiet:#50635f;--paper:#fcfcf8;--line:#cfd9d4;--accent:#095c4f;--sheet:#eef4ef;--light:#fff;--focus:#2657ca;--warning:#943518;
+ color-scheme:light dark;background:var(--paper);color:var(--ink);
+ font:100%/1.58 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif
+}
+body,h1,h2,h3,p,ol,fieldset{margin:0}
+body{overflow-wrap:anywhere;letter-spacing:-.012em}
+:lang(ko){word-break:keep-all}
+:lang(en),:lang(id),:lang(zh),:lang(ja){word-break:normal}
+body :where(a,p,span,strong,div,section,li,button,label,main,aside,select,fieldset,nav){min-inline-size:0}
+h1,h2,h3{line-height:1.3;letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(2rem,5.2vw,3.35rem);margin-bottom:.56rem}
+h2{font-size:1.27rem}
+h3{font-size:1.14rem;font-weight:740}
+p{max-width:62ch;text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:.2em}
+input,select,button{font:inherit;color:inherit}
+select,button,.action{min-height:2.75rem;padding:.56rem .88rem;border:1px solid var(--line);border-radius:.48rem;max-width:100%;background:var(--paper)}
+select{padding-inline:.6rem;cursor:pointer;text-overflow:ellipsis}
+button,.action{display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:.95rem;font-weight:690;line-height:1.35;white-space:normal;color:var(--accent)}
+button:disabled{color:var(--quiet);background:transparent;cursor:default;border:1px dashed var(--quiet)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:.19rem solid var(--focus);outline-offset:.19rem}
+a:hover,button:not(:disabled):hover,summary:hover{text-decoration:underline;text-decoration-thickness:.11em}
+section,aside,div[id]{scroll-margin-top:1rem}
+.bar,main,footer{max-width:74rem;margin-inline:auto;padding-inline:clamp(.92rem,4.2vw,3rem)}
+header{border-bottom:1px solid var(--line)}
+.bar,.languages,.row,.start,.foot,.switch,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .75rem}
+.bar,.row,.start,.foot{justify-content:space-between}
+.bar{padding-block:.6rem;gap:.2rem 1.4rem}
+.bar a,.foot a,.row a{display:inline-flex;align-items:center;min-height:2.75rem}
+.brand{font-size:1.35rem;font-weight:860;letter-spacing:-.056em;text-decoration:none;color:var(--ink)}
+.languages{gap:0 .94rem;font-size:.91rem}
+.languages a{justify-content:center;min-inline-size:2.75rem}
+.languages a[aria-current]{color:var(--ink);font-weight:820;text-decoration:none;border-block-end:.19rem solid var(--accent)}
+.start{padding-block:clamp(1.25rem,4vw,2.75rem) 1.4rem;border-bottom:2px solid var(--ink);gap:1rem 2.5rem}
+.start>div{flex:1 1 26rem}
+.start p{color:var(--quiet)}
+.action{gap:.53rem;text-decoration:none}
+.action svg{flex:none;width:1.1em;height:1.1em}
+.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--light)}
+.columns{display:grid;grid-template-columns:minmax(0,1fr);gap:2.2rem clamp(1.7rem,5vw,5rem);padding-top:1.45rem}
+.choice button,.link{min-inline-size:2.75rem}
+.choice{display:flex;flex-wrap:wrap;gap:.4rem}
+.controls{display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;justify-content:space-between}
+.time{display:grid;max-width:100%;grid-template-columns:minmax(0,1fr);gap:.33rem;color:var(--quiet);font-size:.91rem;font-weight:600}
+.time .picker{position:relative;color:var(--ink);font-size:1rem;min-width:min(13.5rem,100%);max-width:100%;justify-self:stretch}
+.stamp{display:flex;align-items:center;gap:.7rem;justify-content:space-between;padding:.52rem .8rem;min-height:2.75rem;border:1px solid var(--line);background:var(--paper);border-radius:.48rem;letter-spacing:0;line-height:1.35;font-variant-numeric:tabular-nums}
+.stamp::after{content:"";flex:none;width:.5em;height:.5em;transform:translateY(-.12em) rotate(45deg);border:solid currentColor;border-width:0 .13em .13em 0;color:var(--accent)}
+.time select{position:absolute;inset:0;opacity:.001;width:100%;height:100%;padding:.2rem;font-size:1rem}
+.time select:focus-visible+.stamp{outline:.19rem solid var(--focus);outline-offset:.19rem}
+.time select:hover+.stamp{border-color:var(--accent)}
+#news{min-width:0;container-type:inline-size}
+.status{padding-block:.62rem .9rem}
+.quiet,.small,.message,.intro p,footer,.count,.detail{color:var(--quiet)}
+.quiet,.foot,.small,.time,.date,.message,.count,.detail{font-size:.905rem}
+.link{padding-inline:0;border:0;background:none;text-decoration:underline;text-underline-offset:.22em}
+.archive{border-top:1px solid var(--line)}
+.archive h2{margin-top:1.35rem;display:flex;align-items:center;gap:.83rem;flex-wrap:wrap;font-size:1.05rem;letter-spacing:.01em}
+.archive h2::after{content:'';flex:1 1 10%;height:1px;background:var(--line)}
+ol{padding:0;list-style:none}
+li{border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+.story{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem 1.15rem;color:var(--ink);padding-block:1rem 1.2rem;text-decoration:none}
+.story:hover{text-decoration:none}
+.story:hover h3,.story:focus-visible h3{text-decoration:underline}
+.date{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .65rem;color:var(--accent);font-weight:650}
+time{font-variant-numeric:tabular-nums;letter-spacing:0}
+.story .date time{color:var(--quiet);font-weight:540}
+.story p{color:var(--quiet);font-size:.96rem;margin-top:.4rem}
+.story h3::after{content:" ↗";font-weight:500;color:var(--accent)}
+.message{padding-top:.4rem}
+.message:empty{padding:0}
+.warn{color:var(--warning);font-weight:650;padding-block:.65rem}
+.return{border-top:1px solid var(--line);padding:1.5rem 0}
+.return p,aside p{margin-block:.6rem .85rem}
+aside{align-self:start;padding:clamp(.95rem,2.5vw,1.55rem);background:var(--sheet);border-top:.22rem solid var(--accent)}
+aside section+section{border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1.3rem}
+aside .tools{gap:.55rem}
+.url{display:block;user-select:all;font: .92rem/1.45 ui-monospace,SFMono-Regular,monospace;min-height:2.75rem;margin-block:1rem;color:var(--ink);direction:ltr}
+summary{cursor:pointer;padding-block:.68rem;color:var(--accent);min-height:2.75rem;font-weight:650}
+details{margin-top:.5rem}
+.code{width:100%;max-width:14.1rem;height:auto;display:block;margin:0 auto;background:#fff;fill:#061d19}
+fieldset{padding:0;border:0}
+legend,.option{max-width:100%}
+legend{padding:.8rem 0 .35rem;font-weight:680}
+.option{display:flex;gap:.66rem;padding-block:.64rem;min-height:2.75rem;align-items:flex-start;cursor:pointer;border-top:1px solid var(--line)}
+.option input{width:1.24rem;height:1.24rem;flex-shrink:0;margin:.18rem 0 0;accent-color:var(--accent)}
+.option strong,.detail{display:block}
+.manual{display:block;margin-top:.7rem}
+.manual input{display:block;width:100%;min-height:2.75rem;padding:.5rem .6rem;margin-top:.34rem;font-size:1rem;border-radius:.4rem;border:1px solid var(--quiet);background:var(--paper)}
+footer{margin-block:1.8rem 2rem}
+.foot{border-top:1px solid var(--line);padding-top:.9rem}
+@container(min-width:31rem){
+ .story{grid-template-columns:6.75rem minmax(0,1fr)}
+ .date{display:block}
+ .date time{display:block}
+}
+@media(min-width:58rem){
+ .columns{grid-template-columns:minmax(0,1fr) minmax(18rem,32%)}
+}
+@media(max-width:38rem){
+ .languages{gap:0 .75rem}
+ .bar{padding-block:.27rem .5rem}
+ .time{width:100%}
+ .start{padding-top:1.1rem}
+ .start .action{width:100%}
+ .choice button{flex:1 1 auto;padding-inline:.63rem}
+ .story{gap:.27rem}
+ .columns{padding-top:1rem}
+ .status{gap:.1rem .85rem;font-size:.91rem}
+}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#ecf4f0;--quiet:#bdccc5;--line:#43544c;--accent:#9edfc4;--light:#092723;--sheet:#20362f;--paper:#11241e;--focus:#efbe88;--warning:#ffb397}
+}
+@media(forced-colors:active){
+ .primary,button[aria-pressed=true]{outline:.19rem solid Highlight;border-color:ButtonText}
+ .code{forced-color-adjust:none}
+}
+@media print{
+ :root{font-size:10.5pt!important;color-scheme:light;--ink:#111;--quiet:#222;--accent:#111;--paper:#fff;--sheet:#fff;--line:#bbb}
+ button,.tools,.action,.languages,.controls,.return,.manual,.message,#feed-list,.foot a,summary,.status .link{display:none!important}
+ .columns{display:block}
+ .story,aside,li{break-inside:avoid}
+ .story{padding-block:.55rem}
+ .archive h2{break-after:avoid}
+ aside{border-top:1px solid #777;padding:.6rem 0}
+ .code{width:40mm}
+}
+</style>
+</head><body id="top">
+<header><div class="bar">
+<a href="https://lazyest-hyun.github.io/lazyest-skills/#lang.ko" class="brand" rel="noreferrer" lang="en">Lazyest Guide</a><nav class="languages" aria-label="언어 선택"><a data-switch="updates.html" href="updates.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<a data-switch="updates-en.html" href="updates-en.html" lang="en" hreflang="en">English</a>
+<a data-switch="updates-ja.html" href="updates-ja.html" lang="ja" hreflang="ja">日本語</a>
+<a data-switch="updates-zh-hans.html" href="updates-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a data-switch="updates-zh-hant.html" href="updates-zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a data-switch="updates-id.html" href="updates-id.html" lang="id" hreflang="id">Bahasa Indonesia</a>
+</nav>
+</div></header>
+<main>
+<div class="start"><div><h1>새로 나온 도구</h1><p>직접 써 볼 수 있는 도구를 공개한 순서대로 모았습니다. 필요한 주제나 마지막으로 본 시각을 골라 보세요.</p></div>
+<a class="action primary" href="#follow"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="4.2" cy="15.8" r="1.8" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>구독 방법</a></div>
+<div class="columns"><article id="news" aria-label="새로 나온 도구">
+<div class="controls" data-script hidden>
+<div role="group" aria-label="주제" class="choice"><button type="button" data-topic="all" aria-pressed="true">전체</button><button type="button" data-topic="trip" aria-pressed="false">여행</button><button type="button" data-topic="daily" aria-pressed="false">생활</button><button type="button" data-topic="work" aria-pressed="false">업무·입력</button></div>
+<label class="time">이 시각 이후에 나온 도구<span class="picker"><select id="after" autocomplete="off"><option value="all">모든 시각</option><option value="20270101045332">2027-01-01 04:53</option><option value="20270101040904">2027-01-01 04:09</option><option value="20270101013724">2027-01-01 01:37</option><option value="20270101005030">2027-01-01 00:50</option><option value="20261231224648">2026-12-31 22:46</option><option value="20261231214957">2026-12-31 21:49</option><option value="20261231211021">2026-12-31 21:10</option><option value="20261231201919">2026-12-31 20:19</option><option value="20261231194637">2026-12-31 19:46</option><option value="20261231180416">2026-12-31 18:04</option><option value="20261231160911">2026-12-31 16:09</option><option value="20261231153140">2026-12-31 15:31</option><option value="20261231141605">2026-12-31 14:16</option><option value="20261231120847">2026-12-31 12:08</option><option value="20261231112537">2026-12-31 11:25</option><option value="20261231095125">2026-12-31 09:51</option><option value="20261231085506">2026-12-31 08:55</option></select><span class="stamp" aria-hidden="true"><span id="stamp" dir="ltr">모든 시각</span></span></span></label>
+</div>
+<p id="unknown" role="alert" hidden class="warn">주소의 조건을 확인할 수 없어 전체 목록을 보여 드립니다.</p>
+<div class="row status"><strong role="status" id="count">20개 도구</strong>
+<span class="quiet">한국 시각 · KST</span>
+<button class="link" type="button" id="reset" hidden>전체 목록 보기</button>
+<button class="link" type="button" id="copy" data-script hidden>현재 목록 링크 복사</button></div>
+<div id="current-feedback"></div>
+<p class="warn" id="empty" hidden>선택한 조건에 새 도구가 없습니다.</p>
+<div class="archive"><section data-day="2027-01-01"><h2><time datetime="2027-01-01">2027-01-01</time></h2>
+<ol>
+<li data-key="20270101045332" data-kind="daily">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/device-note.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T19:53:32Z">04:53</time> 생활</div>
+<div><h3>Mac 화면·MagSafe 3·AirPods 수리 전 상담 카드</h3><p>본 증상과 점검할 부품을 골라 여섯 언어로 견적을 요청하세요. 수리 총액과 수리를 거절할 때 드는 비용도 비교할 수 있습니다.</p></div>
+</a></li>
+<li data-key="20270101040904" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/korea-day.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T19:09:04Z">04:09</time> 여행</div>
+<div><h3>2027년 1월 한국 여행지 휴무일과 입장료 비교</h3><p>순천만부터 통영까지 아홉 곳의 두 날짜를 비교하세요. 접수 마감과 표 값을 확인하고 현장에서 보여 줄 한국어 질문을 저장할 수 있습니다.</p></div>
+</a></li>
+<li data-key="20270101013724" data-kind="daily">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/checkout.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T16:37:24Z">01:37</time> 생활</div>
+<div><h3>가전 견적 비교 계산기 · 일시불, 구독료와 설치비</h3><p>설치비와 할인 기간이 다른 두 견적의 총 납부액과 차이를 계산하세요. 추가 구매로 받는 포인트는 따로 보고, 2027 삼성전자 세일 페스타 조건도 확인하세요.</p></div>
+</a></li>
+<li data-key="20270101005030" data-kind="daily">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T15:50:30Z">00:50</time> 생활</div>
+<div><h3>Android 휴대폰을 잃어버렸을 때</h3><p>안전하게 찾을 수 있는 상황인지 먼저 확인하세요. Google 내 기기 허브의 알림음 재생, 분실 표시와 초기화의 차이를 알아보고, 직원에게 두 언어로 분실물 문의 카드를 보여주세요.</p></div>
+</a></li>
+</ol></section>
+<section data-day="2026-12-31"><h2><time datetime="2026-12-31">2026-12-31</time></h2>
+<ol>
+<li data-key="20261231224648" data-kind="work">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/clipboard.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T13:46:48Z">22:46</time> 업무·입력</div>
+<div><h3>Windows 11 클립보드에서 지워도 남는 항목</h3><p>Windows 11에서 클립보드 기록을 지우거나 PC를 다시 시작해도 고정한 항목은 남습니다. 예시 문구 세 개로 전체 지우기와 개별 삭제를 연습하세요.</p></div>
+</a></li>
+<li data-key="20261231214957" data-kind="daily">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/monitor.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T12:49:57Z">21:49</time> 생활</div>
+<div><h3>모니터 연결과 구입비 계산</h3><p>M4 맥 미니에 모니터 두 대를 연결할 때 필요한 케이블을 알아보세요. 노트북에 한 대를 연결할 때는 벨킨 USB-C 허브 두 개의 단자와 구입비를 비교합니다.</p></div>
+</a></li>
+<li data-key="20261231211021" data-kind="work">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T12:10:21Z">21:10</time> 업무·입력</div>
+<div><h3>한글 키보드와 두벌식 타자 연습</h3><p>두벌식 자판을 눌러 한글을 쓰고 복사하세요. 첫 글자부터 인사말까지 30개 연습 문제로 자음과 모음의 위치를 익혀 보세요.</p></div>
+</a></li>
+<li data-key="20261231201919" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/place-card.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T11:19:19Z">20:19</time> 여행</div>
+<div><h3>한국 여행지 한글 이름 찾기와 길 묻기 카드</h3><p>서울 국립중앙박물관부터 부산 자갈치시장까지 16곳의 한글 이름을 찾고 길 묻기 카드를 저장하세요. 두벌식 자판으로 간판을 따라 칠 수도 있습니다.</p></div>
+</a></li>
+<li data-key="20261231194637" data-kind="daily">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T10:46:37Z">19:46</time> 생활</div>
+<div><h3>우유 200mL와 1L 가격 비교 계산기 · 배송비와 남기는 양</h3><p>두 묶음의 가격과 배송비를 넣고 한 잔 값과 필요한 결제액을 비교하세요. 1L에서 얼마나 남기면 작은 팩이 더 저렴한지도 계산해 드립니다.</p></div>
+</a></li>
+<li data-key="20261231180416" data-kind="daily">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/benefits.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T09:04:16Z">18:04</time> 생활</div>
+<div><h3>정부24 자동신청, 내 지역은? 행안부 발표와 대조하기</h3><p>행안부가 발표한 자동신청 시범사업 19건을 2026년 12월 31일 정부24 공개 목록과 대조했습니다. 지역과 분야를 고르고 달라 보이는 이름을 확인하세요.</p></div>
+</a></li>
+<li data-key="20261231160911" data-kind="work">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/meeting-2027.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T07:09:11Z">16:09</time> 업무·입력</div>
+<div><h3>2027 서울·LA 정기회의 시간표와 서머타임 계산기</h3><p>LA 수요일 17시를 고정하면 서울은 목요일 10시에서 9시로 바뀝니다. 두 도시의 첫 회의부터 2027년 말까지 매주 비교하고 원하는 시간표만 달력 파일로 받으세요.</p></div>
+</a></li>
+<li data-key="20261231153140" data-kind="work">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/data-center.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T06:31:40Z">15:31</time> 업무·입력</div>
+<div><h3>2026 한국 데이터센터 투자 가이드북 국문·영문 쪽 찾기</h3><p>국문 11쪽의 전력망 평가는 영문 18쪽에서 시작합니다. KOTRA 2026 한국 데이터센터 투자 가이드북 두 판의 표와 그림을 포함한 26개 항목을 맞춰 보고 한국데이터센터연합회 원문을 여세요.</p></div>
+</a></li>
+<li data-key="20261231141605" data-kind="work">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/hangul.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T05:16:05Z">14:16</time> 업무·입력</div>
+<div><h3>한영 오타 변환기 · 선택한 부분만 고치기</h3><p>dkssud를 안녕으로, ㅗ디ㅣㅐ를 hello로 바꿉니다. 두벌식 자판으로 잘못 친 구간을 선택하고 결과를 미리 보세요. 이 페이지는 입력한 글을 서버로 보내지 않습니다.</p></div>
+</a></li>
+<li data-key="20261231120847" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T03:08:47Z">12:08</time> 여행</div>
+<div><h3>일본 여행 데이터 계산기 · 로밍과 eSIM, 공유 와이파이 비교</h3><p>여행 전체 3GB, 하루 3GB와 일행 공유 하루 5GB를 비교합니다. 기기별 사용량을 넣어 언제 기본량을 넘는지 확인하세요.</p></div>
+</a></li>
+<li data-key="20261231120847" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/korea-rest.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T03:08:47Z">12:08</time> 여행</div>
+<div><h3>2027 우수 웰니스 관광지 88선 · 지역과 테마별로 찾기</h3><p>문체부가 선정한 2027년 우수 웰니스 관광지 88곳에서 지역과 주제를 함께 고르고, 후보 네 곳까지 한국어 시설명과 함께 QR로 나눕니다.</p></div>
+</a></li>
+<li data-key="20261231112537" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/jeju-bus.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T02:25:37Z">11:25</time> 여행</div>
+<div><h3>제주공항 ↔ 성산 고성리 버스 시간표</h3><p>제주공항과 서귀포시 성산읍 고성리를 잇는 111번, 101번, 111-1번과 심야 101번을 비교하세요. 먼저 도착하는 편과 돌아갈 때 공항 도착 목표에 맞는 편을 찾습니다.</p></div>
+</a></li>
+<li data-key="20261231112537" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/jeju-stay.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T02:25:37Z">11:25</time> 여행</div>
+<div><h3>제주 동쪽 숙소 비교 · 성산 플레이스 캠프와 하도락</h3><p>성산 플레이스 캠프와 구좌 하도락의 정원, 기본 침대와 침실 수를 비교하세요. 세 명, 네 명, 여섯 명이 묵을 때 한 객실과 두 객실의 배정 예를 봅니다.</p></div>
+</a></li>
+<li data-key="20261231095125" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/palaces.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-31T00:51:25Z">09:51</time> 여행</div>
+<div><h3>서울 고궁 입장료 계산기 · 통합관람권과 개별권 비교</h3><p>경복궁·창덕궁·창경궁·덕수궁과 종묘의 입장료를 가족 구성에 맞게 계산하세요. 6,000원 통합관람권과 개별권을 비교하고 창덕궁 후원 별도 요금을 더합니다.</p></div>
+</a></li>
+<li data-key="20261231085506" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/ask.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-30T23:55:06Z">08:55</time> 여행</div>
+<div><h3>강릉 버스부터 일본 호텔까지, 여행 질문 15개</h3><p>강릉역·중앙시장·안목해변 버스 여섯 방향, 일본 토요코인 청소와 취소, 도쿄 긴시초 퇴실 연장, 전주 고택 주소와 아이폰 충전 설정을 확인하세요.</p></div>
+</a></li>
+<li data-key="20261231085506" data-kind="trip">
+<a class="story" href="https://lazyest-hyun.github.io/lazyest-skills/rates.html" rel="noreferrer" hreflang="ko">
+<div class="date"><time datetime="2026-12-30T23:55:06Z">08:55</time> 여행</div>
+<div><h3>숙박 총액과 취소료 비교 계산기</h3><p>일반 요금과 특가의 숙박 총액, 취소료를 엔 또는 원으로 대조하세요. 똑같은 10건 중 취소 횟수에 따라 어느 쪽이 더 저렴한지 확인할 수 있습니다.</p></div>
+</a></li>
+</ol></section>
+</div>
+<section class="return" data-script hidden><h2>다음 방문용 링크</h2><p>이 링크를 따로 저장하면 지금 목록보다 나중에 공개되는 도구만 표시합니다. 선택한 주제는 유지됩니다.</p>
+<button type="button" id="future-copy">다음 방문용 링크 복사</button><div id="next-feedback"></div></section>
+</article><aside id="follow" aria-labelledby="feed-heading" tabindex="-1">
+<section><h2 id="feed-heading">새 도구를 RSS로 받기</h2>
+<p>RSS 리더에서 ‘구독 추가’를 열고 이 주소를 붙여 넣으세요. 이 언어로 나온 모든 주제가 포함됩니다.</p>
+<a class="url" href="https://lazyest-hyun.github.io/lazyest-skills/updates.xml" rel="noreferrer">https://lazyest-hyun.github.io/lazyest-skills/updates.xml</a>
+<div class="tools"><button class="primary" id="rss-copy" type="button" data-script hidden>RSS 주소 복사</button>
+<a class="action" href="https://lazyest-hyun.github.io/lazyest-skills/updates.xml" rel="noreferrer">RSS 열기</a></div>
+<div id="rss-feedback"><div id="delivery"><div class="message" role="status" id="notice"></div>
+<label id="manual" hidden class="manual">복사할 주소<input type="text" id="address" readonly autocomplete="off" spellcheck="false"></label></div></div>
+<details id="scan"><summary>휴대폰에서 이 안내 열기</summary>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" role="img" aria-label="휴대폰에서 이 안내 열기" class="code" shape-rendering="crispEdges"><rect width="45" height="45" fill="#fff"/><path d="M4 4h7v1h-7zM12 4h1v1h-1zM16 4h3v1h-3zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h2v1h-2zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h5v1h-5zM19 5h2v1h-2zM23 5h2v1h-2zM27 5h2v1h-2zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM29 6h2v1h-2zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h3v1h-3zM21 7h1v1h-1zM23 7h2v1h-2zM26 7h1v1h-1zM28 7h3v1h-3zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM18 8h2v1h-2zM21 8h3v1h-3zM25 8h2v1h-2zM28 8h1v1h-1zM30 8h2v1h-2zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h2v1h-2zM23 9h3v1h-3zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM12 11h1v1h-1zM15 11h3v1h-3zM19 11h4v1h-4zM24 11h2v1h-2zM27 11h2v1h-2zM32 11h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM14 12h2v1h-2zM17 12h1v1h-1zM19 12h2v1h-2zM23 12h2v1h-2zM30 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM37 12h1v1h-1zM39 12h2v1h-2zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM15 13h3v1h-3zM19 13h3v1h-3zM25 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM35 13h1v1h-1zM37 13h1v1h-1zM39 13h1v1h-1zM4 14h2v1h-2zM7 14h4v1h-4zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM36 14h3v1h-3zM4 15h2v1h-2zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h2v1h-2zM19 15h1v1h-1zM22 15h2v1h-2zM27 15h3v1h-3zM38 15h1v1h-1zM4 16h1v1h-1zM6 16h2v1h-2zM9 16h2v1h-2zM12 16h1v1h-1zM14 16h1v1h-1zM17 16h2v1h-2zM21 16h1v1h-1zM26 16h2v1h-2zM29 16h2v1h-2zM32 16h3v1h-3zM36 16h5v1h-5zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM18 17h3v1h-3zM23 17h1v1h-1zM28 17h1v1h-1zM31 17h7v1h-7zM40 17h1v1h-1zM5 18h2v1h-2zM10 18h3v1h-3zM14 18h3v1h-3zM21 18h3v1h-3zM26 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM33 18h1v1h-1zM36 18h1v1h-1zM38 18h2v1h-2zM4 19h1v1h-1zM6 19h4v1h-4zM11 19h1v1h-1zM14 19h1v1h-1zM16 19h3v1h-3zM21 19h2v1h-2zM24 19h3v1h-3zM28 19h1v1h-1zM33 19h4v1h-4zM40 19h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h4v1h-4zM15 20h2v1h-2zM19 20h6v1h-6zM29 20h1v1h-1zM35 20h1v1h-1zM37 20h2v1h-2zM40 20h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h2v1h-2zM31 21h1v1h-1zM33 21h2v1h-2zM37 21h1v1h-1zM39 21h2v1h-2zM6 22h1v1h-1zM10 22h4v1h-4zM15 22h1v1h-1zM18 22h3v1h-3zM23 22h1v1h-1zM31 22h1v1h-1zM34 22h2v1h-2zM38 22h3v1h-3zM5 23h3v1h-3zM13 23h1v1h-1zM16 23h1v1h-1zM21 23h3v1h-3zM28 23h1v1h-1zM32 23h1v1h-1zM36 23h2v1h-2zM39 23h1v1h-1zM4 24h4v1h-4zM9 24h3v1h-3zM14 24h1v1h-1zM16 24h3v1h-3zM20 24h3v1h-3zM25 24h2v1h-2zM30 24h1v1h-1zM33 24h1v1h-1zM35 24h3v1h-3zM40 24h1v1h-1zM5 25h1v1h-1zM9 25h1v1h-1zM11 25h6v1h-6zM20 25h1v1h-1zM23 25h2v1h-2zM27 25h1v1h-1zM29 25h2v1h-2zM32 25h2v1h-2zM37 25h1v1h-1zM5 26h10v1h-10zM17 26h1v1h-1zM20 26h2v1h-2zM25 26h5v1h-5zM32 26h2v1h-2zM35 26h1v1h-1zM5 27h2v1h-2zM8 27h1v1h-1zM11 27h1v1h-1zM13 27h4v1h-4zM19 27h2v1h-2zM22 27h1v1h-1zM24 27h7v1h-7zM33 27h2v1h-2zM36 27h3v1h-3zM5 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h5v1h-5zM22 28h5v1h-5zM29 28h4v1h-4zM34 28h1v1h-1zM36 28h1v1h-1zM38 28h2v1h-2zM5 29h4v1h-4zM11 29h4v1h-4zM16 29h3v1h-3zM20 29h3v1h-3zM24 29h2v1h-2zM28 29h1v1h-1zM30 29h8v1h-8zM39 29h2v1h-2zM5 30h1v1h-1zM7 30h1v1h-1zM9 30h2v1h-2zM13 30h3v1h-3zM17 30h5v1h-5zM23 30h3v1h-3zM28 30h3v1h-3zM32 30h1v1h-1zM34 30h2v1h-2zM37 30h3v1h-3zM4 31h1v1h-1zM7 31h2v1h-2zM11 31h1v1h-1zM14 31h1v1h-1zM16 31h2v1h-2zM20 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM30 31h2v1h-2zM35 31h1v1h-1zM39 31h2v1h-2zM6 32h3v1h-3zM10 32h2v1h-2zM15 32h1v1h-1zM18 32h3v1h-3zM22 32h1v1h-1zM24 32h3v1h-3zM29 32h1v1h-1zM31 32h9v1h-9zM12 33h2v1h-2zM16 33h4v1h-4zM21 33h2v1h-2zM26 33h3v1h-3zM32 33h1v1h-1zM36 33h1v1h-1zM38 33h1v1h-1zM40 33h1v1h-1zM4 34h7v1h-7zM12 34h3v1h-3zM16 34h6v1h-6zM24 34h2v1h-2zM28 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h3v1h-3zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h2v1h-2zM18 35h1v1h-1zM20 35h1v1h-1zM23 35h1v1h-1zM26 35h1v1h-1zM28 35h1v1h-1zM30 35h3v1h-3zM36 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM13 36h2v1h-2zM16 36h4v1h-4zM22 36h1v1h-1zM26 36h2v1h-2zM30 36h1v1h-1zM32 36h6v1h-6zM40 36h1v1h-1zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM12 37h3v1h-3zM18 37h2v1h-2zM22 37h1v1h-1zM24 37h1v1h-1zM26 37h2v1h-2zM29 37h1v1h-1zM33 37h2v1h-2zM36 37h2v1h-2zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM12 38h2v1h-2zM16 38h2v1h-2zM20 38h5v1h-5zM27 38h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM36 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM15 39h1v1h-1zM17 39h2v1h-2zM20 39h1v1h-1zM24 39h1v1h-1zM28 39h2v1h-2zM33 39h6v1h-6zM4 40h7v1h-7zM12 40h3v1h-3zM18 40h2v1h-2zM21 40h3v1h-3zM26 40h4v1h-4zM36 40h5v1h-5z"/></svg></details></section>
+<section id="feed-list"><h2>여러 소식 함께 받기</h2>
+<p>OPML 파일을 저장한 뒤 RSS 리더에서 ‘가져오기’를 선택하세요. 저장만으로 구독되지는 않습니다.</p>
+<div data-script hidden>
+<fieldset><legend>읽을 소식을 고르세요</legend><label class="option"><input type="checkbox" data-source="g" checked><span><strong>Lazyest Guide · 새 도구</strong><span class="detail">도구 사용법과 계산기</span></span></label><label class="option"><input type="checkbox" data-source="p"><span><strong>Lazyest Pick</strong><span class="detail">여행·생활 읽을거리</span></span></label><label class="option"><input type="checkbox" data-source="n"><span><strong>Lazyest Pulse</strong><span class="detail">기술·정책 뉴스</span></span></label><label class="option"><input type="checkbox" data-source="w"><span><strong>Lazyest 도구 사용법</strong><span class="detail">주문·환불·광고 실습</span></span></label></fieldset>
+<p class="count" role="status" id="feed-count"></p>
+<button type="button" id="download">선택한 구독 목록 받기 · OPML</button>
+<p id="file-error" role="alert" class="warn" hidden>전체 구독 목록 받기 ↓</p>
+</div>
+<p><a href="updates.opml" class="link action" download="Lazyest-ko.opml" rel="noreferrer">전체 구독 목록 받기 · OPML</a></p>
+<p class="detail">Pick은 별도 편집 일정으로 발행됩니다. 피드 확인일 <time datetime="2027-01-01">2027-01-01</time> KST</p>
+<p class="detail">가져온 다음에는 선택한 소식을 리더가 확인합니다. 리더의 동기화와 개인정보 설정을 확인하세요.</p>
+</section></aside></div>
+</main>
+<footer><div class="foot"><a href="https://lazyest-hyun.github.io/lazyest-skills/#lang.ko" rel="noreferrer">모든 도구</a><a href="#top">맨 위로 ↑</a></div>
+<p>2026년 12월 31일 08시 이후 처음 공개한 한국어 도구를 싣습니다. 소식은 부정기적으로 추가하며 이전 도구의 일부 수정은 따로 싣지 않습니다.</p></footer>
+<script>(()=>{
+ 'use strict';
+ const data={"ok":"주소를 복사했습니다.","manual":"자동 복사를 쓸 수 없습니다. 아래 주소를 선택해 복사하세요.","one":"도구 1개","total":"{n}개 도구","numbers":"선택한 소식 {n}개","add":"소식을 하나 이상 골라 주세요.","first":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<opml version=\"2.0\">\n  <head>\n    <title>Lazyest · 한국어</title>\n  </head>\n  <body>\n","last":"  </body>\n</opml>\n","lines":{"g":"    <outline type=\"rss\" text=\"Lazyest Guide · 새 도구\" title=\"Lazyest Guide · 새 도구\" language=\"ko\" xmlUrl=\"https://lazyest-hyun.github.io/lazyest-skills/updates.xml\" htmlUrl=\"https://lazyest-hyun.github.io/lazyest-skills/updates.html\"/>\n","p":"    <outline type=\"rss\" text=\"Lazyest Pick\" title=\"Lazyest Pick\" language=\"ko\" xmlUrl=\"https://pick.lazyest.com/ko/feed.xml\" htmlUrl=\"https://pick.lazyest.com/ko/\"/>\n","n":"    <outline type=\"rss\" text=\"Lazyest Pulse\" title=\"Lazyest Pulse\" language=\"ko\" xmlUrl=\"https://pulse.lazyest.com/rss.xml\" htmlUrl=\"https://pulse.lazyest.com/\"/>\n","w":"    <outline type=\"rss\" text=\"Lazyest 도구 사용법\" title=\"Lazyest 도구 사용법\" language=\"ko\" xmlUrl=\"https://lazyest.com/rss.xml\" htmlUrl=\"https://lazyest.com/practice\"/>\n"},"lang":"ko","home":"https://lazyest-hyun.github.io/lazyest-skills/updates.html","feed":"https://lazyest-hyun.github.io/lazyest-skills/updates.xml"};
+ const el=id=>document.getElementById(id);
+ const all=s=>Array.from(document.querySelectorAll(s));
+ const blocks=all('[data-day]');
+ const entries=all('[data-key]');
+ const choices=all('button[data-topic]');
+ const feeds=all('input[data-source]');
+ const before=el('after');
+ const messages=el('notice');
+ const topics=new Set(choices.map(x=>x.dataset.topic));
+ const marks=new Set(Array.from(before.options,x=>x.value));
+ const latest=Array.from(marks).filter(x=>x!=='all').sort().at(-1);
+ let topic='all',since='all',serial=0;
+ const current=()=>data.home+'#from.'+since+'.'+topic;
+ function clear(){
+   ++serial;
+   el('notice').textContent='';
+   el('address').value='';
+   el('manual').hidden=true;
+ }
+ function refresh(write=false){
+   clear();
+   let n=0;
+   for(const item of entries){
+     const show=(topic==='all'||item.dataset.kind===topic)&&(since==='all'||item.dataset.key>since);
+     item.hidden=!show;
+     if(show)n++;
+   }
+   for(const day of blocks)day.hidden=!day.querySelector('[data-key]:not([hidden])');
+   for(const btn of choices)btn.setAttribute('aria-pressed',String(btn.dataset.topic===topic));
+   before.value=since;
+   el('stamp').textContent=Array.from(before.options).find(x=>x.getAttribute('value')===since).textContent;
+   el('count').textContent=n===1?data.one:data.total.replace('{n}',String(n));
+   el('empty').hidden=n!==0;
+   el('reset').hidden=topic==='all'&&since==='all';
+   for(const link of all('[data-switch]')){
+     link.href=link.dataset.switch+((topic!=='all'||since!=='all')?'#from.'+since+'.'+topic:'');
+   }
+   if(write){
+     el('unknown').hidden=true;
+     try{history.replaceState(null,'','#from.'+since+'.'+topic)}catch{}
+   }
+ }
+ function restore(){
+   const h=location.hash;
+   if(['#follow','#feed-list','#top','#news'].includes(h))return;
+   const p=/^#from\.(all|[0-9]{14})\.(all|daily|work|trip)$/.exec(h);
+   const valid=p&&p[0]===h&&marks.has(p[1])&&topics.has(p[2]);
+   el('unknown').hidden=!h||!!valid;
+   since=valid?p[1]:'all';topic=valid?p[2]:'all';refresh();
+ }
+ for(const b of choices)b.addEventListener('click',()=>{
+   topic=b.dataset.topic;refresh(true);
+ });
+ before.addEventListener('change',()=>{
+   since=marks.has(before.value)?before.value:'all';refresh(true);
+ });
+ el('reset').addEventListener('click',()=>{
+   topic=since='all';
+   refresh(true);choices[0].focus();
+ });
+ async function copy(text,zone){
+   clear();
+   el(zone).append(el('delivery'));
+   const key=serial;
+   try{
+     await navigator.clipboard.writeText(text);
+     if(key===serial)messages.textContent=data.ok;
+   }catch{
+     if(key!==serial)return;
+     messages.textContent=data.manual;
+     el('manual').hidden=false;
+     el('address').value=text;
+     el('address').focus();
+     el('address').select();
+   }
+ }
+ el('rss-copy').addEventListener('click',()=>copy(data.feed,'rss-feedback'));
+ el('copy').addEventListener('click',()=>copy(current(),'current-feedback'));
+ el('future-copy').addEventListener('click',()=>copy(data.home+'#from.'+latest+'.'+topic,'next-feedback'));
+ const selection=()=>feeds.filter(x=>x.checked).map(x=>x.dataset.source);
+ function count(){
+   const total=selection().length;
+   el('feed-count').textContent=total?data.numbers.replace('{n}',String(total)):data.add;
+   el('download').disabled=!total;
+   el('file-error').hidden=true;
+ }
+ for(const row of feeds)row.addEventListener('change',count);
+ el('download').addEventListener('click',()=>{
+   const keys=selection();
+   if(!keys.length)return;
+   const body=data.first+keys.map(k=>data.lines[k]).join('')+data.last;
+   const a=document.createElement('a');
+   let tmp;
+   try{
+     tmp=URL.createObjectURL(new Blob([body],{type:'text/x-opml;charset=utf-8'}));
+     a.href=tmp;
+     a.download='Lazyest-'+data.lang+'-'+keys.join('')+'.opml';
+     a.hidden=true;
+     document.body.append(a);
+     a.click();
+   }catch{
+     el('file-error').hidden=false;
+   }finally{
+     a.remove();
+     if(tmp)setTimeout(()=>URL.revokeObjectURL(tmp),30000);
+   }
+ });
+ window.addEventListener('hashchange',restore);
+ window.addEventListener('pageshow',()=>{restore();count()});
+ restore();count();
+ for(const b of all('[data-script]'))b.hidden=false;
+})();
+</script>
+</body></html>
