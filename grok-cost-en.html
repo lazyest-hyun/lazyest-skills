@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wEUMxJoxoHWCKQIV7a0Ykx6Tlpt01lC00B/810kHp4g='; style-src 'sha256-2l0O7DN8mGYfpOKTjeg6+fe3Xu/MIalD2BHQ8U3eWzo='; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WD+m18iXlZ+c+GmLhHcJ2EE84QvBlOQx8yoipZTX1OM='; style-src 'sha256-TpgZWrizO0VrZZuCD8PyByJSa7GP6d1AEGbYLuXmfHM='; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
 <title>Grok 5 Beta API cost calculator for the 256k threshold and cache hits · Lazyest</title>
 <meta name="description" content="Compare Grok 5 Beta API costs at 255,999 and 256,000 prompt tokens. Factor in cached input and reasoning, then estimate how many calls fit your budget.">
 <link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html">
@@ -184,6 +184,57 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
  .result li bdi{display:inline;margin-inline-start:.64rem}
  tr,.equation,.sum,dl,table{break-inside:avoid}
 }
+
+.methods{gap:.58rem;padding:0 0 1.32rem}
+.methods button{padding-inline:1.18rem}
+#mDetail{color:var(--muted);margin-top:.81rem;max-width:89ch}
+#mJump,#mBack{display:none}
+#mEmpty{margin:1rem 0;color:var(--dusk)}
+#mHit,#mKnown{max-width:57ch}
+#mBudgetResult{margin-top:1.04rem}
+#mMoney{color:var(--dusk);font-size:.91rem}
+#mBalance{font-weight:690;margin-top:.3rem}
+#mBalance[data-result="mShort"],#mBalance[data-result="mMaybe"]{color:var(--alert)}
+.mNumbers{margin-top:1.22rem}
+.mNumbers span,#mConclusion{display:block;color:var(--dusk);font-size:.96rem}
+#mHighLine{margin-block:.79rem}
+.mNumbers bdi{display:block;font-size:clamp(1.65rem,3vw,2.51rem);letter-spacing:-.04em;font-weight:730;line-height:1.24;color:var(--lime);margin:.13rem 0}
+#mConclusion{margin-top:.69rem}
+#mMethods ul{border-bottom:1px solid var(--navy-line);padding:0 0 .41rem}
+#mMethods dl{margin-block:.33rem .91rem}
+#mMethods dl>div{padding-block:.58rem}
+#mMethods dd{font-size:.98rem}
+#mMethods .mProof:last-child{margin-bottom:1rem}
+#mActions .row{margin:.98rem 0 .74rem;gap:.67rem}
+#mResult:focus{outline:3px solid var(--focus);outline-offset:-.33rem}
+.conditions{display:grid;gap:.56rem 1rem;margin-top:1.24rem;padding:1rem 1.14rem;font-size:.97rem;border:1px solid var(--rule);border-radius:.74rem;color:var(--text);background:var(--sheet)}
+@media (max-width:59rem){
+ #mJump{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:.71rem;gap:.54rem}
+ #mBack{display:inline-flex;align-items:center;margin-bottom:.76rem}
+}
+@media (max-width:37rem){
+ .methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .methods button{padding:.52rem .46rem}
+}
+@media (max-width:20.5rem){.row.methods{grid-template-columns:1fr}}
+@media print{
+ .methods,#mBack,#mJump,#mActions,.conditions+.limits{display:none!important}
+ .conditions{background:transparent;border:0;padding:0;margin:.5rem 0;font-size:.86rem}
+ .mNumbers bdi{font-size:1.36rem}
+ .mNumbers{margin-top:.35rem}
+ #mHighLine{margin-block:.25rem}
+ #mMethods dl>div{padding-block:.16rem}
+ #mMethods dl{margin-block:.18rem}
+ .mProof,#mBudgetResult,#mLines,.mNumbers{break-inside:avoid}
+}
+#mJump span{flex:none}
+@container (max-width:27rem){
+ #monthly .inputs,#monthly .budget{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:13rem){
+ #monthly input{font-size:clamp(16px,9.65cqi,1.08rem);padding-inline:.32em}
+ #mJump{padding-inline:.43rem;gap:.35rem}
+}
 </style>
 </head>
 <body>
@@ -195,11 +246,16 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
  <div class="top">
   <p class="stamp">API ESTIMATES · 1 JAN 2027</p>
   <h1>Grok 5 Beta cost calculator</h1>
-  <p class="focus">At 256,000 prompt tokens, rates double for the whole request. Enter short and long requests separately.</p>
+  <p class="focus" id="modeIntro">At 256,000 prompt tokens, rates double for the whole request. Enter short and long requests separately.</p>
   <p class="safe">Standard global API rates for selected enterprise teams. An individual beta application does not grant API access.</p>
  </div>
  <noscript><p>Enable JavaScript to calculate your own estimate. Rates and examples are below.</p></noscript>
  <div id="app" hidden>
+  <div class="row methods" role="group" aria-label="Calculation mode">
+   <button id="aToggle" type="button" aria-pressed="true" aria-controls="per-request">Per request</button>
+   <button id="mToggle" type="button" aria-pressed="false" aria-controls="monthly">From monthly totals</button>
+  </div>
+  <div id="per-request">
   <section class="examples" aria-label="Load an example">
    <div class="row sample"><h2>Load an example</h2><button type="button" id="ex-edge" aria-pressed="false">One extra token</button><button type="button" id="ex-cache" aria-pressed="false">Cache hit vs. miss</button><button type="button" id="ex-mix" aria-pressed="false">Mixed lengths</button><button type="button" id="ex-tiny" aria-pressed="false">Single call</button></div>
    <p id="detail"></p>
@@ -281,6 +337,63 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
     <p class="safe">All figures stay on this page. No API calls or saved inputs.</p>
    </section>
   </div>
+  </div>
+  <div id="monthly" hidden>
+   <section class="examples" aria-label="Same totals, different calls">
+    <div class="row sample"><h2>Same totals, different calls</h2><button type="button" id="mEx-spread" aria-pressed="false">Unknown count</button><button type="button" id="mEx-hundred" aria-pressed="false">100 short</button><button type="button" id="mEx-mixed" aria-pressed="false">20 long out of 75</button><button type="button" id="mEx-fifty" aria-pressed="false">50 long</button></div>
+    <p id="mDetail"></p><p class="safe notice">Choosing an example replaces monthly totals and budget. Your figures stay out of the URL.</p>
+   </section>
+   <div class="layout">
+    <section class="control" aria-labelledby="mHeading">
+     <div class="line"><h2 id="mHeading">Monthly tokens</h2><button type="button" class="plain" id="mClear">Clear all</button></div>
+     <p id="mInstruction" class="note">Use totals from a period with the same rates. Check cache hits and output in your usage report. Enter zero only if none were used.</p>
+     <div class="inputs"><label for="m0">Total input<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mInstruction" data-hint="mInstruction" id="m0" dir="ltr"></label><label for="m1">Cached part of input<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mHit" data-hint="mHit" id="m1" dir="ltr"></label><label for="m2">Output incl. reasoning<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mHit" data-hint="mHit" id="m2" dir="ltr"></label></div>
+     <p id="mHit" class="note">Include cache hits in total input. Count reasoning exactly once. Some totals already include it.</p>
+     <div class="inputs"><label for="m3">Total calls (optional)<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mKnown" data-hint="mKnown" id="m3" dir="ltr"></label><label for="m5">Long calls (optional)<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mKnown" data-hint="mKnown" id="m5" dir="ltr"></label></div>
+     <p id="mKnown" class="note">Leave unknown counts blank. A long call has at least 256,000 input tokens including cache hits. Enter a total call count to specify the number of long calls.</p>
+     <div class="budget">
+      <label for="m4">Budget in USD (optional)</label>
+      <input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="mBudgetNote" data-hint="mBudgetNote" id="m4" dir="ltr" placeholder="e.g. 25.00">
+      <p id="mBudgetNote" class="note">Compare a budget with standard token charges. Up to two decimal places.</p>
+     </div>
+     <button id="mJump" class="primary" type="button">See estimate<span aria-hidden="true">↓</span></button>
+     <p class="safe">If you have the individual request sizes, use Per request to price one or two groups.</p>
+    </section>
+    <section class="result" id="mResult" aria-labelledby="mHeadingResult" tabindex="-1">
+     <h2 id="mHeadingResult">Monthly cost range</h2>
+     <div class="error" id="mProblem" role="alert" hidden></div>
+     <p id="mEmpty">Use totals from a period with the same rates. Check cache hits and output in your usage report. Enter zero only if none were used.</p>
+     <div id="mAnswer" hidden>
+      <div class="mNumbers" role="status" aria-atomic="true">
+       <p id="mLowLine"><span id="mLowLabel">Minimum</span><bdi dir="ltr" id="mLow"></bdi></p>
+       <p id="mHighLine"><span>Maximum</span><bdi dir="ltr" id="mHigh"></bdi></p>
+       <p id="mConclusion"></p>
+      </div>
+      <div class="leftover" id="mBudgetResult"><p id="mMoney"></p><p id="mBalance"></p></div>
+      <p id="mNarrow" class="note">Call counts or the number of long calls may narrow this range.</p>
+      <dl><div><dt>Minimum calls required</dt><dd id="mNeeded"></dd></div></dl>
+      <p class="note">Based on total input and output, holding the long-call count fixed if entered.</p>
+     </div>
+     <button id="mBack" class="plain" type="button">Back to inputs</button>
+     <details id="mMethods" hidden>
+      <summary>How the endpoints work</summary>
+      <p>Start with the short-call rates on all tokens. Add the same rates once more for the long-call share. Output has the highest unit cost.</p>
+      <h3>Totals and call counts</h3>
+      <dl id="mLines"><div><dt>Total input</dt><dd dir="ltr" id="mLine0"></dd></div><div><dt>Cached part of input</dt><dd dir="ltr" id="mLine1"></dd></div><div><dt>Output incl. reasoning</dt><dd dir="ltr" id="mLine2"></dd></div><div><dt>Total calls (optional)</dt><dd dir="ltr" id="mLine3"></dd></div><div><dt>Long calls (optional)</dt><dd dir="ltr" id="mLine4"></dd></div></dl>
+      <p>Each line shows calls · input · cache hits · output including reasoning. Counts are totals for that group.</p>
+      <div id="mReason0" class="mProof"><h3 id="mReason0title"></h3><ul><li>Short calls<bdi dir="ltr" id="mReason0short"></bdi></li><li>Long calls<bdi dir="ltr" id="mReason0long"></bdi></li></ul><dl><div><dt>All at short rates</dt><dd dir="ltr" id="mReason0base"></dd></div><div><dt>Extra for long calls</dt><dd dir="ltr" id="mReason0extra"></dd></div><div><dt>Beta token estimate</dt><dd dir="ltr" id="mReason0all"></dd></div></dl></div><div id="mReason1" class="mProof"><h3 id="mReason1title"></h3><ul><li>Short calls<bdi dir="ltr" id="mReason1short"></bdi></li><li>Long calls<bdi dir="ltr" id="mReason1long"></bdi></li></ul><dl><div><dt>All at short rates</dt><dd dir="ltr" id="mReason1base"></dd></div><div><dt>Extra for long calls</dt><dd dir="ltr" id="mReason1extra"></dd></div><div><dt>Beta token estimate</dt><dd dir="ltr" id="mReason1all"></dd></div></dl></div>
+     </details>
+     <div id="mActions" hidden>
+      <div class="row"><button class="primary" id="mDownload" type="button">Save estimate · TXT</button><button id="mPrint" type="button">Print</button></div>
+      <p class="note">The file includes your figures. Review it before sharing.</p>
+      <p id="mFileError" class="error" role="alert" hidden>The file could not be created. Print the estimate instead.</p>
+     </div>
+     <p class="safe">Usage numbers stay on this device. No API key is needed.</p>
+    </section>
+   </div>
+   <div class="conditions"><p>The model uses whole tokens, at least one input per request, 0–128,000 output tokens and a 576,000 combined limit. Cache hits can be allocated up to each request’s total input.</p><p>These are token-count bounds. Cache eligibility, reserved output space, request formatting and model minimums may further constrain real calls.</p></div>
+  </div>
+
  </div>
  <p class="limits">Covers standard global token charges only. Tool fees, priority service, regional pricing, taxes and custom contracts are excluded. Check your usage statement for actual charges.</p>
  <div class="more">
@@ -327,7 +440,7 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
 </footer>
 <script>(()=>{
 'use strict';
-const w={"langName":"English","nav":"All tools","languages":"Language","lead":"API ESTIMATES · 1 JAN 2027","seo":"Grok 5 Beta API cost calculator for the 256k threshold and cache hits","desc":"Compare Grok 5 Beta API costs at 255,999 and 256,000 prompt tokens. Factor in cached input and reasoning, then estimate how many calls fit your budget.","title":"Grok 5 Beta cost calculator","intro":"At 256,000 prompt tokens, rates double for the whole request. Enter short and long requests separately.","scope":"Standard global API rates for selected enterprise teams. An individual beta application does not grant API access.","presets":"Load an example","resetHint":"Examples replace all values. Switching language clears custom entries.","edge":"One extra token","cache":"Cache hit vs. miss","mix":"Mixed lengths","tiny":"Single call","edgeDesc":"Both groups have the same output and cache hits. One extra input token changes the rate for all 100 calls in group B.","cacheDesc":"Both groups send 100 identical requests. Assume that only B gets 100,000 cached input tokens per call.","mixDesc":"70 short and 30 long calls. Averaging their prompts would miss the higher rate on the long requests.","tinyDesc":"Apply beta rates to the caching guide’s example. Of 125 input tokens, 98 are cached, leaving 27 uncached.","custom":"Custom values","local":"All figures stay on this page. No API calls or saved inputs.","unknown":"This example link is unknown. Select an example below.","clear":"Clear all","groups":"Usage per request","usage":"Enter tokens per call and the number of identical calls. Use 0 where needed. Only the budget can be blank.","group":"Group","input":"Total input","hit":"Cached part of input","out":"Output incl. reasoning","qty":"Calls","hitNote":"Include cache hits in total input.","outNote":"Count reasoning exactly once. Some totals already include it.","add":"Add a second group","remove":"Exclude B","return":"Include B again","opt":"Budget in USD (optional)","budgetNote":"Shared across both groups. Up to two decimal places.","budgetExample":"e.g. 25.00","summary":"Total and budget","summaryBtn":"See estimate","empty":"Enter tokens and calls to start.","all":"Beta token estimate","requests":"{long} of {n} calls at the long rate","short":"Standard length","long":"Long prompt","base":"At published list rates","saved":"Savings vs. zero cache hits","one":"Per call","amount":"Group total","budget":"Budget","over":"Over budget by {sum}.","equal":"Exactly on budget.","under":"{sum} remaining.","noBudget":"Enter a budget to see how many calls fit.","aOnly":"Up to {n} calls of A fit at this rate.","after":"After paying for B, the budget allows up to {n} calls of A.","tooHigh":"B alone is over budget. Try fewer B calls.","compare":"Difference per call","more":"B costs {amount} more than A.","less":"B costs {amount} less than A.","same":"A and B cost the same per call.","breakdown":"How the total is calculated","normal":"Uncached input","cached":"Cached input","outputs":"Output and reasoning","perM":"USD per million tokens","download":"Save estimate · TXT","print":"Print","fine":"Covers standard global token charges only. Tool fees, priority service, regional pricing, taxes and custom contracts are excluded. Check your usage statement for actual charges.","private":"The file includes your figures. Review it before sharing.","downloadError":"The file could not be created. Print the estimate instead.","problem":"Check the figures","errInput":"Enter 1 to 576,000 whole input tokens.","errCache":"Enter a whole number from 0 to total input for cache hits.","errOut":"Enter 0 to 128,000 output tokens. This tool uses the default limit.","errSum":"Input plus output exceeds 576,000 tokens. Check the values for one request.","errQty":"Enter 1 to 1,000,000 whole calls per group.","errBudget":"Enter a budget from 0 to 999,999,999.99 or leave it blank.","errType":"Review the inputs.","tableTitle":"Beta rates checked on 1 January 2027","math":"Subtract cache hits from total input. Multiply each token count by its rate, sum, divide by one million, then multiply by calls. Add the group totals.","bands":"The cutoff includes cached input and excludes output. The rates already include the 50% beta discount.","bounds":"This tool covers up to 576,000 combined tokens and the default 128,000 output tokens. It excludes the prospective post-beta one-million-token option.","see":"Sources and coverage","notice":"Lazyest Pulse coverage · 한국어","article":"Launch and application details","model":"Access by model","beta":"Beta terms and limits","pricing":"API pricing","cacheURL":"Reading cache usage","compute":"Reasoning charges","changes":"Tool updates","home":"Lazyest Guide","other":"Related tools","meeting":"Plan a team call across time zones","compareA":"255,999 tokens · $0.087999 per call","compareB":"256,000 tokens · $0.176 per call","basic":"Both examples include 200,000 cached input tokens and 4,000 output tokens.","noscript":"Enable JavaScript to calculate your own estimate. Rates and examples are below.","recap":"What one more input token costs","only":"Check the current rates for your account before relying on this estimate.","back":"Back to inputs"},lang="en",links={"notice":"https://pulse.lazyest.com/posts/0639d57b8ed9309f870cdd9/","article":"https://spacexsi.com/news/grok-5","beta":"https://docs.grok.com/developers/grok-5-beta","pricing":"https://docs.grok.com/developers/pricing","model":"https://docs.grok.com/developers/models","cache":"https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing","compute":"https://docs.grok.com/developers/model-capabilities/text/reasoning"},home="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html";
+const w={"langName":"English","nav":"All tools","languages":"Language","lead":"API ESTIMATES · 1 JAN 2027","seo":"Grok 5 Beta API cost calculator for the 256k threshold and cache hits","desc":"Compare Grok 5 Beta API costs at 255,999 and 256,000 prompt tokens. Factor in cached input and reasoning, then estimate how many calls fit your budget.","title":"Grok 5 Beta cost calculator","intro":"At 256,000 prompt tokens, rates double for the whole request. Enter short and long requests separately.","scope":"Standard global API rates for selected enterprise teams. An individual beta application does not grant API access.","presets":"Load an example","resetHint":"Examples replace all values. Switching language clears custom entries.","edge":"One extra token","cache":"Cache hit vs. miss","mix":"Mixed lengths","tiny":"Single call","edgeDesc":"Both groups have the same output and cache hits. One extra input token changes the rate for all 100 calls in group B.","cacheDesc":"Both groups send 100 identical requests. Assume that only B gets 100,000 cached input tokens per call.","mixDesc":"70 short and 30 long calls. Averaging their prompts would miss the higher rate on the long requests.","tinyDesc":"Apply beta rates to the caching guide’s example. Of 125 input tokens, 98 are cached, leaving 27 uncached.","custom":"Custom values","local":"All figures stay on this page. No API calls or saved inputs.","unknown":"This example link is unknown. Select an example below.","clear":"Clear all","groups":"Usage per request","usage":"Enter tokens per call and the number of identical calls. Use 0 where needed. Only the budget can be blank.","group":"Group","input":"Total input","hit":"Cached part of input","out":"Output incl. reasoning","qty":"Calls","hitNote":"Include cache hits in total input.","outNote":"Count reasoning exactly once. Some totals already include it.","add":"Add a second group","remove":"Exclude B","return":"Include B again","opt":"Budget in USD (optional)","budgetNote":"Shared across both groups. Up to two decimal places.","budgetExample":"e.g. 25.00","summary":"Total and budget","summaryBtn":"See estimate","empty":"Enter tokens and calls to start.","all":"Beta token estimate","requests":"{long} of {n} calls at the long rate","short":"Standard length","long":"Long prompt","base":"At published list rates","saved":"Savings vs. zero cache hits","one":"Per call","amount":"Group total","budget":"Budget","over":"Over budget by {sum}.","equal":"Exactly on budget.","under":"{sum} remaining.","noBudget":"Enter a budget to see how many calls fit.","aOnly":"Up to {n} calls of A fit at this rate.","after":"After paying for B, the budget allows up to {n} calls of A.","tooHigh":"B alone is over budget. Try fewer B calls.","compare":"Difference per call","more":"B costs {amount} more than A.","less":"B costs {amount} less than A.","same":"A and B cost the same per call.","breakdown":"How the total is calculated","normal":"Uncached input","cached":"Cached input","outputs":"Output and reasoning","perM":"USD per million tokens","download":"Save estimate · TXT","print":"Print","fine":"Covers standard global token charges only. Tool fees, priority service, regional pricing, taxes and custom contracts are excluded. Check your usage statement for actual charges.","private":"The file includes your figures. Review it before sharing.","downloadError":"The file could not be created. Print the estimate instead.","problem":"Check the figures","errInput":"Enter 1 to 576,000 whole input tokens.","errCache":"Enter a whole number from 0 to total input for cache hits.","errOut":"Enter 0 to 128,000 output tokens. This tool uses the default limit.","errSum":"Input plus output exceeds 576,000 tokens. Check the values for one request.","errQty":"Enter 1 to 1,000,000 whole calls per group.","errBudget":"Enter a budget from 0 to 999,999,999.99 or leave it blank.","errType":"Review the inputs.","tableTitle":"Beta rates checked on 1 January 2027","math":"Subtract cache hits from total input. Multiply each token count by its rate, sum, divide by one million, then multiply by calls. Add the group totals.","bands":"The cutoff includes cached input and excludes output. The rates already include the 50% beta discount.","bounds":"This tool covers up to 576,000 combined tokens and the default 128,000 output tokens. It excludes the prospective post-beta one-million-token option.","see":"Sources and coverage","notice":"Lazyest Pulse coverage · 한국어","article":"Launch and application details","model":"Access by model","beta":"Beta terms and limits","pricing":"API pricing","cacheURL":"Reading cache usage","compute":"Reasoning charges","changes":"Tool updates","home":"Lazyest Guide","other":"Related tools","meeting":"Plan a team call across time zones","compareA":"255,999 tokens · $0.087999 per call","compareB":"256,000 tokens · $0.176 per call","basic":"Both examples include 200,000 cached input tokens and 4,000 output tokens.","noscript":"Enable JavaScript to calculate your own estimate. Rates and examples are below.","recap":"What one more input token costs","only":"Check the current rates for your account before relying on this estimate.","back":"Back to inputs","mMode":"Calculation mode","mPer":"Per request","mMonthly":"From monthly totals","mIntro":"Identical monthly usage can cost different amounts. Check the lowest and highest token charges allowed by your totals.","mTitle":"Monthly tokens","mInstruction":"Use totals from a period with the same rates. Check cache hits and output in your usage report. Enter zero only if none were used.","mCalls":"Total calls (optional)","mLength":"Long calls (optional)","mKnown":"Leave unknown counts blank. A long call has at least 256,000 input tokens including cache hits. Enter a total call count to specify the number of long calls.","mBudgetNote":"Compare a budget with standard token charges. Up to two decimal places.","mOverview":"Monthly cost range","mMin":"Minimum","mMax":"Maximum","mSingle":"These totals determine a single cost.","mDouble":"Both endpoints fit your totals. The midpoint is not a forecast.","mAsk":"Call counts or the number of long calls may narrow this range.","mHow":"How the endpoints work","mInputs":"Totals and call counts","mBasis":"The model uses whole tokens, at least one input per request, 0–128,000 output tokens and a 576,000 combined limit. Cache hits can be allocated up to each request’s total input.","mCaution":"These are token-count bounds. Cache eligibility, reserved output space, request formatting and model minimums may further constrain real calls.","mFormula":"Start with the short-call rates on all tokens. Add the same rates once more for the long-call share. Output has the highest unit cost.","mOrder":"Each line shows calls · input · cache hits · output including reasoning. Counts are totals for that group.","mShortBucket":"Short calls","mLongBucket":"Long calls","mBase":"All at short rates","mExtra":"Extra for long calls","mNotSet":"Unspecified","mShort":"At least {gap} over budget.","mFits":"At least {gap} left at the highest cost.","mMaybe":"The total can exceed your budget by up to {gap}.","mLimit":"If you have the individual request sizes, use Per request to price one or two groups.","mPresets":"Same totals, different calls","mSpread":"Unknown count","mHundred":"100 short","mMixed":"20 long out of 75","mFifty":"50 long","mSpreadDesc":"15 million input tokens, including 5 million cache hits, and 2 million output tokens. The budget is $25.","mHundredDesc":"An even split across 100 calls gives 150,000 input, 50,000 cached and 20,000 output tokens per call. All are short.","mMixedDesc":"20 calls are long and 55 are short. The budget may be exceeded depending on which calls carry the output and cache hits.","mFiftyDesc":"An even split across 50 calls gives 300,000 input, 100,000 cached and 40,000 output tokens per call. All are long.","mGuide":"Choosing an example replaces monthly totals and budget. Your figures stay out of the URL.","mInput":"Enter a positive whole input total, up to 12 digits.","mCache":"Enter a whole cache total between zero and the input total.","mOutput":"Enter a whole output total up to 12 digits. The limit is 128,000 per call with at least one input each.","mCount":"Enter a whole number of calls from one to the input total, or leave blank.","mCapacity":"These inputs and outputs require at least {need} calls.","mLong":"Enter the total number of calls and a whole long-call count of zero or more.","mRange":"These totals allow {min} to {max} long calls.","mBudget":"Leave the budget blank or enter $0 to $999,999,999.99 with at most two decimal places.","mMinCalls":"Minimum calls required","mMinInfo":"Based on total input and output, holding the long-call count fixed if entered.","mStop":"Check your entries to resume the calculation.","mZero":"Usage numbers stay on this device. No API key is needed."},lang="en",links={"notice":"https://pulse.lazyest.com/posts/0639d57b8ed9309f870cdd9/","article":"https://spacexsi.com/news/grok-5","beta":"https://docs.grok.com/developers/grok-5-beta","pricing":"https://docs.grok.com/developers/pricing","model":"https://docs.grok.com/developers/models","cache":"https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing","compute":"https://docs.grok.com/developers/model-capabilities/text/reasoning"},home="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html";
 // Amounts use integer tenths of a microdollar throughout.
 const unit=10000000n;
 const limit=576000;
@@ -404,6 +517,101 @@ function specimen(k){
  if(!Object.hasOwn(cases,k))throw RangeError('example');
  const ex=cases[k];
  return {groups:ex.rows.map(row=>row.map(comma)),budget:ex.budget};
+}
+
+// Amounts are integer tenths of a microdollar. All token counts are exact.
+// Small artificial grids are used for exhaustive independent checks.
+const monthlyCases=Object.freeze({
+ spread:['15,000,000','5,000,000','2,000,000','','25',''],
+ hundred:['15,000,000','5,000,000','2,000,000','100','25','0'],
+ mixed:['15,000,000','5,000,000','2,000,000','75','25','20'],
+ fifty:['15,000,000','5,000,000','2,000,000','50','25','50'],
+ fixed:['255,999','200,000','4,000','1','1','0']
+});
+const less=(a,b)=>a<b?a:b;
+const more=(a,b)=>a>b?a:b;
+const pos=a=>more(a,0n);
+const up=(a,b)=>(pos(a)+b-1n)/b;
+function aggregate(s){
+ if(typeof s!=='string'||s.length>24)return null;
+ const x=s.trim();
+ if(!/^(?:[0-9]{1,12}|[0-9]{1,3}(?:,[0-9]{3}){1,3})$/.test(x))return null;
+ return BigInt(x.replaceAll(',',''));
+}
+const tokenCost=(p,h,y)=>(p-h)*10n+h+30n*y;
+function rangeOf(p,h,y,n,E=BigInt(edge),T=BigInt(limit),M=BigInt(maxOut),known=null){
+ // p includes cache hits h. Long requests begin at E. Every request
+ // has at least one input token and may contribute zero output tokens.
+ const A=E-1n;
+ if(known!==null&&(n===null||known<0n))return null;
+ if(E<2n||T<=E||M<1n||T-E<M)throw RangeError('capacity');
+ if(p<1n||h<0n||h>p||y<0n||(n!==null&&(n<1n||p<n)))return null;
+ const needed=up(y,M);
+ if(needed>p||n!==null&&(needed>n||p+y>T*n))return null;
+ const basic=tokenCost(p,h,y);
+ // Each end includes one possible allocation so the bounds can be checked.
+ function make(k,L,R,V){
+   const J=p-L,H=h-R,Z=y-V;
+   const s=n===null?more(up(J,A),up(Z,M)):n-k;
+   if(s<0n||k<0n||J<s||J>A*s||Z<0n||Z>M*s||H<0n||H>J||
+      L<E*k||L+V>T*k||V<0n||V>M*k||R<0n||R>L)throw RangeError('bucket');
+   const extra=tokenCost(L,R,V);
+   return {k,s,L,R,V,J,H,Z,extra,cost:basic+extra};
+ }
+ let low,high;
+ if(n===null){
+   low=make(0n,0n,0n,0n);
+   // At least 'needed' requests carry the outputs. Reserve one input
+   // for each extra short request, filling long outputs before inputs.
+   const k=less(p/E,(p-needed)/A),V=less(y,M*k);
+   const L=less(p-pos(needed-k),T*k-V);
+   high=make(k,L,pos(h-p+L),V);
+ }else{
+   // For k long and s short calls, L must be at least max(E*k,p-A*s)
+   // and at most min(p-s,T*k-max(0,y-M*s)). These give the interval of k.
+   let first=more(up(p-A*n,T-A),up(p+y-(A+M)*n,T-A-M));
+   let last=less(n,(p-n)/A);
+   if(first>last)return null;
+   if(known!==null){if(known<first||known>last)return {invalidK:true,first,last};first=last=known;}
+   const least=k=>more(E*k,p-A*(n-k));
+   const L=least(first);
+   low=make(first,L,less(h,L),pos(y-M*(n-first)));
+   // Long output costs 30 units, vs 1 or 10 per input. Its maximum,
+   // then the remaining long input capacity, are nondecreasing in k.
+   const V=less(less(y,M*last),T*last-least(last));
+   const U=less(p-(n-last),T*last-V);
+   high=make(last,U,pos(h-p+U),V);
+ }
+ return {p,h,y,n,known,basic,low,high};
+}
+function minimumCalls(p,y,k,E=BigInt(edge),T=BigInt(limit),M=BigInt(maxOut)){
+ // Relax the observed total number of calls, retaining the long count if given.
+ const byOutput=up(y,M);
+ if(k===null)return more(byOutput,up(p+y,T));
+ const A=E-1n;
+ return more(byOutput,k+more(up(p-T*k,A),up(p+y-T*k,A+M)));
+}
+function monthlyQuote(row){
+ const [a,b,c,f,d,j='']=row;
+ const p=aggregate(a),h=aggregate(b),y=aggregate(c);
+ const n=typeof f==='string'&&!f.trim()?null:aggregate(f);
+ const budget=budgetOf(d);
+ const known=typeof j==='string'&&!j.trim()?null:aggregate(j);
+ const problem=(field,error)=>({field,error});
+ if(p===null||p<1n)return problem(0,'mInput');
+ if(h===null||h>p)return problem(1,'mCache');
+ if(y===null||up(y,BigInt(maxOut))>p)return problem(2,'mOutput');
+ if(typeof f!=='string'||f.trim()&&(n===null||n<1n||n>p))return problem(3,'mCount');
+ const minN=minimumCalls(p,y,null);
+ if(n!==null&&n<minN)return {...problem(3,'mCapacity'),need:comma(minN)};
+ if(typeof j!=='string'||j.trim()&&(known===null||n===null))return problem(5,'mLong');
+ const report=rangeOf(p,h,y,n,undefined,undefined,undefined,known);
+ if(report?.invalidK)return {...problem(5,'mRange'),min:comma(report.first),max:comma(report.last)};
+ if(budget===undefined)return problem(4,'mBudget');
+ if(!report)return problem(3,'mCount');
+ const {low,high}=report;
+ const result=budget===null?null:budget<low.cost?'mShort':budget>=high.cost?'mFits':'mMaybe';
+ return {...report,budget,result,minN:minimumCalls(p,y,known)};
 }
 
 const one=k=>document.getElementById(k);
@@ -585,10 +793,158 @@ window.addEventListener('afterprint',()=>{
  if(prevOpen!==null)one('breakdown').open=prevOpen;
  prevOpen=null;
 });
-window.addEventListener('hashchange',begin);
-window.addEventListener('pageshow',e=>{if(e.persisted)draw();});
+// Monthly inputs and request examples live in separate panes. Only the
+// built-in scenario identifier travels in a link or language switch.
+const mNames=['spread','hundred','mixed','fifty'];
+const mFields=[0,1,2,3,4,5].map(i=>one('m'+i));
+const mLabels=[w.input,w.hit,w.out,w.mCalls,w.mLength];
+let mShow=false,mPicked='',mStarted=false,printingM=null;
+const mRead=()=>monthlyQuote(mFields.map(n=>n.value));
+const mCurrent=()=>mPicked&&mPicked!=='spread'?'#month.'+mPicked:'#month';
+const mBucket=(b,large)=>large?[b.k,b.L,b.R,b.V]:[b.s,b.J,b.H,b.Z];
+const mSummary=v=>[v.p,v.h,v.y,v.n,v.known].map(q=>q===null?w.mNotSet:comma(q));
+function mExplain(v){
+ const same=v.low.cost===v.high.cost;
+ const money=v.budget===null?'':w.budget+' · '+display(v.budget);
+ const gap=v.budget===null?0n:v.result==='mShort'?v.low.cost-v.budget:v.result==='mFits'?v.budget-v.high.cost:v.high.cost-v.budget;
+ const balance=v.result?text(v.result,{gap:display(gap)}):'';
+ const lines=mSummary(v);
+ const parts=[v.low,v.high].map(z=>({
+   short:mBucket(z,false).map(comma).join(' · '),long:mBucket(z,true).map(comma).join(' · '),
+   base:display(v.basic),extra:display(z.extra),all:display(z.cost)
+ }));
+ const conclusion=same?w.mSingle:w.mDouble;
+ const ask=!same&&v.known===null;
+ return {same,money,balance,lines,parts,conclusion,ask};
+}
+function mText(v){
+ const a=mExplain(v);
+ const out=[w.title+' · '+w.mOverview,w.lead,'',w.mTitle];
+ for(const [i,x]of a.lines.entries())out.push(mLabels[i]+' · '+x);
+ out.push(w.mMinCalls+' · '+comma(v.minN),w.mMinInfo,a.money,'',a.conclusion,a.balance,a.ask?w.mAsk:'','',w.mOrder);
+ for(const [i,b]of a.parts.entries()){
+  if(i===1&&a.same)break;
+  out.push('',(a.same?w.all:i?w.mMax:w.mMin)+' · '+b.all,w.mShortBucket+' · '+b.short,w.mLongBucket+' · '+b.long,w.mBase+' · '+b.base,w.mExtra+' · '+b.extra);
+ }
+ out.push('',w.mFormula,w.mBasis,w.mCaution,w.bands,w.perM,w.normal+' · '+w.cached+' · '+w.outputs,'<256,000 · 1.00 · 0.10 · 3.00','≥256,000 · 2.00 · 0.20 · 6.00',w.bounds,w.fine,w.only,'',w.mMode+' · '+home+'#month',links.pricing,links.beta,links.cache,links.compute,w.private);
+ return out.join('\n').replace(/\n{3,}/g,'\n\n')+'\n';
+}
+function mDraw(){
+ const v=mRead(),bad=!!v.error;
+ one('mProblem').hidden=!bad||!mShow;
+ one('mEmpty').hidden=!bad||mShow;
+ one('mFileError').hidden=true;
+ for(const id of ['mAnswer','mActions','mMethods'])one(id).hidden=bad;
+ for(const el of mFields){
+   el.removeAttribute('aria-invalid');
+   el.setAttribute('aria-describedby',el.dataset.hint);
+ }
+ if(bad){
+   const el=mFields[v.field];
+   if(mShow){
+    put('mProblem',text(v.error,v));
+    el.setAttribute('aria-invalid','true');
+    el.setAttribute('aria-describedby','mProblem '+el.dataset.hint);
+   }else put('mProblem','');
+   return el;
+ }
+ put('mProblem','');
+ const {same,money,balance,lines,parts,conclusion,ask}=mExplain(v);
+ put('mLowLabel',same?w.all:w.mMin);
+ put('mLow',parts[0].all);put('mHigh',parts[1].all);
+ one('mHighLine').hidden=same;
+ put('mConclusion',conclusion);put('mNeeded',comma(v.minN));
+ one('mBudgetResult').hidden=v.budget===null;
+ put('mMoney',money);put('mBalance',balance);
+ one('mBalance').dataset.result=v.result||'';
+ one('mNarrow').hidden=!ask;
+ for(const [i,n]of lines.entries())put('mLine'+i,n);
+ for(const [i,b]of parts.entries()){
+   const key='mReason'+i;
+   one(key).hidden=same&&i===1;
+   put(key+'title',same?w.all:i?w.mMax:w.mMin);
+   for(const name of ['short','long','base','extra','all'])put(key+name,b[name]);
+ }
+ return null;
+}
+function mRoute(hash,initial){
+ for(const a of document.querySelectorAll('[data-language]')){
+   const url=a.dataset.language+hash;
+   if(a.getAttribute('href')!==url)a.setAttribute('href',url);
+ }
+ if(!initial&&location.hash!==hash){
+  try{history.replaceState(null,'',hash||location.pathname);}catch{}
+ }
+}
+function mPane(month){
+ one('monthly').hidden=!month;one('per-request').hidden=month;
+ one('mToggle').setAttribute('aria-pressed',String(month));
+ one('aToggle').setAttribute('aria-pressed',String(!month));
+ put('modeIntro',month?w.mIntro:w.intro);
+}
+function mMark(k,initial=false){
+ mPicked=k;
+ for(const name of mNames)one('mEx-'+name).setAttribute('aria-pressed',String(name===k));
+ put('mDetail',k?w['m'+k[0].toUpperCase()+k.slice(1)+'Desc']:w.custom+' · '+w.local);
+ mRoute(mCurrent(),initial);
+}
+function mFill(k,initial=false){
+ if(!mNames.includes(k))return;
+ mStarted=true;mShow=true;
+ for(const [i,input]of mFields.entries())input.value=monthlyCases[k][i];
+ mMark(k,initial);mDraw();
+}
+function startMode(){
+ const k=location.hash==='#month'?'spread':mNames.slice(1).find(x=>location.hash==='#month.'+x);
+ mPane(!!k);
+ if(!k){begin();return;}
+ if(!mStarted){demo('edge',true);}
+ mFill(k,true);
+}
+event('aToggle',()=>{
+ if(one('monthly').hidden)return;
+ mPane(false);mode(chosen);draw();
+});
+event('mToggle',()=>{
+ if(!one('monthly').hidden)return;
+ mPane(true);
+ if(!mStarted)mFill('spread');else {mRoute(mCurrent(),false);mDraw();}
+});
+for(const k of mNames)event('mEx-'+k,()=>mFill(k));
+for(const el of mFields)el.addEventListener('input',()=>{
+ mShow=true;
+ if(mPicked)mMark('');
+ mDraw();
+});
+event('mClear',()=>{
+ for(const el of mFields)el.value='';
+ mShow=false;mMark('');mDraw();mFields[0].focus();
+});
+event('mJump',()=>{mShow=true;(mDraw()||one('mResult')).focus();});
+event('mBack',()=>mFields[0].focus());
+event('mPrint',()=>{if(!mDraw())window.print();});
+event('mDownload',()=>{
+ if(mDraw())return;
+ let url;const a=document.createElement('a');
+ try{
+  const b=new Blob(['\uFEFF'+mText(mRead())],{type:'text/plain;charset=utf-8'});
+  url=URL.createObjectURL(b);a.href=url;a.download='Lazyest-Grok5-month-'+lang+'.txt';a.hidden=true;
+  document.body.append(a);a.click();
+ }catch{one('mFileError').hidden=false;}
+ finally{a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);}
+});
+window.addEventListener('beforeprint',()=>{
+ if(one('monthly').hidden||printingM!==null)return;
+ mDraw();printingM=one('mMethods').open;one('mMethods').open=true;
+});
+window.addEventListener('afterprint',()=>{
+ if(printingM!==null)one('mMethods').open=printingM;
+ printingM=null;
+});
+window.addEventListener('hashchange',startMode);
+window.addEventListener('pageshow',e=>{if(e.persisted){if(one('monthly').hidden)draw();else mDraw();}});
 one('app').hidden=false;
-begin();
+startMode();
 
 })();</script>
 </body>

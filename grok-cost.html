@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t/yTET/DJD7S/41lY6Sex8V8Q+J6GebXi4odyP3cO0w='; style-src 'sha256-2l0O7DN8mGYfpOKTjeg6+fe3Xu/MIalD2BHQ8U3eWzo='; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MD640is7dTqLP7wo6qbohJRM5u381XzYlNJZBnx7Iow='; style-src 'sha256-TpgZWrizO0VrZZuCD8PyByJSa7GP6d1AEGbYLuXmfHM='; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
 <title>Grok 5 베타 API 요금 계산기 · 256k 경계와 캐시 · Lazyest</title>
 <meta name="description" content="입력 255,999개와 256,000개의 요금 차이를 확인하세요. 캐시와 추론을 반영해 요청 두 종류의 비용과 예산 안에서 가능한 횟수를 계산합니다.">
 <link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/grok-cost.html">
@@ -184,6 +184,57 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
  .result li bdi{display:inline;margin-inline-start:.64rem}
  tr,.equation,.sum,dl,table{break-inside:avoid}
 }
+
+.methods{gap:.58rem;padding:0 0 1.32rem}
+.methods button{padding-inline:1.18rem}
+#mDetail{color:var(--muted);margin-top:.81rem;max-width:89ch}
+#mJump,#mBack{display:none}
+#mEmpty{margin:1rem 0;color:var(--dusk)}
+#mHit,#mKnown{max-width:57ch}
+#mBudgetResult{margin-top:1.04rem}
+#mMoney{color:var(--dusk);font-size:.91rem}
+#mBalance{font-weight:690;margin-top:.3rem}
+#mBalance[data-result="mShort"],#mBalance[data-result="mMaybe"]{color:var(--alert)}
+.mNumbers{margin-top:1.22rem}
+.mNumbers span,#mConclusion{display:block;color:var(--dusk);font-size:.96rem}
+#mHighLine{margin-block:.79rem}
+.mNumbers bdi{display:block;font-size:clamp(1.65rem,3vw,2.51rem);letter-spacing:-.04em;font-weight:730;line-height:1.24;color:var(--lime);margin:.13rem 0}
+#mConclusion{margin-top:.69rem}
+#mMethods ul{border-bottom:1px solid var(--navy-line);padding:0 0 .41rem}
+#mMethods dl{margin-block:.33rem .91rem}
+#mMethods dl>div{padding-block:.58rem}
+#mMethods dd{font-size:.98rem}
+#mMethods .mProof:last-child{margin-bottom:1rem}
+#mActions .row{margin:.98rem 0 .74rem;gap:.67rem}
+#mResult:focus{outline:3px solid var(--focus);outline-offset:-.33rem}
+.conditions{display:grid;gap:.56rem 1rem;margin-top:1.24rem;padding:1rem 1.14rem;font-size:.97rem;border:1px solid var(--rule);border-radius:.74rem;color:var(--text);background:var(--sheet)}
+@media (max-width:59rem){
+ #mJump{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:.71rem;gap:.54rem}
+ #mBack{display:inline-flex;align-items:center;margin-bottom:.76rem}
+}
+@media (max-width:37rem){
+ .methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .methods button{padding:.52rem .46rem}
+}
+@media (max-width:20.5rem){.row.methods{grid-template-columns:1fr}}
+@media print{
+ .methods,#mBack,#mJump,#mActions,.conditions+.limits{display:none!important}
+ .conditions{background:transparent;border:0;padding:0;margin:.5rem 0;font-size:.86rem}
+ .mNumbers bdi{font-size:1.36rem}
+ .mNumbers{margin-top:.35rem}
+ #mHighLine{margin-block:.25rem}
+ #mMethods dl>div{padding-block:.16rem}
+ #mMethods dl{margin-block:.18rem}
+ .mProof,#mBudgetResult,#mLines,.mNumbers{break-inside:avoid}
+}
+#mJump span{flex:none}
+@container (max-width:27rem){
+ #monthly .inputs,#monthly .budget{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:13rem){
+ #monthly input{font-size:clamp(16px,9.65cqi,1.08rem);padding-inline:.32em}
+ #mJump{padding-inline:.43rem;gap:.35rem}
+}
 </style>
 </head>
 <body>
@@ -195,11 +246,16 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
  <div class="top">
   <p class="stamp">개발 비용 · 2027년 1월 1일 기준</p>
   <h1>Grok 5 베타 요금 계산기</h1>
-  <p class="focus">입력이 256,000토큰에 이르면 그 요청 전체에 두 배 단가가 적용됩니다. 긴 요청과 짧은 요청을 나눠 넣으세요.</p>
+  <p class="focus" id="modeIntro">입력이 256,000토큰에 이르면 그 요청 전체에 두 배 단가가 적용됩니다. 긴 요청과 짧은 요청을 나눠 넣으세요.</p>
   <p class="safe">선정된 기업 팀용 API의 일반 처리·글로벌 경로 기준입니다. 개인 베타 신청과 API 권한은 별개입니다.</p>
  </div>
  <noscript><p>직접 계산하려면 자바스크립트를 켜세요. 아래에서 단가와 예시를 읽을 수 있습니다.</p></noscript>
  <div id="app" hidden>
+  <div class="row methods" role="group" aria-label="계산 방식">
+   <button id="aToggle" type="button" aria-pressed="true" aria-controls="per-request">요청별 단가</button>
+   <button id="mToggle" type="button" aria-pressed="false" aria-controls="monthly">월 합계로 계산</button>
+  </div>
+  <div id="per-request">
   <section class="examples" aria-label="예시 불러오기">
    <div class="row sample"><h2>예시 불러오기</h2><button type="button" id="ex-edge" aria-pressed="false">한 토큰 차이</button><button type="button" id="ex-cache" aria-pressed="false">캐시 적중 비교</button><button type="button" id="ex-mix" aria-pressed="false">긴 요청과 짧은 요청</button><button type="button" id="ex-tiny" aria-pressed="false">호출 한 번</button></div>
    <p id="detail"></p>
@@ -281,6 +337,63 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
     <p class="safe">숫자만 기기에서 계산합니다. API 호출이나 입력 저장은 없습니다.</p>
    </section>
   </div>
+  </div>
+  <div id="monthly" hidden>
+   <section class="examples" aria-label="같은 월 사용량 비교">
+    <div class="row sample"><h2>같은 월 사용량 비교</h2><button type="button" id="mEx-spread" aria-pressed="false">횟수 모름</button><button type="button" id="mEx-hundred" aria-pressed="false">짧게 100회</button><button type="button" id="mEx-mixed" aria-pressed="false">75회 중 긴 호출 20회</button><button type="button" id="mEx-fifty" aria-pressed="false">길게 50회</button></div>
+    <p id="mDetail"></p><p class="safe notice">예시를 누르면 월 사용량과 예산이 바뀝니다. 입력한 수치는 주소에 남지 않습니다.</p>
+   </section>
+   <div class="layout">
+    <section class="control" aria-labelledby="mHeading">
+     <div class="line"><h2 id="mHeading">월간 토큰 사용량</h2><button type="button" class="plain" id="mClear">모두 비우기</button></div>
+     <p id="mInstruction" class="note">같은 요금이 적용된 기간의 합계를 입력하세요. 캐시와 출력을 모르면 실제 사용 명세에서 확인하세요. 사용하지 않았을 때만 0을 적으세요.</p>
+     <div class="inputs"><label for="m0">전체 입력<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mInstruction" data-hint="mInstruction" id="m0" dir="ltr"></label><label for="m1">그중 캐시 적중<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mHit" data-hint="mHit" id="m1" dir="ltr"></label><label for="m2">출력과 추론 합계<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mHit" data-hint="mHit" id="m2" dir="ltr"></label></div>
+     <p id="mHit" class="note">캐시 적중 수는 전체 입력에 포함됩니다. 이미 추론이 포함된 출력 합계에는 추론을 다시 더하지 마세요.</p>
+     <div class="inputs"><label for="m3">총 호출 수 (선택)<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mKnown" data-hint="mKnown" id="m3" dir="ltr"></label><label for="m5">긴 호출 수 (선택)<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="mKnown" data-hint="mKnown" id="m5" dir="ltr"></label></div>
+     <p id="mKnown" class="note">호출 수를 모르면 비워 두세요. 긴 호출은 캐시를 포함한 입력이 256,000토큰 이상인 요청입니다. 긴 호출 수를 적으려면 총 호출 수도 필요합니다.</p>
+     <div class="budget">
+      <label for="m4">예산 · USD (선택)</label>
+      <input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="mBudgetNote" data-hint="mBudgetNote" id="m4" dir="ltr" placeholder="예: 25.00">
+      <p id="mBudgetNote" class="note">일반 처리 토큰 비용과 비교합니다. 소수 둘째 자리까지 입력하세요.</p>
+     </div>
+     <button id="mJump" class="primary" type="button">결과 보기<span aria-hidden="true">↓</span></button>
+     <p class="safe">두 그룹의 실제 사용량을 알면 요청별 단가에서 직접 계산하세요.</p>
+    </section>
+    <section class="result" id="mResult" aria-labelledby="mHeadingResult" tabindex="-1">
+     <h2 id="mHeadingResult">월 비용 범위</h2>
+     <div class="error" id="mProblem" role="alert" hidden></div>
+     <p id="mEmpty">같은 요금이 적용된 기간의 합계를 입력하세요. 캐시와 출력을 모르면 실제 사용 명세에서 확인하세요. 사용하지 않았을 때만 0을 적으세요.</p>
+     <div id="mAnswer" hidden>
+      <div class="mNumbers" role="status" aria-atomic="true">
+       <p id="mLowLine"><span id="mLowLabel">최저</span><bdi dir="ltr" id="mLow"></bdi></p>
+       <p id="mHighLine"><span>최고</span><bdi dir="ltr" id="mHigh"></bdi></p>
+       <p id="mConclusion"></p>
+      </div>
+      <div class="leftover" id="mBudgetResult"><p id="mMoney"></p><p id="mBalance"></p></div>
+      <p id="mNarrow" class="note">호출 횟수나 긴 호출 수를 알면 범위를 더 좁힐 수 있습니다.</p>
+      <dl><div><dt>필요한 최소 호출 수</dt><dd id="mNeeded"></dd></div></dl>
+      <p class="note">입력과 출력 합계로 구합니다. 긴 호출 수를 입력하면 그 횟수를 고정합니다.</p>
+     </div>
+     <button id="mBack" class="plain" type="button">입력으로 돌아가기</button>
+     <details id="mMethods" hidden>
+      <summary>양 끝의 계산 근거</summary>
+      <p>모든 토큰에 짧은 요청 단가를 적용하고, 긴 요청에 해당하는 금액을 한 번 더 합산합니다. 긴 요청의 출력이 늘면 입력이나 캐시보다 비용이 더 크게 바뀝니다.</p>
+      <h3>합계와 호출 수</h3>
+      <dl id="mLines"><div><dt>전체 입력</dt><dd dir="ltr" id="mLine0"></dd></div><div><dt>그중 캐시 적중</dt><dd dir="ltr" id="mLine1"></dd></div><div><dt>출력과 추론 합계</dt><dd dir="ltr" id="mLine2"></dd></div><div><dt>총 호출 수 (선택)</dt><dd dir="ltr" id="mLine3"></dd></div><div><dt>긴 호출 수 (선택)</dt><dd dir="ltr" id="mLine4"></dd></div></dl>
+      <p>각 줄은 호출 수 · 전체 입력 · 캐시 적중 · 출력과 추론 합계 순입니다. 각 묶음의 합계이며 한 번의 호출량과 다릅니다.</p>
+      <div id="mReason0" class="mProof"><h3 id="mReason0title"></h3><ul><li>짧은 호출<bdi dir="ltr" id="mReason0short"></bdi></li><li>긴 호출<bdi dir="ltr" id="mReason0long"></bdi></li></ul><dl><div><dt>전체에 기본 단가 적용</dt><dd dir="ltr" id="mReason0base"></dd></div><div><dt>긴 호출 추가액</dt><dd dir="ltr" id="mReason0extra"></dd></div><div><dt>베타 토큰 비용</dt><dd dir="ltr" id="mReason0all"></dd></div></dl></div><div id="mReason1" class="mProof"><h3 id="mReason1title"></h3><ul><li>짧은 호출<bdi dir="ltr" id="mReason1short"></bdi></li><li>긴 호출<bdi dir="ltr" id="mReason1long"></bdi></li></ul><dl><div><dt>전체에 기본 단가 적용</dt><dd dir="ltr" id="mReason1base"></dd></div><div><dt>긴 호출 추가액</dt><dd dir="ltr" id="mReason1extra"></dd></div><div><dt>베타 토큰 비용</dt><dd dir="ltr" id="mReason1all"></dd></div></dl></div>
+     </details>
+     <div id="mActions" hidden>
+      <div class="row"><button class="primary" id="mDownload" type="button">계산 내역 저장 · TXT</button><button id="mPrint" type="button">인쇄</button></div>
+      <p class="note">파일에 입력한 수치가 포함됩니다. 공유 전에 내용을 확인하세요.</p>
+      <p id="mFileError" class="error" role="alert" hidden>파일을 만들지 못했습니다. 인쇄로 내역을 남겨 주세요.</p>
+     </div>
+     <p class="safe">입력한 숫자는 이 기기에서만 처리합니다. 계산에 API 키는 필요 없습니다.</p>
+    </section>
+   </div>
+   <div class="conditions"><p>입력 한 개부터 시작하는 정수 토큰 조합을 계산합니다. 한 요청의 출력은 0~128,000개, 입력과 출력의 합은 최대 576,000개로 봅니다. 캐시 적중은 입력 이내에서 분배합니다.</p><p>가능 범위는 토큰 수만으로 구합니다. 실제 캐시 적중 조건, 응답 예약량, 요청 형식과 모델의 최소 토큰 수에 따라 달라질 수 있습니다.</p></div>
+  </div>
+
  </div>
  <p class="limits">글로벌 일반 처리의 토큰 비용만 계산합니다. 도구 사용료, 우선 처리, 지역별 요금, 세금과 개별 계약은 제외합니다. 실제 청구액은 사용 명세에서 확인하세요.</p>
  <div class="more">
@@ -327,7 +440,7 @@ footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
 </footer>
 <script>(()=>{
 'use strict';
-const w={"langName":"한국어","nav":"도구 모음","languages":"언어 선택","lead":"개발 비용 · 2027년 1월 1일 기준","seo":"Grok 5 베타 API 요금 계산기 · 256k 경계와 캐시","desc":"입력 255,999개와 256,000개의 요금 차이를 확인하세요. 캐시와 추론을 반영해 요청 두 종류의 비용과 예산 안에서 가능한 횟수를 계산합니다.","title":"Grok 5 베타 요금 계산기","intro":"입력이 256,000토큰에 이르면 그 요청 전체에 두 배 단가가 적용됩니다. 긴 요청과 짧은 요청을 나눠 넣으세요.","scope":"선정된 기업 팀용 API의 일반 처리·글로벌 경로 기준입니다. 개인 베타 신청과 API 권한은 별개입니다.","presets":"예시 불러오기","resetHint":"예시를 고르면 모든 숫자가 바뀝니다. 언어를 바꾸면 직접 쓴 값은 지워집니다.","edge":"한 토큰 차이","cache":"캐시 적중 비교","mix":"긴 요청과 짧은 요청","tiny":"호출 한 번","edgeDesc":"출력과 캐시 적중 수는 같아도 입력 한 토큰이 단가를 바꿉니다. 각 100회씩 비교하세요.","cacheDesc":"같은 내용과 길이로 100회씩 호출하고 B에서만 입력 100,000토큰이 캐시에 적중한다고 가정합니다.","mixDesc":"짧은 요청 70회, 긴 요청 30회입니다. 입력을 평균 내면 긴 요청에 붙는 요금이 빠집니다.","tinyDesc":"캐시 안내서의 토큰 예시를 이 베타 단가로 계산합니다. 입력 125개 중 98개가 적중하면 일반 입력은 27개입니다.","custom":"직접 입력","local":"숫자만 기기에서 계산합니다. API 호출이나 입력 저장은 없습니다.","unknown":"인식하지 못한 예시 주소입니다. 아래에서 직접 선택하세요.","clear":"모두 비우기","groups":"요청별 사용량","usage":"한 번에 쓰는 토큰 수를 적고 같은 조건의 호출 횟수를 넣으세요. 예산 외의 빈칸은 0도 직접 적어 주세요.","group":"그룹","input":"전체 입력","hit":"그중 캐시 적중","out":"출력과 추론 합계","qty":"호출 횟수","hitNote":"캐시 적중 수는 전체 입력에 포함됩니다.","outNote":"이미 추론이 포함된 출력 합계에는 추론을 다시 더하지 마세요.","add":"다른 요청 더하기","remove":"B 제외","return":"B 다시 포함","opt":"예산 · USD (선택)","budgetNote":"두 그룹의 합계와 비교합니다. 소수점 아래 두 자리까지 쓸 수 있습니다.","budgetExample":"예: 25.00","summary":"합계와 예산","summaryBtn":"결과 보기","empty":"요청당 사용량과 호출 횟수를 입력하세요.","all":"베타 토큰 비용","requests":"총 {n}회 중 긴 요청 {long}회","short":"기본 단가","long":"장문 단가","base":"할인 전 표시 단가로 계산","saved":"가정한 캐시 적중으로 줄어드는 금액","one":"1회","amount":"그룹 합계","budget":"예산","over":"예산을 {sum} 초과합니다.","equal":"예산과 같습니다.","under":"{sum} 남습니다.","noBudget":"예산을 적으면 가능한 호출 횟수를 볼 수 있습니다.","aOnly":"같은 조건에서 A를 최대 {n}회 호출할 수 있습니다.","after":"B의 비용을 먼저 빼면 A를 최대 {n}회 호출할 수 있습니다.","tooHigh":"B만으로도 예산을 넘습니다. B의 호출 횟수를 줄여 보세요.","compare":"1회 비용 차이","more":"B가 A보다 {amount} 더 듭니다.","less":"B가 A보다 {amount} 덜 듭니다.","same":"A와 B의 1회 비용이 같습니다.","breakdown":"비용이 나온 과정","normal":"일반 입력","cached":"캐시 적중","outputs":"출력·추론","perM":"100만 토큰당 USD","download":"계산 내역 저장 · TXT","print":"인쇄","fine":"글로벌 일반 처리의 토큰 비용만 계산합니다. 도구 사용료, 우선 처리, 지역별 요금, 세금과 개별 계약은 제외합니다. 실제 청구액은 사용 명세에서 확인하세요.","private":"파일에 입력한 수치가 포함됩니다. 공유 전에 내용을 확인하세요.","downloadError":"파일을 만들지 못했습니다. 인쇄로 내역을 남겨 주세요.","problem":"입력 확인","errInput":"전체 입력은 1~576,000 사이의 정수로 적어 주세요.","errCache":"캐시는 0부터 전체 입력 수까지 정수로 적어 주세요.","errOut":"출력은 기본 한도인 128,000까지 0 이상의 정수로 적어 주세요.","errSum":"입력과 출력의 합이 576,000을 넘습니다. 요청 하나의 값을 확인하세요.","errQty":"호출 횟수는 1~1,000,000 사이의 정수로 적어 주세요.","errBudget":"예산은 0~999,999,999.99달러를 숫자로 입력하거나 비워 두세요.","errType":"입력칸을 다시 확인하세요.","tableTitle":"2027년 1월 1일에 확인한 베타 단가","math":"전체 입력에서 캐시 적중 수를 뺀 뒤 각 항목에 단가를 곱합니다. 합계를 100만으로 나누고 호출 횟수를 곱합니다. 그룹별 계산 후 두 금액을 합칩니다.","bands":"입력 길이에는 캐시를 포함합니다. 출력은 요금 구간을 바꾸지 않습니다. 아래 단가는 50% 할인을 이미 반영했습니다.","bounds":"이 도구는 입력과 출력 합계 576,000토큰과 기본 출력 128,000토큰까지 계산합니다. 베타 후 예고된 100만 토큰 요금은 적용하지 않습니다.","see":"공식 자료와 관련 기사","notice":"Lazyest Pulse · Grok 5 베타 소식","article":"발표와 신청 안내","model":"모델별 사용 범위","beta":"베타 이용 조건과 한도","pricing":"API 요금표","cacheURL":"캐시 적중 읽는 법","compute":"추론 요금","changes":"새 도구 소식","home":"Lazyest Guide","other":"같이 쓰는 도구","meeting":"해외 팀 회의 시간 비교","compareA":"255,999개 · 1회 $0.087999","compareB":"256,000개 · 1회 $0.176","basic":"두 경우 모두 캐시 적중 200,000개와 출력·추론 4,000개를 가정합니다.","noscript":"직접 계산하려면 자바스크립트를 켜세요. 아래에서 단가와 예시를 읽을 수 있습니다.","recap":"입력 한 토큰이 바꾸는 금액","only":"현재 비용은 로그인한 계정의 실제 요금표에서 다시 확인하세요.","back":"입력으로 돌아가기"},lang="ko",links={"notice":"https://pulse.lazyest.com/posts/0639d57b8ed9309f870cdd9/","article":"https://spacexsi.com/news/grok-5","beta":"https://docs.grok.com/developers/grok-5-beta","pricing":"https://docs.grok.com/developers/pricing","model":"https://docs.grok.com/developers/models","cache":"https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing","compute":"https://docs.grok.com/developers/model-capabilities/text/reasoning"},home="https://lazyest-hyun.github.io/lazyest-skills/grok-cost.html";
+const w={"langName":"한국어","nav":"도구 모음","languages":"언어 선택","lead":"개발 비용 · 2027년 1월 1일 기준","seo":"Grok 5 베타 API 요금 계산기 · 256k 경계와 캐시","desc":"입력 255,999개와 256,000개의 요금 차이를 확인하세요. 캐시와 추론을 반영해 요청 두 종류의 비용과 예산 안에서 가능한 횟수를 계산합니다.","title":"Grok 5 베타 요금 계산기","intro":"입력이 256,000토큰에 이르면 그 요청 전체에 두 배 단가가 적용됩니다. 긴 요청과 짧은 요청을 나눠 넣으세요.","scope":"선정된 기업 팀용 API의 일반 처리·글로벌 경로 기준입니다. 개인 베타 신청과 API 권한은 별개입니다.","presets":"예시 불러오기","resetHint":"예시를 고르면 모든 숫자가 바뀝니다. 언어를 바꾸면 직접 쓴 값은 지워집니다.","edge":"한 토큰 차이","cache":"캐시 적중 비교","mix":"긴 요청과 짧은 요청","tiny":"호출 한 번","edgeDesc":"출력과 캐시 적중 수는 같아도 입력 한 토큰이 단가를 바꿉니다. 각 100회씩 비교하세요.","cacheDesc":"같은 내용과 길이로 100회씩 호출하고 B에서만 입력 100,000토큰이 캐시에 적중한다고 가정합니다.","mixDesc":"짧은 요청 70회, 긴 요청 30회입니다. 입력을 평균 내면 긴 요청에 붙는 요금이 빠집니다.","tinyDesc":"캐시 안내서의 토큰 예시를 이 베타 단가로 계산합니다. 입력 125개 중 98개가 적중하면 일반 입력은 27개입니다.","custom":"직접 입력","local":"숫자만 기기에서 계산합니다. API 호출이나 입력 저장은 없습니다.","unknown":"인식하지 못한 예시 주소입니다. 아래에서 직접 선택하세요.","clear":"모두 비우기","groups":"요청별 사용량","usage":"한 번에 쓰는 토큰 수를 적고 같은 조건의 호출 횟수를 넣으세요. 예산 외의 빈칸은 0도 직접 적어 주세요.","group":"그룹","input":"전체 입력","hit":"그중 캐시 적중","out":"출력과 추론 합계","qty":"호출 횟수","hitNote":"캐시 적중 수는 전체 입력에 포함됩니다.","outNote":"이미 추론이 포함된 출력 합계에는 추론을 다시 더하지 마세요.","add":"다른 요청 더하기","remove":"B 제외","return":"B 다시 포함","opt":"예산 · USD (선택)","budgetNote":"두 그룹의 합계와 비교합니다. 소수점 아래 두 자리까지 쓸 수 있습니다.","budgetExample":"예: 25.00","summary":"합계와 예산","summaryBtn":"결과 보기","empty":"요청당 사용량과 호출 횟수를 입력하세요.","all":"베타 토큰 비용","requests":"총 {n}회 중 긴 요청 {long}회","short":"기본 단가","long":"장문 단가","base":"할인 전 표시 단가로 계산","saved":"가정한 캐시 적중으로 줄어드는 금액","one":"1회","amount":"그룹 합계","budget":"예산","over":"예산을 {sum} 초과합니다.","equal":"예산과 같습니다.","under":"{sum} 남습니다.","noBudget":"예산을 적으면 가능한 호출 횟수를 볼 수 있습니다.","aOnly":"같은 조건에서 A를 최대 {n}회 호출할 수 있습니다.","after":"B의 비용을 먼저 빼면 A를 최대 {n}회 호출할 수 있습니다.","tooHigh":"B만으로도 예산을 넘습니다. B의 호출 횟수를 줄여 보세요.","compare":"1회 비용 차이","more":"B가 A보다 {amount} 더 듭니다.","less":"B가 A보다 {amount} 덜 듭니다.","same":"A와 B의 1회 비용이 같습니다.","breakdown":"비용이 나온 과정","normal":"일반 입력","cached":"캐시 적중","outputs":"출력·추론","perM":"100만 토큰당 USD","download":"계산 내역 저장 · TXT","print":"인쇄","fine":"글로벌 일반 처리의 토큰 비용만 계산합니다. 도구 사용료, 우선 처리, 지역별 요금, 세금과 개별 계약은 제외합니다. 실제 청구액은 사용 명세에서 확인하세요.","private":"파일에 입력한 수치가 포함됩니다. 공유 전에 내용을 확인하세요.","downloadError":"파일을 만들지 못했습니다. 인쇄로 내역을 남겨 주세요.","problem":"입력 확인","errInput":"전체 입력은 1~576,000 사이의 정수로 적어 주세요.","errCache":"캐시는 0부터 전체 입력 수까지 정수로 적어 주세요.","errOut":"출력은 기본 한도인 128,000까지 0 이상의 정수로 적어 주세요.","errSum":"입력과 출력의 합이 576,000을 넘습니다. 요청 하나의 값을 확인하세요.","errQty":"호출 횟수는 1~1,000,000 사이의 정수로 적어 주세요.","errBudget":"예산은 0~999,999,999.99달러를 숫자로 입력하거나 비워 두세요.","errType":"입력칸을 다시 확인하세요.","tableTitle":"2027년 1월 1일에 확인한 베타 단가","math":"전체 입력에서 캐시 적중 수를 뺀 뒤 각 항목에 단가를 곱합니다. 합계를 100만으로 나누고 호출 횟수를 곱합니다. 그룹별 계산 후 두 금액을 합칩니다.","bands":"입력 길이에는 캐시를 포함합니다. 출력은 요금 구간을 바꾸지 않습니다. 아래 단가는 50% 할인을 이미 반영했습니다.","bounds":"이 도구는 입력과 출력 합계 576,000토큰과 기본 출력 128,000토큰까지 계산합니다. 베타 후 예고된 100만 토큰 요금은 적용하지 않습니다.","see":"공식 자료와 관련 기사","notice":"Lazyest Pulse · Grok 5 베타 소식","article":"발표와 신청 안내","model":"모델별 사용 범위","beta":"베타 이용 조건과 한도","pricing":"API 요금표","cacheURL":"캐시 적중 읽는 법","compute":"추론 요금","changes":"새 도구 소식","home":"Lazyest Guide","other":"같이 쓰는 도구","meeting":"해외 팀 회의 시간 비교","compareA":"255,999개 · 1회 $0.087999","compareB":"256,000개 · 1회 $0.176","basic":"두 경우 모두 캐시 적중 200,000개와 출력·추론 4,000개를 가정합니다.","noscript":"직접 계산하려면 자바스크립트를 켜세요. 아래에서 단가와 예시를 읽을 수 있습니다.","recap":"입력 한 토큰이 바꾸는 금액","only":"현재 비용은 로그인한 계정의 실제 요금표에서 다시 확인하세요.","back":"입력으로 돌아가기","mMode":"계산 방식","mPer":"요청별 단가","mMonthly":"월 합계로 계산","mIntro":"월 합계가 같아도 긴 요청에 토큰이 얼마나 몰리는지에 따라 비용이 달라집니다. 합계로 가능한 최저·최고 비용을 확인하세요.","mTitle":"월간 토큰 사용량","mInstruction":"같은 요금이 적용된 기간의 합계를 입력하세요. 캐시와 출력을 모르면 실제 사용 명세에서 확인하세요. 사용하지 않았을 때만 0을 적으세요.","mCalls":"총 호출 수 (선택)","mLength":"긴 호출 수 (선택)","mKnown":"호출 수를 모르면 비워 두세요. 긴 호출은 캐시를 포함한 입력이 256,000토큰 이상인 요청입니다. 긴 호출 수를 적으려면 총 호출 수도 필요합니다.","mBudgetNote":"일반 처리 토큰 비용과 비교합니다. 소수 둘째 자리까지 입력하세요.","mOverview":"월 비용 범위","mMin":"최저","mMax":"최고","mSingle":"입력 조건에서 비용이 한 값으로 정해집니다.","mDouble":"두 금액 모두 입력한 사용량으로 가능합니다. 중간값은 예상 청구액이 아닙니다.","mAsk":"호출 횟수나 긴 호출 수를 알면 범위를 더 좁힐 수 있습니다.","mHow":"양 끝의 계산 근거","mInputs":"합계와 호출 수","mBasis":"입력 한 개부터 시작하는 정수 토큰 조합을 계산합니다. 한 요청의 출력은 0~128,000개, 입력과 출력의 합은 최대 576,000개로 봅니다. 캐시 적중은 입력 이내에서 분배합니다.","mCaution":"가능 범위는 토큰 수만으로 구합니다. 실제 캐시 적중 조건, 응답 예약량, 요청 형식과 모델의 최소 토큰 수에 따라 달라질 수 있습니다.","mFormula":"모든 토큰에 짧은 요청 단가를 적용하고, 긴 요청에 해당하는 금액을 한 번 더 합산합니다. 긴 요청의 출력이 늘면 입력이나 캐시보다 비용이 더 크게 바뀝니다.","mOrder":"각 줄은 호출 수 · 전체 입력 · 캐시 적중 · 출력과 추론 합계 순입니다. 각 묶음의 합계이며 한 번의 호출량과 다릅니다.","mShortBucket":"짧은 호출","mLongBucket":"긴 호출","mBase":"전체에 기본 단가 적용","mExtra":"긴 호출 추가액","mNotSet":"미입력","mShort":"예산이 최소 {gap} 부족합니다.","mFits":"최고 비용을 써도 예산에서 {gap} 남습니다.","mMaybe":"예산을 넘을 수 있습니다. 최고 비용은 예산보다 {gap} 많습니다.","mLimit":"두 그룹의 실제 사용량을 알면 요청별 단가에서 직접 계산하세요.","mPresets":"같은 월 사용량 비교","mSpread":"횟수 모름","mHundred":"짧게 100회","mMixed":"75회 중 긴 호출 20회","mFifty":"길게 50회","mSpreadDesc":"월 입력 1,500만 개 중 캐시 500만 개, 출력 200만 개입니다. 예산은 25달러입니다.","mHundredDesc":"100회에 똑같이 나누면 회당 입력 150,000개, 캐시 50,000개, 출력 20,000개입니다. 모두 짧은 요청입니다.","mMixedDesc":"긴 호출 20회와 짧은 호출 55회입니다. 긴 호출에 출력과 캐시가 얼마나 섞였는지에 따라 예산을 넘을 수 있습니다.","mFiftyDesc":"50회에 똑같이 나누면 회당 입력 300,000개, 캐시 100,000개, 출력 40,000개입니다. 모두 긴 요청입니다.","mGuide":"예시를 누르면 월 사용량과 예산이 바뀝니다. 입력한 수치는 주소에 남지 않습니다.","mInput":"전체 입력은 1 이상, 12자리 이내의 정수로 적으세요.","mCache":"캐시 적중 수는 0부터 전체 입력까지의 정수로 적으세요.","mOutput":"출력 합계는 12자리 이내의 정수입니다. 입력 한 개당 최대 128,000개까지 가능합니다.","mCount":"총 호출 수는 1부터 전체 입력까지의 정수로 적거나 비워 두세요.","mCapacity":"입력과 출력을 모두 처리하려면 최소 {need}회가 필요합니다.","mLong":"총 호출 수를 먼저 적고 긴 호출 수를 0 이상의 정수로 적으세요.","mRange":"이 사용량에서 긴 호출 수는 {min}~{max}회만 가능합니다.","mBudget":"예산은 0~999,999,999.99달러까지 소수 두 자리 이내로 적거나 비워 두세요.","mMinCalls":"필요한 최소 호출 수","mMinInfo":"입력과 출력 합계로 구합니다. 긴 호출 수를 입력하면 그 횟수를 고정합니다.","mStop":"입력값을 확인하면 다시 계산합니다.","mZero":"입력한 숫자는 이 기기에서만 처리합니다. 계산에 API 키는 필요 없습니다."},lang="ko",links={"notice":"https://pulse.lazyest.com/posts/0639d57b8ed9309f870cdd9/","article":"https://spacexsi.com/news/grok-5","beta":"https://docs.grok.com/developers/grok-5-beta","pricing":"https://docs.grok.com/developers/pricing","model":"https://docs.grok.com/developers/models","cache":"https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing","compute":"https://docs.grok.com/developers/model-capabilities/text/reasoning"},home="https://lazyest-hyun.github.io/lazyest-skills/grok-cost.html";
 // Amounts use integer tenths of a microdollar throughout.
 const unit=10000000n;
 const limit=576000;
@@ -404,6 +517,101 @@ function specimen(k){
  if(!Object.hasOwn(cases,k))throw RangeError('example');
  const ex=cases[k];
  return {groups:ex.rows.map(row=>row.map(comma)),budget:ex.budget};
+}
+
+// Amounts are integer tenths of a microdollar. All token counts are exact.
+// Small artificial grids are used for exhaustive independent checks.
+const monthlyCases=Object.freeze({
+ spread:['15,000,000','5,000,000','2,000,000','','25',''],
+ hundred:['15,000,000','5,000,000','2,000,000','100','25','0'],
+ mixed:['15,000,000','5,000,000','2,000,000','75','25','20'],
+ fifty:['15,000,000','5,000,000','2,000,000','50','25','50'],
+ fixed:['255,999','200,000','4,000','1','1','0']
+});
+const less=(a,b)=>a<b?a:b;
+const more=(a,b)=>a>b?a:b;
+const pos=a=>more(a,0n);
+const up=(a,b)=>(pos(a)+b-1n)/b;
+function aggregate(s){
+ if(typeof s!=='string'||s.length>24)return null;
+ const x=s.trim();
+ if(!/^(?:[0-9]{1,12}|[0-9]{1,3}(?:,[0-9]{3}){1,3})$/.test(x))return null;
+ return BigInt(x.replaceAll(',',''));
+}
+const tokenCost=(p,h,y)=>(p-h)*10n+h+30n*y;
+function rangeOf(p,h,y,n,E=BigInt(edge),T=BigInt(limit),M=BigInt(maxOut),known=null){
+ // p includes cache hits h. Long requests begin at E. Every request
+ // has at least one input token and may contribute zero output tokens.
+ const A=E-1n;
+ if(known!==null&&(n===null||known<0n))return null;
+ if(E<2n||T<=E||M<1n||T-E<M)throw RangeError('capacity');
+ if(p<1n||h<0n||h>p||y<0n||(n!==null&&(n<1n||p<n)))return null;
+ const needed=up(y,M);
+ if(needed>p||n!==null&&(needed>n||p+y>T*n))return null;
+ const basic=tokenCost(p,h,y);
+ // Each end includes one possible allocation so the bounds can be checked.
+ function make(k,L,R,V){
+   const J=p-L,H=h-R,Z=y-V;
+   const s=n===null?more(up(J,A),up(Z,M)):n-k;
+   if(s<0n||k<0n||J<s||J>A*s||Z<0n||Z>M*s||H<0n||H>J||
+      L<E*k||L+V>T*k||V<0n||V>M*k||R<0n||R>L)throw RangeError('bucket');
+   const extra=tokenCost(L,R,V);
+   return {k,s,L,R,V,J,H,Z,extra,cost:basic+extra};
+ }
+ let low,high;
+ if(n===null){
+   low=make(0n,0n,0n,0n);
+   // At least 'needed' requests carry the outputs. Reserve one input
+   // for each extra short request, filling long outputs before inputs.
+   const k=less(p/E,(p-needed)/A),V=less(y,M*k);
+   const L=less(p-pos(needed-k),T*k-V);
+   high=make(k,L,pos(h-p+L),V);
+ }else{
+   // For k long and s short calls, L must be at least max(E*k,p-A*s)
+   // and at most min(p-s,T*k-max(0,y-M*s)). These give the interval of k.
+   let first=more(up(p-A*n,T-A),up(p+y-(A+M)*n,T-A-M));
+   let last=less(n,(p-n)/A);
+   if(first>last)return null;
+   if(known!==null){if(known<first||known>last)return {invalidK:true,first,last};first=last=known;}
+   const least=k=>more(E*k,p-A*(n-k));
+   const L=least(first);
+   low=make(first,L,less(h,L),pos(y-M*(n-first)));
+   // Long output costs 30 units, vs 1 or 10 per input. Its maximum,
+   // then the remaining long input capacity, are nondecreasing in k.
+   const V=less(less(y,M*last),T*last-least(last));
+   const U=less(p-(n-last),T*last-V);
+   high=make(last,U,pos(h-p+U),V);
+ }
+ return {p,h,y,n,known,basic,low,high};
+}
+function minimumCalls(p,y,k,E=BigInt(edge),T=BigInt(limit),M=BigInt(maxOut)){
+ // Relax the observed total number of calls, retaining the long count if given.
+ const byOutput=up(y,M);
+ if(k===null)return more(byOutput,up(p+y,T));
+ const A=E-1n;
+ return more(byOutput,k+more(up(p-T*k,A),up(p+y-T*k,A+M)));
+}
+function monthlyQuote(row){
+ const [a,b,c,f,d,j='']=row;
+ const p=aggregate(a),h=aggregate(b),y=aggregate(c);
+ const n=typeof f==='string'&&!f.trim()?null:aggregate(f);
+ const budget=budgetOf(d);
+ const known=typeof j==='string'&&!j.trim()?null:aggregate(j);
+ const problem=(field,error)=>({field,error});
+ if(p===null||p<1n)return problem(0,'mInput');
+ if(h===null||h>p)return problem(1,'mCache');
+ if(y===null||up(y,BigInt(maxOut))>p)return problem(2,'mOutput');
+ if(typeof f!=='string'||f.trim()&&(n===null||n<1n||n>p))return problem(3,'mCount');
+ const minN=minimumCalls(p,y,null);
+ if(n!==null&&n<minN)return {...problem(3,'mCapacity'),need:comma(minN)};
+ if(typeof j!=='string'||j.trim()&&(known===null||n===null))return problem(5,'mLong');
+ const report=rangeOf(p,h,y,n,undefined,undefined,undefined,known);
+ if(report?.invalidK)return {...problem(5,'mRange'),min:comma(report.first),max:comma(report.last)};
+ if(budget===undefined)return problem(4,'mBudget');
+ if(!report)return problem(3,'mCount');
+ const {low,high}=report;
+ const result=budget===null?null:budget<low.cost?'mShort':budget>=high.cost?'mFits':'mMaybe';
+ return {...report,budget,result,minN:minimumCalls(p,y,known)};
 }
 
 const one=k=>document.getElementById(k);
@@ -585,10 +793,158 @@ window.addEventListener('afterprint',()=>{
  if(prevOpen!==null)one('breakdown').open=prevOpen;
  prevOpen=null;
 });
-window.addEventListener('hashchange',begin);
-window.addEventListener('pageshow',e=>{if(e.persisted)draw();});
+// Monthly inputs and request examples live in separate panes. Only the
+// built-in scenario identifier travels in a link or language switch.
+const mNames=['spread','hundred','mixed','fifty'];
+const mFields=[0,1,2,3,4,5].map(i=>one('m'+i));
+const mLabels=[w.input,w.hit,w.out,w.mCalls,w.mLength];
+let mShow=false,mPicked='',mStarted=false,printingM=null;
+const mRead=()=>monthlyQuote(mFields.map(n=>n.value));
+const mCurrent=()=>mPicked&&mPicked!=='spread'?'#month.'+mPicked:'#month';
+const mBucket=(b,large)=>large?[b.k,b.L,b.R,b.V]:[b.s,b.J,b.H,b.Z];
+const mSummary=v=>[v.p,v.h,v.y,v.n,v.known].map(q=>q===null?w.mNotSet:comma(q));
+function mExplain(v){
+ const same=v.low.cost===v.high.cost;
+ const money=v.budget===null?'':w.budget+' · '+display(v.budget);
+ const gap=v.budget===null?0n:v.result==='mShort'?v.low.cost-v.budget:v.result==='mFits'?v.budget-v.high.cost:v.high.cost-v.budget;
+ const balance=v.result?text(v.result,{gap:display(gap)}):'';
+ const lines=mSummary(v);
+ const parts=[v.low,v.high].map(z=>({
+   short:mBucket(z,false).map(comma).join(' · '),long:mBucket(z,true).map(comma).join(' · '),
+   base:display(v.basic),extra:display(z.extra),all:display(z.cost)
+ }));
+ const conclusion=same?w.mSingle:w.mDouble;
+ const ask=!same&&v.known===null;
+ return {same,money,balance,lines,parts,conclusion,ask};
+}
+function mText(v){
+ const a=mExplain(v);
+ const out=[w.title+' · '+w.mOverview,w.lead,'',w.mTitle];
+ for(const [i,x]of a.lines.entries())out.push(mLabels[i]+' · '+x);
+ out.push(w.mMinCalls+' · '+comma(v.minN),w.mMinInfo,a.money,'',a.conclusion,a.balance,a.ask?w.mAsk:'','',w.mOrder);
+ for(const [i,b]of a.parts.entries()){
+  if(i===1&&a.same)break;
+  out.push('',(a.same?w.all:i?w.mMax:w.mMin)+' · '+b.all,w.mShortBucket+' · '+b.short,w.mLongBucket+' · '+b.long,w.mBase+' · '+b.base,w.mExtra+' · '+b.extra);
+ }
+ out.push('',w.mFormula,w.mBasis,w.mCaution,w.bands,w.perM,w.normal+' · '+w.cached+' · '+w.outputs,'<256,000 · 1.00 · 0.10 · 3.00','≥256,000 · 2.00 · 0.20 · 6.00',w.bounds,w.fine,w.only,'',w.mMode+' · '+home+'#month',links.pricing,links.beta,links.cache,links.compute,w.private);
+ return out.join('\n').replace(/\n{3,}/g,'\n\n')+'\n';
+}
+function mDraw(){
+ const v=mRead(),bad=!!v.error;
+ one('mProblem').hidden=!bad||!mShow;
+ one('mEmpty').hidden=!bad||mShow;
+ one('mFileError').hidden=true;
+ for(const id of ['mAnswer','mActions','mMethods'])one(id).hidden=bad;
+ for(const el of mFields){
+   el.removeAttribute('aria-invalid');
+   el.setAttribute('aria-describedby',el.dataset.hint);
+ }
+ if(bad){
+   const el=mFields[v.field];
+   if(mShow){
+    put('mProblem',text(v.error,v));
+    el.setAttribute('aria-invalid','true');
+    el.setAttribute('aria-describedby','mProblem '+el.dataset.hint);
+   }else put('mProblem','');
+   return el;
+ }
+ put('mProblem','');
+ const {same,money,balance,lines,parts,conclusion,ask}=mExplain(v);
+ put('mLowLabel',same?w.all:w.mMin);
+ put('mLow',parts[0].all);put('mHigh',parts[1].all);
+ one('mHighLine').hidden=same;
+ put('mConclusion',conclusion);put('mNeeded',comma(v.minN));
+ one('mBudgetResult').hidden=v.budget===null;
+ put('mMoney',money);put('mBalance',balance);
+ one('mBalance').dataset.result=v.result||'';
+ one('mNarrow').hidden=!ask;
+ for(const [i,n]of lines.entries())put('mLine'+i,n);
+ for(const [i,b]of parts.entries()){
+   const key='mReason'+i;
+   one(key).hidden=same&&i===1;
+   put(key+'title',same?w.all:i?w.mMax:w.mMin);
+   for(const name of ['short','long','base','extra','all'])put(key+name,b[name]);
+ }
+ return null;
+}
+function mRoute(hash,initial){
+ for(const a of document.querySelectorAll('[data-language]')){
+   const url=a.dataset.language+hash;
+   if(a.getAttribute('href')!==url)a.setAttribute('href',url);
+ }
+ if(!initial&&location.hash!==hash){
+  try{history.replaceState(null,'',hash||location.pathname);}catch{}
+ }
+}
+function mPane(month){
+ one('monthly').hidden=!month;one('per-request').hidden=month;
+ one('mToggle').setAttribute('aria-pressed',String(month));
+ one('aToggle').setAttribute('aria-pressed',String(!month));
+ put('modeIntro',month?w.mIntro:w.intro);
+}
+function mMark(k,initial=false){
+ mPicked=k;
+ for(const name of mNames)one('mEx-'+name).setAttribute('aria-pressed',String(name===k));
+ put('mDetail',k?w['m'+k[0].toUpperCase()+k.slice(1)+'Desc']:w.custom+' · '+w.local);
+ mRoute(mCurrent(),initial);
+}
+function mFill(k,initial=false){
+ if(!mNames.includes(k))return;
+ mStarted=true;mShow=true;
+ for(const [i,input]of mFields.entries())input.value=monthlyCases[k][i];
+ mMark(k,initial);mDraw();
+}
+function startMode(){
+ const k=location.hash==='#month'?'spread':mNames.slice(1).find(x=>location.hash==='#month.'+x);
+ mPane(!!k);
+ if(!k){begin();return;}
+ if(!mStarted){demo('edge',true);}
+ mFill(k,true);
+}
+event('aToggle',()=>{
+ if(one('monthly').hidden)return;
+ mPane(false);mode(chosen);draw();
+});
+event('mToggle',()=>{
+ if(!one('monthly').hidden)return;
+ mPane(true);
+ if(!mStarted)mFill('spread');else {mRoute(mCurrent(),false);mDraw();}
+});
+for(const k of mNames)event('mEx-'+k,()=>mFill(k));
+for(const el of mFields)el.addEventListener('input',()=>{
+ mShow=true;
+ if(mPicked)mMark('');
+ mDraw();
+});
+event('mClear',()=>{
+ for(const el of mFields)el.value='';
+ mShow=false;mMark('');mDraw();mFields[0].focus();
+});
+event('mJump',()=>{mShow=true;(mDraw()||one('mResult')).focus();});
+event('mBack',()=>mFields[0].focus());
+event('mPrint',()=>{if(!mDraw())window.print();});
+event('mDownload',()=>{
+ if(mDraw())return;
+ let url;const a=document.createElement('a');
+ try{
+  const b=new Blob(['\uFEFF'+mText(mRead())],{type:'text/plain;charset=utf-8'});
+  url=URL.createObjectURL(b);a.href=url;a.download='Lazyest-Grok5-month-'+lang+'.txt';a.hidden=true;
+  document.body.append(a);a.click();
+ }catch{one('mFileError').hidden=false;}
+ finally{a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);}
+});
+window.addEventListener('beforeprint',()=>{
+ if(one('monthly').hidden||printingM!==null)return;
+ mDraw();printingM=one('mMethods').open;one('mMethods').open=true;
+});
+window.addEventListener('afterprint',()=>{
+ if(printingM!==null)one('mMethods').open=printingM;
+ printingM=null;
+});
+window.addEventListener('hashchange',startMode);
+window.addEventListener('pageshow',e=>{if(e.persisted){if(one('monthly').hidden)draw();else mDraw();}});
 one('app').hidden=false;
-begin();
+startMode();
 
 })();</script>
 </body>
