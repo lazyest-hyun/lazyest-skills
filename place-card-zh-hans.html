@@ -2,7 +2,7 @@
 <html lang="zh-hans">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xXyzpKbVAZt27FR3MXwpc6DRoo8L9+of3JIl3kecNGA='; style-src 'sha256-dsme8zLEDIhlQDCINGtcwQhVX44Ep79Oj0LovMyIU+o='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kiitPyUjqowPxyXBZjr3YWzFHgtsCQMQUhtsjF7YQ1A='; style-src 'sha256-dsme8zLEDIhlQDCINGtcwQhVX44Ep79Oj0LovMyIU+o='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>韩国地名韩文查询与问路卡 | Lazyest Guide</title>
@@ -171,13 +171,13 @@ ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,
       <div class="ticket">
        <div class="line band"><b>目的地</b><span id="no"></span></div>
        <div class="point">
-        <div class="city"><strong lang="ko" id="city"></strong> <span lang="ko" id="cityL"></span></div>
+        <div class="city"><strong lang="ko" id="city"></strong> <span lang="zh-hans" id="cityL"></span></div>
         <h2 id="name" lang="ko" tabindex="-1"></h2>
-        <p lang="ko" id="nameL"></p>
+        <p lang="zh-hans" id="nameL"></p>
        </div>
        <div class="speech">
         <p lang="ko" id="say"></p>
-        <p lang="ko" id="sayL"></p>
+        <p lang="zh-hans" id="sayL"></p>
        </div>
        <div class="buttons switchbar"><button type="button" id="how" class="" >问路</button><button type="button" id="here" class="" >确认地点</button></div>
       </div>
@@ -1157,6 +1157,7 @@ const press=(el,on)=>attr(el,'aria-pressed',on);
 const jump=id=>{$(id).focus({preventScroll:true});$(id).scrollIntoView({block:'nearest'})};
 const {places,cities}=directory;
 const local=lang==='ko'?'en':lang;
+const secondary=lang==='ko'?'en':'ko';
 const own=pages[lang];
 let active=null,question=1,typing=false;
 let copyId=0,padId=0,stamp=0,image='',busy=false;
@@ -1253,7 +1254,7 @@ function lookup(focus=false,unknown=false){
  for(const place of list){
   const item=document.createElement('button');item.type='button';
   attr(item,'data-pick',place.id);
-  for(const [tag,l,text]of [['span',lang,cities[place.city][lang]],['strong',lang,place.name[lang]],['span',local,place.name[local]]]){
+  for(const [tag,l,text]of [['span',lang,cities[place.city][lang]],['strong',lang,place.name[lang]],['span',secondary,place.name[secondary]]]){
    const b=document.createElement(tag);b.textContent=text;b.lang=l;item.appendChild(b);
   }
   item.addEventListener('click',()=>choose(place));out.appendChild(item);
