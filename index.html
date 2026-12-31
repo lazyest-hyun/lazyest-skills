@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hFM+d3XAZQkj50QlgStLYtLSOZnwJddVjYT0py8CdE8='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b2fCnV+fmf/RdLW3Qjk/weDCZbKhgD/XakiRhPxGZPg='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -239,6 +239,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <p><a href="amenities.html">신라호텔 유아 물품 · <span lang="en">Shilla baby items</span></a></p>
 <p><a href="card.html">두 언어로 여는 도구 목록 · <span lang="en">Open a list in two languages</span></a></p>
 <a href="ask.html">여행 질문 15개와 확인할 곳</a> <a href="rates.html">숙박비 두 가지 비교</a> <a href="palaces.html">서울 고궁 입장료 계산</a> <a href="jeju-bus.html">제주공항과 고성리 사이 버스 찾기</a> <a href="jeju-stay.html">플레이스 캠프와 하도락 객실 정원 대조</a> <a href="japan-data.html" rel="noreferrer noopener">로밍·eSIM·에그 기본량 비교</a> <a href="korea-rest.html" rel="noreferrer noopener">2027 웰니스 관광지 88곳 찾기</a>
+<p><a href="benefits.html">정부24 자동신청 지역별 비교</a></p>
 <p><a href="hangul.html">한영 오타 변환기</a> · <a lang="en" href="hangul-en.html">Fix a Korean keyboard mix-up</a></p>
 <p><a lang="ko" href="data-center.html">데이터센터 가이드북 쪽 찾기</a> · <a lang="en" href="data-center-en.html">Data center guide page finder</a></p>
 <p><a lang="ko" href="meeting-2027.html">서울·LA 정기회의 시차와 달력 파일 · 2027</a> · <a lang="en" href="meeting-2027-en.html">Weekly calls across time zones · 2027 calendar</a> · <a lang="ja" href="meeting-2027-ja.html">東京と米国の定例会議 · 2027年の時差とカレンダー</a> · <a lang="zh-Hans" href="meeting-2027-zh-hans.html">上海与美国的每周例会 · 2027 年时差和日历</a> · <a lang="zh-Hant" href="meeting-2027-zh-hant.html">臺北與美國的每週例會 · 2027 年時差與行事曆</a> · <a lang="id" href="meeting-2027-id.html">Jadwal rapat mingguan Jakarta–AS · Kalender 2027</a></p>
@@ -313,9 +314,10 @@ html:not([lang="ko"]) main .editions{display:none}
 <div class="groups" role="group" aria-labelledby="indexTitle">
 <button type="button" data-group="0" aria-pressed="true"></button><button type="button" data-group="1" aria-pressed="false"></button><button type="button" data-group="2" aria-pressed="false"></button><button type="button" data-group="3" aria-pressed="false"></button><button type="button" data-group="4" aria-pressed="false"></button><button type="button" data-group="5" aria-pressed="false"></button>
 </div>
-<div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a></div>
+<div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
+<div id="benefitResult" class="askLinks" lang="ko" hidden><a class="goAnswer" rel="noreferrer" href="benefits.html">정부24 자동신청 · 지역별 발표와 실제 목록 대조</a><a class="moreAnswer" href="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/" rel="noreferrer">신청 절차 읽기</a></div>
 <div id="results" class="rows"></div>
 <p id="none" role="status" hidden></p>
 </div>
@@ -1449,6 +1451,14 @@ function askResult(v,show){
 
 
 // A separate utility. Only the language determines its destination.
+
+// This independent Korean comparison never adds selections to QR cards or URLs.
+function findBenefit(q,group){
+ if(group&&group!==3)return false;
+ const input=q.trim();
+ if(input==="정부24가 대신 신청하는 혜택 19개, 내 지역에 해당하는지부터 보세요"||input==="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/"||input==="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026")return true;
+ return input.length<=54&&/^(?:정부24|혜택알리미|(?:(?:정부24)?(?:혜택알리미|혜택)?)?자동신청(?:공공서비스|목록|시범사업|혜택|지역)?|정부24(?:혜택|혜택알리미|자동신청혜택19개)|(?:인천|천안|광주북구)?임산부교통비|시흥시?종량제봉투|다둥이가정육아용품(?:구입비)?|강릉시?전입축하금|천사지원금|아이꿈수당|아이맘교통비)$/u.test(input.replace(/\s+/gu,''));
+}
 function result(){
  const q=$('query').value;
  const v=filter(q,category);
@@ -1480,9 +1490,11 @@ function result(){
  const items=v.hits.filter(k=>!(show&&(k==='b'||k==='j')));
  $('results').replaceChildren(...items.map(k=>renderEntry(k,0)));
  askResult(v,show);
- $('none').hidden=!!v.hits.length||!!v.answer;
+ const utility=findBenefit(q,category);
+ $('benefitResult').hidden=!utility;
+ $('none').hidden=!!v.hits.length||!!v.answer||utility;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)));
  showBook();
 }
 let drawQr=false;

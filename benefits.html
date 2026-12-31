@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0mrVVcCj8Rq8TUyVCH2EvTzhxnHltVvL8czmW6c9wmY='; style-src 'sha256-lb/1WYfJ2wfEVL65aW4nDe4HD44EPJYV1jGZouph3rc='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>정부24 자동신청, 내 지역은? 행안부 발표와 대조하기 · Lazyest Guide</title>
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/benefits.html">
+<meta name="description" content="행안부가 발표한 자동신청 시범사업 19건을 2026년 12월 31일 정부24 공개 목록과 대조했습니다. 지역과 분야를 고르고 달라 보이는 이름을 확인하세요.">
+<meta property="og:title" content="정부24 자동신청, 내 지역은? 행안부 발표와 대조하기"><meta property="og:description" content="행안부가 발표한 자동신청 시범사업 19건을 2026년 12월 31일 정부24 공개 목록과 대조했습니다. 지역과 분야를 고르고 달라 보이는 이름을 확인하세요.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lazyest Guide"><meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/benefits.html"><meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:,">
+<style>
+:root{
+ color-scheme:light;
+ --paper:#fafaf8;--ink:#222;--muted:#515151;--line:#cacaca;--soft:#efefef;--focus:#4b4b4b;
+ --brand:#242424;--band:#ededed;--diff:#3a3a3a;--key:#373737;--accent:#f1f1f1;
+ font:100%/1.57 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+ background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box;min-inline-size:0}
+[hidden]{display:none!important}
+body{margin:auto;max-width:70rem;padding:0 clamp(1rem,4vw,3rem) 4rem}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}
+:lang(en){word-break:normal;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a,button,select,summary,.toggle{touch-action:manipulation;min-height:46px;max-width:100%;line-height:1.45}
+a,button,.toggle,summary{display:inline-flex;align-items:center;gap:.4em;justify-content:center}
+a{color:var(--brand);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,select,summary{font:inherit;line-height:1.4;color:inherit;cursor:pointer}
+button,select{padding:.56rem .72rem;border:1px solid var(--muted);background:#fff;border-radius:.45rem}
+button:hover{background:var(--soft)}
+select{width:100%;padding-right:.25em;margin-top:.3rem;font-size:1rem}
+option,optgroup{color:var(--ink);background:white}
+input{margin:0;accent-color:var(--brand);width:1.24rem;height:1.24rem;flex:none}
+header,footer{display:flex;gap:.2em 1em;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--line)}
+header a{font-weight:730;font-size:.97rem}
+header a:first-child{font-size:1.09rem;letter-spacing:-.035em;text-decoration:none}
+p,h1,h2,h3,ul,dl,dd{margin:0}
+h1,h2,h3{line-height:1.29;letter-spacing:-.04em;text-wrap:balance}
+h1{max-width:22em;font-size:clamp(1.6rem,3.45vw,2.7rem);font-weight:800}
+h2{font-size:1.28rem}
+h3{font-size:1.08rem}
+p{max-width:52em;text-wrap:pretty}
+.story{padding:clamp(1.25rem,4.5vw,3.3rem) 0 clamp(1rem,3vw,2rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(15.3rem,32%);align-items:center;gap:1.6rem}
+.stamp,.hint,#detail,dt,.small,footer{color:var(--muted);font-size:.91rem}
+.stamp{font-weight:680;color:var(--brand);margin-bottom:.54rem}
+.lead{margin-top:.82rem;font-size:1.055rem;max-width:34em}
+.description{border-inline-start:3px solid var(--brand);padding:.4rem 0 .4rem 1.12rem}
+.description strong{display:block;color:var(--brand);margin-bottom:.36rem}
+.description a{font-size:.95rem}
+main{min-height:60vh}
+.controls{background:var(--band);padding:1.1rem;border-radius:.6rem}
+.fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(11rem,.84fr);gap:.8rem;align-items:end}
+.fieldname{font-size:.875rem;font-weight:740;display:block;color:var(--key)}
+.toggle{display:flex;cursor:pointer;justify-content:flex-start;padding:.47rem .8rem;border:1px solid var(--brand);border-radius:.45rem;background:#fff;color:var(--brand)}
+.toggle:has(input:checked){color:#fff;background:var(--brand)}
+.toggle:has(input:checked) input{accent-color:#fff}
+.toggle:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.toggle span{font-size:.9rem;margin-inline-start:auto;font-weight:730}
+.hint{margin-top:.6rem}
+.bar,#actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.bar{padding-block:1.28rem .94rem;justify-content:space-between;border-block-end:2px solid var(--ink)}
+#caption{font-size:.89rem;font-weight:700;margin-bottom:.22em;color:var(--brand)}
+#detail{margin-top:.22rem}
+#list{padding:0;list-style:none}
+.entry{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2.8fr);gap:1.35rem;padding:1.18rem 0;border-block-end:1px solid var(--line);align-items:start}
+.org .kind{display:block;font-size:.9rem;color:var(--muted);margin-top:.32rem}
+.org strong{font-size:1.05rem;font-weight:750;letter-spacing:-.025em}
+.badge{display:inline-block;padding:.12em .52em;border-radius:.2em;background:var(--accent);color:var(--diff);font-size:.865rem;font-weight:760}
+[data-status="same"] .badge{background:var(--soft);color:var(--muted);font-weight:600}
+[data-status="paper"] .badge,[data-status="screen"] .badge{color:#fff;background:var(--key)}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.paired .names{grid-template-columns:1fr;gap:.12rem}
+.paired .name{display:grid;grid-template-columns:minmax(0,7.6em) minmax(0,1fr);gap:.65rem}
+.name{margin-top:.4rem}
+.name dt{font-size:.87rem}
+.name dd,.twice{font-size:1.045rem;font-weight:640;line-height:1.52}
+.name dd.missing{font-size:.95rem;font-weight:480;color:var(--muted)}
+.twice{margin-top:.4rem}
+.twice span{font-weight:440;display:block;color:var(--muted);font-size:.87rem;margin-top:.17rem}
+.below{padding:1.17rem 0;display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.below p{flex:1 1 28rem;font-size:.98rem}
+.mainlink{padding:.65rem 1rem;border-radius:.45rem;background:var(--brand);color:white;font-weight:710;text-decoration:none}
+.mainlink:hover{text-decoration:underline}
+#empty{padding:1.15rem 0}
+#empty p{margin-bottom:.78rem}
+#empty a{margin-right:1rem}
+details{margin-top:1.2rem;border-block-start:1px solid var(--line);padding:.75rem 0}
+summary{display:list-item;padding-block:.55em;font-weight:740}
+details p{font-size:.96rem;margin-bottom:.65rem}
+.sources{margin-top:1.8rem;border-top:2px solid var(--ink);padding-top:1.24rem}
+.sources nav{display:flex;flex-wrap:wrap;gap:.18rem 1.15rem;margin:.3rem 0}
+.sources p{max-width:56em}
+.sources a{text-align:left}
+footer{margin-top:1.8rem;border-bottom:none;border-top:1px solid var(--line)}
+@media(max-width:47rem){
+ .story{grid-template-columns:1fr;gap:.85rem}
+ .description{font-size:.94rem;padding:.25rem 0 .25rem .88rem}
+ .description strong{margin-bottom:.15rem}
+ .fields{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+ .toggle{grid-column:1/-1}
+ .entry{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem}
+ .paired .name{grid-template-columns:1fr;gap:.12rem}
+ .names{gap:.65rem}
+}
+@media(max-width:36rem){
+ header{padding:.2rem 0}
+ header a,header a:first-child{font-size:.94rem}
+ .story{padding:1rem 0}
+ .lead{font-size:1rem;margin-top:.5rem}
+ .fields{grid-template-columns:1fr;gap:.65rem}
+ .controls{padding:.85rem}
+ .bar{padding-block:1rem .8rem}
+ .entry{grid-template-columns:1fr;gap:.58rem;padding:1rem 0}
+ .org{display:flex;align-items:baseline;gap:.2rem .7rem;flex-wrap:wrap}
+ .org .kind{margin:0}
+ .badge{font-size:.81rem}
+ .paired .name{grid-template-columns:minmax(0,5.8em) minmax(0,1fr);gap:.68rem}
+ .name dt{font-size:.83rem}
+ .name dd,.twice{font-size:1rem}
+ .mainlink{width:100%}
+ .below{gap:.8rem}
+}
+@media(max-width:20.5rem){
+ .paired .name{grid-template-columns:1fr;gap:.08rem}
+ .names{grid-template-columns:1fr;gap:.2rem}
+ .toggle{flex-wrap:wrap}
+}
+@media(forced-colors:active){.badge,.toggle,.mainlink{border:1px solid ButtonText}}
+@media print{
+ :root{background:#fff;color:#000}
+ header,.controls,#actions,.below a,footer{display:none}
+ .story{padding-block:.7rem}
+ .entry,.story,.name,.below{break-inside:avoid}
+ .entry{padding:.65rem 0}
+ .badge{background:white!important;color:black!important;padding:0}
+ .sources a{min-height:0}
+ .sources nav{display:block}
+ .sources a:not(:last-child){margin-right:1em}
+ body{padding:0;font-size:10pt}
+ .name dd,.twice,.org strong{font-size:1rem}
+ h1{font-size:1.7rem}
+}
+
+details:not([open])>:not(summary){display:none}
+:root{
+ --paper:#fcfbf6;--ink:#132c2a;--muted:#485d58;--line:#b8c9c2;--soft:#e9eeea;--focus:#b23b0c;
+ --brand:#065947;--band:#e4f1ea;--diff:#773507;--accent:#ffebce;--key:#743421;
+}
+body{padding-inline:clamp(12px,4vw,48px)}
+h1{font-weight:780}
+.story{padding-block:clamp(1rem,3vw,2rem)}
+.description{border-color:var(--key)}
+.description strong{color:var(--key)}
+.fields{display:flex;flex-wrap:wrap;gap:.65rem}
+.fields label{flex:1.35 1 10rem}
+.fields label:nth-child(2){flex:1 1 7.4rem}
+.fields label.toggle{flex:1 1 11rem}
+.controls{padding:clamp(10px,2vw,18px)}
+select{padding-inline:.42em .18em}
+.toggle{justify-content:flex-start;flex-wrap:wrap}
+.toggle span{white-space:nowrap}
+.entry{padding-block:1rem}
+#detail{margin-top:.12em}
+.name dd.missing{font-size:.96rem}
+@media(max-width:47rem){
+ .description{display:none}
+ .story{display:block}
+ .lead{margin-top:.48em}
+ .bar{padding-block:.88rem .73rem}
+ .paired .name{grid-template-columns:1fr}
+}
+@media(max-width:36rem){
+ .story{padding-block:.92rem}
+ .fields{gap:.52rem}
+ .fields label{flex-basis:9.15rem}
+ .fields label:nth-child(2){flex-basis:6.65rem}
+ .fields label.toggle{flex-basis:100%}
+ .toggle{min-height:46px}
+ .entry{padding-block:.9rem}
+ .hint{margin-top:.46rem}
+ .paired .name{grid-template-columns:minmax(0,5.8em) minmax(0,1fr);gap:.68rem}
+}
+@media(max-width:20.5rem){
+ .paired .name{grid-template-columns:1fr;gap:.08rem}
+}
+</style></head>
+<body class="paired">
+<header><a href="./" rel="noreferrer noopener" lang="en">← Lazyest Guide</a><a href="https://plus.gov.kr/portal/benefitV2/benefitAtmcReqstSvc/" rel="noreferrer noopener">정부24 목록 ↗</a></header>
+<main>
+<div class="story">
+<div><p class="stamp">2026년 12월 31일 기준 · 민간 대조표</p>
+<h1>정부24 자동신청,<br>내 지역도 목록에 있을까?</h1>
+<p class="lead">발표된 19건 중 18건을 정부24에서도 찾았습니다. 신청 자격은 정부24에서 확인하세요.</p></div>
+<div class="description"><strong>한쪽에만 보인 사업 2건</strong><p>다둥이가정 육아용품은 발표에만, 시흥시 종량제 봉투는 화면에만 보였습니다. 이 차이로 사업의 시작이나 종료를 판단할 수 없습니다.</p></div>
+</div>
+<section aria-label="지역과 분야로 대조하기">
+<div class="controls" id="filters" hidden>
+<div class="fields">
+<label><span class="fieldname">지역 · 소관기관</span><select id="place" autocomplete="off"><option value="">기관 전체</option>
+<option value="a1" data-full="강원특별자치도 강릉시">강원 강릉</option>
+<optgroup label="경기도">
+<option value="z2">경기 전체</option>
+<option value="a2" data-full="경기도 구리시" data-broader="z2">구리시</option>
+<option value="a3" data-full="경기도 시흥시" data-broader="z2">시흥시</option>
+<option value="a4" data-full="경기도 안산시" data-broader="z2">안산시</option>
+<option value="a5" data-full="경기도 포천시" data-broader="z2">포천시</option>
+</optgroup>
+<option value="a6" data-full="대전광역시">대전광역시</option>
+<option value="a7" data-full="서울특별시 성동구">서울 성동구</option>
+<option value="a8" data-full="세종특별자치시">세종특별자치시</option>
+<option value="a9" data-full="인천광역시">인천광역시</option>
+<optgroup label="전남광주통합특별시">
+<option value="z7">전남광주 전체</option>
+<option value="a10" data-full="전남광주통합특별시" data-broader="z7">통합시 소관</option>
+<option value="a11" data-full="전남광주통합특별시 고흥군" data-broader="z7">고흥군</option>
+<option value="a12" data-full="전남광주통합특별시 북구" data-broader="z7">광주 북구</option>
+</optgroup>
+<option value="a13" data-full="전북특별자치도 정읍시">전북 정읍시</option>
+<optgroup label="충청남도">
+<option value="z9">충남 전체</option>
+<option value="a14" data-full="충청남도 부여군" data-broader="z9">부여군</option>
+<option value="a15" data-full="충청남도 천안시" data-broader="z9">천안시</option>
+</optgroup>
+<option value="a16" data-full="충청북도 충주시">충북 충주시</option>
+<option value="else">다른 지역</option></select></label>
+<label><span class="fieldname">분야</span><select id="topic" autocomplete="off"><option value="">모든 분야</option><option value="t0">출산·육아</option><option value="t1">교통비</option><option value="t2">다자녀</option><option value="t3">입영</option><option value="t4">전입</option><option value="t5">생활 지원</option></select></label>
+<label class="toggle"><input type="checkbox" id="changes" autocomplete="off">차이만 보기 <span id="changeCount">5건</span></label>
+</div>
+<p class="hint">선택은 이 화면에서만 사용합니다.</p>
+</div>
+<noscript><p>아래 표에서 기기 찾기로 지역이나 기관 이름을 검색하세요.</p></noscript>
+<div class="bar">
+<div role="status" aria-live="polite" aria-atomic="true">
+<p id="caption" hidden></p>
+<h2 id="total">대조 결과 20건</h2>
+<p id="detail">행안부 발표 19건  /  정부24 화면 19건</p><p class="small">정부24의 시연용 1건은 제외했습니다.</p></div>
+<div id="actions"><button type="button" id="related" hidden></button><button type="button" id="clear" hidden>초기화</button></div>
+</div>
+<div id="empty" hidden><p id="emptyText"></p><a href="https://plus.gov.kr/portal/benefitV2/" rel="noreferrer noopener">혜택알리미 홈 ↗</a><button type="button" id="widen" hidden></button></div>
+<ul id="list" aria-label="사업 이름과 소관기관">
+<li class="entry" data-place="a10" data-zone="z7" data-topic="t0" data-status="paper">
+<div class="org"><strong>전남광주통합특별시</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">발표에서만 확인</span><dl class="names"><div class="name"><dt>행안부 5번</dt><dd>다둥이가정 육아용품 구입비 지원</dd></div><div class="name"><dt>정부24</dt><dd class="missing">확인 당시 찾지 못함</dd></div></dl></div>
+</li>
+<li class="entry" data-place="a3" data-zone="z2" data-topic="t5" data-status="screen">
+<div class="org"><strong>경기도 시흥시</strong><span class="kind">생활 지원</span></div>
+<div><span class="badge">화면에서만 확인</span><dl class="names"><div class="name"><dt>행안부</dt><dd class="missing">발표 목록에 없음</dd></div><div class="name"><dt>정부24</dt><dd>종량제 봉투 무료 지원(수급자)</dd></div></dl></div>
+</li>
+<li class="entry" data-place="a2" data-zone="z2" data-topic="t3" data-status="other">
+<div class="org"><strong>경기도 구리시</strong><span class="kind">입영</span></div>
+<div><span class="badge">표기 차이</span><dl class="names"><div class="name"><dt>행안부 15번</dt><dd>구리시 입영지원금</dd></div><div class="name"><dt>정부24</dt><dd>구리시 입영지원금 지원</dd></div></dl></div>
+</li>
+<li class="entry" data-place="a9" data-zone="z6" data-topic="t0" data-status="other">
+<div class="org"><strong>인천광역시</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">표기 차이</span><dl class="names"><div class="name"><dt>행안부 1번</dt><dd>천사지원금 지급</dd></div><div class="name"><dt>정부24</dt><dd>2026년 천사지원금 지급</dd></div></dl></div>
+</li>
+<li class="entry" data-place="a12" data-zone="z7" data-topic="t1" data-status="other">
+<div class="org"><strong>전남광주통합특별시 북구</strong><span class="kind">임산부 교통</span></div>
+<div><span class="badge">표기 차이</span><dl class="names"><div class="name"><dt>행안부 10번</dt><dd>광주 북구 아이맘 교통비 지원</dd></div><div class="name"><dt>정부24</dt><dd>전남광주통합특별시 북구 아이맘 교통비 지원</dd></div></dl></div>
+</li>
+<li class="entry" data-place="a1" data-zone="z1" data-topic="t4" data-status="same">
+<div class="org"><strong>강원특별자치도 강릉시</strong><span class="kind">전입</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">강릉시 전입축하금 지원<span>행안부 18번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a4" data-zone="z2" data-topic="t0" data-status="same">
+<div class="org"><strong>경기도 안산시</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">영유아 양육비 지원<span>행안부 8번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a5" data-zone="z2" data-topic="t3" data-status="same">
+<div class="org"><strong>경기도 포천시</strong><span class="kind">입영</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">포천시 입영지원금<span>행안부 14번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a6" data-zone="z3" data-topic="t2" data-status="same">
+<div class="org"><strong>대전광역시</strong><span class="kind">다자녀</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">대전시 다자녀가정 수도 요금 감면 신청<span>행안부 12번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a7" data-zone="z4" data-topic="t0" data-status="same">
+<div class="org"><strong>서울특별시 성동구</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">산후조리비용 지원<span>행안부 6번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a8" data-zone="z5" data-topic="t0" data-status="same">
+<div class="org"><strong>세종특별자치시</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">출산축하금 지원<span>행안부 3번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a8" data-zone="z5" data-topic="t2" data-status="same">
+<div class="org"><strong>세종특별자치시</strong><span class="kind">다자녀</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">3자녀 이상 세대 상수도 요금 감면<span>행안부 13번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a9" data-zone="z6" data-topic="t0" data-status="same">
+<div class="org"><strong>인천광역시</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">아이 꿈 수당 지급<span>행안부 2번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a9" data-zone="z6" data-topic="t1" data-status="same">
+<div class="org"><strong>인천광역시</strong><span class="kind">임산부 교통</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">인천광역시 임산부 교통비 지원<span>행안부 9번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a10" data-zone="z7" data-topic="t0" data-status="same">
+<div class="org"><strong>전남광주통합특별시</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">전라남도-시군 출생기본소득 지원<span>행안부 4번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a11" data-zone="z7" data-topic="t4" data-status="same">
+<div class="org"><strong>전남광주통합특별시 고흥군</strong><span class="kind">전입</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">전입세대 지원금 지원<span>행안부 17번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a13" data-zone="z8" data-topic="t4" data-status="same">
+<div class="org"><strong>전북특별자치도 정읍시</strong><span class="kind">전입</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">정읍시 전입지원금 지급<span>행안부 19번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a14" data-zone="z9" data-topic="t0" data-status="same">
+<div class="org"><strong>충청남도 부여군</strong><span class="kind">출산·육아</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">부여군 출산·육아지원금<span>행안부 7번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a15" data-zone="z9" data-topic="t1" data-status="same">
+<div class="org"><strong>충청남도 천안시</strong><span class="kind">임산부 교통</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">임산부 교통비 지원<span>행안부 11번 · 정부24와 일치</span></p></div>
+</li>
+<li class="entry" data-place="a16" data-zone="z10" data-topic="t3" data-status="same">
+<div class="org"><strong>충청북도 충주시</strong><span class="kind">입영</span></div>
+<div><span class="badge">이름 같음</span><p class="twice">청년 입영지원금 지원<span>행안부 16번 · 정부24와 일치</span></p></div>
+</li>
+</ul>
+</section>
+<div class="below">
+<p><strong>신청 전에는 정부24의 ‘내용보기’를 확인하세요.</strong> 이 표는 개인의 자격이나 현재 접수 여부를 알려주지 않습니다. 자동신청에 미리 동의해도 추가 정보나 별도 동의가 필요할 수 있습니다.</p><a href="https://plus.gov.kr/portal/benefitV2/benefitAtmcReqstSvc/" rel="noreferrer noopener" class="mainlink">정부24에서 다시 확인 ↗</a>
+</div>
+<details><summary>발표는 19건인데 대조표는 왜 20건인가요?</summary>
+<p>행정안전부 발표 19건과 정부24에서 확인한 19건을 기관과 사업 내용으로 짝지었습니다. 이름까지 일치한 15건과 표기가 다른 3건을 한 번씩 세고, 한쪽에서만 보인 두 건을 더했습니다. 구리시의 입영지원금, 북구의 아이맘 교통비, 인천의 천사지원금은 두 자료의 이름을 함께 적었습니다.</p>
+<p>다둥이가정 육아용품은 발표에만, 시흥시 종량제 봉투는 정부24 화면에만 보였습니다. 이 차이로 사업의 시작이나 종료를 판단할 수 없습니다.</p>
+<p>2026년 12월 31일 17시 48분에 정부24 공개 화면에는 총 20건이 표시됐습니다. 이름에 시연 테스트라고 명시한 1건은 제외했습니다. 시흥시 항목은 찾기 쉽도록 ‘생활 지원’으로 따로 분류했습니다. 발표 번호는 행안부 첨부 표의 순서입니다.</p>
+</details>
+<details><summary>이름을 찾았다면 어디까지 확인해야 하나요?</summary>
+<p>정부24 목록에서 해당 이름과 담당 기관을 함께 확인하세요. 자동신청에 동의한 뒤에는 자격 확인과 신청서 제출 과정이 남습니다. 접수 여부와 최종 처리 결과는 정부24에서 확인하세요.</p>
+<p>시·도와 시·군·구는 각각 다른 소관기관입니다. 예를 들어 전남광주통합특별시, 같은 시의 북구, 고흥군을 구분했습니다. 표에 없는 다른 혜택은 혜택알리미 홈에서 찾아보세요.</p>
+<div class="bar"><a href="https://plus.gov.kr/portal/benefitV2/benefitSrvcHelp/usageGuide/" rel="noreferrer noopener">혜택알리미 이용방법 ↗</a><a href="https://plus.gov.kr/portal/benefitV2/" rel="noreferrer noopener">혜택알리미 홈 ↗</a></div>
+</details>
+<section class="sources"><h2>자료와 기준일</h2>
+<nav aria-label="공식 출처"><a href="https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&amp;nttId=131333" rel="noreferrer noopener">행안부 발표 · 11월 30일</a><a href="https://www.mois.go.kr/synapFile/202612/BBS_2026112906351858601.files/3.html" rel="noreferrer noopener">첨부 3쪽 표</a><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795727" rel="noreferrer noopener">12월 29일 안내</a><a href="https://plus.gov.kr/portal/benefitV2/benefitAtmcReqstSvc/" rel="noreferrer noopener">정부24 자동신청 목록</a></nav>
+<p class="small">행정안전부 「정부 혜택, 이제 신청까지 알아서 해준다」(2026. 11. 30., 공공누리 제1유형) 참고 1을 재배열하고 2026년 12월 31일 17시 48분(한국 시간) 정부24 공개 목록과 대조했습니다. 두 자료의 항목을 연결한 결과는 <span lang="en">Lazyest</span>의 판단입니다. 이후 변경은 반영되지 않습니다.</p>
+</section>
+</main>
+<footer><a href="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/" rel="noreferrer noopener">사전 동의와 접수는 어떻게 다를까? · Lazyest Pick</a><a href="./" rel="noreferrer noopener">다른 도구 보기</a></footer>
+<script>
+'use strict';
+(()=>{
+ const id=k=>document.getElementById(k);
+ const scope=id('place'), subject=id('topic'), swap=id('changes'), clear=id('clear');
+ const rows=Array.from(id('list').children);
+ const alt=id('related');
+ const title=el=>el.options[el.selectedIndex].dataset.full||el.options[el.selectedIndex].textContent;
+ const match=(r,code)=>!code||r.dataset.place===code||r.dataset.zone===code;
+ const write=(el,txt)=>{el.textContent=txt};
+ const show=(el,visible)=>{el.hidden=!visible};
+ function refresh(){
+  const code=scope.value,theme=subject.value,marked=swap.checked;
+  const other=code==='else';
+  const looking=!!(code||theme||marked);
+  const group=scope.options[scope.selectedIndex].dataset.broader;
+  let count=0,changed=0,paper=0,screen=0,inRegion=0,withSubject=0;
+  for(const row of rows){
+   const d=row.dataset;
+   const region=match(row,code),kind=!theme||d.topic===theme,diff=d.status!=='same';
+   if(region)inRegion++;
+   if(region&&kind){
+    withSubject++;if(diff)changed++;
+   }
+   const on=region&&kind&&(!marked||diff);
+   show(row,on);
+   if(!on)continue;
+   count++;
+   if(d.status!=='screen')paper++;
+   if(d.status!=='paper')screen++;
+  }
+  const flags=[code&&title(scope),theme&&title(subject),marked&&'차이만'].filter(Boolean);
+  write(id('changeCount'),changed+'건');
+  write(id('caption'),flags.join(' · '));
+  show(id('caption'),looking);
+  write(id('total'),other?'기관이 안 보일 때':(count?'대조 결과 '+count+'건':'조건에 맞는 항목이 없습니다'));
+  write(id('detail'),other?'소관기관이 시·도 이름으로만 적혀 있을 수 있습니다.':count?'행안부 발표 '+paper+'건  /  정부24 화면 '+screen+'건':
+   withSubject?'선택한 항목은 두 자료의 기관과 이름이 모두 같습니다.':inRegion?'분야를 바꾸면 이 지역 '+inRegion+'건을 볼 수 있습니다.':'다른 소관기관도 확인해 보세요.');
+  write(id('emptyText'),other?'이 목록은 두 자료에 나온 기관만 담고 있습니다. 시·군·구 이름이 없다면 시·도 소관 사업과 정부24의 다른 혜택도 확인하세요.':
+   '검색 결과만으로 신청 가능 여부를 판단할 수 없습니다. 정부24에서 최신 목록을 보세요.');
+  show(id('list'),count>0);
+  show(id('empty'),!count);
+  show(clear,looking);
+  show(alt,!!group);
+  if(group)write(alt,Array.from(scope.options).find(x=>x.value===group).textContent+' 보기');
+  show(id('widen'),!count&&!other);
+  write(id('widen'),withSubject?'같은 이름도 보기':'이 지역 전체 보기');
+ }
+ function reset(){
+  scope.value='';subject.value='';swap.checked=false;refresh();
+ }
+ function toFilters(){scope.focus()}
+ clear.addEventListener('click',()=>{reset();toFilters()});
+ id('widen').addEventListener('click',()=>{
+  if(!rows.some(row=>match(row,scope.value)&&(!subject.value||row.dataset.topic===subject.value)))subject.value='';
+  swap.checked=false;refresh();toFilters();
+ });
+ alt.addEventListener('click',()=>{
+  const zone=scope.options[scope.selectedIndex].dataset.broader;
+  if(zone){scope.value=zone;refresh();toFilters()}
+ });
+ for(const input of [scope,subject,swap])input.addEventListener('change',refresh);
+ window.addEventListener('pageshow',refresh);
+ window.addEventListener('pagehide',reset);
+ reset();
+ id('filters').hidden=false;
+})();
+</script>
+</body></html>
