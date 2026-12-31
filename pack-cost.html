@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XjrcXpQYGmTh4vWTjGOCNx15BBGVCIGFqDzTznkNtm0='; style-src 'sha256-4sKaRVMJEd0+7cCoEi/dXDodBR31BLb8Z+zHmGlc0BA='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>우유 200mL와 1L 가격 비교 계산기 · 배송비와 남기는 양 | Lazyest Guide</title>
+<meta name="description" content="두 묶음의 가격과 배송비를 넣고 한 잔 값과 필요한 결제액을 비교하세요. 1L에서 얼마나 남기면 작은 팩이 더 저렴한지도 계산해 드립니다.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-en.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-ja.html">
+<link rel="alternate" hreflang="zh-hans" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hans.html">
+<link rel="alternate" hreflang="zh-hant" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hant.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-en.html">
+<meta property="og:title" content="남기는 양까지 따지면 어느 우유가 쌀까?">
+<meta property="og:description" content="두 묶음의 가격과 배송비를 넣고 한 잔 값과 필요한 결제액을 비교하세요. 1L에서 얼마나 남기면 작은 팩이 더 저렴한지도 계산해 드립니다.">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/pack-cost.html">
+<meta property="og:type" content="website">
+<style>:root{
+ color-scheme:light dark;
+ --ink:#182a32;--soft:#52646c;--bg:#fffefa;--surface:#f1f4f2;--line:#ccd7d6;
+ --a:#174b89;--b:#01624d;--accent:#01624d;--ink2:#fff;--warn:#9a3218;--field:#fff;
+ font:100%/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans",sans-serif;
+ font-variant-numeric:tabular-nums;
+}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#eef7f4;--soft:#bdcdce;--bg:#111c20;--surface:#1e3034;--line:#42585c;
+ --a:#a8cdff;--b:#83eac0;--accent:#83eac0;--ink2:#0b2a21;--warn:#ffb09a;--field:#0c151a}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+h1,h2,h3,p,fieldset,legend,dl,dt,dd{margin:0;padding:0}
+h1,h2,h3,legend{line-height:1.27;text-wrap:balance;letter-spacing:-.032em}
+h1{font-size:clamp(1.95rem,4vw,3.28rem);max-width:23em}
+h2,legend{font-size:1.3rem;font-weight:720}
+p{max-width:68ch;text-wrap:pretty}
+fieldset{border:none;min-width:0}
+a{color:var(--accent);text-underline-offset:.22em}
+a,button,summary{touch-action:manipulation;cursor:pointer}
+button,input,select,a,summary{font:inherit;min-width:0;min-height:2.8rem;max-width:100%}
+summary{font-weight:650;padding:.65rem .08rem}
+button,.action{display:inline-flex;align-items:center;justify-content:center;padding:.55rem .85rem;
+ font-weight:620;line-height:1.35;text-align:center;border:1px solid var(--line);
+ border-radius:.55rem;background:var(--field);color:var(--accent);text-decoration:none}
+button[aria-pressed=true],.action{background:var(--accent);color:var(--ink2);border-color:var(--accent)}
+button:disabled{cursor:default;opacity:.6}
+button:not(:disabled):hover,.action:hover{text-decoration:underline}
+a{display:inline-flex;align-items:center}
+:where(button,a,summary,input,select,[tabindex]):focus-visible{outline:.18rem solid var(--a);outline-offset:.16rem}
+.wrap{width:min(69rem,calc(100% - clamp(2rem,7vw,5rem)));margin:auto}
+#target,#prices,input,select{scroll-margin-top:1rem}
+.bar,.row,.line{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem}
+.bar,.line{justify-content:space-between}
+.bar{padding-block:.72rem;border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:740;letter-spacing:-.02em;text-decoration:none}
+.bar details[open]{flex-basis:100%}
+.bar nav a{min-width:2.8rem}
+.note,.muted,.tag{font-size:.93rem;color:var(--soft)}
+.tag{color:var(--accent);font-weight:690}
+.hero{padding:clamp(1.55rem,3.4vw,2.9rem) 0 1.55rem}
+.hero p:first-child{margin-bottom:.6rem}
+.hero p:last-child{margin-top:.8rem;color:var(--soft);font-size:1.08rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.6rem,4vw,3.3rem);align-items:start}
+.grid>*{min-width:0}
+.box{padding:clamp(1rem,2.8vw,1.75rem);background:var(--surface);border-radius:1rem}
+.box h2{margin-block:.15rem}
+.pair,.double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.pair{margin-top:1rem}
+.pair>div{min-width:0;border-top:.2rem solid currentColor;padding-top:.7rem}
+.pair .a,th.a{color:var(--a)}
+.pair .b,th.b{color:var(--b)}
+.value{display:block;font-size:clamp(1.35rem,3.4vw,2.3rem);line-height:1.18;margin:.32rem 0 .8rem;letter-spacing:-.025em}
+.pair p{color:var(--ink);font-size:.92rem}
+meter{display:block;width:100%;height:1.05rem;accent-color:currentColor;margin:.25rem 0 .5rem;background:transparent}
+meter::-webkit-meter-bar{background:var(--line);border:0}
+meter::-webkit-meter-optimum-value{background:currentColor}
+meter::-moz-meter-bar{background:currentColor}
+.verdict{font-weight:680;margin-top:1rem}
+.choices{margin-top:1.1rem}
+.choices legend{font-size:1rem;letter-spacing:0;margin-bottom:.6rem}
+.buttons{display:flex;gap:.46rem;flex-wrap:wrap}
+.buttons button{flex:auto}
+#limit{margin-top:1rem}
+#cross{margin:.65rem 0 .7rem}
+#cross[hidden]+p{margin-top:.55rem}
+#checkout{margin-top:1.6rem}
+table{border-collapse:collapse;table-layout:fixed;width:100%}
+th,td{padding:.62rem .28rem;border-bottom:1px solid var(--line);vertical-align:middle;text-align:right;line-height:1.45}
+th:first-child{width:39%;text-align:left}
+tbody th{font-weight:490}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tbody tr:first-child>*{font-weight:740}
+.prices{border-top:2px solid var(--ink);padding-top:.95rem}
+.prices th:first-child{width:34%}
+label,.prices tbody th{font-size:.96rem;line-height:1.45;font-weight:600}
+label{display:block}
+label input,label select{margin-top:.38rem}
+input,select{background:var(--field);color:var(--ink);border:1px solid var(--soft);border-radius:.45rem;
+ font-size:1rem;padding:.6rem .55rem;width:100%;text-align:right}
+select{text-align:left}
+[aria-invalid=true]{border:2px solid var(--warn)}
+.err{display:block;text-align:left;font-size:.91rem;color:var(--warn);margin-top:.32rem}
+.err:empty{display:none}
+#warning{color:var(--warn);padding-top:.65rem}
+.prices p{margin:.65rem 0}
+.double{align-items:end;margin-top:1rem}
+#preset{font-weight:650;color:var(--accent);font-size:.95rem;margin-bottom:.7rem}
+.try{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem}
+.try legend{float:left;width:100%}
+.try div{clear:both;padding-top:.75rem}
+#export{margin-top:1.35rem}
+#export p{margin-top:.65rem}
+.more{border-block:1px solid var(--line);padding:.4rem 0;margin:1.8rem 0}
+.more p{margin:.75rem 0}
+footer{margin:1rem 0 2.5rem}
+footer p{margin:.7rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:53rem){.grid{grid-template-columns:minmax(0,1fr)}.wrap{max-width:40rem}}
+@media(max-width:29rem){.wrap{width:calc(100% - 1.8rem)}.box{padding:1rem .9rem}.pair,.double{gap:.65rem}
+ .pair .line{gap:.12rem .6rem}.line{gap:.35rem 1rem}
+ th,td{font-size:.94rem;padding:.58rem .22rem}input,select{padding:.55rem .27rem}
+ .prices th:first-child{width:31%}}
+@media(max-width:21rem){.pair,.double{grid-template-columns:minmax(0,1fr)}
+ .prices thead{display:none}.prices tr,.prices td,.prices th{display:block;width:100%!important;text-align:left;border:0}
+ .prices td{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
+ .prices td::before{content:attr(data-column);font-weight:bold;margin-right:.35rem}
+ .prices td input{flex:1;width:6rem}.prices .err:not(:empty){flex-basis:100%}
+ .prices tbody th{border-top:1px solid var(--line);padding-bottom:0}}
+@media print{.bar,button,.action,#export,footer nav,.try,.choices{display:none!important}
+ body{background:white;color:black}.box{border:1px solid #687579}
+ .grid{grid-template-columns:1fr;gap:1rem}.box,.prices,#checkout{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="bar">
+  <a class="brand" href="./#lang.ko" hreflang="ko" rel="noreferrer" lang="en">← Lazyest Guide</a>
+  <details><summary>언어</summary><p class="note">언어를 바꾸면 예제부터 다시 시작합니다.</p><nav class="row" aria-label="언어"><a lang="en" hreflang="en" href="pack-cost-en.html">English</a><a lang="ja" hreflang="ja" href="pack-cost-ja.html">日本語</a><a lang="zh-hans" hreflang="zh-hans" href="pack-cost-zh-hans.html">简体中文</a><a lang="zh-hant" hreflang="zh-hant" href="pack-cost-zh-hant.html">繁體中文</a><a lang="id" hreflang="id" href="pack-cost-id.html">Bahasa Indonesia</a></nav></details>
+ </header>
+ <main>
+  <div class="hero">
+   <p class="tag">장보기 · 묶음 가격 비교</p>
+   <h1>남기는 양까지 따지면 어느 우유가 쌀까?</h1>
+   <p>한 팩에서 남길 양을 바꿔 보세요. 한 잔 값이 낮아도 오늘 결제할 금액은 더 클 수 있어요.</p>
+  </div>
+  <div id="plain"><h2>2026년 10월 17일 가격 예제 · 현재가는 직접 입력하세요.</h2><p>작은 팩 24개는 18,900원, 큰 팩 10개는 배송비를 더해 27,990원입니다. 200mL 한 잔 값은 작은 팩 787.50원, 큰 팩을 다 쓰면 559.80원, 600mL만 쓰면 933원입니다.</p><p>가격이나 양을 바꿔 계산하려면 자바스크립트를 켜세요.</p></div>
+  <div id="app" class="grid" hidden>
+   <section aria-label="결과 안내">
+    <p id="preset"></p>
+    <div class="box">
+     <div class="line"><p class="note">한 묶음씩 살 때</p><a href="#prices">내 가격 넣기 ↓</a></div>
+     <div class="line"><h2 tabindex="-1" id="target">한 잔 값</h2><b id="code"></b></div>
+     <div id="numbers">
+      <div class="pair"><div class="a">
+    <div class="line"><b>A</b><span id="a-vol"></span></div>
+    <strong class="value" id="a-unit"></strong>
+    <p>한 팩에서 쓸 양<br><b id="a-usable"></b></p>
+    <meter id="a-meter" value="0" max="1" aria-label="A · 한 팩에서 쓸 양"></meter>
+    <p>한 묶음 결제액<br><b id="a-once"></b></p>
+   </div><div class="b">
+    <div class="line"><b>B</b><span id="b-vol"></span></div>
+    <strong class="value" id="b-unit"></strong>
+    <p>한 팩에서 쓸 양<br><b id="b-usable"></b></p>
+    <meter id="b-meter" value="0" max="1" aria-label="B · 한 팩에서 쓸 양"></meter>
+    <p>한 묶음 결제액<br><b id="b-once"></b></p>
+   </div></div>
+      <p class="verdict" id="unitResult"></p>
+     </div>
+     <a id="warning" hidden></a>
+     <fieldset class="choices"><legend>B 한 팩에서 얼마나 남기세요?</legend>
+      <div class="buttons"><button type="button" data-left="0" aria-pressed="false">전량 사용</button><button type="button" data-left="200" aria-pressed="false">200mL 남김</button><button type="button" data-left="400" aria-pressed="false">400mL 남김</button></div>
+      <p id="limit"></p>
+      <button id="cross" type="button">경계값으로 맞추기</button>
+      <p class="note">금액만 비교한 결과입니다. 보관 방법과 섭취 가능 여부는 제품 표시를 확인하세요.</p>
+     </fieldset>
+     <p class="sr" id="status" role="status" aria-atomic="true"></p>
+    </div>
+    <div id="checkout">
+     <p class="note">잔 수에 맞춰 묶음째 살 때</p>
+     <div class="line"><h2 id="plan"></h2><b id="billCode"></b></div>
+     <p id="payResult" class="verdict"></p>
+     <table aria-labelledby="plan billCode">
+      <thead><tr><th scope="col"><span class="sr">잔 수에 맞춰 묶음째 살 때</span></th><th scope="col" class="a">A</th><th scope="col" class="b">B</th></tr></thead>
+      <tbody><tr><th scope="row">결제액</th><td id="a-paid"></td><td id="b-paid"></td></tr><tr><th scope="row">살 묶음 수</th><td id="a-sets"></td><td id="b-sets"></td></tr><tr><th scope="row">개봉할 팩 수</th><td id="a-open"></td><td id="b-open"></td></tr><tr><th scope="row">미개봉 팩 수</th><td id="a-sealed"></td><td id="b-sealed"></td></tr><tr><th scope="row">사용하지 않을 양</th><td id="a-waste"></td><td id="b-waste"></td></tr><tr><th scope="row">개봉한 팩의 여분</th><td id="a-extra"></td><td id="b-extra"></td></tr><tr><th scope="row" id="shareName"></th><td id="a-share"></td><td id="b-share"></td></tr></tbody>
+     </table>
+     <div id="export" hidden>
+      <a id="save" class="action" download="Lazyest-Pack-ko.txt">장보기 메모 저장 · TXT</a>
+      <p class="note">입력한 가격과 결과가 파일에 들어갑니다.</p>
+     </div>
+    </div>
+   </section>
+   <section class="prices" aria-labelledby="prices">
+    <h2 id="prices" tabindex="-1">매장 가격으로 다시 계산</h2>
+    <p class="note">용량과 잔 수는 정수로, 금액은 쉼표 없이 소수 둘째 자리까지 입력하세요.</p>
+    <table aria-labelledby="prices">
+     <thead><tr><th scope="col"><span class="sr">매장 가격으로 다시 계산</span></th><th scope="col" class="a">A</th><th scope="col" class="b">B</th></tr></thead>
+     <tbody><tr><th scope="row">한 팩 용량 (mL)</th><td data-column="A"><input id="avolume" type="text" autocomplete="off" aria-label="A · 한 팩 용량 (mL)" inputmode="numeric" aria-describedby="avolumeError"><span class="err" id="avolumeError"></span></td><td data-column="B"><input id="bvolume" type="text" autocomplete="off" aria-label="B · 한 팩 용량 (mL)" inputmode="numeric" aria-describedby="bvolumeError"><span class="err" id="bvolumeError"></span></td></tr><tr><th scope="row">한 묶음의 팩 수</th><td data-column="A"><input id="apacks" type="text" autocomplete="off" aria-label="A · 한 묶음의 팩 수" inputmode="numeric" aria-describedby="apacksError"><span class="err" id="apacksError"></span></td><td data-column="B"><input id="bpacks" type="text" autocomplete="off" aria-label="B · 한 묶음의 팩 수" inputmode="numeric" aria-describedby="bpacksError"><span class="err" id="bpacksError"></span></td></tr><tr><th scope="row">한 묶음 가격</th><td data-column="A"><input id="aprice" type="text" autocomplete="off" aria-label="A · 한 묶음 가격" inputmode="decimal" aria-describedby="apriceError"><span class="err" id="apriceError"></span></td><td data-column="B"><input id="bprice" type="text" autocomplete="off" aria-label="B · 한 묶음 가격" inputmode="decimal" aria-describedby="bpriceError"><span class="err" id="bpriceError"></span></td></tr><tr><th scope="row">주문당 배송비</th><td data-column="A"><input id="ashipping" type="text" autocomplete="off" aria-label="A · 주문당 배송비" inputmode="decimal" aria-describedby="ashippingError"><span class="err" id="ashippingError"></span></td><td data-column="B"><input id="bshipping" type="text" autocomplete="off" aria-label="B · 주문당 배송비" inputmode="decimal" aria-describedby="bshippingError"><span class="err" id="bshippingError"></span></td></tr><tr><th scope="row">한 팩에서 남길 양 (mL)</th><td data-column="A"><input id="aleft" type="text" autocomplete="off" aria-label="A · 한 팩에서 남길 양 (mL)" inputmode="numeric" aria-describedby="aleftError"><span class="err" id="aleftError"></span></td><td data-column="B"><input id="bleft" type="text" autocomplete="off" aria-label="B · 한 팩에서 남길 양 (mL)" inputmode="numeric" aria-describedby="bleftError"><span class="err" id="bleftError"></span></td></tr></tbody>
+    </table>
+    <div class="double">
+     <label>한 잔 분량 (mL)<input id="cup" type="text" autocomplete="off" inputmode="numeric" aria-label="한 잔 분량 (mL)" aria-describedby="cupError"><span class="err" id="cupError"></span></label><label>필요한 잔 수<input id="number" type="text" autocomplete="off" inputmode="numeric" aria-label="필요한 잔 수" aria-describedby="numberError"><span class="err" id="numberError"></span></label>
+     <label>금액 단위<select id="currency" aria-label="금액 단위" aria-describedby="currencyError"><option>KRW</option><option>JPY</option><option>USD</option><option>TWD</option><option>CNY</option><option>IDR</option></select><span class="err" id="currencyError"></span></label>
+     <a class="action" href="#target">결과 안내 ↑</a>
+    </div>
+    <p class="note">같은 단위로 입력하세요. 단위를 바꿔도 숫자는 환산하지 않습니다. 배송비는 선택지마다 한 주문에 한 번만 더합니다.</p>
+    <p>입력한 값은 이 화면에서만 계산합니다. 주소에 담거나 서버로 보내지 않아요.</p>
+    <fieldset class="try">
+     <legend>예제 불러오기</legend>
+     <div class="buttons"><button type="button" data-demo="milk">200mL와 1L</button><button type="button" data-demo="deal">900mL 2+1 행사</button><button type="button" id="undo" hidden>이전 값 복원</button></div>
+     <p class="note">예제를 누르면 입력값이 바뀝니다. 행사 상품은 증정분까지 팩 수에 넣고, 실제 묶음 가격을 적으세요.</p>
+    </fieldset>
+   </section>
+  </div>
+  <details class="more"><summary>계산 방법과 가정 보기</summary>
+   <p>한 잔 값은 상품 한 묶음과 배송비의 합을 그 묶음에서 실제 쓸 수 있는 양으로 나누고, 한 잔 분량을 곱한 값입니다.</p><p>필요한 양을 채우도록 개봉할 팩 수와 살 묶음 수를 차례로 올립니다. 결제액은 묶음 가격에 묶음 수를 곱하고 배송비를 한 번 더한 금액입니다.</p><p>열어 남길 양은 매번 사용하지 않는다고 가정한 분량입니다. 여분은 목표량을 채운 뒤에도 열린 팩에서 더 쓸 수 있는 양입니다. 미개봉 팩은 따로 셉니다.</p><p>잔 수에 해당하는 비용은 결제액을 이번에 산 팩 전체의 사용 가능량으로 나누고 목표량을 곱합니다. 배송비를 여러 묶음에 나누면 한 묶음 기준과 달라질 수 있어요.</p><p>가격이 같아지는 경계는 1mL 단위로 올립니다. 금액은 소수 둘째 자리까지 반올림하며, 대소 비교는 반올림 전에 합니다.</p>
+  </details>
+ </main>
+ <footer>
+  <h2>예제의 가격 근거</h2>
+  <p>2026년 10월 17일 가격 예제 · 현재가는 직접 입력하세요.</p>
+  <p class="note">예제에서 사용한 두 상품의 가격은 한국 원화입니다. 쿠폰·정기배송·적립금은 뺐습니다.</p>
+  <nav class="row"><a href="https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/" rel="noreferrer" hreflang="ko">멸균우유 배송비와 남기는 양 · Lazyest Pick ↗</a><a href="tea.html#ko" hreflang="ko">잎차와 티백도 비교하기 →</a></nav>
+ </footer>
+</div>
+<script>(()=>{'use strict';
+const lang="ko";
+const words={"title":"우유 200mL와 1L 가격 비교 계산기 · 배송비와 남기는 양","description":"두 묶음의 가격과 배송비를 넣고 한 잔 값과 필요한 결제액을 비교하세요. 1L에서 얼마나 남기면 작은 팩이 더 저렴한지도 계산해 드립니다.","kind":"장보기 · 묶음 가격 비교","heading":"남기는 양까지 따지면 어느 우유가 쌀까?","lead":"한 팩에서 남길 양을 바꿔 보세요. 한 잔 값이 낮아도 오늘 결제할 금액은 더 클 수 있어요.","edit":"내 가격 넣기","summary":"한 묶음씩 살 때","cost":"{cup}mL 한 잔 값","leftQ":"B 한 팩에서 얼마나 남기세요?","zero":"전량 사용","cross":"경계값으로 맞추기","boundary":"B 한 팩에서 {min}mL 이상 쓰면 한 잔 값이 A보다 비싸지 않아요. 남길 양으로는 최대 {left}mL입니다.","impossible":"B 한 팩을 다 써도 A의 한 잔 값이 더 낮아요.","cutoff":"금액만 비교한 결과입니다. 보관 방법과 섭취 가능 여부는 제품 표시를 확인하세요.","cheaper":"{side}의 한 잔 값이 더 낮아요.","same":"한 잔 값이 같아요.","tie":"두 값의 차이가 표시 단위보다 작아요.","plan":"{cup}mL씩 {n}잔 · 총 {total}mL","bill":"결제액","sets":"살 묶음 수","open":"개봉할 팩 수","sealed":"미개봉 팩 수","waste":"사용하지 않을 양","extra":"개봉한 팩의 여분","share":"{n}잔에 해당하는 비용","change":"매장 가격으로 다시 계산","unit":"한 잔 분량 (mL)","cups":"필요한 잔 수","volume":"한 팩 용량 (mL)","packs":"한 묶음의 팩 수","price":"한 묶음 가격","shipping":"주문당 배송비","left":"한 팩에서 남길 양 (mL)","currency":"금액 단위","cashnote":"같은 단위로 입력하세요. 단위를 바꿔도 숫자는 환산하지 않습니다. 배송비는 선택지마다 한 주문에 한 번만 더합니다.","local":"입력한 값은 이 화면에서만 계산합니다. 주소에 담거나 서버로 보내지 않아요.","try":"예제 불러오기","cartons":"200mL와 1L","deal":"900mL 2+1 행사","undo":"이전 값 복원","fill":"예제를 누르면 입력값이 바뀝니다. 행사 상품은 증정분까지 팩 수에 넣고, 실제 묶음 가격을 적으세요.","bounds":"용량과 잔 수는 정수로, 금액은 쉼표 없이 소수 둘째 자리까지 입력하세요.","problem":"표시된 값을 고쳐 주세요.","integer":"{min}~{max} 사이의 정수를 입력하세요.","amount":"{min}~{max} 사이 금액을 2400 또는 2.50처럼 입력하세요.","tooMuch":"남길 양은 한 팩 용량보다 작아야 해요.","select":"금액 단위를 선택하세요.","sample":"2026년 10월 17일 가격 예제 · 현재가는 직접 입력하세요.","preset":"가상 행사 예제 · 원","tip":"입력한 값으로 계산 중","save":"장보기 메모 저장 · TXT","note":"입력한 가격과 결과가 파일에 들어갑니다.","empty":"값을 고치면 새 결과를 볼 수 있어요.","detail":"잔 수에 맞춰 묶음째 살 때","explain":"계산 방법과 가정 보기","eq1":"한 잔 값은 상품 한 묶음과 배송비의 합을 그 묶음에서 실제 쓸 수 있는 양으로 나누고, 한 잔 분량을 곱한 값입니다.","eq2":"필요한 양을 채우도록 개봉할 팩 수와 살 묶음 수를 차례로 올립니다. 결제액은 묶음 가격에 묶음 수를 곱하고 배송비를 한 번 더한 금액입니다.","eq3":"열어 남길 양은 매번 사용하지 않는다고 가정한 분량입니다. 여분은 목표량을 채운 뒤에도 열린 팩에서 더 쓸 수 있는 양입니다. 미개봉 팩은 따로 셉니다.","eq4":"잔 수에 해당하는 비용은 결제액을 이번에 산 팩 전체의 사용 가능량으로 나누고 목표량을 곱합니다. 배송비를 여러 묶음에 나누면 한 묶음 기준과 달라질 수 있어요.","fine":"가격이 같아지는 경계는 1mL 단위로 올립니다. 금액은 소수 둘째 자리까지 반올림하며, 대소 비교는 반올림 전에 합니다.","see":"예제의 가격 근거","origin":"멸균우유 배송비와 남기는 양 · Lazyest Pick","also":"잎차와 티백도 비교하기","language":"언어","move":"언어를 바꾸면 예제부터 다시 시작합니다.","plain":"뒤로","feedback":"결과 안내","quick":"남길 양 바로 고르기","source":"예제에서 사용한 두 상품의 가격은 한국 원화입니다. 쿠폰·정기배송·적립금은 뺐습니다.","complete":"{side}의 결제액이 더 적어요.","guide":"장보기 도구","used":"한 팩에서 쓸 양","leftVolume":"{n}mL 남김","costlabel":"한 잔 값","pricelabel":"한 묶음 결제액","spending":"결제액이 같아요.","dir":"우유 한 잔 값과 묶음 결제액 비교","demo2":"800mL만 사용","demo3":"600mL만 사용","sampleText":"작은 팩 24개는 18,900원, 큰 팩 10개는 배송비를 더해 27,990원입니다. 200mL 한 잔 값은 작은 팩 787.50원, 큰 팩을 다 쓰면 559.80원, 600mL만 쓰면 933원입니다.","nojs":"가격이나 양을 바꿔 계산하려면 자바스크립트를 켜세요.","short":"우유값 비교"};
+const publicLink="https://lazyest-hyun.github.io/lazyest-skills/pack-cost.html";
+const limits={volume:100000,packs:1000,price:999999999,shipping:999999999,left:99999,cup:100000,number:10000};
+const fields=['volume','packs','price','shipping','left'];
+const currencies=['KRW','JPY','USD','TWD','CNY','IDR'];
+function numeric(name,raw){
+ const v=raw.trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296)).replace(/．/g,'.');
+ const cash=name==='price'||name==='shipping';
+ if(!(cash?/^[0-9]{1,9}(?:[.,][0-9]{1,2})?$/:/^[0-9]{1,6}$/).test(v))return null;
+ const [w,c='']=v.split(/[.,]/);
+ const n=cash?BigInt(w)*100n+BigInt(c.padEnd(2,'0')):BigInt(w);
+ return (n>0n||name==='left'||name==='shipping')&&n<=BigInt(limits[name])*(cash?100n:1n)?n:null;
+}
+function validate(raw){
+ const out={},bad=[];
+ for(const key of ['cup','number',...fields.flatMap(s=>['a'+s,'b'+s])]){
+  const name=key==='cup'||key==='number'?key:key.slice(1);
+  const value=numeric(name,raw[key]);
+  if(value===null)bad.push([key,name]);
+  out[key]=value;
+ }
+ for(const side of ['a','b']){
+  const v=out[side+'volume'],p=out[side+'left'];
+  if(v!==null&&p!==null&&p>=v)bad.push([side+'left','all']);
+ }
+ if(!currencies.includes(raw.currency))bad.push(['currency','currency']);
+ return {bad,out};
+}
+const ceil=(v,w)=>(v+w-1n)/w;
+function calculate(x){
+ const demand=x.cup*x.number;
+ function option(side){
+  const [volume,n,price,ship,left]=fields.map(k=>x[side+k]);
+  const usable=volume-left,capacity=usable*n,once=price+ship;
+  const open=ceil(demand,usable),sets=ceil(open,n),paid=price*sets+ship;
+  const count=n*sets,extra=open*usable-demand;
+  return {volume,n,price,ship,left,usable,capacity,once,open,sets,paid,count,
+   extra,sealed:count-open,waste:open*left,unit:[once*x.cup,capacity],
+   share:[paid*demand,count*usable]};
+ }
+ const a=option('a'),b=option('b');
+ const threshold=ceil(b.once*a.capacity,a.once*b.n);
+ const affordable=threshold<=b.volume;
+ const diff=a.once*b.capacity-b.once*a.capacity;
+ return {a,b,demand,threshold,affordable,diff,checkout:a.paid-b.paid};
+}
+const cents=([v,w])=>(2n*v+w)/(2n*w);
+const $=k=>document.getElementById(k);
+const put=(k,s)=>{$(k).textContent=s;};
+const digits=new Intl.NumberFormat(lang,{maximumFractionDigits:0});
+const decimal=new Intl.NumberFormat(lang).formatToParts(1.1).find(p=>p.type==='decimal').value;
+const integer=n=>digits.format(n);
+const num=n=>integer(n)+' mL';
+function txt(key,values={}){
+ return words[key].replace(/\{(\w+)\}/g,(_,name)=>values[name]);
+}
+function price(n){
+ const sub=n%100n;
+ return integer(n/100n)+(sub?decimal+String(sub).padStart(2,'0'):'');
+}
+function ratio(pair){
+ const result=cents(pair);
+ return result===0n&&pair[0]>0n?'< '+price(1n):price(result);
+}
+function getRaw(){return Object.fromEntries(inputs.map(k=>[k,$(k).value]));}
+function assignRaw(values){
+ for(const k of inputs)$(k).value=values[k];
+}
+function example(id){
+ const promo=id==='deal';
+ const a=promo?[900,3,5400,0,0]:[200,24,18900,0,0];
+ const b=promo?[1000,2,4200,0,0]:[1000,10,24990,3000,id==='use600'?400:id==='use800'?200:0];
+ const raw={currency:'KRW',cup:'200',number:'30'};
+ fields.forEach((k,i)=>{raw['a'+k]=String(a[i]);raw['b'+k]=String(b[i]);});
+ return raw;
+}
+const inputs=Object.keys(example('milk'));
+const rkeys=['paid','sets','open','sealed','waste','extra','share'];
+const quick=[...document.querySelectorAll('[data-left]')];
+const demos=[...document.querySelectorAll('[data-demo]')];
+let prior=null,scenario='milk',fileURL='',boundary=null;
+function revoke(){
+ if(fileURL)URL.revokeObjectURL(fileURL);
+ fileURL='';$('save').removeAttribute('href');$('export').hidden=true;
+}
+function warning(k,name){
+ if(name==='all')return words.tooMuch;
+ if(name==='currency')return words.select;
+ const money=name==='price'||name==='shipping';
+ const low=name==='left'||name==='shipping'?'0':money?'0'+decimal+'01':'1';
+ return txt(money?'amount':'integer',{min:low,max:String(limits[name])});
+}
+function memory(raw,output,summary){
+ const resultKeys=['usable','once','unit',...rkeys];
+ const label=k=>words[({unit:'costlabel',once:'pricelabel',paid:'bill'})[k]||k];
+ const rows=['Lazyest Guide · '+words.short+' · '+raw.currency,$('preset').textContent,'',
+  words.unit+'   '+raw.cup,words.cups+'   '+raw.number,$('plan').textContent,'',
+  ...fields.map(k=>words[k]+'   A '+raw['a'+k]+'   B '+raw['b'+k]),'',
+  ...resultKeys.map(k=>(k==='share'?$('shareName').textContent:k==='usable'?words.used:label(k))+'   A '+output.a[k]+'   B '+output.b[k]),
+  '',...summary,words.cutoff,'',words.cashnote,words.eq1,words.eq2,words.eq3,words.eq4,words.fine,'',publicLink];
+ if(typeof URL.createObjectURL!=='function')return;
+ fileURL=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'}));
+ $('save').href=fileURL;
+ $('export').hidden=false;
+}
+function refresh(){
+ revoke();boundary=null;
+ const raw=getRaw(),{bad,out:x}=validate(raw);
+ const code=raw.currency,invalid=bad.length!==0;
+ put('preset',words[scenario==='deal'?'preset':scenario==='mine'?'tip':'sample']);
+ for(const k of inputs){
+  const error=bad.find(([key])=>key===k);
+  if(error){
+   $(k).setAttribute('aria-invalid','true');
+   put(k+'Error',warning(...error));
+  }else{
+   $(k).removeAttribute('aria-invalid');put(k+'Error','');
+  }
+ }
+ for(const b of quick){
+  const amount=BigInt(b.dataset.left);
+  b.disabled=x.bvolume===null||amount>=x.bvolume;
+  b.setAttribute('aria-pressed',String(!b.disabled&&x.bleft===amount));
+ }
+ $('undo').hidden=!prior;
+ $('cross').disabled=true;
+ $('warning').hidden=!invalid;
+ $('numbers').hidden=$('checkout').hidden=invalid;
+ if(invalid){
+  $('cross').hidden=true;
+  put('limit','');put('target',words.costlabel);put('code','');
+  const [first,kind]=bad[0];
+  $('warning').href='#'+first;
+  put('warning',words.problem+' '+$(first).getAttribute('aria-label')+' · '+warning(first,kind));
+  put('status',words.empty);
+  return;
+ }
+ const calc=calculate(x);
+
+ const compare=(n,less,tie)=>n===0n?words[tie]:txt(less,{side:n<0n?'A':'B'});
+ const unitResult=calc.diff!==0n&&ratio(calc.a.unit)===ratio(calc.b.unit)?words.tie:compare(calc.diff,'cheaper','same');
+ const payResult=compare(calc.checkout,'complete','spending');
+ put('target',txt('cost',{cup:integer(x.cup)}));
+ put('code',code);put('billCode',code);
+ put('plan',txt('plan',{cup:integer(x.cup),n:integer(x.number),total:integer(calc.demand)}));
+ put('shareName',txt('share',{n:integer(x.number)}));
+ put('unitResult',unitResult);put('payResult',payResult);
+ const output={};
+ for(const s of ['a','b']){
+  const row=calc[s];
+  output[s]={unit:ratio(row.unit),usable:num(row.usable),once:price(row.once),paid:price(row.paid),
+   sets:integer(row.sets),open:integer(row.open),sealed:integer(row.sealed),share:ratio(row.share),
+   waste:num(row.waste),extra:num(row.extra)};
+  for(const k of Object.keys(output[s]))put(s+'-'+k,output[s][k]);
+  put(s+'-vol',num(row.volume));
+  $(s+'-meter').max=Number(row.volume);
+  $(s+'-meter').value=Number(row.usable);
+ }
+ if(calc.affordable)boundary=calc.b.volume-calc.threshold;
+ const limit=calc.affordable?txt('boundary',{min:integer(calc.threshold),left:integer(boundary)}):words.impossible;
+ put('limit',limit);
+ $('cross').hidden=!calc.affordable;
+ $('cross').disabled=!calc.affordable||boundary===x.bleft;
+ put('status',[unitResult,'A '+output.a.unit,'B '+output.b.unit,code,payResult,'A '+output.a.paid,'B '+output.b.paid,code].join(' · '));
+ memory(raw,output,[unitResult,limit,payResult]);
+}
+
+function snapshot(){prior={raw:getRaw(),name:scenario};}
+function restore(values,name){
+ assignRaw(values);
+ scenario=name;
+ refresh();
+}
+function applyLeft(q){
+ if(q===null||q<0n)return;
+ const capacity=numeric('volume',$('bvolume').value);
+ if(capacity===null||q>=capacity)return;
+ snapshot();
+ $('bleft').value=String(q);
+ refresh();
+}
+function edited(){
+ prior=null;scenario='mine';
+ refresh();
+}
+for(const k of inputs)$(k).addEventListener(k==='currency'?'change':'input',edited);
+for(const btn of quick)btn.addEventListener('click',()=>applyLeft(BigInt(btn.dataset.left)));
+$('cross').addEventListener('click',()=>applyLeft(boundary));
+for(const btn of demos)btn.addEventListener('click',()=>{
+ const kind=btn.dataset.demo;
+ snapshot();restore(example(kind),kind);
+ $('target').focus();
+});
+$('undo').addEventListener('click',()=>{
+ if(!prior)return;
+ const old=prior;prior=null;
+ restore(old.raw,old.name);
+ ($('warning').hidden?$('target'):$('warning')).focus();
+});
+window.addEventListener('pagehide',revoke);
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+const first=location.hash==='#deal'?'deal':location.hash==='#use600'?'use600':location.hash==='#use800'?'use800':'milk';
+restore(example(first),first);
+$('app').hidden=false;
+$('plain').hidden=true;
+})();
+</script>
+</body>
+</html>

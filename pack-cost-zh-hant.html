@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tSwwxmPlwDlSiFvabSSDjJ4+lkHfaRKJSmPGWfamnFA='; style-src 'sha256-4sKaRVMJEd0+7cCoEi/dXDodBR31BLb8Z+zHmGlc0BA='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>牛奶價格試算 · 比較200毫升和1公升裝，計入運費與剩餘量 | Lazyest Guide</title>
+<meta name="description" content="比較每杯牛奶的價格和整組購買的結帳金額，分開計算運費、未開封的盒數和每盒用不完的量。">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hant.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-en.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-ja.html">
+<link rel="alternate" hreflang="zh-hans" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hans.html">
+<link rel="alternate" hreflang="zh-hant" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hant.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-en.html">
+<meta property="og:title" content="喝不完時，大盒牛奶還划算嗎？">
+<meta property="og:description" content="比較每杯牛奶的價格和整組購買的結帳金額，分開計算運費、未開封的盒數和每盒用不完的量。">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hant.html">
+<meta property="og:type" content="website">
+<style>:root{
+ color-scheme:light dark;
+ --ink:#182a32;--soft:#52646c;--bg:#fffefa;--surface:#f1f4f2;--line:#ccd7d6;
+ --a:#174b89;--b:#01624d;--accent:#01624d;--ink2:#fff;--warn:#9a3218;--field:#fff;
+ font:100%/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans",sans-serif;
+ font-variant-numeric:tabular-nums;
+}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#eef7f4;--soft:#bdcdce;--bg:#111c20;--surface:#1e3034;--line:#42585c;
+ --a:#a8cdff;--b:#83eac0;--accent:#83eac0;--ink2:#0b2a21;--warn:#ffb09a;--field:#0c151a}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+h1,h2,h3,p,fieldset,legend,dl,dt,dd{margin:0;padding:0}
+h1,h2,h3,legend{line-height:1.27;text-wrap:balance;letter-spacing:-.032em}
+h1{font-size:clamp(1.95rem,4vw,3.28rem);max-width:23em}
+h2,legend{font-size:1.3rem;font-weight:720}
+p{max-width:68ch;text-wrap:pretty}
+fieldset{border:none;min-width:0}
+a{color:var(--accent);text-underline-offset:.22em}
+a,button,summary{touch-action:manipulation;cursor:pointer}
+button,input,select,a,summary{font:inherit;min-width:0;min-height:2.8rem;max-width:100%}
+summary{font-weight:650;padding:.65rem .08rem}
+button,.action{display:inline-flex;align-items:center;justify-content:center;padding:.55rem .85rem;
+ font-weight:620;line-height:1.35;text-align:center;border:1px solid var(--line);
+ border-radius:.55rem;background:var(--field);color:var(--accent);text-decoration:none}
+button[aria-pressed=true],.action{background:var(--accent);color:var(--ink2);border-color:var(--accent)}
+button:disabled{cursor:default;opacity:.6}
+button:not(:disabled):hover,.action:hover{text-decoration:underline}
+a{display:inline-flex;align-items:center}
+:where(button,a,summary,input,select,[tabindex]):focus-visible{outline:.18rem solid var(--a);outline-offset:.16rem}
+.wrap{width:min(69rem,calc(100% - clamp(2rem,7vw,5rem)));margin:auto}
+#target,#prices,input,select{scroll-margin-top:1rem}
+.bar,.row,.line{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem}
+.bar,.line{justify-content:space-between}
+.bar{padding-block:.72rem;border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:740;letter-spacing:-.02em;text-decoration:none}
+.bar details[open]{flex-basis:100%}
+.bar nav a{min-width:2.8rem}
+.note,.muted,.tag{font-size:.93rem;color:var(--soft)}
+.tag{color:var(--accent);font-weight:690}
+.hero{padding:clamp(1.55rem,3.4vw,2.9rem) 0 1.55rem}
+.hero p:first-child{margin-bottom:.6rem}
+.hero p:last-child{margin-top:.8rem;color:var(--soft);font-size:1.08rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.6rem,4vw,3.3rem);align-items:start}
+.grid>*{min-width:0}
+.box{padding:clamp(1rem,2.8vw,1.75rem);background:var(--surface);border-radius:1rem}
+.box h2{margin-block:.15rem}
+.pair,.double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.pair{margin-top:1rem}
+.pair>div{min-width:0;border-top:.2rem solid currentColor;padding-top:.7rem}
+.pair .a,th.a{color:var(--a)}
+.pair .b,th.b{color:var(--b)}
+.value{display:block;font-size:clamp(1.35rem,3.4vw,2.3rem);line-height:1.18;margin:.32rem 0 .8rem;letter-spacing:-.025em}
+.pair p{color:var(--ink);font-size:.92rem}
+meter{display:block;width:100%;height:1.05rem;accent-color:currentColor;margin:.25rem 0 .5rem;background:transparent}
+meter::-webkit-meter-bar{background:var(--line);border:0}
+meter::-webkit-meter-optimum-value{background:currentColor}
+meter::-moz-meter-bar{background:currentColor}
+.verdict{font-weight:680;margin-top:1rem}
+.choices{margin-top:1.1rem}
+.choices legend{font-size:1rem;letter-spacing:0;margin-bottom:.6rem}
+.buttons{display:flex;gap:.46rem;flex-wrap:wrap}
+.buttons button{flex:auto}
+#limit{margin-top:1rem}
+#cross{margin:.65rem 0 .7rem}
+#cross[hidden]+p{margin-top:.55rem}
+#checkout{margin-top:1.6rem}
+table{border-collapse:collapse;table-layout:fixed;width:100%}
+th,td{padding:.62rem .28rem;border-bottom:1px solid var(--line);vertical-align:middle;text-align:right;line-height:1.45}
+th:first-child{width:39%;text-align:left}
+tbody th{font-weight:490}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tbody tr:first-child>*{font-weight:740}
+.prices{border-top:2px solid var(--ink);padding-top:.95rem}
+.prices th:first-child{width:34%}
+label,.prices tbody th{font-size:.96rem;line-height:1.45;font-weight:600}
+label{display:block}
+label input,label select{margin-top:.38rem}
+input,select{background:var(--field);color:var(--ink);border:1px solid var(--soft);border-radius:.45rem;
+ font-size:1rem;padding:.6rem .55rem;width:100%;text-align:right}
+select{text-align:left}
+[aria-invalid=true]{border:2px solid var(--warn)}
+.err{display:block;text-align:left;font-size:.91rem;color:var(--warn);margin-top:.32rem}
+.err:empty{display:none}
+#warning{color:var(--warn);padding-top:.65rem}
+.prices p{margin:.65rem 0}
+.double{align-items:end;margin-top:1rem}
+#preset{font-weight:650;color:var(--accent);font-size:.95rem;margin-bottom:.7rem}
+.try{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem}
+.try legend{float:left;width:100%}
+.try div{clear:both;padding-top:.75rem}
+#export{margin-top:1.35rem}
+#export p{margin-top:.65rem}
+.more{border-block:1px solid var(--line);padding:.4rem 0;margin:1.8rem 0}
+.more p{margin:.75rem 0}
+footer{margin:1rem 0 2.5rem}
+footer p{margin:.7rem 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:53rem){.grid{grid-template-columns:minmax(0,1fr)}.wrap{max-width:40rem}}
+@media(max-width:29rem){.wrap{width:calc(100% - 1.8rem)}.box{padding:1rem .9rem}.pair,.double{gap:.65rem}
+ .pair .line{gap:.12rem .6rem}.line{gap:.35rem 1rem}
+ th,td{font-size:.94rem;padding:.58rem .22rem}input,select{padding:.55rem .27rem}
+ .prices th:first-child{width:31%}}
+@media(max-width:21rem){.pair,.double{grid-template-columns:minmax(0,1fr)}
+ .prices thead{display:none}.prices tr,.prices td,.prices th{display:block;width:100%!important;text-align:left;border:0}
+ .prices td{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
+ .prices td::before{content:attr(data-column);font-weight:bold;margin-right:.35rem}
+ .prices td input{flex:1;width:6rem}.prices .err:not(:empty){flex-basis:100%}
+ .prices tbody th{border-top:1px solid var(--line);padding-bottom:0}}
+@media print{.bar,button,.action,#export,footer nav,.try,.choices{display:none!important}
+ body{background:white;color:black}.box{border:1px solid #687579}
+ .grid{grid-template-columns:1fr;gap:1rem}.box,.prices,#checkout{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="bar">
+  <a class="brand" href="./#lang.zh-hant" hreflang="zh-hant" rel="noreferrer" lang="en">← Lazyest Guide</a>
+  <details><summary>語言</summary><p class="note">切換語言後會從範例重新開始。</p><nav class="row" aria-label="語言"><a lang="ko" hreflang="ko" href="pack-cost.html">한국어</a><a lang="en" hreflang="en" href="pack-cost-en.html">English</a><a lang="ja" hreflang="ja" href="pack-cost-ja.html">日本語</a><a lang="zh-hans" hreflang="zh-hans" href="pack-cost-zh-hans.html">简体中文</a><a lang="id" hreflang="id" href="pack-cost-id.html">Bahasa Indonesia</a></nav></details>
+ </header>
+ <main>
+  <div class="hero">
+   <p class="tag">購物 · 組合包比價</p>
+   <h1>喝不完時，大盒牛奶還划算嗎？</h1>
+   <p>試著調整每盒剩下的量。每杯比較便宜，結帳時卻可能要多付錢。</p>
+  </div>
+  <div id="plain"><h2>範例價格取自2026年10月17日，請自行輸入目前售價。</h2><p>含運費，小盒24盒18,900韓元，大盒10盒27,990韓元。每杯200毫升，小盒每杯787.50韓元。大盒全部用完時每杯559.80韓元，每盒只用600毫升時每杯933韓元。</p><p>如要更改價格或容量，請啟用JavaScript。</p></div>
+  <div id="app" class="grid" hidden>
+   <section aria-label="比價結果">
+    <p id="preset"></p>
+    <div class="box">
+     <div class="line"><p class="note">兩種各買一組時</p><a href="#prices">輸入實際價格 ↓</a></div>
+     <div class="line"><h2 tabindex="-1" id="target">每杯價格</h2><b id="code"></b></div>
+     <div id="numbers">
+      <div class="pair"><div class="a">
+    <div class="line"><b>A</b><span id="a-vol"></span></div>
+    <strong class="value" id="a-unit"></strong>
+    <p>每盒可用量<br><b id="a-usable"></b></p>
+    <meter id="a-meter" value="0" max="1" aria-label="A · 每盒可用量"></meter>
+    <p>一組含運費的價格<br><b id="a-once"></b></p>
+   </div><div class="b">
+    <div class="line"><b>B</b><span id="b-vol"></span></div>
+    <strong class="value" id="b-unit"></strong>
+    <p>每盒可用量<br><b id="b-usable"></b></p>
+    <meter id="b-meter" value="0" max="1" aria-label="B · 每盒可用量"></meter>
+    <p>一組含運費的價格<br><b id="b-once"></b></p>
+   </div></div>
+      <p class="verdict" id="unitResult"></p>
+     </div>
+     <a id="warning" hidden></a>
+     <fieldset class="choices"><legend>B每盒有多少用不完？</legend>
+      <div class="buttons"><button type="button" data-left="0" aria-pressed="false">全部用完</button><button type="button" data-left="200" aria-pressed="false">剩200毫升</button><button type="button" data-left="400" aria-pressed="false">剩400毫升</button></div>
+      <p id="limit"></p>
+      <button id="cross" type="button">設為臨界值</button>
+      <p class="note">這裡只比較價格。保存方式與飲用期限請以產品標示為準。</p>
+     </fieldset>
+     <p class="sr" id="status" role="status" aria-atomic="true"></p>
+    </div>
+    <div id="checkout">
+     <p class="note">依目標杯數整組購買時</p>
+     <div class="line"><h2 id="plan"></h2><b id="billCode"></b></div>
+     <p id="payResult" class="verdict"></p>
+     <table aria-labelledby="plan billCode">
+      <thead><tr><th scope="col"><span class="sr">依目標杯數整組購買時</span></th><th scope="col" class="a">A</th><th scope="col" class="b">B</th></tr></thead>
+      <tbody><tr><th scope="row">結帳金額</th><td id="a-paid"></td><td id="b-paid"></td></tr><tr><th scope="row">要買的組數</th><td id="a-sets"></td><td id="b-sets"></td></tr><tr><th scope="row">要開封的盒數</th><td id="a-open"></td><td id="b-open"></td></tr><tr><th scope="row">未開封的盒數</th><td id="a-sealed"></td><td id="b-sealed"></td></tr><tr><th scope="row">預計用不掉的量</th><td id="a-waste"></td><td id="b-waste"></td></tr><tr><th scope="row">開封後多出的可用量</th><td id="a-extra"></td><td id="b-extra"></td></tr><tr><th scope="row" id="shareName"></th><td id="a-share"></td><td id="b-share"></td></tr></tbody>
+     </table>
+     <div id="export" hidden>
+      <a id="save" class="action" download="Lazyest-Pack-zh-hant.txt">儲存購物筆記 · TXT</a>
+      <p class="note">檔案內含輸入的價格與試算結果。</p>
+     </div>
+    </div>
+   </section>
+   <section class="prices" aria-labelledby="prices">
+    <h2 id="prices" tabindex="-1">用商店價格試算</h2>
+    <p class="note">數量請填整數，金額最多填到小數點後兩位，不加千位分隔符號。</p>
+    <table aria-labelledby="prices">
+     <thead><tr><th scope="col"><span class="sr">用商店價格試算</span></th><th scope="col" class="a">A</th><th scope="col" class="b">B</th></tr></thead>
+     <tbody><tr><th scope="row">每盒容量（毫升）</th><td data-column="A"><input id="avolume" type="text" autocomplete="off" aria-label="A · 每盒容量（毫升）" inputmode="numeric" aria-describedby="avolumeError"><span class="err" id="avolumeError"></span></td><td data-column="B"><input id="bvolume" type="text" autocomplete="off" aria-label="B · 每盒容量（毫升）" inputmode="numeric" aria-describedby="bvolumeError"><span class="err" id="bvolumeError"></span></td></tr><tr><th scope="row">每組盒數</th><td data-column="A"><input id="apacks" type="text" autocomplete="off" aria-label="A · 每組盒數" inputmode="numeric" aria-describedby="apacksError"><span class="err" id="apacksError"></span></td><td data-column="B"><input id="bpacks" type="text" autocomplete="off" aria-label="B · 每組盒數" inputmode="numeric" aria-describedby="bpacksError"><span class="err" id="bpacksError"></span></td></tr><tr><th scope="row">每組價格</th><td data-column="A"><input id="aprice" type="text" autocomplete="off" aria-label="A · 每組價格" inputmode="decimal" aria-describedby="apriceError"><span class="err" id="apriceError"></span></td><td data-column="B"><input id="bprice" type="text" autocomplete="off" aria-label="B · 每組價格" inputmode="decimal" aria-describedby="bpriceError"><span class="err" id="bpriceError"></span></td></tr><tr><th scope="row">每筆訂單運費</th><td data-column="A"><input id="ashipping" type="text" autocomplete="off" aria-label="A · 每筆訂單運費" inputmode="decimal" aria-describedby="ashippingError"><span class="err" id="ashippingError"></span></td><td data-column="B"><input id="bshipping" type="text" autocomplete="off" aria-label="B · 每筆訂單運費" inputmode="decimal" aria-describedby="bshippingError"><span class="err" id="bshippingError"></span></td></tr><tr><th scope="row">每盒用不掉的量（毫升）</th><td data-column="A"><input id="aleft" type="text" autocomplete="off" aria-label="A · 每盒用不掉的量（毫升）" inputmode="numeric" aria-describedby="aleftError"><span class="err" id="aleftError"></span></td><td data-column="B"><input id="bleft" type="text" autocomplete="off" aria-label="B · 每盒用不掉的量（毫升）" inputmode="numeric" aria-describedby="bleftError"><span class="err" id="bleftError"></span></td></tr></tbody>
+    </table>
+    <div class="double">
+     <label>每杯容量（毫升）<input id="cup" type="text" autocomplete="off" inputmode="numeric" aria-label="每杯容量（毫升）" aria-describedby="cupError"><span class="err" id="cupError"></span></label><label>需要的杯數<input id="number" type="text" autocomplete="off" inputmode="numeric" aria-label="需要的杯數" aria-describedby="numberError"><span class="err" id="numberError"></span></label>
+     <label>幣別<select id="currency" aria-label="幣別" aria-describedby="currencyError"><option>KRW</option><option>JPY</option><option>USD</option><option>TWD</option><option>CNY</option><option>IDR</option></select><span class="err" id="currencyError"></span></label>
+     <a class="action" href="#target">比價結果 ↑</a>
+    </div>
+    <p class="note">請使用同一種貨幣。切換幣別只會更改標示，不會換算價格。每種方案只計一次運費。</p>
+    <p>只在這個頁面計算。輸入值不會寫入連結或傳送至伺服器。</p>
+    <fieldset class="try">
+     <legend>載入範例</legend>
+     <div class="buttons"><button type="button" data-demo="milk">200毫升和1公升</button><button type="button" data-demo="deal">900毫升 · 買二送一</button><button type="button" id="undo" hidden>還原之前的數值</button></div>
+     <p class="note">載入範例會取代輸入值。盒數要包含贈品，價格填整組實際售價。</p>
+    </fieldset>
+   </section>
+  </div>
+  <details class="more"><summary>計算方法與假設</summary>
+   <p>一組價格加運費，除以該組實際可用的總量，再乘以每杯容量，就能算出每杯成本。</p><p>要開封的盒數和要買的組數分別無條件進位。結帳金額等於每組價格乘以組數，再加一次運費。</p><p>預計用不掉的量是每盒開封後都不打算用的部分。多出的可用量是達到目標後，已開封的盒子裡還能使用的量。未開封的另計。</p><p>分攤費用等於結帳金額除以買到的全部可用量，再乘以目標用量。買多組時運費由各組分攤。</p><p>臨界值無條件進位到毫升。金額最多顯示到小數點後兩位，比價時採用四捨五入前的數值。</p>
+  </details>
+ </main>
+ <footer>
+  <h2>範例價格來源</h2>
+  <p>範例價格取自2026年10月17日，請自行輸入目前售價。</p>
+  <p class="note">兩種原始價格均以韓元計算，不含折價券、定期配送優惠及點數。</p>
+  <nav class="row"><a href="https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/" rel="noreferrer" hreflang="ko">牛奶運費與剩餘量 · Lazyest Pick（韓文） ↗</a><a href="tea.html#zh-hant" hreflang="zh-hant">比較散茶和茶包 →</a></nav>
+ </footer>
+</div>
+<script>(()=>{'use strict';
+const lang="zh-hant";
+const words={"title":"牛奶價格試算 · 比較200毫升和1公升裝，計入運費與剩餘量","description":"比較每杯牛奶的價格和整組購買的結帳金額，分開計算運費、未開封的盒數和每盒用不完的量。","kind":"購物 · 組合包比價","heading":"喝不完時，大盒牛奶還划算嗎？","lead":"試著調整每盒剩下的量。每杯比較便宜，結帳時卻可能要多付錢。","edit":"輸入實際價格","summary":"兩種各買一組時","cost":"每杯{cup}毫升的價格","leftQ":"B每盒有多少用不完？","zero":"全部用完","cross":"設為臨界值","boundary":"B每盒至少用掉{min}毫升，每杯才不會比A貴。每盒最多剩{left}毫升。","impossible":"即使把B全部用完，A每杯還是比較便宜。","cutoff":"這裡只比較價格。保存方式與飲用期限請以產品標示為準。","cheaper":"{side}每杯比較便宜。","same":"每杯價格相同。","tie":"差額小於顯示的最小單位。","plan":"{n}杯 × {cup}毫升 · 共{total}毫升","bill":"結帳金額","sets":"要買的組數","open":"要開封的盒數","sealed":"未開封的盒數","waste":"預計用不掉的量","extra":"開封後多出的可用量","share":"分攤到{n}杯的費用","change":"用商店價格試算","unit":"每杯容量（毫升）","cups":"需要的杯數","volume":"每盒容量（毫升）","packs":"每組盒數","price":"每組價格","shipping":"每筆訂單運費","left":"每盒用不掉的量（毫升）","currency":"幣別","cashnote":"請使用同一種貨幣。切換幣別只會更改標示，不會換算價格。每種方案只計一次運費。","local":"只在這個頁面計算。輸入值不會寫入連結或傳送至伺服器。","try":"載入範例","cartons":"200毫升和1公升","deal":"900毫升 · 買二送一","undo":"還原之前的數值","fill":"載入範例會取代輸入值。盒數要包含贈品，價格填整組實際售價。","bounds":"數量請填整數，金額最多填到小數點後兩位，不加千位分隔符號。","problem":"請修改標出的數值。","integer":"請輸入{min}到{max}之間的整數。","amount":"請輸入{min}到{max}之間的金額，例如2400或2.50。","tooMuch":"用不掉的量必須小於一盒的容量。","select":"請選擇幣別。","sample":"範例價格取自2026年10月17日，請自行輸入目前售價。","preset":"虛構促銷範例 · 韓元","tip":"依輸入值試算","save":"儲存購物筆記 · TXT","note":"檔案內含輸入的價格與試算結果。","empty":"修改後即可查看新結果。","detail":"依目標杯數整組購買時","explain":"計算方法與假設","eq1":"一組價格加運費，除以該組實際可用的總量，再乘以每杯容量，就能算出每杯成本。","eq2":"要開封的盒數和要買的組數分別無條件進位。結帳金額等於每組價格乘以組數，再加一次運費。","eq3":"預計用不掉的量是每盒開封後都不打算用的部分。多出的可用量是達到目標後，已開封的盒子裡還能使用的量。未開封的另計。","eq4":"分攤費用等於結帳金額除以買到的全部可用量，再乘以目標用量。買多組時運費由各組分攤。","fine":"臨界值無條件進位到毫升。金額最多顯示到小數點後兩位，比價時採用四捨五入前的數值。","see":"範例價格來源","origin":"牛奶運費與剩餘量 · Lazyest Pick（韓文）","also":"比較散茶和茶包","language":"語言","move":"切換語言後會從範例重新開始。","plain":"返回","feedback":"比價結果","quick":"選擇每盒用不掉的量","source":"兩種原始價格均以韓元計算，不含折價券、定期配送優惠及點數。","complete":"{side}結帳金額比較低。","guide":"購物工具","used":"每盒可用量","leftVolume":"剩{n}毫升","costlabel":"每杯價格","pricelabel":"一組含運費的價格","spending":"結帳金額相同。","dir":"比較每杯牛奶的價格與結帳金額","demo2":"用800毫升","demo3":"用600毫升","sampleText":"含運費，小盒24盒18,900韓元，大盒10盒27,990韓元。每杯200毫升，小盒每杯787.50韓元。大盒全部用完時每杯559.80韓元，每盒只用600毫升時每杯933韓元。","nojs":"如要更改價格或容量，請啟用JavaScript。","short":"牛奶比價"};
+const publicLink="https://lazyest-hyun.github.io/lazyest-skills/pack-cost-zh-hant.html";
+const limits={volume:100000,packs:1000,price:999999999,shipping:999999999,left:99999,cup:100000,number:10000};
+const fields=['volume','packs','price','shipping','left'];
+const currencies=['KRW','JPY','USD','TWD','CNY','IDR'];
+function numeric(name,raw){
+ const v=raw.trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296)).replace(/．/g,'.');
+ const cash=name==='price'||name==='shipping';
+ if(!(cash?/^[0-9]{1,9}(?:[.,][0-9]{1,2})?$/:/^[0-9]{1,6}$/).test(v))return null;
+ const [w,c='']=v.split(/[.,]/);
+ const n=cash?BigInt(w)*100n+BigInt(c.padEnd(2,'0')):BigInt(w);
+ return (n>0n||name==='left'||name==='shipping')&&n<=BigInt(limits[name])*(cash?100n:1n)?n:null;
+}
+function validate(raw){
+ const out={},bad=[];
+ for(const key of ['cup','number',...fields.flatMap(s=>['a'+s,'b'+s])]){
+  const name=key==='cup'||key==='number'?key:key.slice(1);
+  const value=numeric(name,raw[key]);
+  if(value===null)bad.push([key,name]);
+  out[key]=value;
+ }
+ for(const side of ['a','b']){
+  const v=out[side+'volume'],p=out[side+'left'];
+  if(v!==null&&p!==null&&p>=v)bad.push([side+'left','all']);
+ }
+ if(!currencies.includes(raw.currency))bad.push(['currency','currency']);
+ return {bad,out};
+}
+const ceil=(v,w)=>(v+w-1n)/w;
+function calculate(x){
+ const demand=x.cup*x.number;
+ function option(side){
+  const [volume,n,price,ship,left]=fields.map(k=>x[side+k]);
+  const usable=volume-left,capacity=usable*n,once=price+ship;
+  const open=ceil(demand,usable),sets=ceil(open,n),paid=price*sets+ship;
+  const count=n*sets,extra=open*usable-demand;
+  return {volume,n,price,ship,left,usable,capacity,once,open,sets,paid,count,
+   extra,sealed:count-open,waste:open*left,unit:[once*x.cup,capacity],
+   share:[paid*demand,count*usable]};
+ }
+ const a=option('a'),b=option('b');
+ const threshold=ceil(b.once*a.capacity,a.once*b.n);
+ const affordable=threshold<=b.volume;
+ const diff=a.once*b.capacity-b.once*a.capacity;
+ return {a,b,demand,threshold,affordable,diff,checkout:a.paid-b.paid};
+}
+const cents=([v,w])=>(2n*v+w)/(2n*w);
+const $=k=>document.getElementById(k);
+const put=(k,s)=>{$(k).textContent=s;};
+const digits=new Intl.NumberFormat(lang,{maximumFractionDigits:0});
+const decimal=new Intl.NumberFormat(lang).formatToParts(1.1).find(p=>p.type==='decimal').value;
+const integer=n=>digits.format(n);
+const num=n=>integer(n)+' mL';
+function txt(key,values={}){
+ return words[key].replace(/\{(\w+)\}/g,(_,name)=>values[name]);
+}
+function price(n){
+ const sub=n%100n;
+ return integer(n/100n)+(sub?decimal+String(sub).padStart(2,'0'):'');
+}
+function ratio(pair){
+ const result=cents(pair);
+ return result===0n&&pair[0]>0n?'< '+price(1n):price(result);
+}
+function getRaw(){return Object.fromEntries(inputs.map(k=>[k,$(k).value]));}
+function assignRaw(values){
+ for(const k of inputs)$(k).value=values[k];
+}
+function example(id){
+ const promo=id==='deal';
+ const a=promo?[900,3,5400,0,0]:[200,24,18900,0,0];
+ const b=promo?[1000,2,4200,0,0]:[1000,10,24990,3000,id==='use600'?400:id==='use800'?200:0];
+ const raw={currency:'KRW',cup:'200',number:'30'};
+ fields.forEach((k,i)=>{raw['a'+k]=String(a[i]);raw['b'+k]=String(b[i]);});
+ return raw;
+}
+const inputs=Object.keys(example('milk'));
+const rkeys=['paid','sets','open','sealed','waste','extra','share'];
+const quick=[...document.querySelectorAll('[data-left]')];
+const demos=[...document.querySelectorAll('[data-demo]')];
+let prior=null,scenario='milk',fileURL='',boundary=null;
+function revoke(){
+ if(fileURL)URL.revokeObjectURL(fileURL);
+ fileURL='';$('save').removeAttribute('href');$('export').hidden=true;
+}
+function warning(k,name){
+ if(name==='all')return words.tooMuch;
+ if(name==='currency')return words.select;
+ const money=name==='price'||name==='shipping';
+ const low=name==='left'||name==='shipping'?'0':money?'0'+decimal+'01':'1';
+ return txt(money?'amount':'integer',{min:low,max:String(limits[name])});
+}
+function memory(raw,output,summary){
+ const resultKeys=['usable','once','unit',...rkeys];
+ const label=k=>words[({unit:'costlabel',once:'pricelabel',paid:'bill'})[k]||k];
+ const rows=['Lazyest Guide · '+words.short+' · '+raw.currency,$('preset').textContent,'',
+  words.unit+'   '+raw.cup,words.cups+'   '+raw.number,$('plan').textContent,'',
+  ...fields.map(k=>words[k]+'   A '+raw['a'+k]+'   B '+raw['b'+k]),'',
+  ...resultKeys.map(k=>(k==='share'?$('shareName').textContent:k==='usable'?words.used:label(k))+'   A '+output.a[k]+'   B '+output.b[k]),
+  '',...summary,words.cutoff,'',words.cashnote,words.eq1,words.eq2,words.eq3,words.eq4,words.fine,'',publicLink];
+ if(typeof URL.createObjectURL!=='function')return;
+ fileURL=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'}));
+ $('save').href=fileURL;
+ $('export').hidden=false;
+}
+function refresh(){
+ revoke();boundary=null;
+ const raw=getRaw(),{bad,out:x}=validate(raw);
+ const code=raw.currency,invalid=bad.length!==0;
+ put('preset',words[scenario==='deal'?'preset':scenario==='mine'?'tip':'sample']);
+ for(const k of inputs){
+  const error=bad.find(([key])=>key===k);
+  if(error){
+   $(k).setAttribute('aria-invalid','true');
+   put(k+'Error',warning(...error));
+  }else{
+   $(k).removeAttribute('aria-invalid');put(k+'Error','');
+  }
+ }
+ for(const b of quick){
+  const amount=BigInt(b.dataset.left);
+  b.disabled=x.bvolume===null||amount>=x.bvolume;
+  b.setAttribute('aria-pressed',String(!b.disabled&&x.bleft===amount));
+ }
+ $('undo').hidden=!prior;
+ $('cross').disabled=true;
+ $('warning').hidden=!invalid;
+ $('numbers').hidden=$('checkout').hidden=invalid;
+ if(invalid){
+  $('cross').hidden=true;
+  put('limit','');put('target',words.costlabel);put('code','');
+  const [first,kind]=bad[0];
+  $('warning').href='#'+first;
+  put('warning',words.problem+' '+$(first).getAttribute('aria-label')+' · '+warning(first,kind));
+  put('status',words.empty);
+  return;
+ }
+ const calc=calculate(x);
+
+ const compare=(n,less,tie)=>n===0n?words[tie]:txt(less,{side:n<0n?'A':'B'});
+ const unitResult=calc.diff!==0n&&ratio(calc.a.unit)===ratio(calc.b.unit)?words.tie:compare(calc.diff,'cheaper','same');
+ const payResult=compare(calc.checkout,'complete','spending');
+ put('target',txt('cost',{cup:integer(x.cup)}));
+ put('code',code);put('billCode',code);
+ put('plan',txt('plan',{cup:integer(x.cup),n:integer(x.number),total:integer(calc.demand)}));
+ put('shareName',txt('share',{n:integer(x.number)}));
+ put('unitResult',unitResult);put('payResult',payResult);
+ const output={};
+ for(const s of ['a','b']){
+  const row=calc[s];
+  output[s]={unit:ratio(row.unit),usable:num(row.usable),once:price(row.once),paid:price(row.paid),
+   sets:integer(row.sets),open:integer(row.open),sealed:integer(row.sealed),share:ratio(row.share),
+   waste:num(row.waste),extra:num(row.extra)};
+  for(const k of Object.keys(output[s]))put(s+'-'+k,output[s][k]);
+  put(s+'-vol',num(row.volume));
+  $(s+'-meter').max=Number(row.volume);
+  $(s+'-meter').value=Number(row.usable);
+ }
+ if(calc.affordable)boundary=calc.b.volume-calc.threshold;
+ const limit=calc.affordable?txt('boundary',{min:integer(calc.threshold),left:integer(boundary)}):words.impossible;
+ put('limit',limit);
+ $('cross').hidden=!calc.affordable;
+ $('cross').disabled=!calc.affordable||boundary===x.bleft;
+ put('status',[unitResult,'A '+output.a.unit,'B '+output.b.unit,code,payResult,'A '+output.a.paid,'B '+output.b.paid,code].join(' · '));
+ memory(raw,output,[unitResult,limit,payResult]);
+}
+
+function snapshot(){prior={raw:getRaw(),name:scenario};}
+function restore(values,name){
+ assignRaw(values);
+ scenario=name;
+ refresh();
+}
+function applyLeft(q){
+ if(q===null||q<0n)return;
+ const capacity=numeric('volume',$('bvolume').value);
+ if(capacity===null||q>=capacity)return;
+ snapshot();
+ $('bleft').value=String(q);
+ refresh();
+}
+function edited(){
+ prior=null;scenario='mine';
+ refresh();
+}
+for(const k of inputs)$(k).addEventListener(k==='currency'?'change':'input',edited);
+for(const btn of quick)btn.addEventListener('click',()=>applyLeft(BigInt(btn.dataset.left)));
+$('cross').addEventListener('click',()=>applyLeft(boundary));
+for(const btn of demos)btn.addEventListener('click',()=>{
+ const kind=btn.dataset.demo;
+ snapshot();restore(example(kind),kind);
+ $('target').focus();
+});
+$('undo').addEventListener('click',()=>{
+ if(!prior)return;
+ const old=prior;prior=null;
+ restore(old.raw,old.name);
+ ($('warning').hidden?$('target'):$('warning')).focus();
+});
+window.addEventListener('pagehide',revoke);
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+const first=location.hash==='#deal'?'deal':location.hash==='#use600'?'use600':location.hash==='#use800'?'use800':'milk';
+restore(example(first),first);
+$('app').hidden=false;
+$('plain').hidden=true;
+})();
+</script>
+</body>
+</html>
