@@ -6,7 +6,15 @@
     <description>Find new travel, everyday and work tools in English by date. Follow the RSS feed or choose sources for a feed reader.</description>
     <language>en</language>
     <atom:link href="https://lazyest-hyun.github.io/lazyest-skills/updates-en.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Thu, 31 Dec 2026 19:53:32 GMT</pubDate>
+    <pubDate>Thu, 31 Dec 2026 21:35:38 GMT</pubDate>
+    <item>
+      <title>Grok 5 Beta API cost calculator for the 256k threshold and cache hits</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html</guid>
+      <category>Work &amp; typing</category>
+      <description>Compare Grok 5 Beta API costs at 255,999 and 256,000 prompt tokens. Factor in cached input and reasoning, then estimate how many calls fit your budget.</description>
+      <pubDate>Thu, 31 Dec 2026 21:35:38 GMT</pubDate>
+    </item>
     <item>
       <title>Mac screen, MagSafe 3 and AirPods service cards</title>
       <link>https://lazyest-hyun.github.io/lazyest-skills/device-note-en.html</link>
