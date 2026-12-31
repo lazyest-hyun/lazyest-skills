@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BsDRiGcwOGQCYSHYcXL8/q8S3NhcU1XV6XBSLDaoXTA='; style-src 'sha256-8t/m5IYj+YvizFiRQTuCvTSFQBEQHyQNIFM8ELtUtAs='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>找不到 Android 手机时 · Lazyest Guide</title>
+<meta name="description" content="了解 Google 查找中心的响铃、标记为丢失和恢复出厂设置有什么区别。用双语对话卡向工作人员询问遗失的手机。">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-zh-hans.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-en.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-ja.html">
+<link rel="alternate" hreflang="zh-hans" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-zh-hans.html">
+<link rel="alternate" hreflang="zh-hant" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-zh-hant.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lazyest Guide">
+<meta property="og:title" content="找不到 Android 手机时 · Lazyest Guide">
+<meta property="og:description" content="了解 Google 查找中心的响铃、标记为丢失和恢复出厂设置有什么区别。用双语对话卡向工作人员询问遗失的手机。">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/lost-phone-zh-hans.html">
+<style>:root{
+ color-scheme:light dark;--canvas:#f5f3ec;--page:#fffefa;--ink:#142e32;--action:#07594f;--active:#fff;
+ --faint:#506265;--border:#b8c6bf;--control:#6b837e;--light:#e4efea;--accent:#953815;--warn:#fff0dd;
+ --blue:#145a9c;--focus:#005bb7;--space:clamp(.95rem,3.5vw,2rem);
+ background:var(--canvas);color:var(--ink);font:100%/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;
+ -webkit-text-size-adjust:100%;letter-spacing:-.008em
+}
+*{box-sizing:border-box;min-width:0}
+[hidden],dialog:not([open]){display:none!important}
+body,p,ol,ul,h1,h2,h3{margin:0}
+body{overflow-wrap:anywhere;line-break:strict}
+.wrap{max-width:68rem;margin-inline:auto;width:calc(100% - clamp(1.8rem,7.5vw,6.4rem))}
+p{margin:.45em 0;text-wrap:pretty}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.24;text-wrap:balance}
+h1{font-size:clamp(1.85rem,4.6vw,3.28rem);max-width:25ch;font-weight:790}
+h2{font-size:clamp(1.34rem,3.1vw,1.88rem)}
+h3{font-size:1.28rem;line-height:1.36}
+a{color:var(--action);text-decoration-thickness:.08em;text-underline-offset:.2em;font-weight:650}
+a,button,select{touch-action:manipulation;max-width:100%}
+button,select,.btn{border:1px solid var(--control);border-radius:.62rem;line-height:1.36;padding:.68rem .9rem;min-height:max(44px,2.82rem);min-width:min(44px,100%);font:inherit;font-size:.97rem;font-weight:660;line-height:1.36;letter-spacing:inherit;cursor:pointer;color:var(--ink);background:var(--page)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.65em;text-decoration:none}
+.cta,button[aria-pressed=true],.languages a[aria-current=page]{background:var(--action);border-color:var(--action);color:var(--active)}
+button:disabled{cursor:progress}
+a:hover,button:not(:disabled):hover,select:hover{text-decoration:underline}
+[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+:where([id],a,button,select){scroll-margin-top:1rem}
+.row,header,.languages,.actionbar,.chips,.links,.picks,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.54rem}
+header{padding-block:.98rem;justify-content:space-between;border-bottom:1px solid var(--border)}
+ .brand{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.2rem .75rem;font-size:1.34rem;font-weight:790;letter-spacing:-.045em;min-height:44px;text-decoration:none}
+.brand span{flex:0 1 auto;min-width:min-content;max-width:100%;font-size:.93rem;font-weight:570;letter-spacing:-.01em}
+.btn span{flex:none}
+.languages{gap:.16rem}
+.languages a{padding:.55rem .64rem;display:inline-flex;min-width:min(44px,100%);min-height:44px;align-items:center;border-radius:.48rem;font-size:.9rem;font-weight:550;text-decoration:none;justify-content:center}
+.languages a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.2rem 6.5%;align-items:end;padding:clamp(1.4rem,4vw,3rem) 0}
+.top p{font-size:1.04rem;max-width:45ch;color:var(--faint)}
+.top .kicker,.kicker{font-size:.91rem;font-weight:720;letter-spacing:.005em;color:var(--action);margin:0 0 .6rem}
+.top .btn{margin-top:.58rem;padding-inline:1.38rem}
+.note{padding:1rem 1.25rem;border-inline-start:.31rem solid var(--accent);background:var(--warn);border-radius:.28rem .77rem .77rem .28rem;font-weight:600}
+.note strong{display:block;color:var(--accent);margin:0 0 .55rem}
+.cool{border:1px solid var(--border);border-radius:1.1rem;background:var(--page)}
+.advice{padding:var(--space);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:1.2rem 5.6%;align-items:start}
+.sub{font-size:.95rem;color:var(--faint);margin-top:.55rem}
+.chips{margin-top:.95rem;align-items:stretch}
+.chips button{flex:1 1 12rem;text-align:left}
+.tip+.tip{border-top:1px solid var(--border);padding-top:.9rem;margin-top:.9rem}
+.tip h3{color:var(--action)}
+.tip#tip-reset h3{color:var(--accent)}
+.help{margin-top:.5rem;display:inline-flex;align-items:center;min-height:44px;padding-block:.52rem}
+.board{grid-template-areas:'choices panel' 'response panel' '. actions';grid-template-rows:auto 1fr auto;margin:clamp(1.75rem,4vw,3.5rem) 0;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.36fr);gap:1.2rem 3.7%;align-items:start}
+.controls{grid-area:choices}
+#panel{grid-area:panel}
+#respond{grid-area:response}
+.file{grid-area:actions}
+#choose{margin-top:1.2rem}
+#choose label,#choose .pick-label,#respond h3{display:block;font-weight:700;font-size:1.05rem;margin:0 0 .45rem}
+#staff{width:100%;margin-bottom:1rem}
+.picks{align-items:stretch}
+.picks button{flex:1 1 44%}
+#respond .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#respond .row button{padding:.61rem .24rem;font-size:1.19rem;line-height:1.25}
+#respond .row button[aria-pressed=true]::before{content:''}
+#respond button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.18em}
+#again{width:100%;margin-top:.6rem}
+#panel,#enlarged{padding:var(--space)}
+#panel{border-top:6px solid var(--action)}
+.where,.source{display:flex;gap:.14em .7em;flex-wrap:wrap;justify-content:space-between;color:var(--action);font-weight:680}
+.prompt{margin-block:1rem}
+.prompt-top,.prompt-sub,.finger-top,.finger-sub,.answer span:not(.letter){display:block}
+.prompt-top{font-size:clamp(1.4rem,3vw,2rem);line-height:1.4;font-weight:740;letter-spacing:-.026em}
+.prompt-sub{font-size:1.09rem;line-height:1.55;color:var(--faint);font-weight:520;letter-spacing:0;margin-top:.55rem}
+.finger{color:var(--action);font-weight:680}
+.answer{display:grid;grid-template-columns:2rem auto;column-gap:.68rem;text-align:left;border-top:1px solid var(--border);padding:.87rem 0;color:var(--ink);font-size:1.11rem;font-weight:640;line-height:1.52}
+.letter{display:inline-flex;align-items:center;justify-content:center;min-height:2rem;align-self:start;background:var(--light);color:var(--action);font-weight:780;border-radius:.55rem}
+.answer .trans,.finger-sub{font-size:.93em;line-height:1.5;color:var(--faint);font-weight:470;margin-top:.24rem}
+.answer:last-child{padding-bottom:0}
+.answer-it{grid-column:2}
+.actionbar{margin-top:0;align-items:stretch}
+.actionbar button{flex:1 1 10rem}
+#status{color:var(--action);font-weight:660}
+#status:empty{display:none}
+#large{width:min(96%,59rem);max-width:100%;max-height:95dvh;border:1px solid var(--control);border-radius:1rem;background:var(--page);color:var(--ink);padding:0;overscroll-behavior:contain}
+#large::backdrop{background:rgba(9,25,30,.78)}
+#large .bar{position:sticky;z-index:1;top:0;padding:.62rem;background:var(--page);text-align:right;border-bottom:1px solid var(--border)}
+#enlarged .prompt-top{font-size:clamp(1.7rem,4.7vw,2.55rem)}
+#enlarged .answer{font-size:clamp(1.28rem,3.3vw,1.76rem)}
+#enlarged .trans{font-size:.79em}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 5.4%;padding:var(--space);border-top:1px solid var(--control);background:var(--light);border-radius:1rem}
+.bottom h2{font-size:1.25rem;margin-bottom:.58rem}
+.links{align-items:flex-start;flex-direction:column;gap:0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding-block:.5rem}
+footer{justify-content:space-between;color:var(--faint);padding:1.4rem 0 3rem;font-size:.93rem}
+footer p{flex:1 1 27rem}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:48rem){
+ .top,.board,.advice,.bottom{grid-template-columns:minmax(0,1fr)}
+ .top p{max-width:none}
+ .top .btn{width:100%}
+ .languages{justify-content:start}
+ .board{display:flex;flex-direction:column;align-items:stretch}
+ .controls{display:contents}
+ .board-intro{order:0}
+ #choose{order:1;margin-top:0}
+ #panel{order:2}
+ #respond{order:3;margin-top:0}
+ .file{order:4}
+ .actionbar{margin-top:0}
+ .chips button{flex-basis:44%}
+}
+@media(max-width:24rem){
+ .languages a{padding-inline:.52rem}
+ .chips button,.picks button{flex-basis:100%}
+ #respond .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top .btn{padding-inline:.62rem}
+ .answer{grid-template-columns:1.7rem auto;column-gap:.5rem}
+}
+@media(prefers-color-scheme:dark){
+ :root{--canvas:#101c20;--page:#16282c;--ink:#f2f7f4;--action:#a2ebd4;--active:#102424;--border:#536e6e;--control:#8ea8a6;--faint:#bdcece;--light:#223c3b;--accent:#ffb58e;--warn:#39261c;--focus:#ffa055}
+}
+@media(forced-colors:active){[aria-pressed=true],.languages [aria-current]{outline:3px solid Highlight;outline-offset:-4px}}
+@media print{
+ @page{margin:12mm}
+ :root{--canvas:white;--page:white;--ink:black;--action:black;--faint:black;--border:#666;--light:white}
+ .wrap{width:100%}
+ header,.top,.advice,.controls,.file,.bottom,dialog,footer,.board-intro,#choose,#respond{display:none!important}
+ .board,.presentation{display:block;margin:0}
+ #panel{border:0;padding:0}
+ .answer,.prompt{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hans" rel="noreferrer">lazyest <span>← 全部工具</span></a>
+ <nav class="languages" aria-label="阅读语言"><a href="lost-phone.html" lang="ko" hreflang="ko">한국어</a><a href="lost-phone-en.html" lang="en" hreflang="en">English</a><a href="lost-phone-ja.html" lang="ja" hreflang="ja">日本語</a><a href="lost-phone-zh-hans.html" lang="zh-hans" hreflang="zh-hans" aria-current="page">简体中文</a><a href="lost-phone-zh-hant.html" lang="zh-hant" hreflang="zh-hant">繁體中文</a><a href="lost-phone-id.html" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+</header>
+<main class="wrap">
+ <section class="top" aria-labelledby="heading">
+  <div><p class="kicker">寻找失物</p><h1 id="heading">找不到 Android 手机时</h1>
+   <p>仅适用于您本人的 Android 手机。本页无法定位、锁定、响铃或清空设备。</p><a class="btn cta" href="#help">出示给工作人员 <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="note"><strong>恢复出厂设置后，查找中心无法再定位手机。</strong>不要透露密码或验证码。地图所示地点有危险时，请勿自行前往。</div>
+ </section>
+ <section class="cool advice" aria-labelledby="check">
+  <div><h2 id="check">按情况查看</h2>
+   <div hidden data-ready><p class="sub">选择后只会切换下方说明。</p>
+    <div class="chips" role="group" aria-labelledby="check"><button type="button" data-situation="near" aria-pressed="true">就在附近</button><button type="button" data-situation="away" aria-pressed="false">暂时拿不回来</button><button type="button" data-situation="last" aria-pressed="false">只有上次位置</button><button type="button" data-situation="guestMode" aria-pressed="false">借用朋友的设备</button><button type="button" data-situation="reset" aria-pressed="false">考虑恢复出厂设置</button></div></div>
+  </div>
+  <div><section class="tip" id="tip-near" tabindex="-1" aria-labelledby="title-near"><h3 id="title-near">在安全的地方听铃声</h3><p>先核对您手机的型号和账号。“查找中心”的“响铃”可让处于静音或振动模式的手机以最大音量响 5 分钟。</p><p>响铃本身不会锁屏。无法取回时，请查看“标记为丢失”。</p></section><section class="tip" id="tip-away" tabindex="-1" aria-labelledby="title-away"><h3 id="title-away">了解“标记为丢失”如何锁屏</h3><p>先在 Google 核对设备。“标记为丢失”可以锁定设备，并向拾到手机的人显示留言或联系方式。请勿填写家庭住址或验证码。</p><p>地图上的位置不能证明锁定已完成。电源、网络和设备设置都会影响结果，请在 Google 查看状态。</p></section><section class="tip" id="tip-last" tabindex="-1" aria-labelledby="title-last"><h3 id="title-last">先看地图上的时间</h3><p>手机可能已移动。地图只是估算，不能据此认定手机在某户人家或某人手中。</p><p>先向上次到过的场所询问。如怀疑被盗或感到不安全，请避免当面对质，向当地警方求助。</p></section><section class="tip" id="tip-guestMode" tabindex="-1" aria-labelledby="title-guestMode"><h3 id="title-guestMode">由丢失手机的机主亲自登录</h3><p>借用可信朋友的 Android 设备时，在 Google 查找中心应用中查看“以访客身份登录”。由机主本人输入信息，用完后退出账号。</p><p>使用可信的借用电脑时，请打开无痕窗口，用完后退出账号并关闭所有无痕窗口。本指南无需登录。</p></section><section class="tip" id="tip-reset" tabindex="-1" aria-labelledby="title-reset"><h3 id="title-reset">恢复出厂设置后还能定位吗？</h3><p>不能。恢复出厂设置后，手机上的数据会被永久删除，查找中心也无法再定位该手机。SD 卡上的数据可能仍然保留。</p><p>标记为丢失和恢复出厂设置是两种不同的操作。想继续定位时，请先阅读 Google 官方说明，核对设备和后果。</p></section>
+   <a href="https://support.google.com/android/answer/6160491?hl=zh-Hans" class="help" rel="noreferrer">Google 查找中心帮助 ↗</a></div>
+ </section>
+ <section class="board" id="help" tabindex="-1" aria-labelledby="board">
+  <div class="controls">
+   <div class="board-intro"><h2 id="board">失物询问卡</h2><p class="sub">选择工作人员的语言及询问地点。出示卡片，查看对方指出的回答。</p><noscript><p>这是默认卡片。更换地点需要启用 JavaScript。</p></noscript></div>
+   <div id="choose" hidden data-ready>
+    <label for="staff">对方的语言</label><select id="staff" autocomplete="off"><option value="ko" lang="ko" selected>한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-hans" lang="zh-hans">简体中文</option><option value="zh-hant" lang="zh-hant">繁體中文</option><option value="id" lang="id">Bahasa Indonesia</option></select>
+    <p class="pick-label" id="sites">询问地点</p>
+    <div role="group" aria-labelledby="sites" class="picks"><button type="button" data-where="desk" aria-pressed="true">服务台</button><button type="button" data-where="station" aria-pressed="false">车站或客运站</button><button type="button" data-where="taxi" aria-pressed="false">出租车服务台</button><button type="button" data-where="stay" aria-pressed="false">住宿处</button></div>
+   </div>
+  </div>
+  <div id="panel" class="cool">
+ <div class="where"><span class="where-top" lang="ko">안내 데스크</span><span class="where-sub trans" lang="zh-hans">服务台</span></div>
+ <h3 class="prompt" id="question" tabindex="-1"><span class="prompt-top" lang="ko">휴대폰을 잃어버렸습니다. 여기에 들어온 휴대폰이 있나요?</span><span class="prompt-sub trans" lang="zh-hans">我的手机丢了。有人把捡到的手机交到这里吗？</span></h3>
+ <p class="finger"><span class="finger-top" lang="ko">답을 가리켜 주세요.</span><span class="finger-sub trans" lang="zh-hans">请指出合适的回答。</span></p>
+ <div class="answers"><div class="answer"><span class="letter">A</span><div class="answer-it"><span class="item-A-top" lang="ko">보관 중인 휴대폰이 있습니다. 주인 확인이 필요합니다.</span><span class="item-A-sub trans" lang="zh-hans">我们收到了一部手机，需要核实机主身份。</span></div></div><div class="answer"><span class="letter">B</span><div class="answer-it"><span class="item-B-top" lang="ko">아직 접수된 휴대폰이 없습니다.</span><span class="item-B-sub trans" lang="zh-hans">暂时没有收到手机。</span></div></div><div class="answer"><span class="letter">C</span><div class="answer-it"><span class="item-C-top" lang="ko">다른 곳에 문의해 주세요.</span><span class="item-C-sub trans" lang="zh-hans">请向其他窗口咨询。</span></div></div><div class="answer"><span class="letter">D</span><div class="answer-it"><span class="item-D-top" lang="ko">확인할 동안 잠시 기다려 주세요.</span><span class="item-D-sub trans" lang="zh-hans">我们查一下，请稍等。</span></div></div></div>
+ <div class="answer source" hidden><span class="letter"></span><div class="answer-it"><span class="prior-top"></span><span class="prior-sub trans"></span></div></div>
+</div>
+  <div id="respond" hidden data-ready>
+   <h3 id="next">根据回答再提问</h3><p class="sub">选择回答的字母，查看下一个问题。</p>
+   <div class="row" role="group" aria-labelledby="next"><button type="button" data-reply="A" aria-pressed="false">A</button><button type="button" data-reply="B" aria-pressed="false">B</button><button type="button" data-reply="C" aria-pressed="false">C</button><button type="button" data-reply="D" aria-pressed="false">D</button></div>
+   <button type="button" id="again" hidden>回到第一个问题</button>
+  </div>
+  <div class="file" hidden data-ready>
+   <div class="actionbar">
+    <button type="button" id="full" aria-haspopup="dialog" class="cta" hidden>放大卡片</button>
+    <button type="button" id="save">保存卡片图片 · PNG</button>
+   </div>
+   <p id="status" role="status"></p><p class="sub">提前保存后可离线查看。借用他人设备时，只需出示屏幕。</p>
+  </div>
+ </section>
+ <div class="bottom">
+  <section><h2>在韩国遗失时</h2><p>在韩国警察网站上，“습득물 검색”用于查找别人上交的物品。若要挂失，请查找“분실물 신고”或前往附近的警察机构。</p><a class="help" href="https://minwon24.police.go.kr/cvlcpt/cvlcptGdInfo.do?cvlcptId=MW-201&amp;tab=1" rel="noreferrer" hreflang="ko">韩国警方拾获物品查询 · 韩文 ↗</a></section>
+  <section><h2>官方帮助与原文</h2>
+   <div class="links">
+    <a href="https://support.google.com/android/answer/6160491?hl=zh-Hans" rel="noreferrer">Google 查找中心帮助 ↗</a>
+    <a href="https://support.google.com/accounts/answer/2917834?hl=en" rel="noreferrer" hreflang="en">在借用的设备上登录 · 英文 ↗</a>
+    <a href="https://pick.lazyest.com/zh-hans/articles/android-find-hub-lost-device-actions/" rel="noreferrer">在 Pick 对比三项功能 ↗</a>
+   </div>
+  </section>
+ </div>
+</main>
+<footer class="wrap"><p>仅供参考和沟通。本页不会提交报失申请或向设备发送指令。</p><a href="https://lazyest-hyun.github.io/lazyest-skills/#lang.zh-hans" rel="noreferrer">全部工具 →</a></footer>
+<dialog id="large" aria-label="失物询问卡"><div class="bar"><button id="close" type="button">关闭 ×</button></div><div id="enlarged" class="cool">
+ <div class="where"><span class="where-top" lang="ko">안내 데스크</span><span class="where-sub trans" lang="zh-hans">服务台</span></div>
+ <h3 class="prompt"><span class="prompt-top" lang="ko">휴대폰을 잃어버렸습니다. 여기에 들어온 휴대폰이 있나요?</span><span class="prompt-sub trans" lang="zh-hans">我的手机丢了。有人把捡到的手机交到这里吗？</span></h3>
+ <p class="finger"><span class="finger-top" lang="ko">답을 가리켜 주세요.</span><span class="finger-sub trans" lang="zh-hans">请指出合适的回答。</span></p>
+ <div class="answers"><div class="answer"><span class="letter">A</span><div class="answer-it"><span class="item-A-top" lang="ko">보관 중인 휴대폰이 있습니다. 주인 확인이 필요합니다.</span><span class="item-A-sub trans" lang="zh-hans">我们收到了一部手机，需要核实机主身份。</span></div></div><div class="answer"><span class="letter">B</span><div class="answer-it"><span class="item-B-top" lang="ko">아직 접수된 휴대폰이 없습니다.</span><span class="item-B-sub trans" lang="zh-hans">暂时没有收到手机。</span></div></div><div class="answer"><span class="letter">C</span><div class="answer-it"><span class="item-C-top" lang="ko">다른 곳에 문의해 주세요.</span><span class="item-C-sub trans" lang="zh-hans">请向其他窗口咨询。</span></div></div><div class="answer"><span class="letter">D</span><div class="answer-it"><span class="item-D-top" lang="ko">확인할 동안 잠시 기다려 주세요.</span><span class="item-D-sub trans" lang="zh-hans">我们查一下，请稍等。</span></div></div></div>
+ <div class="answer source" hidden><span class="letter"></span><div class="answer-it"><span class="prior-top"></span><span class="prior-sub trans"></span></div></div>
+</div></dialog>
+<script>'use strict';
+const languages=["ko","en","ja","zh-hans","zh-hant","id"];
+const phrases={"ko":{"desk":"안내 데스크","station":"역·터미널","taxi":"택시 안내소","stay":"숙소","qDesk":"휴대폰을 잃어버렸습니다. 여기에 들어온 휴대폰이 있나요?","qStation":"역이나 차 안에 휴대폰을 두고 온 것 같습니다. 접수된 휴대폰이 있나요?","qTaxi":"택시에 휴대폰을 두고 내린 것 같습니다. 기사님이 맡긴 휴대폰이 있나요?","qStay":"객실이나 로비에 휴대폰을 두고 온 것 같습니다. 보관 중인 휴대폰이 있나요?","point":"답을 가리켜 주세요.","replyA":"보관 중인 휴대폰이 있습니다. 주인 확인이 필요합니다.","replyB":"아직 접수된 휴대폰이 없습니다.","replyC":"다른 곳에 문의해 주세요.","replyD":"확인할 동안 잠시 기다려 주세요.","proof":"주인임을 어떻게 확인하면 될까요?","later":"나중에 다시 확인하려면 어디에 문의하면 될까요?","address":"어디로 가면 되는지 알려 주시겠어요?","wait":"어디에서 기다리면 될까요?"},"en":{"desk":"Information desk","station":"Station or terminal","taxi":"Taxi information","stay":"Hotel","qDesk":"I lost my phone. Has a phone been handed in here?","qStation":"I may have left my phone at the station or on board. Has anyone handed one in?","qTaxi":"I may have left my phone in a taxi. Has a driver handed one in?","qStay":"I may have left my phone in a room or the lobby. Has one been turned in?","point":"Please point to a reply.","replyA":"We have a phone. We need to check ownership.","replyB":"No phone has been handed in yet.","replyC":"Please check with another office.","replyD":"Please wait while we check.","proof":"How can I show that the phone is mine?","later":"Who can I check with later?","address":"Could you show me where to go?","wait":"Where should I wait?"},"ja":{"desk":"案内所","station":"駅・ターミナル","taxi":"タクシー案内所","stay":"宿泊先","qDesk":"スマホをなくしました。こちらにスマホの届け出はありますか？","qStation":"駅か車内にスマホを忘れたようです。スマホの届け出はありますか？","qTaxi":"タクシーにスマホを忘れたようです。運転手さんからスマホの届け出はありますか？","qStay":"客室かロビーにスマホを忘れたようです。フロントで預かっているスマホはありますか？","point":"お答えを指さしてください。","replyA":"スマホをお預かりしています。持ち主の確認が必要です。","replyB":"まだスマホの届け出はありません。","replyC":"別の窓口にお問い合わせください。","replyD":"確認しますので少々お待ちください。","proof":"自分のスマホだとどう確認すればよいですか？","later":"後で確認するにはどこに問い合わせればよいですか？","address":"どこへ行けばよいか教えていただけますか？","wait":"どこで待てばよいですか？"},"zh-hans":{"desk":"服务台","station":"车站或客运站","taxi":"出租车服务台","stay":"住宿处","qDesk":"我的手机丢了。有人把捡到的手机交到这里吗？","qStation":"我可能把手机落在车站或车上了。有人上交手机吗？","qTaxi":"我可能把手机落在出租车上了。有司机上交手机吗？","qStay":"我可能把手机落在房间或大堂了。前台有收到手机吗？","point":"请指出合适的回答。","replyA":"我们收到了一部手机，需要核实机主身份。","replyB":"暂时没有收到手机。","replyC":"请向其他窗口咨询。","replyD":"我们查一下，请稍等。","proof":"我该如何证明手机是我的？","later":"稍后我可以向哪里查询？","address":"能告诉我该去哪里吗？","wait":"我应该在哪里等候？"},"zh-hant":{"desk":"服務台","station":"車站或轉運站","taxi":"計程車服務台","stay":"住宿處","qDesk":"我的手機不見了。有人把撿到的手機交到這裡嗎？","qStation":"我可能把手機忘在車站或車上了。有人交回手機嗎？","qTaxi":"我可能把手機忘在計程車上了。有司機交回手機嗎？","qStay":"我可能把手機忘在房間或大廳了。櫃檯有收到手機嗎？","point":"請指一下合適的回答。","replyA":"我們收到一支手機，需要確認機主身分。","replyB":"目前還沒收到手機。","replyC":"請洽其他窗口。","replyD":"我們查一下，請稍候。","proof":"我該如何證明手機是我的？","later":"晚點可以向哪裡查詢？","address":"可以告訴我該去哪裡嗎？","wait":"我該在哪裡等候？"},"id":{"desk":"Meja informasi","station":"Stasiun atau terminal","taxi":"Informasi taksi","stay":"Penginapan","qDesk":"Ponsel saya hilang. Apakah ada yang menyerahkan ponsel di sini?","qStation":"Ponsel saya mungkin tertinggal di stasiun atau di kendaraan. Apakah ada yang menyerahkan ponsel?","qTaxi":"Ponsel saya mungkin tertinggal di taksi. Apakah ada pengemudi yang menyerahkan ponsel?","qStay":"Ponsel saya mungkin tertinggal di kamar atau lobi. Apakah ada ponsel yang dititipkan?","point":"Mohon tunjuk jawabannya.","replyA":"Ada ponsel yang diserahkan. Kami perlu memeriksa kepemilikannya.","replyB":"Belum ada yang menyerahkan ponsel.","replyC":"Silakan tanyakan ke loket lain.","replyD":"Mohon tunggu sebentar, kami periksa dulu.","proof":"Bagaimana cara membuktikan ponsel itu milik saya?","later":"Nanti saya bisa bertanya lagi ke mana?","address":"Bisa tunjukkan saya harus pergi ke mana?","wait":"Saya harus menunggu di mana?"}};
+const words={"ok":"请在下载列表中查看图片。","error":"请出示屏幕或截屏。"};
+const pick=(set,k,fallback)=>set.includes(k)?k:fallback;
+const locations=['desk','station','taxi','stay'];
+const prompts=['qDesk','qStation','qTaxi','qStay'];
+const answers=['replyA','replyB','replyC','replyD'];
+const follow=['proof','later','address','wait'];
+const modes=['near','away','last','guestMode','reset'];
+const steps=['','A','B','C','D'];
+const fragments=['#near','#away','#last','#borrow','#reset'];
+function makePair(lang,staff,site,step){
+ const own=pick(languages,lang,'ko');
+ const other=pick(languages,staff,own==='ko'?'en':'ko');
+ const where=pick(locations,site,'desk'),reply=pick(steps,step,'');
+ const q=reply?follow[steps.indexOf(reply)-1]:prompts[locations.indexOf(where)];
+ const labels=k=>[other,own].map(l=>phrases[l][k]);
+ const top=labels(prompts[locations.indexOf(where)]);
+ return {own,other,where,reply,top,main:labels(q),point:labels('point'),names:labels(where),
+  answers:reply?[]:answers.map((k,i)=>({letter:steps[i+1],text:labels(k)})),
+  from:reply?labels(answers[steps.indexOf(reply)-1]):null};
+}
+// Render only fixed phrases. Device data, account details and location are never requested.
+function layout(pair,ctx){
+ const w=1200,left=70,safe=1060,lines=[];
+ let y=78;
+ const face=(size,weight)=>weight+' '+size+'px system-ui, -apple-system, "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", "Noto Sans", sans-serif';
+ function wrap(str,width,size,weight){
+  ctx.font=face(size,weight);
+  const tokens=/[\u3040-\u30ff\u3400-\u9fff]/u.test(str)?Array.from(str):str.match(/\S+\s*|\s+/gu)||[];
+  const out=[];let line='';
+  const push=()=>{if(line.trim())out.push(line.trim());line='';};
+  for(const t of tokens){
+   if(ctx.measureText((line+t).trim()).width>width){
+    if(/^[、。！？，：；）？」』]/u.test(t)&&Array.from(line).length>1){
+     const chars=Array.from(line),tail=chars.pop();
+     line=chars.join('');push();line=tail;
+    }else push();
+   }
+   if(ctx.measureText(t.trim()).width<=width)line+=t;
+   else for(const c of t){
+    if(ctx.measureText(line+c).width>width)push();
+    line+=c;
+   }
+  }
+  push();return out;
+ }
+ function words(text,x,size,weight,color,lang){
+  const width=w-left-x;
+  for(const run of wrap(text,width,size,weight)){
+   lines.push({text:run,x,y,font:face(size,weight),size,color,lang,width});
+   y+=Math.ceil(size*1.4);
+  }
+ }
+ const k='#112e30',m='#3e5659',a='#095c53',accent='#934421';
+ const duo=(text,x,size,sub)=>{
+  words(text[0],x,size,700,k,pair.other);
+  if(pair.other!==pair.own){y+=9;words(text[1],x,sub,500,m,pair.own);}
+ };
+ const rule=()=>{y+=20;lines.push({x:left,y,line:true});y+=34;};
+ words('Lazyest    /    '+pair.names[0],left,36,700,a,pair.other);y+=24;
+ duo(pair.main,left,59,41);y+=25;
+ if(pair.reply){
+  rule();
+  words(pair.reply,left,44,700,accent,pair.other);y+=10;
+  duo(pair.from,left,44,38);
+ }else{
+  words(pair.point[0],left,39,600,a,pair.other);
+  for(const item of pair.answers){
+   rule();
+   const at=y;
+   words(item.letter,left,52,700,accent,pair.other);y=at;
+   duo(item.text,left+88,44,36);
+   y=Math.max(y,at+76);
+  }
+ }
+ rule();
+ const suffix=pair.own==='ko'?'':'-'+pair.own;
+ words('lazyest-hyun.github.io/lazyest-skills/lost-phone'+suffix+'.html',left,28,500,a,'en');
+ return {w,h:y+50,left,safe,lines};
+}
+function draw(pair,d){
+ const canvas=d.createElement('canvas'),temp=canvas.getContext('2d');
+ if(!temp)throw Error('canvas');
+ const data=layout(pair,temp);
+ if(data.h<480||data.h>3600)throw Error('size');
+ canvas.width=data.w;canvas.height=data.h;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#fffef8';ctx.fillRect(0,0,data.w,data.h);
+ ctx.fillStyle='#095c53';ctx.fillRect(0,0,data.w,24);
+ ctx.textBaseline='top';
+ for(const line of data.lines){
+  if(line.line){ctx.fillStyle='#bccdc8';ctx.fillRect(line.x,line.y,data.safe,2);continue;}
+  ctx.fillStyle=line.color;ctx.font=line.font;
+  if('lang'in ctx)ctx.lang=line.lang;
+  ctx.fillText(line.text,line.x,line.y,line.width);
+ }
+ return canvas;
+}
+
+const $=k=>document.getElementById(k);
+const all=s=>Array.from(document.querySelectorAll(s));
+const t=words,uiLang=document.documentElement.lang.toLowerCase();
+const name=(element,text,lang)=>{element.textContent=text;element.lang=lang;};
+let active='desk',step='',pair,version=0,returnTo=null,saving=false;
+function paint(root,model){
+ const get=sel=>root.querySelector('.'+sel);
+ const both=(key,values)=>{
+  name(get(key+'-top'),values[0],model.other);
+  name(get(key+'-sub'),values[1],model.own);
+  get(key+'-sub').hidden=model.other===model.own;
+ };
+ both('prompt',model.main);
+ both('where',model.names);
+ both('finger',model.point);
+ get('answers').hidden=!!model.reply;
+ get('finger').hidden=!!model.reply;
+ get('source').hidden=!model.reply;
+ if(model.reply){
+  get('source').querySelector('.letter').textContent=model.reply;
+  both('prior',model.from);
+ }else for(const row of model.answers)both('item-'+row.letter,row.text);
+}
+function action(state){
+ if(!modes.includes(state))return;
+ for(const button of all('[data-situation]'))button.setAttribute('aria-pressed',String(button.dataset.situation===state));
+ for(const k of modes)$('tip-'+k).hidden=k!==state;
+}
+function render(focus=false){
+ version++;
+ $('status').textContent='';saving=false;$('save').disabled=false;
+ pair=makePair(uiLang,$('staff').value,active,step);
+ paint($('panel'),pair);
+ for(const button of all('[data-where]'))button.setAttribute('aria-pressed',String(active===button.dataset.where));
+ for(const button of all('[data-reply]'))button.setAttribute('aria-pressed',String(step===button.dataset.reply));
+ $('again').hidden=!pair.reply;
+ if(focus)$('question').focus();
+}
+for(const b of all('[data-situation]'))b.addEventListener('click',()=>{
+ action(b.dataset.situation);
+ $('tip-'+b.dataset.situation).focus();
+});
+$('staff').addEventListener('change',()=>render());
+for(const b of all('[data-where]'))b.addEventListener('click',()=>{
+ active=b.dataset.where;step='';render();
+});
+for(const b of all('[data-reply]'))b.addEventListener('click',()=>{
+ step=b.dataset.reply;render(true);
+});
+$('again').addEventListener('click',()=>{step='';render(true);});
+const dlg=$('large');
+if(typeof dlg.showModal==='function'){
+ $('full').hidden=false;
+ $('full').addEventListener('click',()=>{
+  if(dlg.open)return;
+  paint($('enlarged'),pair);returnTo=$('full');dlg.showModal();
+  $('close').focus();
+ });
+ $('close').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('close',()=>{returnTo?.focus();returnTo=null;});
+}
+$('save').addEventListener('click',()=>{
+ if(saving)return;
+ const file=pair,rev=++version;
+ saving=true;$('save').disabled=true;$('status').textContent='';
+ const done=message=>{
+  if(version!==rev)return;
+  saving=false;$('save').disabled=false;
+  $('status').textContent=message;
+ };
+ try{
+  const canvas=draw(file,document);
+  canvas.toBlob(blob=>{
+   if(rev!==version||!saving)return;
+   let path,a;
+   try{
+    if(!blob||!blob.size||blob.type!=='image/png')throw Error('image');
+    path=URL.createObjectURL(blob);
+    a=document.createElement('a');a.href=path;
+    a.download='Lazyest-Phone-'+file.own+'-'+file.other+'-'+file.where+(file.reply?'-'+file.reply:'')+'.png';
+    a.hidden=true;document.body.append(a);a.click();done(t.ok);
+   }catch{done(t.error);}
+   finally{
+    a?.remove();
+    if(path)setTimeout(()=>URL.revokeObjectURL(path),30000);
+   }
+  },'image/png');
+ }catch{done(t.error);}
+});
+const readRoute=(focus=false)=>{
+ const k=fragments.indexOf(location.hash);
+ const mode=k<0?'near':modes[k];
+ action(mode);
+ if(focus&&k>=0)$('tip-'+mode).focus();
+};
+for(const el of all('[data-ready]'))el.hidden=false;
+window.addEventListener('hashchange',()=>{if(fragments.includes(location.hash))readRoute(true);});
+window.addEventListener('pageshow',()=>{if($('staff').value!==pair.other)render();});
+readRoute(fragments.includes(location.hash));render();
+</script>
+</body>
+</html>
