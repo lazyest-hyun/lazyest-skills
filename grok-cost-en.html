@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wEUMxJoxoHWCKQIV7a0Ykx6Tlpt01lC00B/810kHp4g='; style-src 'sha256-2l0O7DN8mGYfpOKTjeg6+fe3Xu/MIalD2BHQ8U3eWzo='; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
+<title>Grok 5 Beta API cost calculator for the 256k threshold and cache hits · Lazyest</title>
+<meta name="description" content="Compare Grok 5 Beta API costs at 255,999 and 256,000 prompt tokens. Factor in cached input and reasoning, then estimate how many calls fit your budget.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/grok-cost.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html">
+<meta property="og:title" content="Grok 5 Beta API cost calculator for the 256k threshold and cache hits">
+<meta property="og:description" content="Compare Grok 5 Beta API costs at 255,999 and 256,000 prompt tokens. Factor in cached input and reasoning, then estimate how many calls fit your budget.">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html">
+<meta property="og:type" content="website">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+ --page:#f6f8f8;--sheet:#fff;--text:#112b38;--muted:#465e6b;--rule:#bdcdd3;--soft:#d9e4e7;
+ --blue:#164d9e;--em:#096755;--secondary:#e0f5ed;--surface:#ebf2fc;
+ --ink:#122d3e;--on:#f6fbff;--dusk:#c1d4e3;--navy-line:#536f83;
+ --lime:#b2fdd6;--alert:#ffdf9f;--error:#a93114;--focus:#b0421b;--button:#164d9e;--buttonText:#fff;
+ background:var(--page);color:var(--text);font:100%/1.54 -apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color-scheme:light dark
+}
+body,h1,h2,h3,p,ul,dd,dl,fieldset,legend{padding:0;margin:0}
+body{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:-.015em}
+body:lang(ko){word-break:keep-all}
+body :where(div,section,span,p,nav,aside,label,main,button,input,a,dl,dd,dt,h1,h2,h3,fieldset,legend){min-width:0}
+button,input{font:inherit;letter-spacing:inherit;max-width:100%;border-radius:.57rem;border:1px solid var(--rule);background:var(--sheet);color:var(--text)}
+button,a,summary{cursor:pointer;min-width:2.8rem;min-height:2.82rem;touch-action:manipulation}
+button{padding:.55rem .96rem;font-size:.965rem;white-space:normal;line-height:1.34;font-weight:665;color:var(--blue)}
+button[aria-pressed="true"],.primary{background:var(--button);color:var(--buttonText);border-color:var(--button)}
+a{display:inline-flex;align-items:center;color:var(--blue);text-underline-offset:.24em;text-decoration-thickness:1px;font-weight:600}
+button:hover,a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px}
+:is(button,a,input,summary,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+:is(button,input,summary,[tabindex]){scroll-margin-block:2rem}
+h1,h2,legend{line-height:1.25;letter-spacing:-.038em;font-weight:760;text-wrap:balance}
+h1{font-size:clamp(2rem,4.9vw,3.42rem)}
+h2{font-size:1.32rem}
+a.logo{font-size:1.47rem;color:var(--text);font-weight:820;letter-spacing:-.06em;text-decoration:none;flex-wrap:wrap;gap:.33rem}
+.logo span{font-weight:550;color:var(--em)}
+.wrap{max-width:76rem;padding-inline:clamp(.94rem,4.3vw,3.25rem);margin-inline:auto}
+.bar,.line,.row,dl>div,.group-info,.sum-pair{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.bar,.line,dl>div,.group-info,.sum-pair{justify-content:space-between}
+.bar{padding-block:.75rem;border-bottom:1px solid var(--rule)}
+.bar nav{gap:.1rem 1.25rem}
+nav [aria-current]{text-decoration:none;color:var(--text);border-bottom:3px solid var(--em)}
+.top{padding:clamp(1.45rem,4vw,2.53rem) 0 1.4rem}
+.stamp{font-weight:740;color:var(--em);font-size:.87rem;letter-spacing:.055em;margin-bottom:.54rem}
+.focus{max-width:73ch;font-size:1.085rem;line-height:1.57;margin-top:.72rem;text-wrap:pretty}
+.safe,.note{font-size:.925rem;line-height:1.56;color:var(--muted)}
+.safe{margin-top:.48rem}
+.examples{padding:1.17rem 0;border-block:1px solid var(--rule)}
+.sample{gap:.57rem}
+.sample h2{font-size:1rem;margin-inline-end:.5rem}
+#detail{font-size:.965rem;font-weight:600;margin-top:.8rem}
+.notice{margin-top:.14rem}
+#unknown{font-weight:650;color:var(--error);margin-top:.35rem}
+.layout,.more{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.4rem);align-items:start}
+.layout{margin-top:1.62rem}
+.plain{border:none;background:none;padding-inline:0;text-decoration:underline;text-underline-offset:.22em}
+#usage{margin:.35rem 0 1.26rem}
+fieldset{border:0;border-top:1px solid var(--soft);min-width:0}
+legend{font-size:1.1rem;display:block;padding-inline-end:.83rem}
+fieldset .badge{display:inline-grid;place-items:center;min-width:1.95rem;min-height:1.96rem;border-radius:.52rem;color:var(--blue);background:var(--surface);margin-inline-end:.51rem}
+#group-b .badge{background:var(--secondary);color:var(--em)}
+.inputs,.budget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.69rem .95rem;align-items:end;margin-block:.87rem}
+label{font-size:.954rem;font-weight:660;display:block}
+input{text-align:end;padding:.58rem .8rem;font-weight:660;font-size:1.08rem;min-height:3rem;width:100%;margin-top:.26rem;border:1px solid var(--muted);line-height:1.35}
+input::placeholder{opacity:1;color:var(--muted);font-weight:450}
+input[aria-invalid="true"]{border-color:var(--error);outline:2px solid var(--error)}
+.group-info{gap:.55rem 1.05rem;padding:.6rem .93rem;background:var(--sheet);border:1px solid var(--soft);border-radius:.62rem;font-size:.91rem}
+.tier{font-weight:740;color:var(--em)}
+[data-long="true"]{color:var(--blue)}
+.group-info bdi{font-weight:750;font-size:1.05rem;padding-inline-start:.3rem;color:var(--text)}
+#group-switch{padding:.47rem .97rem;margin-block:1.22rem}
+.budget{border-top:1px solid var(--soft);padding-block:1rem .19rem;margin-top:1.05rem;align-items:center;row-gap:.41rem}
+.budget input{margin:0}
+.budget p{grid-column:1/-1}
+#hitNote,#outNote{margin:.17rem 0}
+#jump,#back{display:none}
+.result{
+ background:var(--ink);color:var(--on);border-radius:1.05rem;
+ padding:clamp(1.11rem,2.5vw,1.85rem);--focus:#ffda88;--muted:var(--dusk);
+ --button:var(--lime);--buttonText:var(--ink);--blue:var(--lime);--rule:var(--navy-line);--sheet:transparent
+}
+.result h2{font-size:1.13rem}
+.sum{margin-block:1.23rem .9rem}
+.sum>p:not(#estimate){color:var(--dusk);font-size:.95rem}
+#estimate{color:var(--lime);font-size:clamp(1.9rem,3.46vw,2.92rem);font-weight:760;letter-spacing:-.043em;line-height:1.26;margin:.15rem 0}
+#difference{margin-top:.45rem}
+#empty,#problem,.error{color:var(--alert);margin-top:1.44rem;font-weight:640}
+dl{margin-block:1.22rem .48rem;font-size:.94rem}
+dl>div{border-block-start:1px solid var(--navy-line);padding:.78rem 0;gap:.15rem .52rem}
+dt{color:var(--dusk)}
+dd{margin-inline-start:auto;font-weight:650;text-align:end}
+.leftover{background:#203e53;padding:.95rem 1rem;border-radius:.69rem;margin-bottom:.87rem}
+#left{color:var(--lime);font-weight:710}
+#left[data-over="true"]{color:var(--alert)}
+#possible:not(:empty){font-size:.96rem;margin-top:.22rem}
+.result details{font-size:.961rem;margin-top:.6rem}
+.result summary{color:var(--lime);font-weight:650;line-height:1.5;padding-block:.64rem;text-decoration:underline;text-underline-offset:.2rem}
+.result details p{margin-block:.39rem .84rem}
+.result h3{margin-top:.88rem;font-size:1.03rem;border-top:1px solid var(--navy-line);padding-top:.7rem}
+.result ul{list-style:none}
+.result li{padding:.32rem 0}
+.result li bdi{display:block;color:var(--dusk);font-size:.912rem}
+#actions .row{margin:.91rem 0 .74rem;gap:.67rem}
+.result .note,.result .safe{font-size:.89rem}
+.limits{border-bottom:1px solid var(--rule);margin-top:1.51rem;padding-block:0 1.28rem;color:var(--muted);font-size:.96rem}
+.more{margin-block:2.05rem 3.12rem;gap:2.1rem 3.36rem}
+.more h2{font-size:1.18rem}
+.more p{margin-top:.83rem;font-size:.96rem}
+table{border-collapse:collapse;width:100%;text-align:end;font-size:.945rem;margin:1.3rem 0;table-layout:fixed}
+caption{text-align:start;margin-bottom:.38rem;color:var(--muted)}
+thead tr{border-top:2px solid var(--text)}
+th,td{border-bottom:1px solid var(--rule);padding:.85rem .2rem}
+th:first-child{text-align:start}
+tbody tr:last-child{font-weight:700;color:var(--em)}
+.rate-sm,.rate-lg{font-weight:645}
+.width-sm,.width-lg{margin-top:.28rem;border-radius:4px;height:.7rem}
+.width-sm{width:49.999%;background:var(--blue)}
+.width-lg{width:100%;background:var(--em)}
+.links{margin-top:1.43rem}
+.links ul{display:flex;flex-wrap:wrap;gap:.21rem 1.19rem;margin-top:.54rem;font-size:.94rem;list-style:none}
+.links li{min-width:0}
+footer{padding-block:1rem 2rem;border-top:1px solid var(--rule)}
+.control{container-type:inline-size}
+#jump span{flex:none}
+@container(max-width:23rem){
+ .inputs,.budget{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:16rem){
+ input{padding-inline:.47rem;font-size:1rem}
+ #budget{padding-inline:.22rem;font-size:.9375rem}
+}
+@media(max-width:59rem){
+ .layout,.more{grid-template-columns:minmax(0,1fr)}
+ .layout{gap:1.35rem;margin-top:1rem}
+ #jump{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:1.25rem;gap:.52rem}
+ #back{display:inline-flex;align-items:center}
+ .result details{margin-top:.12rem}
+ #estimate{font-size:2.4rem}
+}
+@media(max-width:37rem){
+ .bar{padding-block:.47rem}
+ .row.sample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:.48rem}
+ .sample h2{grid-column:1/-1;margin-bottom:.15rem}
+ .sample button{padding:.52rem .53rem}
+ .group-info{gap:.26rem .92rem}
+ .tier{flex-basis:100%}
+ .budget{grid-template-columns:1fr}
+ .inputs{gap:.68rem}
+ input{padding-inline:.63rem}
+ .top{padding-bottom:1.1rem}
+ table{font-size:.86rem}
+}
+@media(max-width:20.5rem){.inputs{grid-template-columns:1fr}.row.sample{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){
+ :root{--page:#0f202b;--sheet:#172f41;--text:#eff5fb;--muted:#c3d2df;--rule:#7591a2;--soft:#435c6b;--secondary:#154a46;--surface:#223e5d;--blue:#a9d4ff;--em:#97f4cb;--button:#97f4cb;--buttonText:#112e42;--focus:#ffcc99;--ink:#122e43}
+ .result{border:1px solid var(--rule)}
+}
+@media(forced-colors:active){
+ button[aria-pressed="true"]{outline:3px solid ButtonText}
+ .width-sm,.width-lg{border:2px solid ButtonText}
+}
+@media print{
+ :root{background:#fff;color:#111;color-scheme:light;font-size:10pt;--muted:#333;--rule:#888;--soft:#aaa;--page:#fff}
+ .wrap{padding:0}
+ header,.bar,button,.examples,.control,.illustration,.links,footer.row,summary,#actions,#jump,#back,.safe{display:none!important}
+ .result,.result *{color:#111!important;background:transparent!important;border-color:#aaa}
+ .result{border:0;padding:0}
+ .layout,.more{display:block;margin-top:.94rem}
+ .top,.limits{padding-block:.5rem}
+ .stamp{color:#111}
+ h1{font-size:1.55rem}
+ .sum{margin:.45rem 0}
+ #estimate{font-size:1.8rem}
+ .leftover{padding:0}
+ .result details p,dl{margin:.4rem 0}
+ dl>div,.result li,td,th{padding:.24rem 0}
+ .result li bdi{display:inline;margin-inline-start:.64rem}
+ tr,.equation,.sum,dl,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="wrap bar">
+ <a class="logo" lang="en" href="index.html#lang.en">Lazyest<span>Guide</span></a>
+ <nav class="row" aria-label="Language"><a href="grok-cost.html" data-language="grok-cost.html" hreflang="ko" lang="ko" rel="noreferrer">한국어</a><a href="grok-cost-en.html" data-language="grok-cost-en.html" hreflang="en" lang="en" rel="noreferrer" aria-current="page">English</a></nav>
+</header>
+<main class="wrap">
+ <div class="top">
+  <p class="stamp">API ESTIMATES · 1 JAN 2027</p>
+  <h1>Grok 5 Beta cost calculator</h1>
+  <p class="focus">At 256,000 prompt tokens, rates double for the whole request. Enter short and long requests separately.</p>
+  <p class="safe">Standard global API rates for selected enterprise teams. An individual beta application does not grant API access.</p>
+ </div>
+ <noscript><p>Enable JavaScript to calculate your own estimate. Rates and examples are below.</p></noscript>
+ <div id="app" hidden>
+  <section class="examples" aria-label="Load an example">
+   <div class="row sample"><h2>Load an example</h2><button type="button" id="ex-edge" aria-pressed="false">One extra token</button><button type="button" id="ex-cache" aria-pressed="false">Cache hit vs. miss</button><button type="button" id="ex-mix" aria-pressed="false">Mixed lengths</button><button type="button" id="ex-tiny" aria-pressed="false">Single call</button></div>
+   <p id="detail"></p>
+   <p class="safe notice">Examples replace all values. Switching language clears custom entries.</p>
+   <p id="unknown" hidden>This example link is unknown. Select an example below.</p>
+  </section>
+  <div class="layout">
+   <section class="control" aria-labelledby="usage-title">
+    <div class="line"><h2 id="usage-title">Usage per request</h2><button type="button" class="plain" id="clear">Clear all</button></div>
+    <p id="usage" class="note">Enter tokens per call and the number of identical calls. Use 0 where needed. Only the budget can be blank.</p>
+    <fieldset id="group-a">
+     <legend><span class="badge" aria-hidden="true">A</span>Group A</legend>
+     <div class="inputs"><label for="a0">Total input<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="usage" data-hint="usage" id="a0" dir="ltr"></label>
+<label for="a1">Cached part of input<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="hitNote" data-hint="hitNote" id="a1" dir="ltr"></label>
+<label for="a2">Output incl. reasoning<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="outNote" data-hint="outNote" id="a2" dir="ltr"></label>
+<label for="a3">Calls<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="usage" data-hint="usage" id="a3" dir="ltr"></label>
+</div>
+     <div class="group-info" id="group-sum-a" hidden>
+      <span id="band-a" class="tier"></span>
+      <span>Per call<bdi dir="ltr" id="raw-a"></bdi></span>
+      <span>Group total<bdi dir="ltr" id="total-a"></bdi></span>
+     </div>
+    </fieldset>
+    <button id="group-switch" type="button" aria-controls="group-b" aria-expanded="false">Add a second group</button>
+    <fieldset id="group-b" hidden>
+     <legend><span class="badge" aria-hidden="true">B</span>Group B</legend>
+     <div class="inputs"><label for="b0">Total input<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="usage" data-hint="usage" id="b0" dir="ltr"></label>
+<label for="b1">Cached part of input<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="hitNote" data-hint="hitNote" id="b1" dir="ltr"></label>
+<label for="b2">Output incl. reasoning<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="outNote" data-hint="outNote" id="b2" dir="ltr"></label>
+<label for="b3">Calls<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="usage" data-hint="usage" id="b3" dir="ltr"></label>
+</div>
+     <div class="group-info" id="group-sum-b" hidden>
+      <span id="band-b" class="tier"></span>
+      <span>Per call<bdi dir="ltr" id="raw-b"></bdi></span>
+      <span>Group total<bdi dir="ltr" id="total-b"></bdi></span>
+     </div>
+    </fieldset>
+    <div class="budget">
+     <label for="budget">Budget in USD (optional)</label>
+     <input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="budgetNote" data-hint="budgetNote" id="budget" dir="ltr" placeholder="e.g. 25.00">
+     <p id="budgetNote" class="note">Shared across both groups. Up to two decimal places.</p>
+    </div>
+    <p class="note" id="hitNote">Include cache hits in total input.</p>
+    <p class="note" id="outNote">Count reasoning exactly once. Some totals already include it.</p>
+    <button id="jump" class="primary" type="button">See estimate<span aria-hidden="true">↓</span></button>
+   </section>
+   <section class="result" id="summary" aria-labelledby="summary-title" tabindex="-1">
+    <h2 id="summary-title">Total and budget</h2>
+    <div id="problem" role="alert" hidden></div>
+    <p id="empty">Enter tokens and calls to start.</p>
+    <div id="totals" hidden>
+     <div class="sum" role="status" aria-atomic="true">
+      <p>Beta token estimate</p>
+      <p id="estimate" dir="ltr"></p>
+      <p id="frequency"></p>
+     </div>
+     <p id="difference" hidden></p>
+     <dl>
+      <div><dt>At published list rates</dt><dd id="list" dir="ltr"></dd></div>
+      <div><dt>Savings vs. zero cache hits</dt><dd id="cache-saved" dir="ltr"></dd></div>
+      <div id="budget-result"><dt>Budget</dt><dd id="planned" dir="ltr"></dd></div>
+     </dl>
+     <div class="leftover"><p id="left"></p><p id="possible"></p></div>
+    </div>
+    <button id="back" class="plain" type="button">Back to inputs</button>
+    <details id="breakdown" hidden>
+     <summary>How the total is calculated</summary>
+     <p>Subtract cache hits from total input. Multiply each token count by its rate, sum, divide by one million, then multiply by calls. Add the group totals.</p>
+     <p>Total input · Cached part of input · Output incl. reasoning · Calls</p>
+     <div class="equation" id="line-a"><h3>Group A · Calls <bdi id="count-a"></bdi></h3><p id="brief-a" dir="ltr"></p><ul><li>Uncached input <bdi dir="ltr" id="formula-a0"></bdi></li><li>Cached input <bdi dir="ltr" id="formula-a1"></bdi></li><li>Output and reasoning <bdi dir="ltr" id="formula-a2"></bdi></li></ul></div>
+<div class="equation" id="line-b"><h3>Group B · Calls <bdi id="count-b"></bdi></h3><p id="brief-b" dir="ltr"></p><ul><li>Uncached input <bdi dir="ltr" id="formula-b0"></bdi></li><li>Cached input <bdi dir="ltr" id="formula-b1"></bdi></li><li>Output and reasoning <bdi dir="ltr" id="formula-b2"></bdi></li></ul></div>
+
+    </details>
+    <div id="actions" hidden>
+     <div class="row"><button class="primary" id="download" type="button">Save estimate · TXT</button><button id="print" type="button">Print</button></div>
+     <p class="note">The file includes your figures. Review it before sharing.</p>
+     <p id="download-error" class="error" role="alert" hidden>The file could not be created. Print the estimate instead.</p>
+    </div>
+    <p class="safe">All figures stay on this page. No API calls or saved inputs.</p>
+   </section>
+  </div>
+ </div>
+ <p class="limits">Covers standard global token charges only. Tool fees, priority service, regional pricing, taxes and custom contracts are excluded. Check your usage statement for actual charges.</p>
+ <div class="more">
+  <section class="rates" aria-labelledby="rates-heading">
+   <h2 id="rates-heading">Beta rates checked on 1 January 2027</h2>
+   <p>The cutoff includes cached input and excludes output. The rates already include the 50% beta discount.</p>
+   <table>
+    <caption>USD per million tokens</caption>
+    <thead><tr><th scope="col">Total input</th><th scope="col">Uncached input</th><th scope="col">Cached input</th><th scope="col">Output and reasoning</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">&lt; 256k</th><td>1.00</td><td>0.10</td><td>3.00</td></tr>
+     <tr><th scope="row">≥ 256k</th><td>2.00</td><td>0.20</td><td>6.00</td></tr>
+    </tbody>
+   </table>
+   <p>This tool covers up to 576,000 combined tokens and the default 128,000 output tokens. It excludes the prospective post-beta one-million-token option.</p><p>Check the current rates for your account before relying on this estimate.</p>
+  </section>
+  <div>
+   <section class="illustration" aria-labelledby="one-token">
+    <h2 id="one-token">What one more input token costs</h2>
+    <p>Both examples include 200,000 cached input tokens and 4,000 output tokens.</p>
+    <p class="rate-sm">255,999 tokens · $0.087999 per call</p>
+    <div class="width-sm" aria-hidden="true"></div>
+    <p class="rate-lg">256,000 tokens · $0.176 per call</p>
+    <div class="width-lg" aria-hidden="true"></div>
+   </section>
+   <section class="links" aria-labelledby="refs-title">
+    <h2 id="refs-title">Sources and coverage</h2>
+    <ul><li><a href="https://docs.grok.com/developers/grok-5-beta" rel="noreferrer" hreflang="en">Beta terms and limits</a></li>
+<li><a href="https://docs.grok.com/developers/pricing" rel="noreferrer" hreflang="en">API pricing</a></li>
+<li><a href="https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing" rel="noreferrer" hreflang="en">Reading cache usage</a></li>
+<li><a href="https://docs.grok.com/developers/model-capabilities/text/reasoning" rel="noreferrer" hreflang="en">Reasoning charges</a></li>
+<li><a href="https://docs.grok.com/developers/models" rel="noreferrer" hreflang="en">Access by model</a></li>
+<li><a href="https://spacexsi.com/news/grok-5" rel="noreferrer" hreflang="en">Launch and application details</a></li>
+<li><a href="https://pulse.lazyest.com/posts/0639d57b8ed9309f870cdd9/" rel="noreferrer" hreflang="ko">Lazyest Pulse coverage · 한국어</a></li>
+</ul>
+   </section>
+  </div>
+ </div>
+</main>
+<footer class="wrap row">
+ <a href="index.html#lang.en">All tools</a>
+ <a href="updates-en.html">Tool updates</a>
+ <a href="meeting-2027-en.html">Plan a team call across time zones</a>
+</footer>
+<script>(()=>{
+'use strict';
+const w={"langName":"English","nav":"All tools","languages":"Language","lead":"API ESTIMATES · 1 JAN 2027","seo":"Grok 5 Beta API cost calculator for the 256k threshold and cache hits","desc":"Compare Grok 5 Beta API costs at 255,999 and 256,000 prompt tokens. Factor in cached input and reasoning, then estimate how many calls fit your budget.","title":"Grok 5 Beta cost calculator","intro":"At 256,000 prompt tokens, rates double for the whole request. Enter short and long requests separately.","scope":"Standard global API rates for selected enterprise teams. An individual beta application does not grant API access.","presets":"Load an example","resetHint":"Examples replace all values. Switching language clears custom entries.","edge":"One extra token","cache":"Cache hit vs. miss","mix":"Mixed lengths","tiny":"Single call","edgeDesc":"Both groups have the same output and cache hits. One extra input token changes the rate for all 100 calls in group B.","cacheDesc":"Both groups send 100 identical requests. Assume that only B gets 100,000 cached input tokens per call.","mixDesc":"70 short and 30 long calls. Averaging their prompts would miss the higher rate on the long requests.","tinyDesc":"Apply beta rates to the caching guide’s example. Of 125 input tokens, 98 are cached, leaving 27 uncached.","custom":"Custom values","local":"All figures stay on this page. No API calls or saved inputs.","unknown":"This example link is unknown. Select an example below.","clear":"Clear all","groups":"Usage per request","usage":"Enter tokens per call and the number of identical calls. Use 0 where needed. Only the budget can be blank.","group":"Group","input":"Total input","hit":"Cached part of input","out":"Output incl. reasoning","qty":"Calls","hitNote":"Include cache hits in total input.","outNote":"Count reasoning exactly once. Some totals already include it.","add":"Add a second group","remove":"Exclude B","return":"Include B again","opt":"Budget in USD (optional)","budgetNote":"Shared across both groups. Up to two decimal places.","budgetExample":"e.g. 25.00","summary":"Total and budget","summaryBtn":"See estimate","empty":"Enter tokens and calls to start.","all":"Beta token estimate","requests":"{long} of {n} calls at the long rate","short":"Standard length","long":"Long prompt","base":"At published list rates","saved":"Savings vs. zero cache hits","one":"Per call","amount":"Group total","budget":"Budget","over":"Over budget by {sum}.","equal":"Exactly on budget.","under":"{sum} remaining.","noBudget":"Enter a budget to see how many calls fit.","aOnly":"Up to {n} calls of A fit at this rate.","after":"After paying for B, the budget allows up to {n} calls of A.","tooHigh":"B alone is over budget. Try fewer B calls.","compare":"Difference per call","more":"B costs {amount} more than A.","less":"B costs {amount} less than A.","same":"A and B cost the same per call.","breakdown":"How the total is calculated","normal":"Uncached input","cached":"Cached input","outputs":"Output and reasoning","perM":"USD per million tokens","download":"Save estimate · TXT","print":"Print","fine":"Covers standard global token charges only. Tool fees, priority service, regional pricing, taxes and custom contracts are excluded. Check your usage statement for actual charges.","private":"The file includes your figures. Review it before sharing.","downloadError":"The file could not be created. Print the estimate instead.","problem":"Check the figures","errInput":"Enter 1 to 576,000 whole input tokens.","errCache":"Enter a whole number from 0 to total input for cache hits.","errOut":"Enter 0 to 128,000 output tokens. This tool uses the default limit.","errSum":"Input plus output exceeds 576,000 tokens. Check the values for one request.","errQty":"Enter 1 to 1,000,000 whole calls per group.","errBudget":"Enter a budget from 0 to 999,999,999.99 or leave it blank.","errType":"Review the inputs.","tableTitle":"Beta rates checked on 1 January 2027","math":"Subtract cache hits from total input. Multiply each token count by its rate, sum, divide by one million, then multiply by calls. Add the group totals.","bands":"The cutoff includes cached input and excludes output. The rates already include the 50% beta discount.","bounds":"This tool covers up to 576,000 combined tokens and the default 128,000 output tokens. It excludes the prospective post-beta one-million-token option.","see":"Sources and coverage","notice":"Lazyest Pulse coverage · 한국어","article":"Launch and application details","model":"Access by model","beta":"Beta terms and limits","pricing":"API pricing","cacheURL":"Reading cache usage","compute":"Reasoning charges","changes":"Tool updates","home":"Lazyest Guide","other":"Related tools","meeting":"Plan a team call across time zones","compareA":"255,999 tokens · $0.087999 per call","compareB":"256,000 tokens · $0.176 per call","basic":"Both examples include 200,000 cached input tokens and 4,000 output tokens.","noscript":"Enable JavaScript to calculate your own estimate. Rates and examples are below.","recap":"What one more input token costs","only":"Check the current rates for your account before relying on this estimate.","back":"Back to inputs"},lang="en",links={"notice":"https://pulse.lazyest.com/posts/0639d57b8ed9309f870cdd9/","article":"https://spacexsi.com/news/grok-5","beta":"https://docs.grok.com/developers/grok-5-beta","pricing":"https://docs.grok.com/developers/pricing","model":"https://docs.grok.com/developers/models","cache":"https://docs.grok.com/developers/advanced-api-usage/prompt-caching/usage-and-pricing","compute":"https://docs.grok.com/developers/model-capabilities/text/reasoning"},home="https://lazyest-hyun.github.io/lazyest-skills/grok-cost-en.html";
+// Amounts use integer tenths of a microdollar throughout.
+const unit=10000000n;
+const limit=576000;
+const edge=256000;
+const maxOut=128000;
+const bands=[[10n,1n,30n],[20n,2n,60n]];
+const cases=Object.freeze({
+ edge:{rows:[[255999,200000,4000,100],[256000,200000,4000,100]],budget:'25'},
+ cache:{rows:[[120000,0,6000,100],[120000,100000,6000,100]],budget:'20'},
+ mix:{rows:[[220000,180000,2200,70],[303000,240000,3300,30]],budget:'10'},
+ tiny:{rows:[[125,98,48,1]],budget:'1'}
+});
+const comma=s=>String(s).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const readInt=s=>{
+ if(typeof s!=='string'||s.length>22)return null;
+ const part=s.trim();
+ if(!/^(?:\d{1,7}|[0-9]{1,3}(?:,[0-9]{3}){1,2})$/.test(part))return null;
+ const v=Number(part.replaceAll(',',''));
+ return v<=1000000?v:null;
+};
+const budgetOf=s=>{
+ if(typeof s!=='string'||s.length>22)return undefined;
+ const part=s.trim();
+ if(!part.length)return null;
+ if(!/^(?:\d{1,9}|[0-9]{1,3}(?:,[0-9]{3}){1,2})(?:\.[0-9]{1,2})?$/.test(part))return undefined;
+ const [d,f='']=part.replaceAll(',','').split('.');
+ return BigInt(d)*unit+BigInt((f+'00').slice(0,2))*100000n;
+};
+const display=v=>{
+ const abs=v<0n?-v:v;
+ let dec=(abs%unit).toString().padStart(7,'0').replace(/0+$/,'').padEnd(2,'0');
+ return (v<0n?'−':'')+'$'+comma(abs/unit)+'.'+dec;
+};
+function offer(row){
+ if(!Array.isArray(row)||row.length!==4)return {error:'type',field:0};
+ const [p,h,y,n]=row.map(readInt);
+ if(p===null||p<1||p>limit)return {error:'input',field:0};
+ if(h===null||h>p)return {error:'cache',field:1};
+ if(y===null||y>maxOut)return {error:'out',field:2};
+ if(y+p>limit)return {error:'sum',field:2};
+ if(n===null||n<1)return {error:'qty',field:3};
+ const band=p>=edge?1:0;
+ const counts=[p-h,h,y],rates=bands[band];
+ const each=counts.map((z,i)=>BigInt(z)*rates[i]);
+ const raw=each[0]+each[1]+each[2];
+ const all=raw*BigInt(n);
+ const parts=each.map(z=>z*BigInt(n));
+ const noHit=BigInt(p*n)*rates[0]+parts[2];
+ return {p,h,y,n,band,counts,rates,each,raw,all,parts,noHit};
+}
+function sumQuotes(groups,b){
+ if(!Array.isArray(groups)||![1,2].includes(groups.length))throw RangeError('groups');
+ const valid=groups.map(offer),budget=budgetOf(b);
+ for(const [i,v]of valid.entries())if(v.error)return {group:i,...v};
+ if(budget===undefined)return {group:-1,error:'budget',field:4};
+ const n=valid.reduce((a,q)=>a+q.n,0);
+ const total=valid.reduce((a,q)=>a+q.all,0n);
+ const list=total*2n;
+ const cached=valid.reduce((a,q)=>a+q.noHit-q.all,0n);
+ const count=valid.reduce((a,q)=>a+q.band*q.n,0);
+ const parts=[0,1,2].map(i=>valid.reduce((a,q)=>a+q.parts[i],0n));
+ const left=budget===null?null:budget-total;
+ let capacity=null;
+ if(budget!==null){
+   const reserve=valid.length===2?valid[1].all:0n;
+   capacity=budget<reserve?null:(budget-reserve)/valid[0].raw;
+ }
+ return {items:valid,budget,n,total,list,cached,count,parts,left,capacity};
+}
+function route(hash){
+ return typeof hash==='string'&&['#edge','#mix','#cache','#tiny'].includes(hash)?hash.slice(1):null;
+}
+function specimen(k){
+ if(!Object.hasOwn(cases,k))throw RangeError('example');
+ const ex=cases[k];
+ return {groups:ex.rows.map(row=>row.map(comma)),budget:ex.budget};
+}
+
+const one=k=>document.getElementById(k);
+const put=(k,s)=>{one(k).textContent=s;};
+const groupIds=['a','b'];
+const labels=[w.input,w.hit,w.out,w.qty];
+const units=[w.normal,w.cached,w.outputs];
+const fields=g=>[0,1,2,3].map(i=>one(g+i));
+const event=(id,fn)=>one(id).addEventListener('click',fn);
+const text=(key,map={})=>w[key].replace(/\{(\w+)\}/g,(_,k)=>map[k]);
+const inputs=[...fields('a'),...fields('b'),one('budget')];
+const samples=Object.keys(cases);
+const sampleButtons=samples.map(k=>one('ex-'+k));
+let chosen='',usedB=false,showErrors=false;
+const chars=el=>el.value;
+const nowQuote=()=>sumQuotes((one('group-b').hidden?['a']:groupIds).map(id=>fields(id).map(chars)),one('budget').value);
+function compare(v){
+ if(v.items.length!==2)return '';
+ const delta=v.items[1].raw-v.items[0].raw;
+ return delta===0n?w.same:text(delta>0n?'more':'less',{amount:display(delta>0n?delta:-delta)});
+}
+function balance(v){
+ if(v.budget===null)return [w.noBudget,''];
+ const m=v.left===0n?w.equal:text(v.left<0n?'over':'under',{sum:display(v.left<0n?-v.left:v.left)});
+ return [m,v.capacity===null?w.tooHigh:text(v.items.length===1?'aOnly':'after',{n:comma(v.capacity)})];
+}
+const calls=v=>text('requests',{n:comma(v.n),long:comma(v.count)});
+const tier=row=>row.band?w.long:w.short;
+const formula=(row,i)=>comma(row.counts[i])+' × '+display(row.rates[i]*1000000n)+' / 1,000,000 × '+comma(row.n)+' = '+display(row.parts[i]);
+function toText(v){
+ const names=[w.beta,w.pricing,w.cacheURL,w.compute];
+ const info=[w.seo,w.tableTitle,w.scope,'',w.all+'   '+display(v.total),calls(v),w.base+'   '+display(v.list),w.saved+'   '+display(v.cached)];
+ if(v.budget!==null)info.push(w.budget+'   '+display(v.budget),...balance(v));
+ if(v.items.length===2)info.push(compare(v));
+ for(const [j,row]of v.items.entries()){
+   info.push('',w.group+' '+groupIds[j].toUpperCase()+' · '+tier(row),
+    ...[row.p,row.h,row.y,row.n].map((n,i)=>labels[i]+'   '+comma(n)),
+    w.one+'   '+display(row.raw),w.amount+'   '+display(row.all),
+    ...units.map((z,i)=>z+'   '+formula(row,i)));
+ }
+ info.push('',w.bands,w.bounds,w.fine,w.only,'',w.see);
+ for(const [i,z]of ['beta','pricing','cache','compute'].entries())info.push(names[i]+'   '+links[z]);
+ info.push(home,'');
+ return info.join('\r\n');
+}
+function draw(){
+ one('download-error').hidden=true;
+ const v=nowQuote();
+ const bad=!!v.error;
+ one('totals').hidden=bad;
+ one('breakdown').hidden=bad;
+ one('actions').hidden=bad;
+ one('empty').hidden=!bad||showErrors;
+ one('problem').hidden=!bad||!showErrors;
+ for(const el of inputs){
+  el.removeAttribute('aria-invalid');
+  el.setAttribute('aria-describedby',el.dataset.hint);
+ }
+ for(const g of groupIds){
+  const show=!bad&&groupIds.indexOf(g)<v.items.length;
+  one('group-sum-'+g).hidden=!show;
+  one('line-'+g).hidden=!show;
+ }
+ if(bad){
+   const el=v.field===4?one('budget'):fields(groupIds[v.group])[v.field];
+   if(showErrors)el.setAttribute('aria-describedby','problem');
+   const key='err'+v.error[0].toUpperCase()+v.error.slice(1);
+   const warning=(v.group===-1?'':w.group+' '+groupIds[v.group].toUpperCase()+' · ')+w[key];
+   put('problem',showErrors?warning:'');
+   if(showErrors)el.setAttribute('aria-invalid','true');
+   return el;
+ }
+ put('problem','');
+ for(const [j,row]of v.items.entries()){
+  const g=groupIds[j];
+  const badge=one('band-'+g);badge.textContent=tier(row);
+  badge.dataset.long=String(!!row.band);
+  put('raw-'+g,display(row.raw));
+  put('total-'+g,display(row.all));
+  put('count-'+g,comma(row.n));
+  for(const i of [0,1,2])put('formula-'+g+i,formula(row,i));
+  put('brief-'+g,comma(row.p)+' · '+comma(row.h)+' · '+comma(row.y)+' · '+comma(row.n));
+ }
+ put('estimate',display(v.total));
+ put('frequency',calls(v));
+ put('list',display(v.list));
+ put('cache-saved',display(v.cached));
+ const [line,allowance]=balance(v);
+ put('left',line);
+ one('left').dataset.over=String(v.left!==null&&v.left<0n);
+ put('possible',allowance);
+ put('difference',compare(v));
+ one('difference').hidden=v.items.length<2;
+ one('budget-result').hidden=v.budget===null;
+ if(v.budget!==null)put('planned',display(v.budget));
+ return null;
+}
+function mode(k,initial=false){
+ chosen=k;
+ for(const [i,btn]of sampleButtons.entries())btn.setAttribute('aria-pressed',String(k===samples[i]));
+ put('detail',k?w[k+'Desc']:w.custom+' · '+w.local);
+ const hash=k?'#'+k:'';
+ for(const a of document.querySelectorAll('[data-language]')){
+   const url=a.dataset.language+hash;
+   if(a.getAttribute('href')===url)continue;
+   const link=a.cloneNode(true);
+   link.setAttribute('href',url);a.replaceWith(link);
+ }
+ if(!initial&&location.hash!==hash){
+   try{history.replaceState(null,'',hash||location.pathname);}catch{}
+ }
+}
+function groupB(on){
+ one('group-b').hidden=!on;
+ one('group-switch').setAttribute('aria-expanded',String(on));
+ put('group-switch',on?w.remove:usedB?w.return:w.add);
+}
+function demo(k,initial=false){
+ if(!samples.includes(k))return;
+ const data=specimen(k);
+ for(const [j,g]of groupIds.entries())fields(g).forEach((el,i)=>{el.value=data.groups[j]?.[i]||'';});
+ one('budget').value=data.budget;
+ one('unknown').hidden=true;
+ showErrors=true;usedB=data.groups.length===2;groupB(usedB);
+ mode(k,initial);draw();
+}
+function clear(initial=false){
+ for(const el of inputs)el.value='';
+ usedB=false;showErrors=false;groupB(false);
+ mode('',initial);
+ one('unknown').hidden=!initial||!location.hash;
+ draw();
+}
+function edit(){
+ one('unknown').hidden=true;
+ if(chosen||location.hash)mode('');
+ showErrors=true;
+ draw();
+}
+function begin(){
+ const k=route(location.hash);
+ if(k||!location.hash)demo(k||'edge',true);else clear(true);
+}
+for(const k of samples)event('ex-'+k,()=>demo(k));
+for(const box of inputs)box.addEventListener('input',edit);
+event('clear',()=>{clear();one('a0').focus();});
+event('group-switch',()=>{
+ const open=one('group-b').hidden;
+ groupB(open);usedB=true;
+ edit();
+ if(open)one('b0').focus();
+});
+event('jump',()=>{
+ showErrors=true;
+ const invalid=draw();
+ (invalid||one('summary')).focus();
+});
+event('back',()=>one('a0').focus());
+event('print',()=>{if(!draw())window.print();});
+event('download',()=>{
+ if(draw())return;
+ let url;
+ const a=document.createElement('a');
+ try{
+  const blob=new Blob(['\uFEFF'+toText(nowQuote())],{type:'text/plain;charset=utf-8'});
+  url=URL.createObjectURL(blob);a.href=url;
+  a.download='Lazyest-Grok5-'+lang+'.txt';a.hidden=true;
+  document.body.append(a);a.click();
+ }catch{one('download-error').hidden=false;}
+ finally{a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);}
+});
+let prevOpen=null;
+window.addEventListener('beforeprint',()=>{
+ if(prevOpen!==null)return;
+ prevOpen=one('breakdown').open;
+ draw();one('breakdown').open=true;
+});
+window.addEventListener('afterprint',()=>{
+ if(prevOpen!==null)one('breakdown').open=prevOpen;
+ prevOpen=null;
+});
+window.addEventListener('hashchange',begin);
+window.addEventListener('pageshow',e=>{if(e.persisted)draw();});
+one('app').hidden=false;
+begin();
+
+})();</script>
+</body>
+</html>
