@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b2fCnV+fmf/RdLW3Qjk/weDCZbKhgD/XakiRhPxGZPg='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R3SSfJ641uZ98zQ2kGWz24NERmRGr5mswQHvRMCB/iI='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -234,6 +234,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
 <p><a href="seoul.html">서울에서 보내는 이틀 · <span lang="en">Two days in Seoul</span></a></p>
 <p><a href="winter.html">한강 눈썰매장 · <span lang="en">Hangang sledding hours</span></a></p>
+<p><a href="pack-cost.html">우유 한 잔 값 · <span lang="en">Milk prices</span></a></p>
 <p><a href="tea.html">잎차와 티백 · <span lang="en">Loose tea or bags</span></a></p>
 <p><a href="label.html">미국 영양표 · <span lang="en">US food labels</span></a></p>
 <p><a href="amenities.html">신라호텔 유아 물품 · <span lang="en">Shilla baby items</span></a></p>
@@ -317,6 +318,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
+<div id="packResult" class="askLinks" hidden><a id="packLink" class="goAnswer" href="pack-cost.html" rel="noreferrer">우유 한 잔 값과 묶음 결제액 비교</a></div>
 <div id="benefitResult" class="askLinks" lang="ko" hidden><a class="goAnswer" rel="noreferrer" href="benefits.html">정부24 자동신청 · 지역별 발표와 실제 목록 대조</a><a class="moreAnswer" href="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/" rel="noreferrer">신청 절차 읽기</a></div>
 <div id="results" class="rows"></div>
 <p id="none" role="status" hidden></p>
@@ -1459,6 +1461,27 @@ function findBenefit(q,group){
  if(input==="정부24가 대신 신청하는 혜택 19개, 내 지역에 해당하는지부터 보세요"||input==="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/"||input==="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026")return true;
  return input.length<=54&&/^(?:정부24|혜택알리미|(?:(?:정부24)?(?:혜택알리미|혜택)?)?자동신청(?:공공서비스|목록|시범사업|혜택|지역)?|정부24(?:혜택|혜택알리미|자동신청혜택19개)|(?:인천|천안|광주북구)?임산부교통비|시흥시?종량제봉투|다둥이가정육아용품(?:구입비)?|강릉시?전입축하금|천사지원금|아이꿈수당|아이맘교통비)$/u.test(input.replace(/\s+/gu,''));
 }
+
+// Only exact shopping phrases and the published article. No prices or search terms in links.
+const packPhrases={"ko":["우유","우유값","우유 가격","멸균우유","우유 한 잔","우유 한 잔 값","우유 1L","200mL와 1L","장보기 계산기","우유 2+1","우유팩 비교","팩당 가격 비교","우유 배송비","우유 가격 비교","우유 단가","남기는 우유","우유 계산기","1리터 우유","멸균우유 가격 비교","대용량 우유","우유값 비교","우유 한 잔 값과 묶음 결제액 비교","우유 200mL와 1L 가격 비교 계산기 · 배송비와 남기는 양","남기는 양까지 따지면 어느 우유가 쌀까?"],"en":["milk","milk price","milk prices","milk price calculator","milk per glass","milk carton","milk carton price","leftover milk","milk pack comparison","milk 3 for 2","UHT milk","Milk prices","Compare milk prices per glass and at checkout","Milk price calculator for 200 mL and 1 L cartons with leftovers","Is a bigger carton cheaper if you leave some milk?"],"ja":["牛乳","牛乳の価格","牛乳の値段","牛乳の値段比較","牛乳代","牛乳の飲み残し","牛乳1杯","牛乳1L","牛乳の価格計算","牛乳の価格比較","牛乳1杯の値段と支払額を比較","牛乳200mLと1Lの価格比較計算機 · 送料と飲み残しを含む","飲み残しても、大きい牛乳のほうがお得？"],"zh-hans":["牛奶","牛奶价格","牛奶价格计算","每杯牛奶","牛奶比价","牛奶买二送一","剩余牛奶","牛奶喝不完","牛奶比价","比较每杯牛奶的价格和实付金额","牛奶价格计算器 · 比较200毫升和1升装，计入运费与剩余量","喝不完时，大盒牛奶还便宜吗？"],"zh-hant":["牛奶","牛奶價格","牛奶價錢","牛奶價格試算","每杯牛奶","牛奶比價","牛奶買二送一","牛奶喝不完","牛奶比價","比較每杯牛奶的價格與結帳金額","牛奶價格試算 · 比較200毫升和1公升裝，計入運費與剩餘量","喝不完時，大盒牛奶還划算嗎？"],"id":["susu","harga susu","harga susu per gelas","susu kotak","biaya susu","susu UHT","sisa susu","hitung harga susu","Harga susu","Bandingkan biaya per gelas susu dan total belanja","Kalkulator harga susu 200 mL dan 1 L termasuk ongkir dan sisa","Susu kotak besar masih lebih murah kalau bersisa?"]};
+const packRoutes={"ko":["pack-cost.html","우유 한 잔 값과 묶음 결제액 비교"],"en":["pack-cost-en.html","Compare milk prices per glass and at checkout"],"ja":["pack-cost-ja.html","牛乳1杯の値段と支払額を比較"],"zh-hans":["pack-cost-zh-hans.html","比较每杯牛奶的价格和实付金额"],"zh-hant":["pack-cost-zh-hant.html","比較每杯牛奶的價格與結帳金額"],"id":["pack-cost-id.html","Bandingkan biaya per gelas susu dan total belanja"]};
+function showMilk(q,group,lang){
+ const link=$('packLink'),box=$('packResult'),input=q.trim();
+ const clean=value=>value.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+ const langs=Object.keys(packRoutes);
+ let hit=false;
+ if(!group||group===4){
+  if(["멸균우유 200mL와 1L: 배송비·남기는 양까지 계산","https://pick.lazyest.com/ko/articles/milk-carton-portion-cost/","https://pick.lazyest.com/ko/articles/milk-carton-portion-cost"].includes(input))hit=true;
+  else if(input&&input.length<=116)hit=langs.some(k=>packPhrases[k].some(s=>clean(s)===clean(input)));
+ }
+ const inCategory=group===4&&input==='';
+ box.hidden=!(hit||inCategory);
+ const [path,label]=packRoutes[lang];
+ link.setAttribute('href',path);
+ link.lang=link.hreflang=lang;
+ link.textContent=label+' →';
+ return !box.hidden;
+}
 function result(){
  const q=$('query').value;
  const v=filter(q,category);
@@ -1491,10 +1514,11 @@ function result(){
  $('results').replaceChildren(...items.map(k=>renderEntry(k,0)));
  askResult(v,show);
  const utility=findBenefit(q,category);
+ const milk=showMilk(q,category,locale);
  $('benefitResult').hidden=!utility;
- $('none').hidden=!!v.hits.length||!!v.answer||utility;
+ $('none').hidden=!!v.hits.length||!!v.answer||utility||milk;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)));
  showBook();
 }
 let drawQr=false;
