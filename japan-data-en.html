@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AgnSL4SauPkTu1r7xqWCvCmdzhFf/WZcNVh6jbFeI/8='; style-src 'sha256-0qUKv79xsCAlrApALlpOL7/AbYvPFkLStqrgK4RrhBM='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>Japan data calculator for roaming, eSIM and shared Wi-Fi · Lazyest Guide</title>
+<meta name="description" content="Compare a 3 GB trip allowance, 3 GB per day and 5 GB shared daily in Japan. Enter each phone’s use to see when it would go over."><link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data-en.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data-en.html">
+<link rel="alternate" hreflang="zh-hant" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data-zh-hant.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data-ja.html">
+<link rel="alternate" hreflang="zh-hans" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data-zh-hans.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/japan-data-en.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Japan data calculator for roaming, eSIM and shared Wi-Fi">
+<meta property="og:description" content="Compare a 3 GB trip allowance, 3 GB per day and 5 GB shared daily in Japan. Enter each phone’s use to see when it would go over."><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/japan-data-en.html"><meta property="og:site_name" content="Lazyest Guide">
+<style>*{box-sizing:border-box;min-inline-size:0}
+:root{color-scheme:light;background:#f8f8f2;color:#183e3b;--ink:#123f3b;--deep:#103f47;--paper:#fff;--line:#c3d2cb;--dim:#415d58;--link:#075b61;--accent:#ffdc90;--hint:#e8f4ee;--edge:clamp(14px,3vw,38px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Apple SD Gothic Neo","Noto Sans",sans-serif;line-height:1.6;overflow-wrap:break-word;overflow-wrap:anywhere;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+[hidden],details:not([open])>:not(summary){display:none!important}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+:lang(en),:lang(ja),:lang(zh),:lang(id){word-break:normal}
+body,h1,h2,h3,p,dl,dt,dd,ol,li,fieldset,legend{margin:0;padding:0}
+body{background:inherit;color:var(--ink);font-size:1.0625rem}
+body.stay{--deep:#503930;--ink:#3b352d;--dim:#65584d;--line:#ddcfc1;--hint:#f6ecdf;--link:#8b3c21;--accent:#ffdea4;background:#faf7ef}
+a{color:var(--link);font-weight:670;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.21em;display:inline-flex;align-items:center;min-height:max(44px,2.75rem);min-width:44px;max-width:100%;padding-block:.45em}
+h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(1.85rem,1.2rem + 2.8vw,3.3rem);font-weight:770;letter-spacing:-.043em;margin:.2em 0}
+h2{font-size:clamp(1.35rem,1.1rem + 1.3vw,1.85rem)}
+h3{font-size:1.075em}
+p{max-width:72ch;text-wrap:pretty}
+p+p{margin-block-start:.7em}
+strong,b{font-weight:750}
+button,input,select,summary{font:inherit;line-height:1.4;color:inherit}
+button,input,select{border:1px solid #788d84;border-radius:.5rem;background:var(--paper);padding:.63rem .7rem;min-height:max(46px,2.9rem);max-width:100%;font-size:1rem}
+button,select,summary,.check{cursor:pointer;touch-action:manipulation}
+button{min-width:46px;font-weight:680;white-space:normal}
+button:disabled{opacity:.54;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a74105;outline-offset:3px;box-shadow:0 0 0 3px #fff;z-index:1}
+@media (hover:hover){
+ a:hover{color:#953611;text-decoration-thickness:.14em}
+ button:hover:not(:disabled),summary:hover{background:var(--hint)}
+ button[aria-pressed="true"]:hover:not(:disabled){outline:2px solid var(--link)}
+}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+main,footer,.headrail{max-width:71rem;width:100%;margin-inline:auto;padding-inline:var(--edge)}
+.headrail,.linkgroup,footer,.end,.over{display:flex;flex-wrap:wrap;align-items:center;gap:.18rem 1.25rem}
+.headrail{padding-block:.65rem;gap:.25rem 1rem}
+.mark{font-size:1.06em;letter-spacing:-.035em;font-weight:810;text-decoration:none;color:var(--ink);margin-right:auto;gap:.6em}
+.mark:before{content:'';width:.87em;height:.87em;flex:0 0 auto;border-radius:50% 50% 12% 50%;background:var(--deep);box-shadow:.21em -.19em 0 #efb350}
+.cross{font-size:.91em}
+summary{padding-block:.72em;min-height:max(46px,2.9rem);font-weight:700}
+details[open].language{flex:1 1 100%}
+.language{font-size:.92em}
+.language summary{text-align:end}
+.language nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 1.3rem;border-top:1px solid var(--line)}
+.intro{padding-block:clamp(1.35rem,3.2vw,2.55rem) clamp(1.1rem,2.25vw,1.7rem)}
+.over{gap:.4rem 1rem;font-weight:720;font-size:.84em;color:var(--link)}
+.over time{color:var(--dim);font-weight:520}
+.intro p{color:var(--dim);font-size:1.05em;max-width:70ch}
+.window{border-radius:1rem;box-shadow:0 7px 28px #142e2910;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;background:var(--paper);border:1px solid var(--line)}
+.inputs,.below,.empty,.headline,.ticket{padding:clamp(1rem,2.4vw,1.85rem)}
+.inputs{display:grid;gap:1.15rem}
+.result{border-top:1px solid var(--line)}
+.window:has(#stamp[aria-invalid="true"]) .result{border-color:transparent}
+.rowswitch{display:flex;flex-wrap:wrap;gap:.37rem;border-radius:.75rem;background:var(--hint);padding:.32rem}
+.rowswitch button{background:transparent;border:1px solid transparent;font-size:.95rem;flex:1 1 7.2rem}
+.rowswitch button[aria-pressed="true"],.end button{background:var(--deep);color:white}
+label,legend{display:block;font-weight:700;font-size:.96em}
+input[aria-invalid="true"]{border:2px solid #952e22}
+.hint,.disclaimer{font-size:.88em;color:var(--dim)}
+.clockinput .hint{margin-top:.55rem}
+.error:not(:empty){color:#852e1b;font-size:.96em;font-weight:650;margin-top:.4rem}
+.error:empty{margin:0}
+.twice{display:flex;flex-wrap:wrap;gap:.85rem .9rem}
+.twice label{flex:1 1 8rem}
+.twice label:first-child{flex-grow:1.25;flex-basis:10rem}
+select{display:block;width:100%;font-weight:580;margin-top:.3rem;white-space:normal}
+fieldset{border:0;display:grid;gap:.24rem}
+fieldset legend{margin-bottom:.35em}
+.check{display:flex;align-items:center;gap:.67em;min-height:max(46px,3rem);padding-block:.24rem;font-weight:540}
+.check input{flex:0 0 auto;min-height:0;inline-size:1.3em;block-size:1.3em;accent-color:var(--deep);margin:0}
+.tests{display:flex;flex-wrap:wrap;gap:.4rem .9rem;padding-top:.6rem;border-top:1px solid var(--line)}
+.tests button{border:none;background:transparent;font-size:.9em;padding-inline:.06em;text-decoration:underline;text-underline-offset:.22em;color:var(--link)}
+.empty{background:var(--hint);border-radius:0 0 .94rem .94rem}
+.empty p{margin-top:.66em}
+.ticket,.headline{background:var(--deep);color:#fff}
+.ticket,.times,.min,.fieldstep,ol,.schedule table{font-variant-numeric:tabular-nums}
+.ticket{display:grid;gap:1.15rem}
+.ticket p,.headline p{padding-top:.75rem;border-top:1px dashed #ffffff66;font-size:.93em}
+.ticket p{margin:0}
+.headline p{margin-top:.86rem}
+.below{padding-block-start:1.1rem}
+.below p,.below a{font-size:.94em}
+#carry,#selected,#next,.linkgroup{margin-block-start:.7rem}
+#carry{border-block:1px solid var(--line)}
+.end{margin:.7rem 0}
+.end span,.end button{font-size:.94em}
+#desk .hint{margin-bottom:.85em;font-size:.86em}
+#other{font-size:1em;margin-top:1.1em}
+ol{list-style:none;margin:.35em 0 .75em}
+ol li{border-bottom:1px solid var(--line);line-height:1.42;padding-block:.22em}
+#showmore,#otherCount{margin-top:.8rem;width:100%}
+#selected{margin-block:0 1.2rem}
+#selectionDetail{margin-top:.4em}
+.disclaimer{margin-top:.9rem}
+.pair{margin-block:1.6rem .4rem;padding:1.1rem clamp(1rem,2.4vw,1.85rem);display:flex;flex-wrap:wrap;gap:.65rem 2rem;align-items:center;background:var(--hint);border-radius:.85rem}
+.pair a{flex:1 1 12rem;font-size:1.12em}
+.pair p{flex:2 1 15rem;color:var(--dim);font-size:.95em}
+.observe,.appendix,.shuttle,.static{padding-block:clamp(1.35rem,3vw,2.1rem)}
+.appendix,.shuttle{border-top:1px solid var(--line)}
+.observe h2,.appendix h2,.shuttle h2{margin-bottom:.66em}
+.warning{color:#823914;padding-inline-start:.88rem;border-left:.23rem solid #e99b3d}
+.appendix h3{margin:1.4rem 0 .8rem;font-size:1.23em}
+.catalog{border-top:1px solid var(--ink)}
+.catalog>div{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);align-items:center;gap:.27rem 1.1rem;padding:.72rem 0}
+.catalog dd{font-size:.95em}
+@media(min-width:43em){
+ .catalog>div{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr) minmax(0,1.62fr)}
+ .schedules{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:53em){
+ .window{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+ .result{border-top:0;border-left:1px solid var(--line)}
+ .headline,.ticket,.empty{border-radius:0 .94rem 0 0}
+}
+@media print{
+ body{background:#fff;color:#111;font-size:11pt}
+ .inputs,.headrail,.pair,.tests,footer,#save,#receipt,#next,.linkgroup,#matcheslist,#showmore,.catalog a:after,.shuttle{display:none!important}
+ .window,.result,.schedules{display:block;box-shadow:none;border:0}
+ .headline,.ticket,.ticket strong,.ticket p,.times,.min,.dash,#day,#faster,#korean{background:white;color:#111}
+ .ticket,.headline,.below,.observe,.appendix,.intro{padding:6pt 0}
+ .ticket,.catalog>div,.choice,.below,#korean,tr{break-inside:avoid}
+ h1{font-size:18pt}h2{font-size:14pt}
+ .times{max-width:25rem}
+ .times b{font-size:22pt}
+ thead{display:table-header-group}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.data{--deep:#143a59;--ink:#132f45;--dim:#3e596b;--line:#c9d6e0;--hint:#edf4fb;--link:#0f557e;--accent:#fddb90;background:#f5f7fa}
+body.rest{--ink:#203e37;--deep:#21453c;--link:#16594b;--hint:#e7f2e9;--accent:#ffe299;background:#f9f8f1}
+#tool,#input,#result,#picks{scroll-margin-block-start:1.2rem}
+.tests{border:0;padding-top:0;gap:.5rem;margin-bottom:1rem}
+.tests button{padding:.47em .85em;font-weight:680;text-decoration:none;background:#fff;border:1px solid #82978c;border-radius:2em}
+.tests button[aria-pressed=true],.themes button[aria-pressed=true]{color:#fff;background:var(--deep);border-color:var(--deep)}
+.tests button[aria-pressed=false]:hover{background:var(--hint)}
+#input{align-content:start;gap:.96rem}
+#input input[type=search],#input input[inputmode=decimal]{display:block;margin-top:.3rem;inline-size:100%;font-variant-numeric:tabular-nums}
+#input input[inputmode=decimal]{padding:.5em .66em;font-size:1.18em;letter-spacing:.01em}
+select{overflow:hidden;text-overflow:ellipsis}
+summary{overflow-wrap:anywhere;min-inline-size:46px}
+#input .double{display:flex;flex-wrap:wrap;gap:.6rem .75rem}
+.double label{flex:1 1 8rem}
+.rest .double label{flex-basis:10rem}
+.part{background:#f7f9fb;padding:.7rem .82rem .87rem;border:1px solid #d7e2e8;border-radius:.64rem;display:grid;gap:.5rem}
+.part>p{font-size:.94em;color:var(--link);font-weight:750}
+.part label{font-size:.91em;display:flex;flex-direction:column;justify-content:space-between}
+.preview{background:var(--deep);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .8rem;color:white;border:1px solid var(--deep);text-align:start}
+.preview:after{content:'↓';color:var(--accent);font-weight:750}
+@media (hover:hover){button.preview:hover:not(:disabled){background:var(--ink)}}
+@media screen and (min-width:53em),print{.preview{display:none}}
+.part input{background:#fff}
+.flex,.local{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.53rem .9rem}
+.flex a,.local a{font-size:.94em}
+.flex button{font-size:.95em}
+#equalize{color:var(--link);border-color:var(--line)}
+.headline h2{font-size:clamp(1.37rem,1.09rem + 1.03vw,2.06rem);color:#fff}
+.headline .figure{display:block;margin-block:.14em .11em;color:var(--accent);font-size:clamp(1.85rem,1.25rem + 3vw,3.18rem);font-weight:770;letter-spacing:-.04em;line-height:1.17}
+.headline .group{display:block;font-weight:620}
+.headline .stats{margin-top:.5rem}
+.headline .stats span{display:block;font-variant-numeric:tabular-nums}
+.headline .stats p{margin-block-start:.66rem}
+.plan:first-child{border-top:0}
+.plan{padding:1.1em 0;border-top:1px solid var(--line)}
+.plan .small{font-size:.91em;font-weight:600;line-height:1.47;color:var(--dim)}
+.plan h3{text-wrap:pretty;margin-bottom:.14em}
+.plan b{display:block;font-weight:730;color:#114f5d;line-height:1.38;margin:.33em 0;font-size:1.15em}
+.plan b[data-over=true]{color:#923a19}
+.plan .warning{font-weight:620;margin-top:.7em}
+.mini{padding:.63em .83em;background:var(--hint);border-radius:.54rem;font-size:.93em;line-height:1.55;margin-top:.68rem}
+.mini p+p{margin-block-start:.27rem}
+#plans{font-variant-numeric:tabular-nums}
+#plans .figure{color:var(--deep)}
+#cut{padding:.9em 0 .2em;border-top:1px solid var(--line)}
+#cut p{line-height:1.49;margin-block-start:.35em}
+#cut strong{font-weight:700}
+#warningBox{margin-block-start:.74em;font-weight:720;color:#ffdf95}
+#warningBox:empty{display:none}
+.plan .bill{font-weight:700;color:var(--deep);margin-top:.5em}
+details.sheet{border-top:1px solid var(--line);padding-top:.45rem}
+details.sheet p+summary{margin-top:.48em}
+#current{margin-block:.4rem .8rem}
+.rest .headline .flex button{color:var(--deep);padding:.55em .8em;margin-top:.64rem}
+.rest .headline .hint{color:var(--accent);margin-top:.4rem}
+#filters>summary{padding-top:0;font-size:1.23em;line-height:1.4}
+#picks .hint{margin-top:.48rem}
+.inside{display:grid;gap:.9rem}
+.navback{text-align:end;padding-inline:1.35rem}
+.navback button{margin-bottom:1rem}
+.catalog{margin-top:.95rem}
+.credits h2{margin-bottom:.65rem}
+.rest .headline .flex a{color:#fff}
+.rest .headline .flex .back{font-size:.9em}
+.rest #pool article{font-variant-numeric:tabular-nums;margin:.4rem 0 .7rem;border-block-end:1px solid var(--line);padding-bottom:.74rem}
+.rest #pool h3{font-size:1.17em;line-height:1.45;margin:.16em 0 .36em;letter-spacing:-.024em}
+.identity,.tagrow,.coordinates{display:flex;align-items:center;gap:.33rem .54rem;flex-wrap:wrap}
+.identity{font-size:.88em;color:var(--dim)}
+.identity b{color:var(--link);font-weight:690}
+.ann{background:#ffe8c0;padding:.06em .5em;color:#63400e;border-radius:.3em;font-size:.93em}
+.tagrow{margin:.1em 0 .2em}
+.tagrow span{border-radius:.4em;padding:.15em .46em;background:var(--hint);font-size:.85em}
+.tagrow span[data-match=true]{color:#fff;background:var(--deep)}
+.itemBar{display:flex;align-items:center;gap:.33rem .84rem;flex-wrap:wrap;margin-top:.46rem}
+.itemBar button{margin-inline-start:auto;padding:.5em .9em}
+.itemBar button[aria-pressed=true]{background:var(--hint)}
+.itemBar small{color:var(--dim)}
+.themes{display:grid;gap:.52rem;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))}
+.themes button{width:100%;padding:.66em .7em;text-align:start;display:flex;align-items:center;gap:.42em;justify-content:space-between;border-radius:.65em;font-weight:620}
+.themes b{min-width:2.2em;font-variant-numeric:tabular-nums;text-align:center;font-size:.88em;background:var(--hint);padding:.09em .33em;border-radius:2rem;color:var(--deep)}
+.themes [aria-pressed=true] b{background:var(--accent)}
+#repairs{display:flex;flex-wrap:wrap;gap:.5rem;padding-block:.4rem}
+#repairs button{color:var(--link)}
+#tray{display:grid;gap:.75rem}
+#picks{padding-top:1rem;border-top:1px solid var(--line)}
+#picks h2{font-size:1.17em}
+#picks ol{margin:0}
+#picks li{padding:.7rem 0;font-size:.94em}
+#picks li>div{flex:1 1 9rem}
+#picks li strong{display:block}
+#picks li small{display:block;color:var(--dim);margin-top:.21rem}
+#picks li button{padding:.4em .7em;font-size:.91em}
+#picks li button:focus-visible{outline-offset:1px}
+#tile{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;justify-items:start;padding:.85rem;border:1px solid var(--line);border-radius:.76rem;background:#f8fbf8}
+#paper{background:#fff;max-width:100%;width:min(100%,16rem);height:auto;display:block;border:1px solid var(--line);aspect-ratio:1/1}
+#tile>label,#tile select{width:100%}
+#entryUrl{font-size:.87em;line-height:1.48}
+#full{font-weight:610}
+#limits{font-size:.88em;color:var(--dim);padding-bottom:.4em}
+#fallback p{margin-bottom:.66rem}
+.disclaimer{margin-top:1.14rem}
+.credits{padding-block:1.3rem}
+.credits a{margin-right:1em}
+footer{margin-top:1rem}
+@media screen and (min-width:53em){
+ #jump,.back{display:none}
+ #pool{max-height:76rem;overflow:auto;padding:.3rem .45rem .3rem .2rem;scrollbar-gutter:stable}
+ #pool:focus-visible{outline:3px solid #a74105;outline-offset:.22rem}
+}
+@media screen and (max-width:52.99em){
+ #input{gap:.88rem}
+ #picks.showing{background:var(--hint);padding:.87rem .7rem;border:0;border-radius:.6em}
+ .result{border-top:0}
+ .rest .headline,.data .headline,.empty{border-radius:0}
+ .headline p{padding-top:.68rem}
+}
+@media (hover:hover){
+ .rest .headline .flex a:hover{color:var(--accent)}
+ .themes button:hover:not([aria-pressed=true]),#pool button:hover{outline:1px solid var(--deep)}
+}
+@media print{
+ #picks:not(.showing),.rest .inputs>:not(#picks),.tests,#jump,.back,#showmore,.itemBar button,.rest footer,#save,#receipt,#toList,.local,#reset,#picks label,#limits,#tray button,.credits .linkgroup{display:none!important}
+ .rest .inputs{display:block;padding:0}
+ .rest .inputs:has(#picks.showing)+.result{display:none}
+ .rest #picks.showing .hint,#goTop{display:none}
+ .headline h2,.headline .figure,#warningBox{color:#111}
+ #pool{max-height:none;overflow:visible}
+ #pool article,.plan,#tile{break-inside:avoid}
+ #tile{background:#fff}#paper{width:36mm}
+}</style></head>
+<body id="top" class="data">
+<header><div class="headrail"><a href="index.html#lang.en" rel="noreferrer noopener" class="mark">lazyest Guide</a><details class="language"><summary>English</summary><nav aria-label="Language"><a href="japan-data.html" rel="noreferrer noopener" lang="ko" hreflang="ko">한국어</a><a href="japan-data-zh-hant.html" rel="noreferrer noopener" lang="zh-hant" hreflang="zh-hant">繁體中文</a><a href="japan-data-ja.html" rel="noreferrer noopener" lang="ja" hreflang="ja">日本語</a><a href="japan-data-zh-hans.html" rel="noreferrer noopener" lang="zh-hans" hreflang="zh-hans">简体中文</a><a href="japan-data-id.html" rel="noreferrer noopener" lang="id" hreflang="id">Bahasa Indonesia</a></nav></details></div></header>
+<main><div class="intro"><div class="over"><span>Korea to Japan · Mobile data</span><time datetime="2026-12-31">Checked 31 December 2026</time></div><h1>Will one heavy day use up your data?</h1><p>Two people use 10.1 GB in five days. Compare one busy day with spreading the same total evenly.</p></div>
+<div id="tool" hidden>
+<div class="tests" role="group" aria-label="Try an example"><button type="button" id="ex-surge" data-sample="surge" aria-pressed="false">Busy day 3</button><button type="button" id="ex-equal" data-sample="equal" aria-pressed="false">Same total, spread out</button><button type="button" id="ex-away" data-sample="away" aria-pressed="false">Travelling apart</button><button type="button" id="ex-solo" data-sample="solo" aria-pressed="false">Three days solo</button></div>
+<div class="error" id="invalid" role="status" hidden></div>
+<div class="window">
+<div class="inputs" id="input" tabindex="-1">
+<button id="quick" class="preview" type="button"></button>
+<h2>Your data plan</h2><div class="double"><label id="daysLabel" for="days">Days online<select autocomplete="off" id="days"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></label><label id="sizeLabel" for="size">Phones<select autocomplete="off" id="size"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label></div>
+<label id="oddLabel" for="odd">One day with different use<select autocomplete="off" id="odd"></select></label>
+<p class="hint">Enter GB per day. You can set one day separately. All other days repeat the same amounts.</p>
+<fieldset hidden class="part" id="p1" aria-labelledby="name1"><p id="name1">Phone 1</p>
+<div class="double"><label id="regular1" for="r1">Each other day · GB<input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="r1"></label>
+<label for="h1"><span id="peak1">One day with different use</span><input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="h1"></label></div></fieldset><fieldset hidden class="part" id="p2" aria-labelledby="name2"><p id="name2">Phone 2</p>
+<div class="double"><label id="regular2" for="r2">Each other day · GB<input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="r2"></label>
+<label for="h2"><span id="peak2">One day with different use</span><input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="h2"></label></div></fieldset><fieldset hidden class="part" id="p3" aria-labelledby="name3"><p id="name3">Phone 3</p>
+<div class="double"><label id="regular3" for="r3">Each other day · GB<input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="r3"></label>
+<label for="h3"><span id="peak3">One day with different use</span><input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="h3"></label></div></fieldset><fieldset hidden class="part" id="p4" aria-labelledby="name4"><p id="name4">Phone 4</p>
+<div class="double"><label id="regular4" for="r4">Each other day · GB<input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="r4"></label>
+<label for="h4"><span id="peak4">One day with different use</span><input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="h4"></label></div></fieldset><fieldset hidden class="part" id="p5" aria-labelledby="name5"><p id="name5">Phone 5</p>
+<div class="double"><label id="regular5" for="r5">Each other day · GB<input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="r5"></label>
+<label for="h5"><span id="peak5">One day with different use</span><input autocomplete="off" type="text" aria-describedby="error" inputmode="decimal" id="h5"></label></div></fieldset>
+<div><div class="flex"><button type="button" id="equalize">Use this every day</button><button type="button" id="jump">Go to results ↓</button></div><div class="hint" role="status" id="copied"></div><div class="error" role="alert" id="error"></div></div>
+<label class="check" for="apart" id="together"><input type="checkbox" id="apart" autocomplete="off"><span>We need data at the same time in different places</span></label>
+<details class="sheet"><summary>Extra Egg rental days</summary><label id="extraLabel" for="extra">Extra Egg rental days<select autocomplete="off" id="extra"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><p class="hint">Count days from pickup through return that are outside the days online above, even if you use no data.</p></details>
+<p class="hint">Your entries stay on this page. Saving creates a text file on your device.</p>
+</div>
+<div class="result" id="result" tabindex="-1">
+<div class="sr" role="status" aria-atomic="true" id="summary"></div>
+<div class="empty" id="needed" hidden></div>
+<div id="readout" hidden>
+<div class="headline"><h2>Against the base allowance</h2>
+<span class="figure" id="usage"></span><span class="group" id="basis"></span>
+<div class="stats"><p><span id="highSum"></span><span id="lowSum"></span></p></div><p id="warningBox" hidden></p></div>
+<div class="below"><div id="plans"></div>
+<section id="cut"><h3>Trip totals by phone</h3><div id="totals"></div>
+<p class="hint">Speed may drop past the allowance. Overages shown here sum data across the trip. They do not indicate fees or loss of access.</p></section>
+<div class="end"><button type="button" id="save" disabled>Save a text note</button><span role="status" id="receipt"></span></div></div></div>
+<div class="navback"><button type="button" id="back" class="back">↑ Change inputs</button></div>
+</div></div>
+</div>
+<div class="static" id="fallback"><p>If two phones use 3.2 and 2.1 GB on day 3, they total 5.3 GB. The first goes 0.2 GB over its daily eSIM allowance. Together they exceed one Egg’s daily allowance by 0.3 GB.</p></div>
+<p class="disclaimer">These are estimates. Check eligibility, days, start and reset times, prices and call terms with each provider.</p>
+<section class="appendix"><h2>What the estimate assumes</h2><p>This example uses standard plans for the same number of days in Japan. Each phone gets its own roaming line or eSIM. The whole group shares one Egg.</p><dl class="catalog">
+<div><dt><strong>SKT baro 3GB</strong></dt><dd>3 GB per line for the trip</dd><dd><p>One SKT line costs KRW 29,000 for up to 30 days. This counts the base data only, excluding the free 1 GB refill, youth offers and family roaming. Speed drops to at most 400 kbps after the allowance.</p><div class="linkgroup"><a href="https://m.tworld.co.kr/product/callplan?prod_id=NA00007668" rel="noreferrer noopener">SKT baro 3GB ↗</a></div></dd></div>
+<div><dt><strong>Sakura Mobile 3GB/day</strong></dt><dd>3 GB per device each day</dd><dd><p>Data only. Above 3 GB, speed drops to 200 kbps until midnight in Japan. Your term starts on installation. Check that the phone is unlocked and supports this eSIM. Install on a stable connection after arriving in Japan. Check the price for your duration.</p><div class="linkgroup"><a href="https://www.sakuramobile.jp/travel/esim/" rel="noreferrer noopener">Sakura Mobile 3GB/day ↗</a><a href="https://www.sakuramobile.jp/info/setting/travel-esim/" rel="noreferrer noopener">When to install ↗</a><a href="https://www.sakuramobile.jp/info/compatibility/travel/" rel="noreferrer noopener">Device compatibility ↗</a></div></dd></div>
+<div><dt><strong>KT Japan Egg</strong></dt><dd>5 GB per day for the whole group</dd><dd><p>Standard Japan Egg rental costs KRW 3,300 a day including VAT. Japan is excluded from the free rental day offer. Beyond 5 GB in a day, speed is capped at 1 Mbps.</p><div class="linkgroup"><a href="https://m.globalroaming.kt.com/product/data/ore" rel="noreferrer noopener">KT Japan Egg ↗</a></div></dd></div>
+</dl></section>
+<section class="credits"><h2>Check the sources</h2>
+<div class="linkgroup"><a href="https://pick.lazyest.com/en/articles/japan-mobile-data-options/" rel="noreferrer noopener">Read the mobile data guide ↗</a></div></section>
+</main><footer><a href="index.html#lang.en" rel="noreferrer noopener">Guide</a><a href="https://lazyest.com/en/hotel-bags" rel="noreferrer noopener">At a hotel in Japan ↗</a><a href="korea-rest-en.html" rel="noreferrer noopener">Korea · 88 wellness destinations for 2027 ↗</a><button type="button" id="goTop">Back to top ↑</button></footer>
+<script>(()=>{
+'use strict';
+const profiles={
+ surge:{days:5,size:2,odd:3,extra:0,separate:false,regular:[60,60],peak:[320,210]},
+ equal:{days:5,size:2,odd:3,extra:0,separate:false,regular:[112,90],peak:[112,90]},
+ away:{days:4,size:2,odd:2,extra:2,separate:true,regular:[75,75],peak:[75,75]},
+ solo:{days:3,size:1,odd:1,extra:0,separate:false,regular:[50],peak:[200]}
+};
+function unit(raw){
+ if(typeof raw!=='string'||raw.length>12)return null;
+ const s=raw.trim().replace(/[０-９]/g,k=>String.fromCharCode(k.charCodeAt(0)-65248)).replace(/[，,．]/g,'.');
+ if(!/^(?:[0-9]{1,2}(?:\.[0-9]{1,2})?|\.[0-9]{1,2})$/.test(s))return null;
+ const [i,t='']=s.split('.'),v=Number(i)*100+Number(t.padEnd(2,'0'));
+ return v<=5000?v:null;
+}
+function fmt(n,lang){
+ const i=Math.floor(n/100),f=String(n%100).padStart(2,'0').replace(/0+$/,'');
+ return String(i)+(f?((lang==='id'?',':'.')+f):'');
+}
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+function bucket(xs,max,total){
+ let seen=0,miss=0,first=0,times=0,highest=0;
+ for(let i=0;i<xs.length;i++){
+  const x=xs[i],before=total?seen:0;
+  seen+=x;highest=Math.max(highest,x);
+  const over=Math.min(x,Math.max(0,before+x-max));
+  if(over>0){if(!first)first=i+1;times++;miss+=over}
+ }
+ return {first,miss,times,highest,used:seen};
+}
+function plan(input){
+ if(!input||typeof input!=='object')return null;
+ const {days,size,odd,extra,separate,regular,peak}=input;
+ const within=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+ const valid=arr=>Array.isArray(arr)&&arr.length===size&&Array.from(arr).every(n=>within(n,0,5000));
+ if(!within(days,1,30)||!within(size,1,5)||!within(extra,0,7)||!within(odd,1,days)||typeof separate!=='boolean'||!valid(regular)||!valid(peak))return null;
+ const daily=Array.from({length:days},(_,d)=>d+1===odd?peak:regular);
+ const totals=daily.map(sum),pooled=bucket(totals,500,false),each=regular.map((v,i)=>{
+  const loads=daily.map(n=>n[i]);
+  return {trip:bucket(loads,300,true),one:bucket(loads,300,false)};
+ });
+ function combine(key){
+  const list=each.map(v=>v[key]),ids=list.map((v,i)=>v.miss?i+1:0).filter(Boolean);
+  return {over:sum(list.map(v=>v.miss)),first:ids.length?Math.min(...list.filter(v=>v.first).map(v=>v.first)):0,ids};
+ }
+ return {totals,pooled,each,baro:combine('trip'),sakura:combine('one'),
+  billDays:days+extra,bill:(days+extra)*3300,split:size>1&&separate,caution:size>=4,normal:days>1?sum(regular):null,
+  top:sum(peak),daysAbove:totals.map((v,i)=>v>500?i+1:0).filter(Boolean)};
+}
+const lang="en",words={"guide":"Guide","language":"Language","checked":"Checked 31 December 2026","top":"Back to top","saved":"Text file requested. Check your downloads.","sorry":"Couldn’t save. Copy the note on screen.","examples":"Try an example","more":"Show more","save":"Save a text note","sources":"Check the sources","textonly":"Your entries stay on this page. Saving creates a text file on your device.","korean":"Korean","english":"English","change":"Change inputs","see":"Go to results","title":"Japan data calculator for roaming, eSIM and shared Wi-Fi","h":"Will one heavy day use up your data?","desc":"Compare a 3 GB trip allowance, 3 GB per day and 5 GB shared daily in Japan. Enter each phone’s use to see when it would go over.","tag":"Korea to Japan · Mobile data","lead":"Two people use 10.1 GB in five days. Compare one busy day with spreading the same total evenly.","surge":"Busy day 3","equal":"Same total, spread out","away":"Travelling apart","solo":"Three days solo","settings":"Your data plan","days":"Days online","size":"Phones","individual":"Phone {}","odd":"One day with different use","one":"Day {}","regular":"Each other day","allSame":"Use this every day","copied":"The selected day now matches the other days.","how":"Enter GB per day. You can set one day separately. All other days repeat the same amounts.","mistake":"Enter 0 to 50 GB in each marked field, with up to two decimal places.","separate":"We need data at the same time in different places","extra":"Extra Egg rental days","extraHint":"Count days from pickup through return that are outside the days online above, even if you use no data.","result":"Against the base allowance","together":"{} phones · {} days in total","duration":"{} days","numberOf":"{} phones","unit1":"One phone","unitDay":"One day","scopeA":"3 GB per line for the trip","scopeB":"3 GB per device each day","scopeC":"5 GB per day for the whole group","ok":"Within the allowance","firstOver":"First over on {}","countDays":"Days over the limit · {}","summary":"{} · {} of 3 plans over the limit","excess":"{} over","totalOver":"Total beyond the allowance on this trip · {}","at":"{} total · {}","other":"Other days · {} per day","tot":"Trip totals by phone","limits":"Speed may drop past the allowance. Overages shown here sum data across the trip. They do not indicate fees or loss of access.","splitWarning":"One Egg cannot cover two separate locations. Arrange a separate connection for anyone travelling apart.","many":"KT allows up to five devices at once and recommends up to three for stability.","bill":"{} days from pickup through return × KRW 3,300 = KRW {}","plan":"What the estimate assumes","why":"This example uses standard plans for the same number of days in Japan. Each phone gets its own roaming line or eSIM. The whole group shares one Egg.","baro":"One SKT line costs KRW 29,000 for up to 30 days. This counts the base data only, excluding the free 1 GB refill, youth offers and family roaming. Speed drops to at most 400 kbps after the allowance.","sakura":"Data only. Above 3 GB, speed drops to 200 kbps until midnight in Japan. Your term starts on installation. Check that the phone is unlocked and supports this eSIM. Install on a stable connection after arriving in Japan. Check the price for your duration.","egg":"Standard Japan Egg rental costs KRW 3,300 a day including VAT. Japan is excluded from the free rental day offer. Beyond 5 GB in a day, speed is capped at 1 Mbps.","verify":"These are estimates. Check eligibility, days, start and reset times, prices and call terms with each provider.","setup":"When to install","compatible":"Device compatibility","read":"Read the mobile data guide","next":"At a hotel in Japan","fallback":"If two phones use 3.2 and 2.1 GB on day 3, they total 5.3 GB. The first goes 0.2 GB over its daily eSIM allowance. Together they exceed one Egg’s daily allowance by 0.3 GB."},data={"name":"japan-data","samples":["surge","equal","away","solo"],"sourceUrls":["https://pick.lazyest.com/en/articles/japan-mobile-data-options/","https://m.tworld.co.kr/product/callplan?prod_id=NA00007668","https://m.globalroaming.kt.com/product/data/ore","https://www.sakuramobile.jp/travel/esim/","https://www.sakuramobile.jp/info/setting/travel-esim/","https://www.sakuramobile.jp/info/compatibility/travel/"],"providers":["SKT baro 3GB","Sakura Mobile 3GB/day","KT Japan Egg"]};
+const $=id=>document.getElementById(id);
+const set=(id,v)=>{$(id).textContent=v};
+const key=(id,active)=>$(id).setAttribute('aria-pressed',String(active));
+const on=(id,fn,event='click')=>$(id).addEventListener(event,fn);
+const el=(tag,text,cls)=>{
+ const n=document.createElement(tag);
+ if(text!==undefined)n.textContent=text;
+ if(cls)n.className=cls;
+ return n;
+};
+const phrase=(k,...args)=>args.reduce((s,v)=>s.replace('{}',String(v)),words[k]);
+const present=(id,msg)=>{
+ const n=$(id);
+ if(!n.hidden&&n.textContent===msg)return;
+ n.textContent=msg||'';n.hidden=!msg;
+};
+const option=(v,txt)=>{const n=el('option',txt);n.value=String(v);return n};
+const number=(n)=>n.toLocaleString(lang);
+function jump(id){
+ const n=$(id);
+ n.focus({preventScroll:true});n.scrollIntoView({block:'start'});
+}
+let note='';
+function memo(lines){
+ note=lines?['Lazyest Guide · '+words.title,words.checked,'',...lines,''].join('\n'):'';
+ set('receipt','');
+ $('save').disabled=!note;
+}
+on('save',()=>{
+ if(!note)return;
+ let href;
+ try{
+  const tag=document.createElement('a');
+  href=URL.createObjectURL(new Blob(['\ufeff',note],{type:'text/plain;charset=utf-8'}));
+  tag.download='lazyest-'+data.name+'-'+lang+'.txt';
+  tag.href=href;document.body.appendChild(tag);tag.click();tag.remove();
+  set('receipt',words.saved);
+ }catch(e){set('receipt',words.sorry)}
+ finally{if(href)setTimeout(()=>URL.revokeObjectURL(href),45000)}
+});
+function highlight(name){
+ for(const k of data.samples)key('ex-'+k,name===k);
+}
+function showTool(){
+ on('goTop',()=>jump('top'));$('top').tabIndex=-1;
+ on('quick',()=>jump('result'));on('jump',()=>jump('result'));
+ on('back',()=>jump('input'));
+ $('tool').hidden=false;$('fallback').hidden=true;
+}
+const gb=v=>fmt(v,lang)+' GB';
+const nth=v=>phrase('one',v);
+const who=v=>phrase('individual',v);
+const fee=v=>number(v);
+const visible=()=>Number($('size').value);
+const span=()=>Number($('days').value);
+function drawDay(odd){
+ $('odd').replaceChildren(...Array.from({length:span()},(_,i)=>option(i+1,nth(i+1))));
+ $('odd').value=String(Math.max(1,Math.min(odd,span())));
+ $('oddLabel').hidden=span()===1;
+}
+function render(){
+ memo(null);
+ const size=visible(),days=span(),odd=Number($('odd').value),regular=[],peak=[];
+ set('copied','');
+ $('together').hidden=size===1;
+ $('equalize').hidden=days===1;
+ for(let i=1;i<=5;i++){
+  const p=$('p'+i),a=$('r'+i),b=$('h'+i),ok=i<=size;
+  p.hidden=!ok;
+  $('regular'+i).hidden=days===1;
+  set('peak'+i,(days===1?words.unitDay:nth(odd))+' · GB');
+  a.disabled=!ok||days===1;b.disabled=!ok;
+  const rv=unit(a.value),pv=unit(b.value);
+  a.setAttribute('aria-invalid',String(!a.disabled&&rv===null));
+  b.setAttribute('aria-invalid',String(!b.disabled&&pv===null));
+  if(ok){regular.push(days===1?pv:rv);peak.push(pv)}
+ }
+ const input={size,days,odd,extra:Number($('extra').value),separate:size>1&&$('apart').checked,regular,peak};
+ const x=plan(input);
+ $('readout').hidden=!x;
+ present('error',x?'':words.mistake);
+ present('needed',x?'':words.mistake);
+ if(!x){
+  $('plans').replaceChildren();$('totals').replaceChildren();set('summary','');set('usage','');set('warningBox','');set('quick',words.mistake);
+  return;
+ }
+ set('quick',phrase('summary',gb(x.pooled.used),[x.baro.over,x.sakura.over,x.pooled.miss].filter(v=>v>0).length));
+ const title=size===1?words.unit1+' · '+(days===1?words.unitDay:phrase('duration',days)):
+   days===1?phrase('numberOf',size)+' · '+words.unitDay:phrase('together',size,days);
+ set('basis',title);set('usage',gb(x.pooled.used));
+ const heavy=phrase('at',nth(odd),gb(x.top)),base=days>1?phrase('other',gb(x.normal)):'';
+ set('highSum',heavy);present('lowSum',base);
+ present('warningBox',x.split?words.splitWarning:x.caution?words.many:'');
+ const lines=[title+' · '+gb(x.pooled.used),heavy,...(days>1?[base]:[]),...(x.split?[words.splitWarning]:[]),...(x.caution?[words.many]:[]),''];
+ $('totals').replaceChildren();
+ for(let i=0;i<size;i++){
+  const line=who(i+1)+' · '+gb(x.each[i].trip.used);
+  const area=el('div',undefined,'flex');
+  area.append(el('strong',who(i+1)),el('span',gb(x.each[i].trip.used)));
+  $('totals').append(area);
+  lines.push(line+' · '+nth(odd)+' '+gb(peak[i])+(days>1?' · '+phrase('other',gb(regular[i])):''));
+ }
+ $('plans').replaceChildren();
+ const headline=[];
+ for(const [name,label,allow,calc] of [['baro',data.providers[0],words.scopeA,'trip'],['sakura',data.providers[1],words.scopeB,'one'],['egg',data.providers[2],words.scopeC,null]]){
+  const v=calc?x[name]:x.pooled;
+  const over=calc?v.over:v.miss;
+  const section=el('article',undefined,'plan');
+  section.id='result-'+name;
+  const report=over?phrase('firstOver',nth(v.first)):words.ok;
+  const main=el('b',report);
+  main.setAttribute('data-over',String(!!over));
+  section.append(el('h3',label),el('p',allow,'small'),main);
+  lines.push('',label,allow,report);
+  headline.push(label+' · '+report);
+  if(over){
+   const detail=phrase('totalOver',gb(over));
+   section.append(el('p',detail));lines.push(detail);
+   if(name!=='baro'){
+    const daysOver=calc?(days-1)*Number(regular.some(z=>z>300))+Number(peak.some(z=>z>300)):x.pooled.times;
+    const count=phrase('countDays',daysOver);
+    section.append(el('p',count,'small'));lines.push(count);
+   }
+   if(calc&&size>1){
+    const chips=el('div',undefined,'mini');
+    for(let i=0;i<size;i++){
+     const row=x.each[i][calc];
+     const q=who(i+1)+' · '+(row.miss?phrase('excess',gb(row.miss))+' · '+phrase('firstOver',nth(row.first)):words.ok);
+     chips.append(el('p',q));lines.push(q);
+    }
+    section.append(chips);
+   }
+  }
+  if(name==='egg'){
+   const bill=phrase('bill',x.billDays,fee(x.bill));
+   section.append(el('p',bill,'bill'));lines.push(bill);
+   if(x.split)section.append(el('p',words.splitWarning,'warning'));
+   if(x.caution)section.append(el('p',words.many,'warning'));
+  }
+  $('plans').append(section);
+ }
+ set('summary',gb(x.pooled.used)+' · '+headline.join(' · ')+(x.split?' · '+words.splitWarning:''));
+ lines.push('',words.limits,words.why,words.baro,words.sakura,words.egg,words.verify,'',...data.sourceUrls);
+ memo(lines);
+}
+function loadPreset(k){
+ const v=profiles[k];
+ $('days').value=String(v.days);$('size').value=String(v.size);$('extra').value=String(v.extra);
+ $('apart').checked=v.separate;drawDay(v.odd);
+ for(let i=1;i<=5;i++){
+  $('r'+i).value=fmt(v.regular[i-1]??60,lang);
+  $('h'+i).value=fmt(v.peak[i-1]??60,lang);
+ }
+ highlight(k);render();
+}
+function updated(){
+ highlight('');render();
+}
+on('days',()=>{drawDay(Number($('odd').value));updated()},'change');
+for(const k of ['size','extra','odd','apart'])on(k,updated,'change');
+for(let n=1;n<=5;n++)for(const k of ['r','h'])on(k+n,updated,'input');
+on('equalize',()=>{
+ if(span()===1)return;
+ for(let i=1;i<=visible();i++)$('h'+i).value=$('r'+i).value;
+ updated();if(!$('readout').hidden)set('copied',words.copied);
+});
+for(const k of data.samples)on('ex-'+k,()=>loadPreset(k));
+const readPreset=()=>loadPreset(data.samples.includes(location.hash.slice(1))?location.hash.slice(1):'surge');
+window.addEventListener('hashchange',readPreset);
+readPreset();showTool();
+})();</script></body></html>
