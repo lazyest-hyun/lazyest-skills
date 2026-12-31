@@ -22,6 +22,16 @@ class ManualLinks(unittest.TestCase):
     def test_language_and_list_examples(self):
         start = targets((ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertCountEqual(start, [f"#lang.{code}" for code in LANGUAGES] + [
+            "meeting-2027.html#w1.sel.lax.us.0106.1700.asia.30.0",
+            "meeting-2027-en.html#w1.sel.lax.us.0106.1700.asia.30.0",
+            "data-center.html#power",
+            "data-center-en.html#power",
+            "hangul.html",
+            "hangul-en.html",
+            "card.html#c4.ko.en.3456",
+            "card.html#c4.ko.en.m6",
+            "#v4.en.3456",
+            "card.html#c4.en.ko.m6",
             "jeju-bus.html#afternoon", "jeju-stay.html#four", "jeju-bus-en.html#afternoon",
             "jeju-stay-en.html#four", "korea-rest.html#jeju", "korea-rest-en.html#jeju",
             "japan-data.html#surge", "japan-data-en.html#surge", "palaces.html#family",
@@ -40,6 +50,11 @@ class ManualLinks(unittest.TestCase):
         ])
         guide = targets((GUIDE / "SKILL.md").read_text(encoding="utf-8"))
         self.assertEqual(guide, [
+            "card.html#c4.ko.en.3456",
+            "meeting-2027-en.html#w1.sel.lax.us.0106.1700.asia.30.0",
+            "data-center-en.html#power",
+            "hangul-en.html",
+            "card.html#c4.en.ko.m6",
             "jeju-bus-en.html#afternoon", "jeju-stay-en.html#four", "korea-rest-en.html#jeju",
             "japan-data-en.html#surge", "palaces-en.html#family", "card.html#c3.ko.ja.v2",
             "", "#v1.ko.jg", "jeonju.html#en", "luggage.html#en.ja",
@@ -68,7 +83,13 @@ class ManualLinks(unittest.TestCase):
             tail = ".html" if code == "ko" else f"-{code}.html"
             for item in ("palaces", "jeju-bus", "jeju-stay", "japan-data", "korea-rest"):
                 self.assertEqual(targets(section).count(item + tail), 2 if item in ("palaces", "korea-rest") else 1)
-            self.assertEqual(section.count("https://pulse.lazyest.com/"), 2)
+            self.assertEqual(section.count("https://pulse.lazyest.com/"), 4 if code in ("ko", "en") else 2)
+            self.assertEqual(targets(section).count("meeting-2027" + tail), 1)
+            other = ".html" if code == "ko" else "-en.html"
+            self.assertEqual(targets(section).count("hangul" + other), 1)
+            self.assertEqual(targets(section).count("data-center" + other),
+                             2 if code in ("ko", "en") else 1)
+            self.assertEqual(section.count("https://lazyest-hyun.github.io/lazyest-qa/screen-diff" + other), 1)
 
     def test_travel_printout(self):
         pdf = GUIDE / "assets/Travel-QR.pdf"

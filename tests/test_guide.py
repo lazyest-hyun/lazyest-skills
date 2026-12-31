@@ -28,12 +28,71 @@ def run(data, *args):
 
 
 class GuideTest(unittest.TestCase):
+    def test_weekly_calls_and_page_numbers(self):
+        stamp = "seoul-la-recurring-meeting-dst-2027"
+        call = article("ko", stamp)
+        docs = [u for u, topic in guide.PULSE.items() if topic.startswith("data-center-")]
+        self.assertEqual(len(docs), 2)
+        for lang in guide.LANGUAGES:
+            result = guide.resolve(call, lang, guide_list=True)
+            self.assertEqual(result["guide_list"]["url"], guide.WEB + f"#v4.{lang}.3")
+            row, = result["articles"]
+            self.assertEqual(row["article"], call)
+            self.assertEqual(row["article_language"], "ko")
+            self.assertEqual(row["tool_only"], lang != "ko")
+            tail = ".html" if lang == "ko" else f"-{lang}.html"
+            self.assertEqual(row["actions"][0]["url"], guide.WEB + "meeting-2027" + tail)
+            for u in docs:
+                if lang in ("en", "ko"):
+                    row, = guide.resolve(u, lang)["articles"]
+                    self.assertEqual(row["article"], u)
+                    self.assertEqual(row["actions"][0]["url"], guide.WEB + "data-center" + tail)
+                else:
+                    with self.assertRaisesRegex(guide.LookupIssue, "no_matching_tool"):
+                        guide.resolve(u, lang)
+            if lang != "ko":
+                with self.assertRaisesRegex(guide.LookupIssue, "unlisted_address"):
+                    guide.resolve(article(lang, stamp))
+        seq = [docs[0], call, docs[1]]
+        data = guide.resolve("\n".join(seq), "en", "ja", True)
+        self.assertEqual([a["source"] for a in data["articles"]], seq)
+        self.assertIsNone(data["bundle"])
+        self.assertEqual(data["card"]["url"], guide.WEB + "card.html#c4.en.ja.43")
+        self.assertEqual(data["card"]["right"]["korean_tools"], [1])
+        self.assertEqual(data["guide_list"]["article_positions"], [1, 2, 1])
+        for u in seq:
+            for tail in ["/", "?email=test", "#err", " more"]:
+                with self.assertRaisesRegex(guide.LookupIssue, "unlisted_address"):
+                    guide.resolve(u + tail)
+
+    def test_work_card_and_direct_links(self):
+        ids = ["meeting", "data-center", "hangul", "screen-diff"]
+        for lang in guide.LANGUAGES:
+            for key, phrase in zip(ids, ["weekly meetings", "26-260", "한영 오타", "스크린샷 비교"]):
+                self.assertIn(key, {t["id"] for t in guide.browse(lang, phrase)["tasks"]})
+            peer = "en" if lang == "ko" else "ko"
+            data = guide.task_list("\n".join(ids), peer, lang)
+            self.assertEqual(data["card"]["url"], guide.WEB + f"card.html#c4.{peer}.{lang}.3456")
+            side = data["card"]["right"]
+            self.assertEqual(side["korean_tools"], [] if lang in ("ko", "en") else [2, 3, 4])
+            self.assertEqual(data["guide_list"]["url"], guide.WEB + f"#v4.{peer}.3456")
+            tasks = data["guide_list"]["tasks"]
+            suffix = ".html" if peer == "ko" else "-en.html"
+            self.assertEqual(tasks[2]["actions"][0]["url"], guide.WEB + "hangul" + suffix)
+            self.assertEqual(tasks[3]["actions"][0]["url"],
+                             "https://lazyest-hyun.github.io/lazyest-qa/screen-diff" + suffix)
+        self.assertEqual(guide.task_list("screenshot\nscreen-diff", "ko", "en")["card"]["url"],
+                         guide.WEB + "card.html#c4.ko.en.m6")
+        for unsafe in ["26-260", "dkssud", "meeting?start=1", "https://example.invalid"]:
+            with self.assertRaisesRegex(guide.LookupIssue, "unknown_task"):
+                guide.task_list(unsafe, "en")
+
     def test_real_catalog(self):
         rows = guide.catalog()
-        self.assertEqual(len(rows), 106)
-        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 115)
+        self.assertEqual(len(rows), 109)
+        self.assertEqual(sum(len(v["actions"]) for v in rows.values()), 118)
         self.assertEqual(Counter(x["language"] for x in rows.values()),
-                         {lang: 31 if lang == "ko" else 15 for lang in guide.LANGUAGES})
+                         {lang: 34 if lang == "ko" else 15 for lang in guide.LANGUAGES})
         for url, row in rows.items():
             data = guide.resolve(url.rstrip("/"))
             self.assertIsNone(data["bundle"])
@@ -214,9 +273,13 @@ class GuideTest(unittest.TestCase):
 
     def test_tools_without_an_article_in_that_language(self):
         entries, links = guide.indexes()
-        self.assertEqual(len(links), 168)
-        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 182)
-        self.assertEqual(sum(v["tool_only"] for v in links.values()), 27 + 7 * (len(guide.LANGUAGES) - 1))
+        original = {k: v for k, v in links.items() if k[0] not in guide.WORK_PAGES}
+        self.assertEqual(len(original), 168)
+        self.assertEqual(sum(len(r["actions"]) for r in original.values()), 182)
+        self.assertEqual(sum(r["tool_only"] for r in original.values()), 62)
+        self.assertEqual(len(links), 168 + 6 + 2 * 2)
+        self.assertEqual(sum(len(v["actions"]) for v in links.values()), 182 + 10)
+        self.assertEqual(sum(v["tool_only"] for v in links.values()), 62 + 5 + 2)
         source = article("ko", REDACT)
         item = guide.resolve(source, "en")["articles"][0]
         self.assertEqual(item["article_language"], "ko")
@@ -277,7 +340,7 @@ class GuideTest(unittest.TestCase):
         fees = article("ko", "palace-tickets-family")
         jeju = article("ja", "jeju-east-coast-stay")
         mobile = article("ko", "japan-mobile-data-options")
-        story, source = guide.PULSE
+        story, source = [url for url, topic in guide.PULSE.items() if topic.startswith("wellness-")]
         items = [palace, jeju, fees, story, mobile, source]
         for lang in guide.LANGUAGES:
             other = "ja" if lang == "ko" else "ko"
@@ -306,8 +369,8 @@ class GuideTest(unittest.TestCase):
     def test_task_discovery_does_not_auto_choose(self):
         for lang in guide.LANGUAGES:
             items = guide.browse(lang)["tasks"]
-            self.assertEqual(len(items), 28)
-            self.assertEqual(len({v["id"] for v in items}), 28)
+            self.assertEqual(len(items), 32)
+            self.assertEqual(len({v["id"] for v in items}), 32)
             for row in items:
                 exact = guide.browse(lang, row["name"])["tasks"]
                 self.assertIn(row, exact)
@@ -368,7 +431,7 @@ class GuideTest(unittest.TestCase):
         self.assertEqual([x["id"] for x in json.loads(q.stdout)["tasks"]], ["jeju"])
         group = run(b"jeju\nwellness\n", "--lang", "ko", "--tasks", "--card-lang", "ja")
         self.assertEqual(json.loads(group.stdout)["card"]["url"], guide.WEB + "card.html#c3.ko.ja.v2")
-        self.assertEqual(len(json.loads(run(b"", "--browse", "--lang", "id").stdout)["tasks"]), 28)
+        self.assertEqual(len(json.loads(run(b"", "--browse", "--lang", "id").stdout)["tasks"]), 32)
 
 
 if __name__ == "__main__":

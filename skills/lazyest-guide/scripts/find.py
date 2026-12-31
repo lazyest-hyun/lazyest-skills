@@ -10,7 +10,7 @@ from pathlib import Path
 
 LANGUAGES = ("ko", "en", "zh-hant", "ja", "zh-hans", "id")
 CATALOG = Path(__file__).resolve().parents[1] / "references" / "links.md"
-DIGEST = "0cc24c6eb15a95ec9c2a642eb78523a02db73df94b815b81ecbed509b5635beb"
+DIGEST = "31432d6e86bd32f40da95aa174f06685eb196d76238b200949d8145728456fc1"
 AS_OF = "2026-12-30"
 JEONJU = "jeonju-hanok-stay-location"
 GUIDE = (
@@ -37,6 +37,8 @@ LINK = re.compile(r"\[([^\[\]\r\n]+)\]\((https://[^\s()]+)\)")
 PULSE = {
     "https://pulse.lazyest.com/curations/issue-96fd3b1fd6ab3e509a81/": "wellness-jeju",
     "https://pulse.lazyest.com/posts/4fdf1d0cd0833474fc4180b/": "wellness-korea",
+    "https://pulse.lazyest.com/curations/issue-069fb678038e8a5ef168/": "data-center-pages",
+    "https://pulse.lazyest.com/posts/3e4ad65433a10400a4e6c14/": "data-center-release",
 }
 TRAVEL_PAGES = {
     "palace-tickets-family": ("z", ("palaces",)),
@@ -45,6 +47,18 @@ TRAVEL_PAGES = {
     "japan-mobile-data-options": ("1", ("japan-data",)),
     "wellness-jeju": ("2", ("korea-rest",)),
     "wellness-korea": ("2", ("korea-rest",)),
+}
+# These three public articles are in Korean. Column two stays in Korean.
+WORK_PAGES = {
+    "seoul-la-recurring-meeting-dst-2027": ("3", "meeting-2027", LANGUAGES),
+    "data-center-pages": ("4", "data-center", ("ko", "en")),
+    "data-center-release": ("4", "data-center", ("ko", "en")),
+}
+DIRECT = {
+    "5": (WEB, "hangul", "한영 오타 변환하기 · dkssud → 안녕",
+          "Fix a Korean keyboard mix-up · dkssud → 안녕"),
+    "6": ("https://lazyest-hyun.github.io/lazyest-qa/", "screen-diff",
+          "화면 두 장에서 바뀐 부분 찾기", "Find changes between two screenshots"),
 }
 # Only plain, single tools with a lossless public toolbox key are eligible.
 KEYS = {
@@ -77,6 +91,7 @@ CARD_CODES = {
     **{key: pair[0] for key, pair in TRAVEL_PAGES.items()},
     **{topic: pair[0] for topic, pair in SHOP_AND_FAMILY.items()},
     **{topic: "e" for topic in CHARGING},
+    **{topic: spec[0] for topic, spec in WORK_PAGES.items()},
 }
 
 
@@ -93,6 +108,8 @@ def travel_language(tasks, pages):
 
 
 def guide_version(codes):
+    if any(code in "3456" for code in codes):
+        return 4
     if any(code in "12" for code in codes):
         return 3
     return 2 if any(code in "uyxwzv" for code in codes) else 1
@@ -130,6 +147,13 @@ def indexes():
             expected_source = "ko" if code in ("u", "w") else target
             if (len(tasks) != 1 or target not in LANGUAGES or language != expected_source
                     or target_url != WEB + page + ".html#" + target):
+                raise LookupIssue("catalog_changed")
+        elif key in WORK_PAGES:
+            _, page, editions = WORK_PAGES[key]
+            if language != "ko" or len(tasks) != 1:
+                raise LookupIssue("catalog_changed")
+            target = travel_language(tasks, [page])
+            if target not in editions:
                 raise LookupIssue("catalog_changed")
         elif key in TRAVEL_PAGES:
             _, pages = TRAVEL_PAGES[key]
@@ -274,7 +298,8 @@ def resolve(text, lang=None, card_lang=None, guide_list=False):
         missing = len(entry["actions"]) - len(match["actions"])
         selected.append({"source": entry["article"], "unavailable_actions": missing, **match})
     bundle, why = combine(selected)
-    recent = any(row["topic"] in (JEONJU, GARDEN, *CHARGING, *SHOP_AND_FAMILY, *TRAVEL_PAGES) for row in selected)
+    updates = (JEONJU, GARDEN, *CHARGING, *SHOP_AND_FAMILY, *TRAVEL_PAGES, *WORK_PAGES)
+    recent = any(row["topic"] in updates for row in selected)
     as_of = "2026-12-31" if recent else AS_OF
     result = {"as_of": as_of, "articles": selected, "bundle": bundle, "reason": why}
     if card_lang is not None:
@@ -398,6 +423,32 @@ TASKS = {
         "웰니스 관광지", "Korea wellness trips", "韓國療癒旅遊",
         "韓国のウェルネス旅行", "韩国康养旅行", "Wisata kebugaran di Korea",
     )),
+    "meeting": ("3", "seoul-la-recurring-meeting-dst-2027", (
+        "주간 회의 시차", "Weekly meeting times", "每週會議時差",
+        "定例会議の時差", "每周会议时差", "Waktu rapat mingguan",
+    )),
+    "data-center": ("4", "data-center-pages", (
+        "데이터센터 가이드북 쪽 찾기", "Data center guide", "資料中心指南頁碼",
+        "データセンター資料のページ", "数据中心指南页码", "Halaman panduan pusat data",
+    )),
+    "hangul": ("5", None, (
+        "한영 오타 복구", "Korean keyboard mix-up", "韓英鍵盤輸入錯誤",
+        "韓英キーボードの入力ミス", "韩英键盘输入错误", "Salah ketik Korea",
+    )),
+    "screen-diff": ("6", None, (
+        "화면 전후 비교", "Compare screenshots", "比較前後畫面",
+        "画面の変更点", "比较前后画面", "Bandingkan layar",
+    )),
+}
+
+# Search hints are never accepted as IDs or included in shared addresses.
+HINTS = {
+    "meeting": "서울 LA 정기회의 회의 시간 시차 서머타임 반복 미국 캘린더 2027 "
+               "time zone DST daylight saving recurring meetings ICS 定例会議 例會 例会",
+    "data-center": "국문 영문 쪽수 전력계통영향평가 KOTRA 26-260 26-261 data centre pages "
+                   "grid impact assessment 데이터센터 투자 가이드",
+    "hangul": "한영 키보드 두벌식 자판 변환 dkssud 한국어 영문 converter typo QWERTY",
+    "screen-diff": "화면 사진 캡처 스크린샷 이미지 차이 픽셀 PNG 변경점 QA screenshot diff",
 }
 
 
@@ -412,6 +463,13 @@ def task_row(key, language, localized):
     if code == "b":
         actions = [{"label": language_name, "url": WEB + "luggage.html#" + language}]
         status = "available"
+    elif code in DIRECT:
+        actions = []
+        if language in ("ko", "en"):
+            root, page, ko, en = DIRECT[code]
+            suffix = ".html" if language == "ko" else "-en.html"
+            actions.append({"label": ko if language == "ko" else en, "url": root + page + suffix})
+        status = "available" if actions else "unavailable"
     else:
         edition = localized.get((topic, language))
         actions = edition["actions"] if edition else []
@@ -446,7 +504,7 @@ def browse(language, query=None):
     for key, (_, _, names) in TASKS.items():
         item = task_row(key, language, localized)
         labels = [t["label"] for t in item["actions"]]
-        search = fold(" ".join([key, key.replace("-", " "), *names, *labels]))
+        search = fold(" ".join([key, key.replace("-", " "), *names, *labels, HINTS.get(key, "")]))
         if all(term in search for term in terms):
             choices.append(item)
     return {"language": language, "tasks": choices}
