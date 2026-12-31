@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f2W8BVKQYjJxKL2AfpfPvZRJRPmKisb0tuv8PzzK2eo='; style-src 'sha256-8w3rvZRjRmfcao9vm/R78LNQ8ZwB8NDy73m7vRaKTO4='; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>가전 견적 비교 계산기 · 일시불, 구독료와 설치비 | Lazyest Guide</title>
+<meta name="description" content="설치비와 할인 기간이 다른 두 견적의 총 납부액과 차이를 계산하세요. 추가 구매로 받는 포인트는 따로 보고, 2027 삼성전자 세일 페스타 조건도 확인하세요.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/checkout.html">
+<meta property="og:title" content="가전 한 품목을 더 사면 얼마나 더 낼까요?">
+<meta property="og:description" content="설치비와 할인 기간이 다른 두 견적의 총 납부액과 차이를 계산하세요. 추가 구매로 받는 포인트는 따로 보고, 2027 삼성전자 세일 페스타 조건도 확인하세요.">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/checkout.html">
+<meta property="og:type" content="website">
+<style>:root{
+ color-scheme:light dark;
+ --paper:#faf9f4;--ink:#172c2a;--soft:#4a615e;--sheet:#fff;--border:#bacac4;
+ --line:#d4ddd6;--accent:#056456;--glow:#dbf0e7;--tag:#673c0f;--warning:#ffedd4;
+ --deep:#133d36;--focus:#865000;--contrast:#fff;--error:#9c251d;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+ font-size:100%;overflow-wrap:anywhere;word-break:keep-all;background:var(--paper);color:var(--ink);
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#12201d;--ink:#f5f6f0;--soft:#b0cac2;--sheet:#182d28;--border:#607f76;--line:#35534b;--accent:#8ce1ca;--glow:#214b40;--tag:#ffddb1;--warning:#492f19;--deep:#0a3832;--focus:#ffdc98;--contrast:#13251e;--error:#ffaaa5}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.63}
+body>header,main,footer{width:min(69rem,94%);margin:auto}
+header,footer,.actions,.line,.chooser,.status,.actions div{display:flex;flex-wrap:wrap;align-items:center;gap:.56rem}
+header,footer,.line{justify-content:space-between}
+header{padding:1.05rem 0;border-bottom:1px solid var(--border)}
+header strong{font-size:1rem;letter-spacing:.08em}
+footer{padding:1.5rem 0 3rem;border-top:1px solid var(--border)}
+footer a,header a{display:inline-block;padding:.55rem .12rem}
+a{color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:.23em}
+h1,h2,h3,p,pre,ul,ol{margin:0}
+h1,h2,h3{line-height:1.3;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.2vw,3.35rem);font-weight:800;margin:.45rem 0 .8rem}
+h2{font-size:clamp(1.36rem,2.6vw,1.95rem)}
+h3{font-size:1.17rem}
+.intro{padding:clamp(1.45rem,3.3vw,2.85rem) 0 1.6rem}
+.intro p:last-child{font-size:1.06rem;color:var(--soft);max-width:50rem}
+.kicker{font-weight:750;color:var(--accent);letter-spacing:.04em}
+.quick{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin:0 0 1.4rem}
+.quick a{min-height:2.75rem;padding:.5rem 0;display:inline-block}
+strong,.num,button,input{font-variant-numeric:tabular-nums}
+button,summary,input{font:inherit;color:inherit;min-width:0}
+button,summary{font-weight:690;cursor:pointer;min-height:2.9rem}
+button{padding:.54rem .97rem;border-radius:.7rem;background:var(--sheet);border:1px solid var(--border);max-width:100%;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}
+button:disabled{opacity:.62;cursor:default}
+button[aria-pressed=true],button:not(:disabled):hover{color:var(--accent);box-shadow:inset 0 0 0 1px currentColor;border-color:var(--accent);background:var(--glow)}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--contrast)}
+button.main:not(:disabled):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[id]{scroll-margin-block:1rem}
+#calculator,#result,#offer,#space{margin-bottom:2.4rem}
+#calculator{padding-top:.28rem}
+.status{justify-content:space-between;padding-block:.8rem .4rem}
+#source{background:var(--glow);color:var(--accent);border-radius:.35rem;font-weight:720;font-size:.94rem;padding:.22rem .5rem}
+.small,.hint,.footnote{font-size:.94rem;color:var(--soft)}
+.hint{margin-top:.4rem}
+fieldset,.grid>*,.tile,.section,.quote,.note{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+#quotes{margin:.9rem 0 1rem}
+.tile,.note,.quote{padding:clamp(min(.95rem,5vw),2.2vw,1.6rem);border:1px solid var(--border);border-radius:1rem;background:var(--sheet)}
+.quote{container-type:inline-size}
+@container(max-width:24rem){
+ .control .unit{display:none}
+ .field:not(.months) .legend::after{content:' (원)'}
+ .field .control input{padding:.55rem .28rem;font-size:1rem}
+}
+.quote h3{font-size:1.5rem}
+.quote .line{padding-bottom:.85rem;border-bottom:1px solid var(--line)}
+.quote .line span{font-size:.93rem;color:var(--soft)}
+.field{display:block;margin-top:.85rem}
+.legend{display:block;font-size:.95rem;font-weight:660;margin-bottom:.24rem}
+.control{display:flex;align-items:center;gap:.52rem}
+input{width:100%;min-width:0;flex:auto;border:1px solid var(--border);border-radius:.48rem;text-align:right;background:var(--paper);padding:.55rem .75rem;font-size:1.12rem;font-variant-numeric:tabular-nums;line-height:1.48;min-height:2.92rem}
+input[aria-invalid=true]{border-color:var(--error);border-width:2px}
+input::placeholder{color:var(--soft);opacity:.9}
+.error{display:block;font-size:.93rem;font-weight:670;color:var(--error);margin-top:.32rem}
+span.unit{flex:none;font-size:.94rem}
+.schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem}
+details{margin:.82rem 0;padding:.1rem 0;border-block:1px solid var(--line)}
+details[open]{padding-bottom:.85rem}
+summary{padding:.65rem 0;line-height:1.5;color:var(--accent)}
+.total{margin-top:1.1rem;padding-top:1rem;border-top:1px dashed var(--border)}
+.total p{font-weight:690}
+.num{font-weight:760;font-size:clamp(1.3rem,3.35vw,2.24rem);line-height:1.33;letter-spacing:-.03em;display:block;margin:.24rem 0 .46rem}
+#result{margin-top:1.75rem}
+.report{background:var(--deep);color:#f6fff7;border-radius:1rem;padding:clamp(1.2rem,3vw,2.2rem)}
+.report :focus-visible{outline-color:#ffdf98}
+.report>p{color:#c4e6da;font-size:.96rem;font-weight:680}
+#answer{margin:.52rem 0 .8rem;font-size:clamp(1.55rem,3.38vw,2.36rem)}
+#full{font-size:1.04rem;font-weight:650}
+#gap{margin:.28rem 0}
+#period{color:#ffe0a4;font-weight:630}
+#first-problem{color:var(--ink)}
+#details{padding:1.1rem .06rem}
+#estimate{font-weight:700;font-size:1.16rem;margin:.38rem 0}
+#exported{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font:inherit;line-height:1.68;padding:1rem;background:var(--sheet);border:1px dashed var(--border);margin-top:.85rem;border-radius:.75rem}
+#saved:empty,#change:empty{display:none}
+#saved,#change{padding:.48rem 0;color:var(--soft)}
+#offer{padding-top:1.35rem;border-top:1px solid var(--border)}
+#offer h2,#space h2{margin:.52rem 0 .65rem}
+#offer .grid,#space .grid{margin-top:1rem}
+.tile p,.note p{margin-top:.65rem}
+.tile a,.note a{display:inline-block;margin:.9rem .4rem 0 0;min-height:2.75rem;padding:.48rem 0}
+ul,ol{padding-inline-start:1.3rem;margin-top:.75rem}
+li+li{margin-top:.5rem}
+.tip{background:var(--warning);color:var(--tag);padding:.75rem 1rem;border-radius:.6rem}
+.note{margin-top:1.1rem}
+:target{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:45em){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ body>header,main,footer{width:92%}
+ .actions button{flex:auto}
+ .line{gap:.35rem .7rem}
+ .chooser{gap:.5rem}
+ .chooser button{padding:.58rem .72rem}
+ .quick{gap:.22rem 1.25rem}
+}
+@media(max-width:23em){
+ .schedule{grid-template-columns:minmax(0,1fr);gap:0}
+ button{padding:.55rem .74rem}
+}
+@media(forced-colors:active){button[aria-pressed=true],input[aria-invalid=true]{outline:2px solid Highlight;outline-offset:1px}}
+@media print{
+ :root{--paper:#fff;--ink:#000;--soft:#111;--border:#444;color-scheme:light}
+ header,footer,.intro,.quick,#calculator,#space,#offer,#result>:not(#exported){display:none}
+ main{width:100%}
+ #exported:not([hidden]){margin:0;border:0;padding:0;font-size:11pt;line-height:1.45}
+ body:has(#exported[hidden]) #calculator,body:has(#exported[hidden]) #result>.report,body:has(#exported[hidden]) #details{display:block}
+ .report,.report p,.report>p{color:#000;background:#fff}
+ .actions,.chooser,.status button{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><strong>LAZYEST <span lang="en">GUIDE</span></strong><a href="https://lazyest-hyun.github.io/lazyest-skills/" rel="noreferrer">전체 도구 ↗</a></header>
+<main>
+<section class="intro">
+<p class="kicker">가전 견적 비교 · 일시불과 구독</p>
+<h1>하나 더 사면 얼마나 더 낼까요?</h1>
+<p>첫 달 가격 다음에 무엇이 붙는지 살펴보세요. 설치비와 약정 끝에 낼 돈까지 더하고, 나중에 쓸 포인트는 따로 보여 드립니다.</p>
+</section>
+<nav class="quick" aria-label="바로 가기"><a href="#offer">2027 삼세페 조건 ↓</a><a href="#space">설치 전 질문 ↓</a></nav>
+<p id="wait" class="tip">계산하려면 자바스크립트를 켜세요. 가상의 두 견적이 130만 원과 142만 원이면 차이는 12만 원입니다. 더 비싼 쪽에서 나중에 10만 원어치 혜택을 다 써도 2만 원 차이가 남습니다.</p>
+<section id="calculator" hidden>
+<div class="line"><h2>두 견적 나란히 보기</h2><button id="blank" class="main" type="button">비우고 내 견적 입력</button></div>
+<p class="hint">예시는 연습용으로 만든 금액입니다. 계산기에는 숫자만 입력하세요. 서버에 보내지 않습니다.</p>
+<div class="status"><strong id="source" tabindex="-1">가상 예시</strong><button id="restore" hidden type="button">바로 전 입력으로 되돌리기</button></div>
+<div class="chooser" aria-label="가상 예시" role="group">
+<button type="button" id="pick-pair" aria-pressed="true">한 품목 추가</button>
+<button type="button" id="pick-term" aria-pressed="false">구매와 구독</button>
+<button type="button" id="pick-kit" aria-pressed="false">설치비 포함</button>
+</div>
+<p class="small" id="change" role="status"></p>
+<p class="hint" id="rule">즉시 할인을 반영한 금액을 적으세요. 이미 포함된 비용은 한 번만 더합니다. 빈 선택 항목은 0원으로 계산합니다.</p>
+<div id="quotes" class="grid"><section class="quote" aria-labelledby="a-label">
+<div class="line"><h3 id="a-label">견적 A</h3><span id="a-span"></span></div>
+<div class="field"><label for="a-0" class="legend">일시불·최초 납부</label>
+<div class="control"><input id="a-0" type="text" inputmode="numeric" autocomplete="off" placeholder="필수" spellcheck="false" aria-label="A 일시불·최초 납부 (원)" aria-describedby="a-0-error" required><span class="unit" aria-hidden="true">원</span></div><span class="error" id="a-0-error" hidden></span></div><div class="field"><label for="a-1" class="legend">설치·배송·필수 부품</label>
+<div class="control"><input id="a-1" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="A 설치·배송·필수 부품 (원)" aria-describedby="a-1-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="a-1-error" hidden></span></div>
+<details id="a-monthly"><summary>월 납부·약정 종료 비용</summary>
+<p class="small">한 달에 내는 돈과 개월 수를 짝지어 적으세요. 무료인 달은 월 0원입니다. 두 구간을 합해 120개월까지 계산합니다.</p>
+<div class="schedule"><div class="field"><label for="a-2" class="legend">첫 구간 월 납부액</label>
+<div class="control"><input id="a-2" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="A 첫 구간 월 납부액 (원)" aria-describedby="a-2-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="a-2-error" hidden></span></div><div class="field months"><label for="a-3" class="legend">개월 수</label>
+<div class="control"><input id="a-3" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="A 첫 구간 개월 수 (개월)" aria-describedby="a-3-error"><span class="unit" aria-hidden="true">개월</span></div><span class="error" id="a-3-error" hidden></span></div></div>
+<div class="schedule"><div class="field"><label for="a-4" class="legend">다음 구간 월 납부액</label>
+<div class="control"><input id="a-4" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="A 다음 구간 월 납부액 (원)" aria-describedby="a-4-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="a-4-error" hidden></span></div><div class="field months"><label for="a-5" class="legend">개월 수</label>
+<div class="control"><input id="a-5" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="A 다음 구간 개월 수 (개월)" aria-describedby="a-5-error"><span class="unit" aria-hidden="true">개월</span></div><span class="error" id="a-5-error" hidden></span></div></div>
+<div class="field"><label for="a-6" class="legend">마지막 의무 납부</label>
+<div class="control"><input id="a-6" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="A 마지막 의무 납부 (원)" aria-describedby="a-6-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="a-6-error" hidden></span></div></details>
+<div class="field"><label for="a-7" class="legend">나중에 실제 쓸 혜택</label>
+<div class="control"><input id="a-7" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="A 나중에 실제 쓸 혜택 (원)" aria-describedby="a-7-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="a-7-error" hidden></span></div>
+<p class="hint">포인트·상품권 중 실제 쓸 금액만 적으세요. 불확실하면 비워 두세요.</p>
+<div class="total">
+<p>A 총 납부액</p>
+<output id="a-total" class="num" aria-label="견적 A 총 납부액"></output>
+<div class="small" id="a-line"></div>
+</div></section>
+<section class="quote" aria-labelledby="b-label">
+<div class="line"><h3 id="b-label">견적 B</h3><span id="b-span"></span></div>
+<div class="field"><label for="b-0" class="legend">일시불·최초 납부</label>
+<div class="control"><input id="b-0" type="text" inputmode="numeric" autocomplete="off" placeholder="필수" spellcheck="false" aria-label="B 일시불·최초 납부 (원)" aria-describedby="b-0-error" required><span class="unit" aria-hidden="true">원</span></div><span class="error" id="b-0-error" hidden></span></div><div class="field"><label for="b-1" class="legend">설치·배송·필수 부품</label>
+<div class="control"><input id="b-1" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="B 설치·배송·필수 부품 (원)" aria-describedby="b-1-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="b-1-error" hidden></span></div>
+<details id="b-monthly"><summary>월 납부·약정 종료 비용</summary>
+<p class="small">한 달에 내는 돈과 개월 수를 짝지어 적으세요. 무료인 달은 월 0원입니다. 두 구간을 합해 120개월까지 계산합니다.</p>
+<div class="schedule"><div class="field"><label for="b-2" class="legend">첫 구간 월 납부액</label>
+<div class="control"><input id="b-2" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="B 첫 구간 월 납부액 (원)" aria-describedby="b-2-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="b-2-error" hidden></span></div><div class="field months"><label for="b-3" class="legend">개월 수</label>
+<div class="control"><input id="b-3" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="B 첫 구간 개월 수 (개월)" aria-describedby="b-3-error"><span class="unit" aria-hidden="true">개월</span></div><span class="error" id="b-3-error" hidden></span></div></div>
+<div class="schedule"><div class="field"><label for="b-4" class="legend">다음 구간 월 납부액</label>
+<div class="control"><input id="b-4" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="B 다음 구간 월 납부액 (원)" aria-describedby="b-4-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="b-4-error" hidden></span></div><div class="field months"><label for="b-5" class="legend">개월 수</label>
+<div class="control"><input id="b-5" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="B 다음 구간 개월 수 (개월)" aria-describedby="b-5-error"><span class="unit" aria-hidden="true">개월</span></div><span class="error" id="b-5-error" hidden></span></div></div>
+<div class="field"><label for="b-6" class="legend">마지막 의무 납부</label>
+<div class="control"><input id="b-6" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="B 마지막 의무 납부 (원)" aria-describedby="b-6-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="b-6-error" hidden></span></div></details>
+<div class="field"><label for="b-7" class="legend">나중에 실제 쓸 혜택</label>
+<div class="control"><input id="b-7" type="text" inputmode="numeric" autocomplete="off" placeholder="0" spellcheck="false" aria-label="B 나중에 실제 쓸 혜택 (원)" aria-describedby="b-7-error"><span class="unit" aria-hidden="true">원</span></div><span class="error" id="b-7-error" hidden></span></div>
+<p class="hint">포인트·상품권 중 실제 쓸 금액만 적으세요. 불확실하면 비워 두세요.</p>
+<div class="total">
+<p>B 총 납부액</p>
+<output id="b-total" class="num" aria-label="견적 B 총 납부액"></output>
+<div class="small" id="b-line"></div>
+</div></section></div>
+<div class="actions"><button id="see" type="button" class="main">총 납부액 비교하기 ↓</button><span class="small">입력을 바꾸면 합계도 바로 바뀝니다.</span></div>
+</section>
+<section id="result" hidden aria-labelledby="answer">
+<div class="report">
+<p>총 납부액 차이 · 혜택 반영 전</p>
+<h2 id="answer" tabindex="-1" aria-live="polite" aria-atomic="true"></h2>
+<div id="invalid" hidden><button type="button" id="first-problem">확인할 항목 보기</button></div>
+<p id="full"></p><p id="period" hidden></p>
+</div>
+<div id="details">
+<p id="useText" class="small"></p>
+<p id="estimate"></p><p id="gap"></p>
+<p class="small">입력한 원화 금액을 단순 합산합니다. 혜택을 실제로 받거나 쓴다는 보장은 없습니다. 소유권과 제공되는 서비스, 사용 기간도 확인하세요.</p>
+</div>
+<div class="actions"><button type="button" id="save" class="main">비교 메모 저장 (.txt)</button><button id="summary" type="button">메모 펼치기</button><button type="button" id="print">메모 인쇄</button></div>
+<p id="saved" role="status"></p>
+<pre id="exported" hidden tabindex="-1"></pre>
+</section>
+<section id="offer">
+<p class="kicker">국내 판매처 · 2027년 1월 1일~2월 15일 공지</p>
+<h2>삼성전자 세일 페스타의 ‘최대’는 언제일까요?</h2>
+<p class="small" id="date-note">2027년 1월 1일 확인. 행사 내용과 종료 여부는 공식 채널에서 다시 확인하세요.</p>
+<div class="grid">
+<div class="tile">
+<h3>품목 수부터 확인하세요</h3>
+<p>행사 매장과 모델이 맞아야 합니다. 공개 예시표는 2품목에 10만 원, 3품목에 15만 원 상당입니다. 최대 700만 원 상당은 일반 구매와 구독을 결합해 21품목 이상을 함께 사는 조건입니다.</p>
+<p>같은 모델을 두 대 사도 한 대로 세는 매장이 있습니다. PC·태블릿 등은 구독 조건이 붙고, 일반 구매와 구독을 합칠 수 없는 판매처도 있습니다.</p>
+<a href="https://www.samsung.com/sec/event/samsungsale/2701/" rel="noreferrer">삼성전자 행사 조건 ↗</a>
+</div>
+<div class="tile">
+<h3>어디에 적립되나요?</h3>
+<p>다품목 혜택은 삼성스토어·삼성닷컴·이마트에서는 삼성전자 멤버십 포인트, 하이마트에서는 L.Point, 전자랜드에서는 캐시백입니다.</p>
+<p>포인트는 사전 가입과 배송 조건, 캐시백은 결제 카드와 배송 기한을 먼저 살피세요. 같은 판매전표여야 하는지, 취소하면 얼마나 반납하는지도 확인하세요.</p>
+<a href="https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0-%EB%8D%94%ED%95%98%EA%B3%A0-%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8-%ED%98%9C%ED%83%9D-%EB%84%93%ED%9E%8C-2027-%EC%82%BC" rel="noreferrer">삼성전자 발표 ↗</a> <a href="https://pulse.lazyest.com/posts/d66c15d913aae473598cde8/" rel="noreferrer">Pulse 요약 읽기 ↗</a>
+</div>
+</div>
+<aside class="note">
+<h3>소상공인 상품권은 별도 응모입니다</h3>
+<p>공지에는 삼성스토어나 삼성닷컴에서 행사 기간 중 삼성 AI 구독에 가입한 소상공인이 응모하면, 요건을 충족한 응모자 중 선착순 300명에게 올리브영 모바일 상품권 5만 원권을 1인 1매 제공한다고 적혀 있습니다. 일찍 마감될 수 있습니다.</p>
+<ul><li>응모와 구독의 멤버십이 같고, 증빙의 대표자명과 회원 이름도 맞아야 합니다. 법인은 대표자 개인 명의의 멤버십 조건을 확인하세요.</li>
+<li>공식 안내에서 요구하는 서류와 주민등록번호 가림 기준을 확인하세요. 여기에는 서류를 올리거나 개인정보를 입력하지 마세요.</li>
+<li>공지상 지급 예정일은 3월 19일이며 사용 기한은 발송일부터 60일입니다. 일정은 달라질 수 있습니다.</li></ul>
+<a href="https://www.samsung.com/sec/event/samsungsale/2701/soho/" rel="noreferrer">삼성닷컴 소상공인 안내와 마감 확인 ↗</a>
+</aside>
+</section>
+<section id="space">
+<p class="kicker">계약 전 점검</p>
+<h2>구매 전에 견적서에서 찾을 네 가지</h2>
+<div class="grid">
+<div class="tile"><h3>판매처에 물어볼 내용</h3><ol id="questions"><li>금액과 납부 기간은 확정됐나요? 할인 종료 다음 달부터 얼마를 내나요?</li><li>설치·배송·연결 부품·철거 비용과 마지막 인수금이 포함됐나요?</li><li>두 구성의 소유권, 관리 서비스, 약정 기간과 중도 해지 조건은 어떻게 다른가요?</li><li>혜택마다 적용 모델, 지급일과 사용 기한이 적힌 견적을 받을 수 있나요?</li></ol></div>
+<div class="tile"><h3>설치가 안 되면 비용도 달라집니다</h3>
+<p>세탁기 문을 끝까지 열 공간이 있는지, 두 제품에 맞는 연결 부품이 포함됐는지 확인하세요. 설치 가능 여부와 비용은 모델을 알려 주고 판매처나 설치 기사에게 확인하세요.</p>
+<p><a href="https://pick.lazyest.com/ko/articles/washing-machine-installation-space/" rel="noreferrer">세탁기 설치 공간 재기 ↗</a><br><a href="https://pick.lazyest.com/ko/articles/washer-dryer-stack-kit-compatibility/" rel="noreferrer">건조기와 전용 키트 확인 ↗</a><br><a href="https://pick.lazyest.com/ko/articles/ewaste-monitor-free-pickup-local-route-2026/" rel="noreferrer">폐가전 배출 경로 확인 ↗</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer><p class="small">Lazyest의 독립 계산 도구입니다. 판매·구독 신청을 받지 않습니다.</p><a href="#calculator">계산기로 돌아가기 ↑</a></footer>
+
+<script>(()=>{
+'use strict';
+const plans=['a','b'];
+const fields=['once','extra','early','first','rate','later','end','use'];
+const names=['일시불·최초 납부','설치·배송·필수 부품','첫 구간 월 납부액','첫 구간 개월 수','다음 구간 월 납부액','다음 구간 개월 수','마지막 의무 납부','나중에 실제 쓸 혜택'];
+const examples={
+ pair:[[1300000,0,null,null,null,null,0,0],[1420000,0,null,null,null,null,0,100000]],
+ term:[[1850000,60000,null,null,null,null,0,0],[0,50000,29000,6,49000,30,260000,50000]],
+ kit:[[890000,210000,null,null,null,null,0,0],[990000,60000,null,null,null,null,0,0]]
+};
+const group=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const won=n=>group(n)+'원';
+const signed=n=>!n?'같음':won(Math.abs(n))+(n>0?' 더 냄':' 덜 냄');
+function amount(raw,month=false) {
+ if(typeof raw!=='string'||raw.length>28)return null;
+ const clean=raw.trim().replace(/[０-９，]/g,s=>String.fromCharCode(s.charCodeAt(0)-65248));
+ if(!clean)return '';
+ if(month?!/^\d{1,3}$/.test(clean):!/^(?:\d{1,9}|[1-9]\d{0,2}(?:,\d{3}){1,2})$/.test(clean))return null;
+ const value=Number(clean.replace(/,/g,''));
+ return value<=(month?120:999999999)?value:null;
+}
+function quote(raw) {
+ const values=fields.map((k,i)=>amount(raw[i],i===3||i===5));
+ const errors=values.map((v,i)=>v!==null?'':i===3||i===5?'0에서 120까지의 개월 수를 써 주세요.':'9자리 이하의 원 단위 정수를 써 주세요.');
+ const valid=(...idx)=>idx.every(i=>!errors[i]);
+ for(const [i,j]of [[2,3],[4,5]])if(valid(i,j)){
+  if(values[i]>0&&!values[j])errors[j]='이 금액으로 낼 개월 수를 써 주세요.';
+  if(values[j]>0&&values[i]==='')errors[i]='월 납부액을 써 주세요. 무료 기간은 0원입니다.';
+ }
+ if(valid(3,5)&&Number(values[3])+Number(values[5])>120)errors[5]='두 구간을 합해 120개월까지 계산해요.';
+ if(valid(0)&&values[0]==='')errors[0]='먼저 낼 금액을 써 주세요. 없으면 0원입니다.';
+ if(errors.some(Boolean))return {errors};
+ const [once,extra,early,first,rate,later,end,use]=values.map(Number);
+ const recurring=early*first+rate*later,total=once+extra+recurring+end;
+ if(use>total){errors[7]='이 견적의 총 납부액 안에서 쓸 금액만 적어 주세요.';return {errors}}
+ return {once,extra,early,first,rate,later,recurring,end,months:first+later,total,use,values,errors};
+}
+function compare(a,b) {
+ if(a.errors.some(Boolean)||b.errors.some(Boolean))return null;
+ const diff=b.total-a.total,benefit=b.use-a.use,alternative=diff-benefit;
+ const months=a.months!==b.months;
+ const result=diff===0?'두 견적의 총 납부액이 같습니다.':'B에서 '+won(Math.abs(diff))+(diff>0?' 더 냅니다.':' 덜 냅니다.');
+ const whatif=alternative===0?'두 견적의 차이는 0원입니다.':'B의 부담이 '+won(Math.abs(alternative))+(alternative>0?' 더 큽니다.':' 더 작습니다.');
+ const gap=diff===0?'추가 혜택이 없어도 같은 금액입니다.':(diff>0?'B에서 A보다 ':'A에서 B보다 ')+won(Math.abs(diff))+'어치의 혜택을 더 써야 두 견적의 부담이 같아집니다.';
+ return {diff,benefit,alternative,months,result,whatif,gap};
+}
+function season(ms){
+ if(!Number.isFinite(ms)||ms<Date.UTC(2026,11,31,15))return 'before';
+ return ms<Date.UTC(2027,1,15,15)?'during':'after';
+}
+function bill(q){
+ const rows=[won(q.once)+' (처음)',won(q.extra)+' (설치 등)'];
+ for(const [unit,m] of [[q.early,q.first],[q.rate,q.later]])if(m)rows.push(won(unit)+' × '+m+'개월');
+ rows.push(won(q.end)+' (마지막)');
+ return rows.join(' + ')+' = '+won(q.total);
+}
+
+const by=id=>document.getElementById(id);
+const set=(id,text)=>{by(id).textContent=text};
+const field=(key,i)=>by(key+'-'+i);
+const read=key=>fields.map((_,i)=>field(key,i).value);
+const points=['금액과 납부 기간은 확정됐나요? 할인 종료 다음 달부터 얼마를 내나요?','설치·배송·연결 부품·철거 비용과 마지막 인수금이 포함됐나요?','두 구성의 소유권, 관리 서비스, 약정 기간과 중도 해지 조건은 어떻게 다른가요?','혜택마다 적용 모델, 지급일과 사용 기한이 적힌 견적을 받을 수 있나요?'];
+const titles={pair:'한 품목 추가',term:'구매와 구독',kit:'설치비 포함',own:'입력한 견적'};
+let preset='pair',undo=null,text='',invalid=[];
+function status(){
+ return preset==='own'?'직접 입력':'가상 예시 · '+titles[preset];
+}
+function update(){
+ invalid=[];text='';
+ set('source',status());
+ for(const name of Object.keys(examples))by('pick-'+name).setAttribute('aria-pressed',String(name===preset));
+ const [a,b]=plans.map(key=>{
+  const q=quote(read(key));
+  q.errors.forEach((message,i)=>{
+   const f=field(key,i);
+   f.setAttribute('aria-invalid',String(!!message));set(f.id+'-error',message);
+   by(f.id+'-error').hidden=!message;
+   if(message){
+    invalid.push(f);
+    if([2,3,4,5,6].includes(i))by(key+'-monthly').open=true;
+   }
+  });
+  const ok=q.total!==undefined;
+  set(key+'-total',ok?won(q.total):'확인 필요');
+  set(key+'-line',ok?bill(q):'표시한 금액과 기간을 확인하세요.');
+  set(key+'-span',!ok?'입력 확인':q.months?q.months+'개월 납부':'월 납부 없음');
+  return q;
+ });
+ const answer=compare(a,b);
+ by('details').hidden=!answer;
+ by('invalid').hidden=!!answer;
+ by('save').disabled=!answer;
+ by('summary').disabled=!answer;
+ by('print').disabled=!answer;
+ by('exported').hidden=true;
+ set('exported','');
+ set('saved','');
+ if(!answer){
+  const f=invalid[0];
+  set('answer','금액과 기간을 확인해 주세요.');
+  set('first-problem',f.id[0].toUpperCase()+' · '+names[Number(f.id.split('-')[1])]+' 고치기');
+  for(const id of ['gap','estimate','useText','full'])set(id,'');
+  by('period').hidden=true;
+  return;
+ }
+ const use='나중에 쓸 혜택  A '+won(a.use)+' / B '+won(b.use);
+ const alternative='입력한 혜택을 모두 실제로 쓰면 '+answer.whatif;
+ const term='월 납부 기간이 다릅니다. 같은 사용 기간과 소유 조건인지 확인하세요.';
+ set('answer',answer.result);
+ set('gap',answer.gap);
+ set('useText',use);
+ set('estimate',alternative);
+ by('period').hidden=!answer.months;
+ set('period',answer.months?term:'');
+ set('full','A '+won(a.total)+' / B '+won(b.total));
+ text=['Lazyest Guide · 가전 견적 비교',status(),'','A · '+by('a-span').textContent,bill(a),'','B · '+by('b-span').textContent,bill(b),'','총 납부액 비교',answer.result,answer.months?term:'',answer.gap,'',use,alternative,'가정한 혜택은 총 납부액에서 빼지 않았습니다.','','판매처에 확인할 내용',...points.map(s=>'□ '+s),'','입력한 원화 금액의 단순 합계입니다. 실제 견적, 지급 보증, 계약서로 사용할 수 없습니다.','https://lazyest-hyun.github.io/lazyest-skills/checkout.html',''].join('\n');
+}
+function remember(){
+ undo={preset,values:plans.map(read)};
+ by('restore').hidden=false;
+}
+function fill(which,values,notify){
+ preset=which;
+ plans.forEach((key,n)=>{
+  const row=values[n];
+  fields.forEach((_,j)=>{field(key,j).value=row[j]==null?'':String(row[j])});
+  by(key+'-monthly').open=row.slice(2,7).some(x=>x!=null&&x!==''&&x!=='0'&&x!==0);
+ });
+ update();
+ if(notify)set('change',which==='own'?'입력할 금액을 준비했습니다.':titles[which]+' 예시를 불러왔습니다.');
+}
+function choose(name){
+ remember();
+ fill(name,examples[name],true);
+}
+for(const key of plans)fields.forEach((_,j)=>{
+ const input=field(key,j);
+ input.addEventListener('input',()=>{
+  preset='own';
+  set('change','');
+  update();
+ });
+ input.addEventListener('focus',()=>{
+  const v=amount(input.value,j===3||j===5);
+  if(typeof v==='number')input.value=String(v);
+ });
+ input.addEventListener('blur',()=>{
+  const m=j===3||j===5,v=amount(input.value,m);
+  if(typeof v==='number')input.value=m?String(v):group(v);
+ });
+});
+for(const k of Object.keys(examples))by('pick-'+k).addEventListener('click',()=>choose(k));
+by('restore').addEventListener('click',()=>{
+ if(!undo)return;
+ const prev=undo;undo=null;
+ by('restore').hidden=true;
+ fill(prev.preset,prev.values,false);set('change','바로 전 입력으로 되돌렸습니다.');by('source').focus();
+});
+by('blank').addEventListener('click',()=>{
+ remember();fill('own',plans.map(()=>['0','','','','','','','']),true);
+ field('a',0).focus();field('a',0).select();
+});
+by('first-problem').addEventListener('click',()=>{
+ const f=invalid[0];if(!f)return;
+ const area=f.closest('details');if(area)area.open=true;
+ f.focus();
+});
+by('see').addEventListener('click',()=>{by('answer').focus()});
+by('summary').addEventListener('click',()=>{
+ if(!text)return;
+ set('exported',text);by('exported').hidden=false;by('exported').focus();
+});
+by('save').addEventListener('click',()=>{
+ if(!text)return;
+ let link,href;
+ try{
+  link=document.createElement('a');
+  if(!('download'in link))throw new Error();
+  href=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/plain;charset=utf-8'}));
+  link.href=href;link.download='Lazyest-A-B.txt';document.body.appendChild(link);link.click();
+  set('saved','저장을 요청했습니다. 파일이 보이지 않으면 메모를 열어 복사하세요.');
+ }catch{
+  set('exported',text);by('exported').hidden=false;set('saved','여기서는 파일을 저장할 수 없어 메모를 열었습니다.');
+ }finally{
+  if(link)link.remove();
+  if(href)setTimeout(()=>URL.revokeObjectURL(href),30000);
+ }
+});
+by('print').addEventListener('click',()=>{if(text){set('exported',text);by('exported').hidden=false;window.print()}});
+function timeNote(){
+ const current=season(Date.now());
+ set('date-note',current==='during'?'1월 1일에 확인한 공지입니다. 남은 수량과 대상 모델은 판매처에서 다시 확인하세요.':current==='before'?'행사 시작 전 공지 기준입니다.':'공지된 행사 기간이 지났습니다. 아래는 당시의 예시입니다.');
+}
+window.addEventListener('pageshow',()=>{timeNote();update()});
+window.addEventListener('focus',timeNote);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)timeNote()});
+function position(){
+ if(location.hash==='#term'||location.hash==='#kit'||location.hash==='#pair'){
+  by('calculator').scrollIntoView({block:'start'});
+ }
+}
+window.addEventListener('hashchange',()=>{
+ if(['#pair','#term','#kit'].includes(location.hash)){choose(location.hash.slice(1));position()}
+});
+const start=location.hash==='#term'?'term':location.hash==='#kit'?'kit':'pair';
+fill(start,examples[start],false);
+timeNote();
+by('calculator').hidden=false;
+by('result').hidden=false;
+by('wait').hidden=true;
+if(typeof by('calculator').scrollIntoView==='function')position();
+
+})();</script>
+</body>
+</html>

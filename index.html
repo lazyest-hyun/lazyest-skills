@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BuTeVppMj6LBACqck6l6TLTtuqyrPknokQeT9zr0Sic='; style-src 'sha256-wnw/s9s21ytkj3FUrqY8g5o4JiNTU234CoJ3eE9OV7k='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VW1oEYhAih3LxZpKBcdW/fU7tNgZmsR/2MclizAW1zY='; style-src 'sha256-wnw/s9s21ytkj3FUrqY8g5o4JiNTU234CoJ3eE9OV7k='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -258,6 +258,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <details lang="ko" class="texts"><summary>한국어</summary>
 <p>언어별 도구입니다. 계산과 카드 저장, 파일 비교에는 JavaScript가 필요합니다.</p><ul>
 <li><a href="place-card.html" hreflang="ko" rel="noreferrer">한글 지명 찾기와 길 묻기 카드</a></li>
+<li><a href="checkout.html" hreflang="ko" lang="ko" rel="noreferrer">가전 견적과 구독 총액 비교</a></li>
 <li><a href="pack-cost.html" hreflang="ko" rel="noreferrer">우유 한 잔 값과 묶음 결제액 비교</a></li>
 <li><a href="type-korean.html" hreflang="ko" rel="noreferrer">한글 키보드와 타자 연습</a></li>
 <li><a href="lost-phone.html" hreflang="ko" lang="ko" rel="noreferrer">휴대폰 분실 안내와 대화 카드</a></li>
@@ -382,6 +383,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div class="groups" role="group" aria-labelledby="indexTitle">
 <button type="button" data-group="0" aria-pressed="true"></button><button type="button" data-group="1" aria-pressed="false"></button><button type="button" data-group="2" aria-pressed="false"></button><button type="button" data-group="3" aria-pressed="false"></button><button type="button" data-group="4" aria-pressed="false"></button><button type="button" data-group="5" aria-pressed="false"></button>
 </div>
+<div id="quoteResult" class="askLinks" lang="ko" hidden><a id="quoteLink" class="goAnswer" href="checkout.html" rel="noreferrer">가전 견적과 구독 총액 비교 →</a></div>
 <div id="lostResult" class="askLinks" hidden><a id="lostLink" class="goAnswer" href="lost-phone.html#help" rel="noreferrer">휴대폰 분실 안내와 대화 카드 →</a></div>
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="daeguPack" data-i="daeguPack" href="card.html#c5.ko.en.dX" rel="noreferrer" hidden>서문시장 · 휴무일과 길 묻기</a><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
@@ -1619,10 +1621,30 @@ function lostEntry(hash,group,lang,q){
  a.lang=lang;a.hreflang=lang;
  a.textContent=name+' →';
 }
+
+const quoteWords={"#pair":["가전 견적","가전 견적 비교","가전 견적 비교 계산기","묶음 구매","다품목 할인","실구매가 계산","견적 비교","총 납부액","하나 더 사면","한 품목 추가","구매 견적","포인트 차이"],"#term":["구독료 비교","구매와 구독","일시불 구독 비교","가전 구독","구독료 계산","구독 총액","구독료","월 납부액","렌탈 일시불","렌탈 총액"],"#kit":["설치비","세탁기 설치 비용","필수 부품","배송 설치비","철거비","설치비 포함"],"#space":["세탁기 설치 공간","세탁기 건조기","건조기 키트","문 개방 깊이","설치 키트","건조기 설치","세탁기 위에 건조기 올리기: 삼성·LG 모델과 설치 키트 구분","세탁기 설치 공간: 본체 치수와 문 열림 깊이 구분"],"#offer":["삼세페","삼성전자 세일 페스타","삼성 세일페스타","삼성 AI 구독","삼성전자 세일 페스타 2027","삼세페 소상공인","2027 삼세페","삼세페 혜택","삼세페 패키지","삼성 소상공인","삼세페 상품권","삼성전자, 2027 세일 페스타에 스마트폰·소상공인 혜택 확대"]};
+const quoteReads={"https://pulse.lazyest.com/posts/d66c15d913aae473598cde8/":"#offer","https://pick.lazyest.com/ko/articles/washer-dryer-stack-kit-compatibility/":"#space","https://pick.lazyest.com/ko/articles/washing-machine-installation-space/":"#space"};
+function quoteHash(input){
+ const s=input.trim();
+ if(!s||s.length>400)return '';
+ const u=s.endsWith('/')?s:s+'/';
+ if(Object.prototype.hasOwnProperty.call(quoteReads,u))return quoteReads[u];
+ if(s.length>150)return '';
+ const key=t=>t.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+ return Object.keys(quoteWords).find(k=>quoteWords[k].some(t=>key(t)===key(s)))||'';
+}
+function quoteEntry(section,q,group,lang){
+ const box=$('quoteResult'),a=$('quoteLink');
+ box.hidden=!section&&(lang!=='ko'||!!q.trim()||(group!==0&&group!==4));
+ a.setAttribute('href','checkout.html'+(section||''));
+ a.textContent=section==='#offer'?'삼세페 조건과 견적 비교 →':section==='#space'?'설치 전 점검과 견적 비교 →':'가전 견적과 구독 총액 비교 →';
+}
 function result(){
  const q=$('query').value;
  const lost=lostMatch(q);
- const v=lost?{hits:[],exact:true}:filter(q,category);
+ const section=quoteHash(q);
+ const v=lost||section?{hits:[],exact:true}:filter(q,category);
+ quoteEntry(section,q,category,locale);
  lostEntry(lost,category,locale,q);
  $('indexTitle').textContent=word.index;
  const show=!q.trim()&&category===0;
@@ -1655,9 +1677,9 @@ function result(){
  const items=v.hits.filter(k=>!(show&&(k==='b'||k==='j')));
  $('results').replaceChildren(...items.map(k=>renderEntry(k,0)));
  askResult(v,show);
- $('none').hidden=!!lost||!!v.hits.length||!!v.answer;
+ $('none').hidden=!!section||!!lost||!!v.hits.length||!!v.answer;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(lost?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(lost?1:0)+(section?1:0)));
  showBook();
 }
 let drawQr=false;
