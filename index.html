@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D0PY6ePQnSGU9CtdVL86S7qLCnf/X1HVsOl/BrPfcnQ='; style-src 'sha256-wnw/s9s21ytkj3FUrqY8g5o4JiNTU234CoJ3eE9OV7k='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BuTeVppMj6LBACqck6l6TLTtuqyrPknokQeT9zr0Sic='; style-src 'sha256-wnw/s9s21ytkj3FUrqY8g5o4JiNTU234CoJ3eE9OV7k='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -260,6 +260,12 @@ html:not([lang="ko"]) main .editions{display:none}
 <li><a href="place-card.html" hreflang="ko" rel="noreferrer">한글 지명 찾기와 길 묻기 카드</a></li>
 <li><a href="pack-cost.html" hreflang="ko" rel="noreferrer">우유 한 잔 값과 묶음 결제액 비교</a></li>
 <li><a href="type-korean.html" hreflang="ko" rel="noreferrer">한글 키보드와 타자 연습</a></li>
+<li><a href="lost-phone.html" hreflang="ko" lang="ko" rel="noreferrer">휴대폰 분실 안내와 대화 카드</a></li>
+<li><a href="lost-phone-en.html" hreflang="en" lang="en" rel="noreferrer">Lost phone guide and translation card</a></li>
+<li><a href="lost-phone-ja.html" hreflang="ja" lang="ja" rel="noreferrer">スマホ紛失ガイドと会話カード</a></li>
+<li><a href="lost-phone-zh-hans.html" hreflang="zh-hans" lang="zh-hans" rel="noreferrer">手机遗失指南与对话卡</a></li>
+<li><a href="lost-phone-zh-hant.html" hreflang="zh-hant" lang="zh-hant" rel="noreferrer">手機遺失指南與對話卡</a></li>
+<li><a href="lost-phone-id.html" hreflang="id" lang="id" rel="noreferrer">Panduan dan kartu percakapan saat ponsel hilang</a></li>
 <li><a href="clipboard.html" hreflang="ko" rel="noreferrer">클립보드 고정과 삭제 연습</a></li>
 <li><a href="monitor.html" hreflang="ko" rel="noreferrer">모니터 연결과 허브 비교</a></li>
 <li><a href="https://lazyest-hyun.github.io/lazyest-qa/file-groups.html" hreflang="ko" rel="noreferrer">이름이 다른 파일도 내용으로 묶기</a></li>
@@ -376,6 +382,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div class="groups" role="group" aria-labelledby="indexTitle">
 <button type="button" data-group="0" aria-pressed="true"></button><button type="button" data-group="1" aria-pressed="false"></button><button type="button" data-group="2" aria-pressed="false"></button><button type="button" data-group="3" aria-pressed="false"></button><button type="button" data-group="4" aria-pressed="false"></button><button type="button" data-group="5" aria-pressed="false"></button>
 </div>
+<div id="lostResult" class="askLinks" hidden><a id="lostLink" class="goAnswer" href="lost-phone.html#help" rel="noreferrer">휴대폰 분실 안내와 대화 카드 →</a></div>
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="daeguPack" data-i="daeguPack" href="card.html#c5.ko.en.dX" rel="noreferrer" hidden>서문시장 · 휴무일과 길 묻기</a><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
@@ -1592,9 +1599,31 @@ function askResult(v,show){
 // A separate utility. Only the language determines its destination.
 
 // This independent Korean comparison never adds selections to QR cards or URLs.
+
+const lostNames={"휴대폰 분실":"#near","스마트폰 분실":"#near","핸드폰 분실":"#near","안드로이드 분실":"#near","휴대폰 찾기":"#near","휴대폰을 잃어버렸어요":"#near","내 기기 허브":"#near","구글 내 기기 찾기":"#near","폰 잃어버림":"#near","알림음 재생":"#near","휴대폰 소리 울리기":"#near","분실로 표시":"#away","분실폰 잠금":"#away","휴대폰 마지막 위치":"#last","친구 휴대폰으로 찾기":"#borrow","게스트로 로그인":"#borrow","분실폰 초기화":"#reset","분실 후 초기화":"#reset","휴대폰 분실물 카드":"#help","택시 휴대폰 분실":"#help","분실물 문의":"#help","유실물 센터":"#help","휴대폰 분실 안내와 대화 카드":"#near","Android 휴대폰을 잃어버렸을 때":"#near","Android 분실: Find Hub 소리·분실 표시·초기화의 차이":"#near","Find Hub":"#near","Android Find Hub":"#near","Google Find Hub":"#near","lost phone":"#near","lost Android":"#near","lost my phone":"#near","find my Android":"#near","find my device":"#near","I lost my phone":"#near","Play sound":"#near","ring my phone":"#near","Mark as lost":"#away","lock lost phone":"#away","last known location":"#last","find hub guest":"#borrow","guest phone":"#borrow","lost phone reset":"#reset","find hub erase":"#reset","lost property":"#help","lost phone card":"#help","lost and found":"#help","lost phone in a taxi":"#help","Lost phone guide and translation card":"#near","Lost your Android phone?":"#near","Lost Android: Find Hub sound, lost mode and factory reset have different results":"#near","スマホ紛失":"#near","スマホをなくした":"#near","Android 紛失":"#near","携帯紛失":"#near","スマホを探す":"#near","音を鳴らす":"#near","紛失としてマーク":"#away","最後の位置":"#last","ゲストとしてログイン":"#borrow","紛失 スマホ 初期化":"#reset","遺失物":"#help","落とし物":"#help","スマホを忘れた":"#help","タクシー スマホ 忘れた":"#help","スマホ紛失ガイドと会話カード":"#near","Android スマホをなくしたら":"#near","Android紛失：Find Hubの音・紛失設定・初期化の違い":"#near","手机丢了":"#near","遗失手机":"#near","丢失安卓手机":"#near","查找中心":"#near","查找我的设备":"#near","手机响铃":"#near","标记为丢失":"#away","手机最后位置":"#last","以访客身份登录":"#borrow","手机丢失恢复出厂设置":"#reset","失物招领":"#help","出租车遗失手机":"#help","手机失物询问卡":"#help","手机遗失指南与对话卡":"#near","找不到 Android 手机时":"#near","Android遗失：Find Hub响铃、标记遗失与恢复出厂设置有何不同":"#near","手機不見了":"#near","遺失手機":"#near","Android 手機遺失":"#near","尋找中心":"#near","尋找我的裝置":"#near","播放音效":"#near","標示為遺失":"#away","手機最後位置":"#last","以訪客身分登入":"#borrow","手機遺失恢復原廠設定":"#reset","失物招領":"#help","計程車遺失手機":"#help","手機失物詢問卡":"#help","手機遺失指南與對話卡":"#near","找不到 Android 手機時":"#near","Android遺失：Find Hub響鈴、標記遺失與恢復出廠設定有何不同":"#near","ponsel hilang":"#near","Android hilang":"#near","HP hilang":"#near","cari HP":"#near","cara mencari HP yang hilang":"#near","Hub Pencari":"#near","cari perangkat saya":"#near","putar suara":"#near","tandai hilang":"#away","lokasi terakhir HP":"#last","login sebagai tamu":"#borrow","reset HP hilang":"#reset","barang hilang":"#help","ponsel tertinggal di taksi":"#help","kartu kehilangan ponsel":"#help","Panduan dan kartu percakapan saat ponsel hilang":"#near","Ponsel Android hilang?":"#near","Android hilang: bedakan suara, tanda hilang dan reset pabrik di Find Hub":"#near"};
+const lostRoutes={"ko":["lost-phone.html","휴대폰 분실 안내와 대화 카드"],"en":["lost-phone-en.html","Lost phone guide and translation card"],"ja":["lost-phone-ja.html","スマホ紛失ガイドと会話カード"],"zh-hans":["lost-phone-zh-hans.html","手机遗失指南与对话卡"],"zh-hant":["lost-phone-zh-hant.html","手機遺失指南與對話卡"],"id":["lost-phone-id.html","Panduan dan kartu percakapan saat ponsel hilang"]};
+const lostLinks=["https://pick.lazyest.com/ko/articles/android-find-hub-lost-device-actions/","https://pick.lazyest.com/en/articles/android-find-hub-lost-device-actions/","https://pick.lazyest.com/ja/articles/android-find-hub-lost-device-actions/","https://pick.lazyest.com/zh-hans/articles/android-find-hub-lost-device-actions/","https://pick.lazyest.com/zh-hant/articles/android-find-hub-lost-device-actions/","https://pick.lazyest.com/id/articles/android-find-hub-lost-device-actions/"];
+function lostMatch(input){
+ const s=input.trim();
+ if(!s||s.length>400)return '';
+ if(lostLinks.some(url=>url===s||url.slice(0,-1)===s))return '#near';
+ if(s.length>144)return '';
+ const key=t=>t.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+ const m=Object.entries(lostNames).find(([name])=>key(name)===key(s));
+ return m?m[1]:'';
+}
+function lostEntry(hash,group,lang,q){
+ const box=$('lostResult'),a=$('lostLink'),[path,name]=lostRoutes[lang];
+ box.hidden=!hash&&(!!q.trim()||(group!==0&&group!==1&&group!==2));
+ a.setAttribute('href',path+(hash||'#help'));
+ a.lang=lang;a.hreflang=lang;
+ a.textContent=name+' →';
+}
 function result(){
  const q=$('query').value;
- const v=filter(q,category);
+ const lost=lostMatch(q);
+ const v=lost?{hits:[],exact:true}:filter(q,category);
+ lostEntry(lost,category,locale,q);
  $('indexTitle').textContent=word.index;
  const show=!q.trim()&&category===0;
  $('winter').hidden=!show||Date.now()>=Date.UTC(2027,1,14,15);
@@ -1626,9 +1655,9 @@ function result(){
  const items=v.hits.filter(k=>!(show&&(k==='b'||k==='j')));
  $('results').replaceChildren(...items.map(k=>renderEntry(k,0)));
  askResult(v,show);
- $('none').hidden=!!v.hits.length||!!v.answer;
+ $('none').hidden=!!lost||!!v.hits.length||!!v.answer;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(lost?1:0)));
  showBook();
 }
 let drawQr=false;
