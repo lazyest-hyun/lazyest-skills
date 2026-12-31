@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CLIvtzrjVjD/ltubRz/uyM12UzRzPe1fOeQiQy3mfGs='; style-src 'sha256-bJKAJt2dDinZvbY9nOjH7DHg8JDLTevd0vl5XGBuGpo='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>서울 고궁 입장료 계산기 · 통합관람권과 개별권 비교 · Lazyest Guide</title>
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/palaces.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/palaces.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html">
+<link rel="alternate" hreflang="zh-hant" href="https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hant.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/palaces-ja.html">
+<link rel="alternate" hreflang="zh-hans" href="https://lazyest-hyun.github.io/lazyest-skills/palaces-zh-hans.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/palaces-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/palaces-en.html">
+<meta name="description" content="경복궁·창덕궁·창경궁·덕수궁과 종묘의 입장료를 가족 구성에 맞게 계산하세요. 6,000원 통합관람권과 개별권을 비교하고 창덕궁 후원 별도 요금을 더합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/palaces.html">
+<meta property="og:title" content="서울 고궁 입장료 계산기 · 통합관람권과 개별권 비교 · Lazyest Guide">
+<meta property="og:description" content="경복궁·창덕궁·창경궁·덕수궁과 종묘의 입장료를 가족 구성에 맞게 계산하세요. 6,000원 통합관람권과 개별권을 비교하고 창덕궁 후원 별도 요금을 더합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Lazyest Guide">
+<style>:root{--ink:#182d25;--paper:#fffefa;--ground:#f5f3e9;--deep:#163f35;--mid:#495f54;--line:#cdd5c8;--gold:#ffdf96;--rust:#8c341e;--stroke:#96a99a;--soft:#e9efe5;font:100%/1.57 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans",sans-serif;color:var(--ink);background:var(--ground);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;min-width:0}body,p,dl,dt,dd,h1,h2,h3,ul{margin:0}body{overflow-wrap:anywhere;letter-spacing:-.01em}
+:lang(ko){word-break:keep-all}h1,h2,h3{line-height:1.32;letter-spacing:-.032em;text-wrap:balance}h1{font-size:clamp(1.75rem,4vw,2.95rem);font-weight:790}h2{font-size:clamp(1.23rem,2vw,1.52rem)}h3{font-size:1.1rem}
+[hidden]{display:none!important}small,.aside,.privacy{font-size:.895rem;color:var(--mid)}
+a,button,summary{color:var(--deep);font:inherit;letter-spacing:inherit;font-weight:680;min-width:44px;min-height:44px;cursor:pointer;line-height:1.37;touch-action:manipulation}
+button,a{display:inline-flex;justify-content:center;align-items:center;padding:.55rem .74rem}
+button{border:1px solid var(--stroke);border-radius:.68rem;background:var(--paper);font-size:.94rem;overflow-wrap:anywhere}
+button[aria-pressed="true"],button.next{background:var(--deep);color:#fff;border-color:var(--deep);box-shadow:0 0 0 1px var(--deep) inset}
+button[aria-pressed="true"][data-value="2"]{background:var(--rust);border-color:var(--rust);box-shadow:none}
+button[aria-disabled=true]{background:#f1f1e9;color:#70786f;cursor:default;border-color:var(--line)}
+a{text-underline-offset:.24em;text-decoration-thickness:.07em;text-decoration-color:#658272}
+details:not([open])>:not(summary){display:none!important}
+summary{padding:.68rem 0;list-style:none;display:flex;align-items:center;gap:.55rem}
+summary::marker,summary::-webkit-details-marker{display:none;content:""}
+summary::before{content:"";flex:0 0 .44em;height:.44em;border:solid currentColor;border-width:0 .13em .13em 0;transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg) translateY(-.12rem)}
+.running{display:none}
+:focus-visible{outline:3px solid #bb4e09;outline-offset:3px}.ticket :focus-visible{outline-color:var(--gold)}
+[tabindex="-1"]{scroll-margin-top:.7rem}[tabindex="-1"]:focus{outline:none}
+.sr,.skip:not(:focus){position:absolute;clip:rect(0,0,0,0);inline-size:1px;block-size:1px;padding:0;margin:-1px;overflow:hidden;white-space:nowrap}.skip:focus{position:relative;z-index:4;background:white}
+header,main,footer{width:min(69rem,calc(100% - 2rem));margin-inline:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;padding-block:.48rem;border-bottom:1px solid var(--line)}
+header{position:relative;z-index:4}header a,.brand,footer a{padding-inline:.22rem}.brand{text-decoration:none;font-size:1.06rem;font-weight:800;letter-spacing:-.04em}
+.brand:before{content:"";inline-size:1rem;block-size:1rem;border-radius:50% 50% .18rem .18rem;background:var(--rust);margin-right:.48rem;box-shadow:inset 0 3px var(--gold)}
+header details{max-width:100%}header summary{font-size:.935rem;padding-inline:.34rem}header details[open]{flex:1 1 100%}header details[open] summary{justify-content:flex-end}header nav{position:static;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));padding:.75rem;gap:.25rem}
+header nav small{grid-column:1/-1;padding:.45rem}a[aria-current=page]{background:var(--soft);border-radius:.55rem;text-decoration:none}
+.hero{padding-block:clamp(1.3rem,3vw,2.55rem) clamp(1.2rem,2.6vw,1.95rem);max-width:55rem}.eyebrow{color:var(--rust);font-weight:760;font-size:.88rem;margin-bottom:.4rem;letter-spacing:.03em}.hero p:last-child{margin-top:.6rem;max-width:46rem;color:var(--mid);text-wrap:pretty}
+.layout{display:grid;gap:1rem;align-items:start;grid-template-columns:minmax(0,10fr) minmax(0,13fr)}
+.paper,#result,.faq{border-radius:1.18rem;background:var(--paper);border:1px solid var(--line)}
+.paper,#result,.faq,.source{padding:clamp(1rem,2.25vw,1.65rem)}
+.ticket{background:var(--deep);color:#fff;border-radius:.95rem;padding:clamp(1rem,2.3vw,1.52rem);position:relative}
+#mode,.flag,.eyebrow,#party-size{font-size:.895rem;font-weight:720}#mode{color:var(--gold);margin-bottom:.65rem}
+#decision{font-size:clamp(1.17rem,2.6vw,1.49rem);font-weight:700}#total{font-size:clamp(2.03rem,4.6vw,3.35rem);display:block;line-height:1.24;letter-spacing:-.04em;margin-block:.25rem}
+#size,#garden-cost,#no-pass,#math{font-size:.935rem;color:#eff6f0}#totals{border-top:1px dashed #97ada2;margin-top:1rem;padding-top:.72rem;display:grid;gap:.36rem}
+#totals>div{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem .8rem;flex-wrap:wrap}
+#totals .low{color:var(--gold);font-weight:770}
+#math{margin-top:.4rem;border-top:1px solid #ffffff3b}#math summary{color:white;margin-bottom:-.44rem}#math[open] summary{margin-bottom:0}
+dl div{margin-top:.45rem}dt{color:var(--gold)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.7rem}
+#show-note,#show-bottom{background:var(--soft);border-color:#b7cab6}#choices{margin-top:.39rem}
+.chips,.restart,.source div{display:flex;flex-wrap:wrap;gap:.43rem}.chips button,.restart button{max-width:100%}
+.restart{margin-top:.44rem}.restart button{border-color:transparent;background:none;color:var(--deep);text-decoration:underline;text-underline-offset:.25em;padding-inline:.24rem;box-shadow:none}
+.restart [aria-pressed=true]{background:var(--soft);color:var(--deep)}
+.medal{display:inline-grid;place-items:center;border-radius:50%;color:var(--paper);background:var(--rust);font-size:1rem;width:1.8rem;height:1.8rem;margin-right:.54rem;vertical-align:.08em}
+.paper>p,.faq p,.source>p{margin-top:.59rem;color:var(--mid)}.paper>p+h3{margin-top:1.4rem}
+#inputs{display:grid;gap:1rem}#inputs h2+p{font-size:.965rem;margin-bottom:1rem}
+.choice,.row{display:flex;align-items:center;justify-content:space-between;padding-block:.76rem;border-top:1px solid var(--line);gap:.48rem 1rem;flex-wrap:wrap}
+.choice>div:first-child{flex:1 1 8.7rem}.choice b{display:block}.choice span{font-size:.93rem;color:var(--mid)}
+.options{display:grid;grid-auto-columns:minmax(44px,1fr);grid-auto-flow:column;gap:.31rem;flex:1.3 1 15rem}
+.options button{padding-inline:.32rem;font-size:.91rem}
+.garden{margin:.4rem 0 1rem;background:var(--soft);border-radius:.9rem;padding:.85rem 1rem}.garden .choice{border-top:none;padding-top:0}.garden p{font-size:.91rem;color:var(--mid)}.garden #auto,#max,.paper .flag{color:var(--rust);font-weight:720;margin-top:.6rem}
+#party-size{color:var(--deep);margin-bottom:.57rem}#inputs .next{width:100%;min-height:48px;margin-top:.7rem}.steps{display:grid;grid-template-columns:auto minmax(2.6rem,1fr) auto;align-items:center;text-align:center}.steps button{font-size:1.3rem;line-height:1;padding:.45rem;font-weight:700}.steps strong{font-size:1.13rem}
+#shortcut{display:none}.privacy{margin:1.05rem .12rem}.korean{font-size:1.2rem;font-weight:720;line-height:1.5;color:var(--ink)!important}.memo{margin:1rem 0;padding:1.15rem;background:var(--soft);border-radius:.8rem;line-height:1.75}.memo strong{display:block;margin-top:.56rem}.memo small{display:block;margin-top:.42rem}#close{margin-top:1.15rem}
+#desk,#prices,.faq,.further,.source{margin-top:1.05rem}.tables,.faq{display:grid;grid-template-columns:1fr 1.38fr;gap:1.55rem;align-items:start}.tables{margin-top:1rem}
+ul{list-style:none;padding:0}.tables li{display:flex;align-items:center;justify-content:space-between;gap:.18rem .75rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.68rem 0}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.94rem}th,td{padding:.46rem .26rem;text-align:right;border-bottom:1px solid var(--line)}
+thead{background:var(--soft)}th:first-child{width:40%;text-align:left}td{line-height:1.55}tbody th{font-weight:580}#compare-examples{margin-top:.8rem}
+.faq{grid-template-columns:1fr 1fr}.further a{display:flex;justify-content:flex-start;padding:.8rem 0;border-bottom:1px solid var(--line)}.further a:first-of-type{margin-top:.58rem;color:var(--rust)}.further a:last-child{border:0}
+.source h2{font-size:1.04rem}.source div{margin-top:.46rem}.source a{font-size:.93rem;padding-inline:.2rem;margin-right:.57rem}
+footer{padding-block:1rem 2rem;border-top:1px solid var(--line);border-bottom:none}
+@media(hover:hover){a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:.14em}button:not([aria-disabled=true]):hover{outline:2px solid var(--rust);outline-offset:2px}}
+@media(min-width:58.01rem)and (min-height:54rem){#result{position:sticky;top:.85rem}}
+@media(max-width:58rem){
+header,main,footer{width:min(42rem,calc(100% - 1.54rem))}
+.layout,.tables,.faq{grid-template-columns:100%}
+.paper .running{display:block;color:var(--deep);font-weight:730;padding:.7rem 0;border-top:1px dashed var(--stroke)}
+#shortcut{display:block;border-radius:1rem;background:var(--deep);color:white;padding:1rem;margin-top:1rem}#shortcut>div{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.62rem}#shortcut>div button{flex:auto}#small-result{font-weight:725}}
+@media(max-width:34rem){
+h1{font-size:1.78rem}.choice>div:first-child{display:flex;flex-wrap:wrap;gap:.3rem .75rem;justify-content:space-between;align-items:baseline;flex-basis:100%}.choice>div:first-child b{flex:1 1 auto}.garden .choice{margin-top:.1rem}.row{gap:.45rem}.row b{flex:1 1 6rem}
+#result{padding:.68rem}.paper,.faq,.source{padding:1rem}.hero{padding-block:1.1rem}.hero p:last-child{font-size:.96rem}.ticket{padding:.92rem}.actions button{padding:.5rem .3rem}.options button{padding:.54rem .18rem}.tables table{font-size:.865rem}.tables th,.tables td{padding:.42rem .18rem}}
+@media(max-width:18rem){.actions{grid-template-columns:1fr}.options{grid-auto-flow:row;grid-auto-columns:1fr}.row b{flex-basis:100%}.paper,.faq,.source{padding:.66rem}.tables table{font-size:.77rem}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}button[aria-disabled=true]{color:GrayText}}
+@media print{body{color:#000;background:white;font-size:11pt}header,footer,.actions,.skip,.restart,button,#shortcut,summary,.privacy,.source,.further,#inputs,#announcement{display:none!important}#result{position:static}.layout,.tables,.faq{display:block}.ticket,.ticket *,.memo,.paper,.faq,#result{background:white!important;color:black!important}.ticket{padding:.45rem}.paper,#result,.faq,section,table{break-inside:avoid}.hero{padding-top:0}body:has(#desk:not([hidden])) main>:not(#tool),#tool:has(#desk:not([hidden]))>:not(#desk){display:none!important}}</style>
+</head>
+<body>
+<a href="#main" rel="noopener noreferrer" class="skip">본문으로</a>
+<header>
+<a href="./#lang.ko" rel="noopener noreferrer" class="brand" lang="en">Lazyest Guide</a>
+<details><summary>한국어</summary>
+<nav aria-label="언어 선택"><a href="palaces.html" rel="noopener noreferrer" lang="ko" aria-current="page">한국어</a><a href="palaces-en.html" rel="noopener noreferrer" lang="en">English</a><a href="palaces-zh-hant.html" rel="noopener noreferrer" lang="zh-hant">繁體中文</a><a href="palaces-ja.html" rel="noopener noreferrer" lang="ja">日本語</a><a href="palaces-zh-hans.html" rel="noopener noreferrer" lang="zh-hans">简体中文</a><a href="palaces-id.html" rel="noopener noreferrer" lang="id">Bahasa Indonesia</a><small>인원과 장소는 저장하거나 보내지 않습니다. 언어를 바꾸거나 새로 열면 예시부터 시작합니다.</small></nav></details>
+</header>
+<main id="main" tabindex="-1">
+<div class="hero">
+<p class="eyebrow">서울 · 4대궁과 종묘</p>
+<h1>고궁 입장료, 얼마일까요?</h1><p>유료 입장료가 한 사람당 6,000원을 넘으면 통합관람권이 더 저렴합니다. 창덕궁 후원 요금은 어느 쪽이든 별도예요.</p>
+</div>
+<noscript><p>아래 요금표와 가족 예시는 바로 읽을 수 있습니다. 계산하려면 자바스크립트를 켜세요.</p></noscript>
+<div id="tool" hidden>
+<div class="layout">
+<section id="result" tabindex="-1" aria-labelledby="decision">
+<div class="ticket">
+<p id="mode"></p>
+<h2 id="decision"></h2>
+<strong id="total"></strong>
+<p id="size"></p>
+<div id="totals">
+<div id="single-line"><span>개별권</span><b id="single"></b></div><div id="pass-line"><span>통합관람권</span><b id="pass"></b></div>
+<p id="no-pass">통합관람권 불필요</p>
+<p id="garden-cost"><span id="garden-included"></span></p>
+</div>
+<details id="math"><summary>계산 내역</summary>
+<p id="counted"></p>
+<dl><div id="single-formula"><dt>일반 입장</dt><dd id="calc-single"></dd></div><div id="pass-formula"><dt>통합관람권</dt><dd id="calc-pass"></dd></div><div id="garden-formula"><dt>후원 별도</dt><dd id="calc-garden"></dd></div></dl></details>
+</div>
+<div class="actions"><button type="button" data-go="venue" class="jump ">어디에 가세요?</button><button type="button" data-go="party" class="jump ">누가 함께 가세요?</button><button type="button" id="show-note" aria-controls="desk" aria-expanded="false">한국어 확인표 보기</button><button type="button" data-go="prices" class="jump ">요금표</button></div>
+<details id="choices"><summary>예시 선택</summary>
+<div class="chips"><button type="button" data-example="family" aria-pressed="false">어른 2명과 아이 1명</button>
+<button type="button" data-example="duo" aria-pressed="false">두 궁</button>
+<button type="button" data-example="visitor" aria-pressed="false">어른 1명과 어르신 1명</button>
+<button type="button" data-example="all" aria-pressed="false">다섯 곳</button>
+<button type="button" data-example="free" aria-pressed="false">무료 개방 확인 시</button></div></details>
+<div class="restart"><button type="button" data-example="reset" aria-pressed="false">처음부터</button><button type="button" id="undo" hidden>한 단계 되돌리기</button></div>
+</section>
+<div id="inputs">
+<section id="venue" tabindex="-1" class="paper">
+<h2><b aria-hidden="true" class="medal">1</b>어디에 가세요?</h2><p>한 곳에 한 번씩, 모두 함께 가는 경우입니다. 일행 전원 무료가 확인된 곳만 ‘무료’로 바꾸세요. 나이에 따른 무료 입장은 자동 계산합니다.</p>
+<div class="choice" role="group" aria-label="경복궁"><div><b>경복궁</b> <span>3,000원</span></div><div class="options"><button type="button" data-kind="place" data-i="0" data-value="0" aria-pressed="false" aria-label="경복궁 · 안 감">안 감</button>
+<button type="button" data-kind="place" data-i="0" data-value="1" aria-pressed="false" aria-label="경복궁 · 일반">일반</button>
+<button type="button" data-kind="place" data-i="0" data-value="2" aria-pressed="false" aria-label="경복궁 · 무료">무료</button></div></div>
+<div class="choice" role="group" aria-label="창덕궁 전각"><div><b>창덕궁 전각</b> <span>3,000원</span></div><div class="options"><button type="button" data-kind="place" data-i="1" data-value="0" aria-pressed="false" aria-label="창덕궁 전각 · 안 감">안 감</button>
+<button type="button" data-kind="place" data-i="1" data-value="1" aria-pressed="false" aria-label="창덕궁 전각 · 일반">일반</button>
+<button type="button" data-kind="place" data-i="1" data-value="2" aria-pressed="false" aria-label="창덕궁 전각 · 무료">무료</button></div></div>
+<div class="choice" role="group" aria-label="창경궁"><div><b>창경궁</b> <span>1,000원</span></div><div class="options"><button type="button" data-kind="place" data-i="2" data-value="0" aria-pressed="false" aria-label="창경궁 · 안 감">안 감</button>
+<button type="button" data-kind="place" data-i="2" data-value="1" aria-pressed="false" aria-label="창경궁 · 일반">일반</button>
+<button type="button" data-kind="place" data-i="2" data-value="2" aria-pressed="false" aria-label="창경궁 · 무료">무료</button></div></div>
+<div class="choice" role="group" aria-label="덕수궁"><div><b>덕수궁</b> <span>1,000원</span></div><div class="options"><button type="button" data-kind="place" data-i="3" data-value="0" aria-pressed="false" aria-label="덕수궁 · 안 감">안 감</button>
+<button type="button" data-kind="place" data-i="3" data-value="1" aria-pressed="false" aria-label="덕수궁 · 일반">일반</button>
+<button type="button" data-kind="place" data-i="3" data-value="2" aria-pressed="false" aria-label="덕수궁 · 무료">무료</button></div></div>
+<div class="choice" role="group" aria-label="종묘"><div><b>종묘</b> <span>1,000원</span></div><div class="options"><button type="button" data-kind="place" data-i="4" data-value="0" aria-pressed="false" aria-label="종묘 · 안 감">안 감</button>
+<button type="button" data-kind="place" data-i="4" data-value="1" aria-pressed="false" aria-label="종묘 · 일반">일반</button>
+<button type="button" data-kind="place" data-i="4" data-value="2" aria-pressed="false" aria-label="종묘 · 무료">무료</button></div></div>
+<div class="garden"><div class="choice" role="group" aria-label="창덕궁 후원"><div><b>창덕궁 후원</b> <span>후원 별도</span></div><div class="options"><button type="button" data-kind="garden" data-i="5" data-value="0" aria-pressed="false" aria-label="창덕궁 후원 · 안 감">안 감</button>
+<button type="button" data-kind="garden" data-i="5" data-value="1" aria-pressed="false" aria-label="창덕궁 후원 · 후원 추가">후원 추가</button></div></div><p>후원에 가려면 전각 입장과 후원 회차표가 모두 필요해요. 전각을 빼면 후원도 빠집니다.</p>
+<p id="auto" hidden></p></div>
+<p class="running" id="place-amount"></p>
+<button type="button" data-go="party" class="jump next">누가 함께 가세요? ↓</button>
+</section>
+<section id="party" tabindex="-1" class="paper">
+<h2><b aria-hidden="true" class="medal">2</b>누가 함께 가세요?</h2><p>방문일 기준 만 나이로 1–9명까지 계산합니다. 만 19–24세만 국적에 따라 일반 요금이 달라집니다.</p>
+<p id="party-size"></p>
+<div class="row" role="group" aria-label="만 25–64세"><b>만 25–64세</b><div class="steps"><button type="button" data-kind="party" data-i="4" data-value="-1">−</button><strong id="num4">0</strong><button type="button" data-kind="party" data-i="4" data-value="1">+</button></div></div>
+<div class="row" role="group" aria-label="만 7–18세"><b>만 7–18세</b><div class="steps"><button type="button" data-kind="party" data-i="1" data-value="-1">−</button><strong id="num1">0</strong><button type="button" data-kind="party" data-i="1" data-value="1">+</button></div></div>
+<div class="row" role="group" aria-label="만 0–6세"><b>만 0–6세</b><div class="steps"><button type="button" data-kind="party" data-i="0" data-value="-1">−</button><strong id="num0">0</strong><button type="button" data-kind="party" data-i="0" data-value="1">+</button></div></div>
+<div class="row" role="group" aria-label="만 65세 이상"><b>만 65세 이상</b><div class="steps"><button type="button" data-kind="party" data-i="5" data-value="-1">−</button><strong id="num5">0</strong><button type="button" data-kind="party" data-i="5" data-value="1">+</button></div></div>
+<div class="row" role="group" aria-label="만 19–24세 내국인"><b>만 19–24세 내국인</b><div class="steps"><button type="button" data-kind="party" data-i="2" data-value="-1">−</button><strong id="num2">0</strong><button type="button" data-kind="party" data-i="2" data-value="1">+</button></div></div>
+<div class="row" role="group" aria-label="만 19–24세 외국인"><b>만 19–24세 외국인</b><div class="steps"><button type="button" data-kind="party" data-i="3" data-value="-1">−</button><strong id="num3">0</strong><button type="button" data-kind="party" data-i="3" data-value="1">+</button></div></div>
+<p id="max" hidden>9명까지 계산합니다. 인원을 먼저 줄여 주세요.</p>
+<p class="running" id="party-amount"></p>
+<p class="aside">1인 일반 요금으로 추정한 최종 합계입니다. 무료·할인에는 증빙이 필요합니다. 10인 이상 단체, 한복·거주지 등 개별 혜택, 특별 관람, 기존에 산 표와 선결제·환불 금액은 반영하지 않습니다.</p>
+<button type="button" data-go="result" class="jump next">계산 결과 ↑</button>
+</section>
+</div>
+</div>
+<div id="shortcut">
+<p id="small-result"></p>
+<div><button type="button" data-go="result" class="jump ">계산 결과 ↑</button><button type="button" id="show-bottom" aria-controls="desk" aria-expanded="false">한국어 확인표 보기</button></div>
+</div>
+<p class="privacy">인원과 장소는 저장하거나 보내지 않습니다. 언어를 바꾸거나 새로 열면 예시부터 시작합니다.</p>
+<section id="desk" tabindex="-1" class="paper" hidden>
+<h2>매표소에서 확인하세요</h2>
+<p class="flag">확인용 메모입니다. 예약이나 발권 효력은 없습니다.</p>
+<p class="korean" lang="ko">이 인원으로 관람하려고 합니다. 할인·무료 증빙과 필요한 표를 확인해 주시겠어요?</p>
+<div class="memo" lang="ko">
+<b id="desk-kind"></b><p id="desk-ages"></p><p id="desk-places"></p>
+<strong id="desk-total"></strong><p id="desk-method"></p>
+<small>요금 확인용입니다. 입장권이나 예약증으로 사용할 수 없습니다.</small>
+</div>
+<div id="desk-garden"><p class="korean" lang="ko">창덕궁 후원은 이 인원으로 들어갈 수 있는 회차가 있나요?</p></div>
+<button type="button" id="close">계산기로 돌아가기</button>
+</section>
+<p class="sr" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+<section id="prices" tabindex="-1" class="paper">
+<h2>고궁 요금표</h2>
+<div class="tables">
+<ul><li><span>경복궁</span><b>3,000원</b></li>
+<li><span>창덕궁 전각</span><b>3,000원</b></li>
+<li><span>창경궁</span><b>1,000원</b></li>
+<li><span>덕수궁</span><b>1,000원</b></li>
+<li><span>종묘</span><b>1,000원</b></li></ul>
+<table aria-label="고궁 요금표"><thead><tr><th scope="col">방문일 나이</th><th scope="col">일반</th><th scope="col">후원</th></tr></thead>
+<tbody><tr><th scope="row">만 0–6세</th><td>무료</td><td>0원</td></tr>
+<tr><th scope="row">만 7–18세</th><td>무료</td><td>2,500원</td></tr>
+<tr><th scope="row">만 19–24세 내국인</th><td>무료</td><td>5,000원</td></tr>
+<tr><th scope="row">만 19–24세 외국인</th><td>1,000원 / 3,000원</td><td>5,000원</td></tr>
+<tr><th scope="row">만 25–64세</th><td>1,000원 / 3,000원</td><td>5,000원</td></tr>
+<tr><th scope="row">만 65세 이상</th><td>무료</td><td>5,000원</td></tr></tbody></table>
+</div>
+<p>1인 일반 요금으로 추정한 최종 합계입니다. 무료·할인에는 증빙이 필요합니다. 10인 이상 단체, 한복·거주지 등 개별 혜택, 특별 관람, 기존에 산 표와 선결제·환불 금액은 반영하지 않습니다.</p>
+<h3>두 어른과 아이의 예시</h3>
+<p>만 35세, 37세, 10세가 4대궁과 후원에 갑니다. 후원 12,500원을 더하면 개별권은 28,500원, 통합권 2장을 쓰면 24,500원입니다. 경복궁 외 세 궁의 무료 개방을 확인한 날이라면 개별권은 18,500원으로 낮아져요.</p>
+<div id="compare-examples" hidden><div class="chips"><button type="button" data-example="family" aria-pressed="false" data-return="yes">어른 2명과 아이 1명</button><button type="button" data-example="free" aria-pressed="false" data-return="yes">무료 개방 확인 시</button></div></div>
+</section>
+<section class="faq">
+<section><h3>통합권으로 어디까지 갈 수 있나요?</h3><p>통합관람권은 한 사람당 6,000원입니다. 구입일부터 6개월 동안 4대궁과 종묘에 한 번씩 입장할 수 있어요. 다섯 곳 매표소에서 살 수 있고, 창덕궁 후원은 포함되지 않습니다.</p></section>
+<section><h3>수요일은 모두 무료인가요?</h3><p>매주 수요일 ‘문화가 있는 날’ 무료 개방 안내에는 창덕궁 전각·창경궁·덕수궁·종묘가 들어갑니다. 경복궁과 창덕궁 후원은 매주 적용 대상에서 빠집니다. 방문일 공지를 확인하세요.</p></section>
+<section><h3>후원 표는 언제 구하나요?</h3><p>방문 6일 전 오전 10시부터 전날까지 온라인 예매를 받습니다. 당일 현장표는 오전 9시부터 전 회차를 선착순으로 팝니다. 한국 시각 기준이며 매진될 수 있어요. 외국어 해설은 외국인과 동반하는 내국인이 최대 2명까지 가능합니다.</p></section>
+<section><h3>쉬는 날은 언제인가요?</h3><p>월요일에는 창덕궁·창경궁·덕수궁, 화요일에는 경복궁·종묘가 쉽니다. 정기휴일이 공휴일이나 대체공휴일이면 문을 열고 그 뒤 첫 비공휴일에 쉽니다.</p></section>
+</section>
+<section class="paper further">
+<h2>관람 준비</h2>
+<a href="seoul.html#ko" rel="noopener noreferrer">휴궁일과 후원 예약일 계산</a>
+<a href="https://pick.lazyest.com/ko/articles/palace-tickets-family/" rel="noopener noreferrer">서울 고궁 입장료: 국적·가족 나이와 창덕궁 후원으로 계산하기</a>
+<a href="https://pick.lazyest.com/ko/articles/seoul-palaces/" rel="noopener noreferrer">경복궁, 창덕궁, 덕수궁 비교: 관람시간과 예약 조건으로 고르기</a>
+<a href="https://pick.lazyest.com/ko/articles/changdeok-garden-reservation-plan/" rel="noopener noreferrer">창덕궁 후원 예약이 매진이면? 예매 시간·현장표·금호문 입장</a>
+</section>
+<section class="source">
+<h2>궁능유적본부 근거</h2>
+<div><a href="https://royal.khs.go.kr/ROYAL/contents/R703000000.do?schGroupCode=cdg" rel="noopener noreferrer" hreflang="ko">요금과 무료 기준</a>
+<a href="https://royal.khs.go.kr/ROYAL/contents/R601000000.do?pageType=more&amp;resIdx=202401090246&amp;schGroupCode=cdg&amp;schM=view" rel="noopener noreferrer" hreflang="ko">후원 예매 안내</a>
+<a href="https://royal.khs.go.kr/ROYAL/contents/R404000000.do?id=&amp;page=1&amp;schBdcode=cdg&amp;schGroupCode=cdg&amp;schM=list&amp;viewCount=200" rel="noopener noreferrer" hreflang="ko">관람 문답</a>
+<a href="https://royal.khs.go.kr/ROYAL/contents/R403000000.do?id=20240520142012686304&amp;schM=view" rel="noopener noreferrer" hreflang="ko">통합관람권 변경</a>
+<a href="https://royal.khs.go.kr/ROYAL/contents/R402000000.do?id=20260528103040963660&amp;schBcid=normal1&amp;schM=view" rel="noopener noreferrer" hreflang="ko">수요일 무료 확대</a>
+<a href="https://royal.khs.go.kr/ROYAL/contents/R403000000.do?schBcid=notice01&amp;schM=list" rel="noopener noreferrer" hreflang="ko">관람 공지</a>
+<a href="https://royal.khs.go.kr/ROYAL/contents/R702000000.do?schGroupCode=cdg" rel="noopener noreferrer" hreflang="ko">휴궁일과 시간</a></div>
+</section>
+</main><footer><a href="./#lang.ko" rel="noopener noreferrer">다른 도구</a><small>자료 확인 2026-12-31</small></footer>
+<script>'use strict';
+const loc="ko",copy={"names":["경복궁","창덕궁 전각","창경궁","덕수궁","종묘","창덕궁 후원"],"age":["만 0–6세","만 7–18세","만 19–24세 내국인","만 19–24세 외국인","만 25–64세","만 65세 이상"],"plus":"한 명 더하기","minus":"한 명 빼기","status":["예시","직접 선택","처음부터"],"cases":["어른 2명과 아이 1명","두 궁","어른 1명과 어르신 1명","다섯 곳","무료 개방 확인 시"],"outcomes":["개별권이 {d} 저렴","통합관람권이 {d} 저렴","두 방법이 같은 금액","일반 입장료가 모두 무료예요","일행 수를 선택하세요","방문할 곳을 선택하세요"],"summary":["유료 1명 기준","두 합계에 포함된 후원 요금","통합관람권 {n}장","일반 입장","계산 내역"],"people":["일행 {n}명","일반 유료 {n}명","방문 {n}곳"],"auto":["후원으로 가는 창덕궁 전각을 일반으로 추가했습니다.","전각을 제외해 후원도 뺐습니다."],"capacity":"9명까지 계산합니다. 인원을 먼저 줄여 주세요."},ko={"names":["경복궁","창덕궁 전각","창경궁","덕수궁","종묘","창덕궁 후원"],"age":["만 0–6세","만 7–18세","만 19–24세 내국인","만 19–24세 외국인","만 25–64세","만 65세 이상"],"cases":["어른 2명과 아이 1명","두 궁","어른 1명과 어르신 1명","다섯 곳","무료 개방 확인 시"]};
+const fees=[3000,3000,1000,1000,1000],gardenFees=[0,2500,5000,5000,5000,5000],passFee=6000;
+const examples={
+  family:[[1,1,1,1,0],[0,1,0,0,2,0],true],
+  duo:[[1,1,0,0,0],[0,0,0,0,1,0],false],
+  visitor:[[0,1,0,0,0],[0,0,0,0,1,1],true],
+  all:[[1,1,1,1,1],[0,0,0,0,1,0],false],
+  free:[[1,2,2,2,0],[0,1,0,0,2,0],true],
+  reset:[[0,0,0,0,0],[0,0,0,0,0,0],false]
+};
+function preset(name){
+  const key=Object.prototype.hasOwnProperty.call(examples,name)?name:'family';
+  const [places,party,garden]=examples[key];
+  return {places:places.slice(),party:party.slice(),garden,key,action:''};
+}
+function quote({places,party,garden}){
+  if(!Array.isArray(places)||places.length!==5||!Array.isArray(party)||party.length!==6||
+     typeof garden!=='boolean'||(garden&&!places[1]))throw RangeError('selection');
+  let group=0,sites=0,base=0,extra=0;
+  for(let i=0;i<party.length;i++){
+    const count=party[i];
+    if(!Number.isInteger(count)||count<0||count>9)throw RangeError('count');
+    group+=count;
+    if(garden)extra+=gardenFees[i]*count;
+  }
+  if(group>9)throw RangeError('group');
+  for(let i=0;i<places.length;i++){
+    const access=places[i];
+    if(!Number.isInteger(access)||access<0||access>2)throw RangeError('access');
+    if(access)sites++;
+    if(access===1)base+=fees[i];
+  }
+  const pay=party[3]+party[4],ready=Boolean(sites&&group);
+  const regular=pay*base,single=regular+extra,passes=regular?pay:0;
+  const pass=passes?passes*passFee+extra:null;
+  const outcome=!group?4:!sites?5:!passes?3:single<pass?0:single>pass?1:2;
+  const total=ready?(outcome===1?pass:single):null;
+  return {ready,group,sites,pay,base,regular,extra,single,pass,passes,outcome,total,
+    difference:passes?Math.abs(single-pass):0};
+}
+function update(state,kind,i,value){
+  const next={places:state.places.slice(),party:state.party.slice(),garden:state.garden,key:'',action:''};
+  if(kind==='place'){
+    if(state.places[i]===value)return state;
+    next.places[i]=value;
+    if(i===1&&value===0&&state.garden){next.garden=false;next.action='removed';}
+  }else if(kind==='party'){
+    const q=quote(state);
+    if((q.group===9&&value===1)||(!state.party[i]&&value===-1))return state;
+    next.party[i]+=value;
+  }else if(kind==='garden'){
+    if(state.garden===Boolean(value))return state;
+    next.garden=Boolean(value);
+    if(value&&!state.places[1]){next.places[1]=1;next.action='added';}
+  }else throw RangeError('choice');
+  quote(next);
+  return next;
+}
+const el=id=>document.getElementById(id);
+const all=q=>Array.from(document.querySelectorAll(q));
+const show=(id,visible)=>{el(id).hidden=!visible;};
+const say=(id,text)=>{if(el(id).textContent!==text)el(id).textContent=text;};
+const set=(b,yes)=>b.setAttribute('aria-pressed',String(yes));
+const n=(s,x)=>s.replace('{n}',String(x));
+const val=x=>x.toLocaleString(loc);
+const won=x=>loc==='ko'?val(x)+'원':'₩'+val(x);
+const pick=(h)=>/^(?:family|duo|visitor|all|free)$/.test(h)?h:'family';
+function move(id){
+  const e=el(id);
+  e.focus({preventScroll:true});
+  e.scrollIntoView({block:'start'});
+}
+const historyStack=[];
+let state=preset(pick(location.hash.slice(1)));
+function choose(next){
+  if(next===state)return;
+  historyStack.push(state);
+  if(historyStack.length>36)historyStack.shift();
+  state=next;
+  render();
+}
+function note(q){
+  const lines=[];
+  for(let i=0;i<6;i++){
+    const k=i===5?(state.garden?1:0):state.places[i];
+    if(k)lines.push(ko.names[i]+(k===2?' · 무료 여부 확인':''));
+  }
+  say('desk-places',lines.join(' / '));
+  say('desk-ages',state.party.flatMap((count,i)=>count?[ko.age[i]+' '+count+'명']:[]).join(' / '));
+  show('desk-garden',state.garden);
+  say('desk-kind',state.key&&state.key!=='reset'?'예시 · '+ko.cases[Object.keys(examples).indexOf(state.key)]:'선택한 일정');
+  say('desk-total',q.ready?'일행 '+q.group+'명 · 예상 '+q.total.toLocaleString('ko')+'원':'');
+  say('desk-method',q.outcome===1?'통합관람권 '+q.passes+'장 기준':q.outcome===0?'개별권 기준':q.outcome===2?'두 방법의 금액이 같아요':'일반 입장료 무료 예상');
+}
+function render(){
+  const q=quote(state), {group,sites,pay,base,regular,extra,single,pass,passes,outcome,total}=q;
+  const idx=Object.keys(examples).indexOf(state.key);
+  const mode=idx<0?copy.status[1]:state.key==='reset'?copy.status[2]:copy.status[0]+' · '+copy.cases[idx];
+  const delta=copy.outcomes[outcome].replace('{d}',won(q.difference));
+  say('mode',mode);
+  say('decision',delta);
+  say('total',q.ready?won(total):'—');
+  say('size',n(copy.people[0],group)+' · '+n(copy.people[2],sites));
+  say('party-size',n(copy.people[0],group)+' / 9');
+  const quick=q.ready?won(total)+' · '+delta:delta;
+  for(const id of ['small-result','place-amount','party-amount'])say(id,quick);
+  show('totals',q.ready);
+  show('show-note',q.ready);
+  show('show-bottom',q.ready);
+  show('undo',Boolean(historyStack.length));
+  show('max',group===9);
+  show('pass-line',passes>0);
+  show('no-pass',outcome===3);
+  show('math',q.ready);
+  const validNote=q.ready&&!el('desk').hidden;
+  show('desk',validNote);
+  if(validNote)note(q);
+  for(const id of ['show-note','show-bottom'])el(id).setAttribute('aria-expanded',String(validNote));
+  if(q.ready){
+    say('single',won(single));
+    say('pass',passes?won(pass):'—');
+    el('single-line').classList.toggle('low',outcome===0);
+    el('pass-line').classList.toggle('low',outcome===1);
+    say('counted',n(copy.people[1],pay));
+    const parts=state.places.flatMap((k,i)=>k===1?[val(fees[i])]:[]);
+    say('calc-single',regular?'('+parts.join(' + ')+') × '+pay+' = '+won(regular):won(0));
+    show('pass-formula',passes>0);
+    say('calc-pass',passes?won(passFee)+' × '+passes+' = '+won(passFee*passes):'');
+    const a=state.party[1],b=group-state.party[0]-a;
+    const gardenParts=[a?val(2500)+' × '+a:'',b?val(5000)+' × '+b:''].filter(Boolean);
+    say('calc-garden',extra?gardenParts.join(' + ')+' = '+won(extra):won(0));
+    show('garden-formula',state.garden);
+    show('garden-cost',state.garden);
+    say('garden-included',(passes?copy.summary[1]:copy.names[5])+' · '+won(extra));
+  }
+  all('[data-example]').forEach(b=>set(b,b.dataset.example===state.key));
+  all('[data-kind]').forEach(b=>{
+    const i=Number(b.dataset.i),x=Number(b.dataset.value);
+    if(b.dataset.kind==='party'){
+      const count=state.party[i];
+      say('num'+i,String(count));
+      b.setAttribute('aria-disabled',String(x>0?group===9:!count));
+      b.setAttribute('aria-label',(x>0?copy.plus:copy.minus)+' · '+copy.age[i]+' · '+count);
+    }else set(b,(i===5?Number(state.garden):state.places[i])===x);
+  });
+  const action=state.action==='added'?copy.auto[0]:state.action==='removed'?copy.auto[1]:'';
+  show('auto',Boolean(action));say('auto',action);
+  say('announcement',[action,mode,n(copy.people[0],group),n(copy.people[2],sites),q.ready?won(total):'',delta,group===9?copy.capacity:''].filter(Boolean).join(' · '));
+}
+all('[data-kind]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.getAttribute('aria-disabled')!=='true')choose(update(state,b.dataset.kind,Number(b.dataset.i),Number(b.dataset.value)));
+}));
+all('[data-example]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.example;
+  if(state.key!==k)choose(preset(k));
+  if(b.dataset.return==='yes')move('result');
+}));
+el('undo').addEventListener('click',()=>{
+  if(!historyStack.length)return;
+  state=historyStack.pop();render();
+  if(!historyStack.length)move('result');
+});
+all('[data-go]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.go)));
+let returnTo='show-note';
+for(const id of ['show-note','show-bottom'])el(id).addEventListener('click',()=>{
+  if(!quote(state).ready)return;
+  returnTo=id;show('desk',true);render();move('desk');
+});
+el('close').addEventListener('click',()=>{
+  show('desk',false);render();el(returnTo).focus();
+});
+window.addEventListener('hashchange',()=>{
+  const key=location.hash.slice(1);
+  if(key&&pick(key)===key){choose(preset(key));move('result');}
+});
+render();
+show('tool',true);
+show('compare-examples',true);</script>
+</body></html>

@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IxTYq9fLXkEFgY85HXIOS9K6awDl40MIx9g8p+8f2i8='; style-src 'sha256-An78H+SpqbMLgsn5LrSQQb3ku9WT3FSaz2+X5GvvlEE='; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KRThvwGJ0P+oux8o99PgXwGwOfs6guZxLLXWWCNqf4U='; style-src 'sha256-An78H+SpqbMLgsn5LrSQQb3ku9WT3FSaz2+X5GvvlEE='; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>서울에서 보내는 이틀 · 2027 창덕궁 후원 당일권과 어린이박물관 예약 | Lazyest Guide</title>
@@ -260,7 +260,7 @@ footer p{margin:0!important;max-width:41rem}
 </section>
 <section class="again sheet"><div><h2 data-t="choices"></h2><p data-t="private" class="muted"></p></div><button type="button" id="reveal" class="next" data-t="reveal"></button>
 <label id="shareText" hidden><span data-t="copy"></span><input id="shared" type="text" autocomplete="off" readonly spellcheck="false" dir="ltr"></label></section>
-<section class="sources"><h2 data-t="read"></h2><nav id="winter-tip"></nav><nav id="entry-tip"></nav><nav id="read"></nav>
+<section class="sources"><h2 data-t="read"></h2><nav id="palace-tip"></nav><nav id="winter-tip"></nav><nav id="entry-tip"></nav><nav id="read"></nav>
 <h2 data-t="sources"></h2>
 <p class="muted" data-t="ruleLine"></p><p class="muted" data-t="closeRule"></p>
 <nav id="sources"></nav></section>
@@ -465,6 +465,7 @@ function pretty(day,year=false){
 const idxGuide=()=>S.tours.indexOf(state.guide);
 const guideName=()=>words.guides[idxGuide()];
 const zoneName=z=>words.cities[Object.keys(S.zones).indexOf(z)];
+const feesByLanguage={"ko":["./palaces.html","고궁 입장료 계산 · 개별권과 통합관람권 중 가족에게 유리한 쪽을 골라 보세요. 창덕궁 후원 요금은 따로 더합니다."],"en":["./palaces-en.html","Palace ticket costs · Compare the palace pass with single tickets for your group, including the separate Secret Garden fee."],"zh-hant":["./palaces-zh-hant.html","古宮票價試算 · 為全家比較聯票與單買門票，另計昌德宮後苑費用。"],"ja":["./palaces-ja.html","古宮の入場料計算 · 家族の人数で統合観覧券と個別券を比較。昌徳宮後苑は別に加算します。"],"zh-hans":["./palaces-zh-hans.html","古宫票价计算 · 为全家比较联票与单买门票，另算昌德宫后苑费用。"],"id":["./palaces-id.html","Hitung biaya tiket istana · Bandingkan tiket terusan dan satuan untuk keluarga. Biaya Secret Garden dihitung terpisah."]};
 function localise(){
   words=voices[state.lang];
   document.documentElement.lang=state.lang;
@@ -483,6 +484,7 @@ function localise(){
   $('sources').replaceChildren(...sources.map((k,i)=>link(origins[k],words.refs[i],state.lang)));
   $('read').replaceChildren(...reading[state.lang].map((u,i)=>link(u,words.links[i],state.lang)));
   $('entry-tip').replaceChildren(link('./entry.html#'+state.lang,entryAdvice[state.lang],state.lang));
+  $('palace-tip').replaceChildren(link(...feesByLanguage[state.lang],state.lang));
   $('winter-tip').replaceChildren(link('./winter.html#'+state.lang,winterAdvice[state.lang],state.lang));
   $('kid-main').href=origins.kid;
   $('garden-main').href=origins.garden;
