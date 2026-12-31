@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pmSjcbaI+XSYaClGiP0Vu+g9GLgK/GdZM9RWfIdFXkg='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nL7qyUOe0O0cUgUiEqjdW8ewC1kbHINaTzSS3HkaoJ0='; style-src 'sha256-TbGfq6ja6dSdvwAMYzZRYuGEqBbGWB5X9v+GbZRG3V0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -242,6 +242,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <p><a href="card.html">두 언어로 여는 도구 목록 · <span lang="en">Open a list in two languages</span></a></p>
 <a href="ask.html">여행 질문 15개와 확인할 곳</a> <a href="rates.html">숙박비 두 가지 비교</a> <a href="palaces.html">서울 고궁 입장료 계산</a> <a href="jeju-bus.html">제주공항과 고성리 사이 버스 찾기</a> <a href="jeju-stay.html">플레이스 캠프와 하도락 객실 정원 대조</a> <a href="japan-data.html" rel="noreferrer noopener">로밍·eSIM·에그 기본량 비교</a> <a href="korea-rest.html" rel="noreferrer noopener">2027 웰니스 관광지 88곳 찾기</a>
 <p><a href="benefits.html">정부24 자동신청 지역별 비교</a></p>
+<p><a href="type-korean.html">한글 키보드와 타자 연습</a> · <a href="type-korean-en.html" lang="en">Type and practice Korean</a></p>
 <p><a href="hangul.html">한영 오타 변환기</a> · <a lang="en" href="hangul-en.html">Fix a Korean keyboard mix-up</a></p>
 <p><a lang="ko" href="data-center.html">데이터센터 가이드북 쪽 찾기</a> · <a lang="en" href="data-center-en.html">Data center guide page finder</a></p>
 <p><a lang="ko" href="meeting-2027.html">서울·LA 정기회의 시차와 달력 파일 · 2027</a> · <a lang="en" href="meeting-2027-en.html">Weekly calls across time zones · 2027 calendar</a> · <a lang="ja" href="meeting-2027-ja.html">東京と米国の定例会議 · 2027年の時差とカレンダー</a> · <a lang="zh-Hans" href="meeting-2027-zh-hans.html">上海与美国的每周例会 · 2027 年时差和日历</a> · <a lang="zh-Hant" href="meeting-2027-zh-hant.html">臺北與美國的每週例會 · 2027 年時差與行事曆</a> · <a lang="id" href="meeting-2027-id.html">Jadwal rapat mingguan Jakarta–AS · Kalender 2027</a></p>
@@ -319,6 +320,7 @@ html:not([lang="ko"]) main .editions{display:none}
 <div id="questionLinks" class="askLinks" lang="ko" hidden><a href="ask.html">여행 질문 15개 보기</a><a href="rates.html">숙박 요금 비교</a><a href="benefits.html" rel="noreferrer">정부24 자동신청 비교</a></div>
 <div class="askLinks"><a id="workPack" data-i="workPack" href="card.html#c4.ko.en.3456" rel="noreferrer" hidden>업무 도구 4개를 두 언어로 공유</a></div>
 <section id="quickAnswer" lang="ko" aria-label="질문에 맞는 안내" aria-live="polite" aria-atomic="true" hidden></section>
+<div id="typeResult" class="askLinks" hidden><a id="typeLink" class="goAnswer" href="type-korean.html" rel="noreferrer">한글 키보드와 타자 연습 →</a></div>
 <div id="nameResult" class="askLinks" hidden><a id="nameLink" class="goAnswer" href="place-card.html" rel="noreferrer">한글 지명 찾기와 길 묻기 카드</a></div>
 <div id="packResult" class="askLinks" hidden><a id="packLink" class="goAnswer" href="pack-cost.html" rel="noreferrer">우유 한 잔 값과 묶음 결제액 비교</a></div>
 <div id="benefitResult" class="askLinks" lang="ko" hidden><a class="goAnswer" rel="noreferrer" href="benefits.html">정부24 자동신청 · 지역별 발표와 실제 목록 대조</a><a class="moreAnswer" href="https://pick.lazyest.com/ko/articles/gov24-benefit-auto-application-pilot-2026/" rel="noreferrer">신청 절차 읽기</a></div>
@@ -1499,6 +1501,21 @@ function showNames(q,group,lang){
  link.textContent=label+' →';
  return !box.hidden;
 }
+
+// Use only a preset name and the chosen language. Never carry text to the keyboard.
+const typePhrases=["한글 타자 연습","두벌식 타자 연습","한글 키보드","한글 연습","한글 자판","온라인 한글 자판","두벌식 연습","한글 쓰기","한글 입력 연습","Korean keyboard","Hangul keyboard","Korean typing","type Korean","type Hangul","2 set Korean","Hangul practice","Korean typing practice","Korean keyboard practice","Korean alphabet practice","ハングル キーボード","韓国語 タイピング","韓国語 入力","ハングル練習","韩语键盘","韩文键盘","韩语打字","韩文打字练习","韓語鍵盤","韓文鍵盤","韓語打字","韓文打字練習","keyboard Korea","ketik bahasa Korea","latihan mengetik Korea","keyboard Hangul","Hangeul","한글 키보드와 타자 연습","한글 키보드와 두벌식 타자 연습","Type and practice Korean","Korean keyboard and Hangul typing practice","韓国語キーボード","ハングルの入力と練習","韓国語キーボードとハングル入力練習","韩文输入与练习","韩语键盘与韩文打字练习","韓文輸入與練習","韓文鍵盤與打字練習","Papan ketik Korea","Ketik dan latih Hangeul","Papan ketik Korea dan latihan mengetik Hangeul"];
+const typeRoutes={"ko":["type-korean.html","한글 키보드와 타자 연습"],"en":["type-korean-en.html","Type and practice Korean"],"ja":["type-korean-ja.html","ハングルの入力と練習"],"zh-hans":["type-korean-zh-hans.html","韩文输入与练习"],"zh-hant":["type-korean-zh-hant.html","韓文輸入與練習"],"id":["type-korean-id.html","Ketik dan latih Hangeul"]};
+function showTyping(q,group,lang){
+ const link=$('typeLink'),box=$('typeResult'),input=q.trim();
+ const clean=value=>value.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+ const hit=(!group||group===5)&&input&&input.length<=116&&typePhrases.some(k=>clean(input)===clean(k));
+ box.hidden=!(hit||group===5&&!input);
+ const [path,label]=typeRoutes[lang];
+ link.setAttribute('href',path);
+ link.lang=link.hreflang=lang;
+ link.textContent=label+' →';
+ return !box.hidden;
+}
 function result(){
  const q=$('query').value;
  const v=filter(q,category);
@@ -1533,10 +1550,11 @@ function result(){
  const utility=findBenefit(q,category);
  const milk=showMilk(q,category,locale);
  const nameCard=showNames(q,category,locale);
+ const typing=showTyping(q,category,locale);
  $('benefitResult').hidden=!utility;
- $('none').hidden=!!v.hits.length||!!v.answer||utility||milk||nameCard;
+ $('none').hidden=!!v.hits.length||!!v.answer||utility||milk||nameCard||typing;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)+(nameCard?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(utility?1:0)+(milk?1:0)+(nameCard?1:0)+(typing?1:0)));
  showBook();
 }
 let drawQr=false;

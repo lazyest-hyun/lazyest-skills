@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tAlJamWFB/2QS5ZumK1N/cNkaUM02EX5W9Xw6rgHiEw='; style-src 'sha256-qmWv4TOA/ieKFNJ2gos2M2s5Qaed7ZcAt4tJAxZLrgE='; object-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Korean keyboard and Hangul typing practice · Lazyest Guide</title>
+<meta name="description" content="Click the keys to write and copy Hangul. Learn the Korean two-set layout with 30 short exercises, from your first syllable to a greeting.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html">
+<link rel="alternate" hreflang="ja" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-ja.html">
+<link rel="alternate" hreflang="zh-hans" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-zh-hans.html">
+<link rel="alternate" hreflang="zh-hant" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-zh-hant.html">
+<link rel="alternate" hreflang="id" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-id.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html">
+<meta property="og:title" content="Korean keyboard and Hangul typing practice">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html">
+<meta property="og:description" content="Click the keys to write and copy Hangul. Learn the Korean two-set layout with 30 short exercises, from your first syllable to a greeting.">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#faf8f0;--tile:#fffef9;--ink:#132b2e;--muted:#475e60;--sea:#064d4d;--rule:#bcc8c2;--lime:#ddf59b;--blue:#184dca;--dim:#e7ebe3;font:100%/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:break-word;overflow-wrap:anywhere;}
+body,p,h1,h2,h3,ol,ul{margin:0}
+:lang(ko){word-break:keep-all}
+:lang(en),:lang(id),:lang(ja),:lang(zh-hant),:lang(zh-hans){word-break:normal}
+:lang(ja),:lang(zh-hant),:lang(zh-hans){line-break:strict}
+[hidden]{display:none!important}
+.wrap{max-width:68rem;padding-inline:clamp(.75rem,3.6vw,2.2rem);margin-inline:auto}
+main{padding-bottom:2rem}
+h1,h2,h3{letter-spacing:-.035em;text-wrap:balance}
+h1{font-weight:745;font-size:clamp(1.62rem,3.8vw,2.35rem);line-height:1.15}
+h2{font-size:clamp(1.28rem,2.2vw,1.58rem);line-height:1.3}
+h3{font-size:1.1rem;line-height:1.4}
+p{max-width:72ch;text-wrap:pretty}
+a,button,summary,input,textarea,select{font:inherit;color:inherit;line-height:1.35;min-width:0;max-width:100%;min-height:46px}
+a,button,summary,select{cursor:pointer;touch-action:manipulation}
+a,button{display:inline-flex;align-items:center;justify-content:center;font-weight:630;gap:.45rem}
+a{min-inline-size:min(46px,100%);color:var(--sea);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,.solid,.pill,select{padding:.52rem .87rem;border:1px solid #91a5a1;background:var(--tile);color:var(--sea);border-radius:.63rem;text-align:center}
+select{width:100%;padding-inline:.6rem 2rem;text-align:start;font-size:1rem}
+button:disabled{cursor:default;color:#586565;border-color:#c3cdc6;background:#edf0ec}
+button[aria-pressed=true],.solid,.action:enabled{background:var(--sea);color:white;border-color:var(--sea);text-decoration:none}
+button:hover:not(:disabled,[aria-pressed=true],.action,.point),.pill:hover{background:#e4efe4}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+:focus:not(:focus-visible){outline:none}
+.skip{position:absolute;left:.8rem;top:-18rem;z-index:8;background:var(--tile);padding:.5rem}
+.skip:focus{top:.6rem}
+.small,small{font-size:.915rem;line-height:1.53;color:var(--muted)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem}
+.row>*,.split>*,.topics>*,.work>*,.other>*,.machine>*,.sample>*,.pairs>*,.less>*,.answers>*{min-width:0}
+.between{justify-content:space-between}
+header{border-bottom:1px solid var(--rule)}
+header .row{gap:.25rem .93rem}
+header .wrap{min-height:4rem}
+.brand{font-size:1.08rem;letter-spacing:-.035em;color:var(--ink);text-decoration:none}
+.brand svg{width:1.55rem;height:auto;flex-shrink:0}
+summary{min-width:46px;padding-block:.6rem;font-weight:645;color:var(--sea)}
+#languages:not([open]){font-size:.965rem}
+#languages[open]{flex:1 0 100%;padding-bottom:.8rem}
+#languages .row{gap:.3rem 1.1rem}
+#languages .row a,.machine a,.row a,.other a{min-inline-size:min(46px,100%)}
+.intro{margin:1.5rem 0 1.05rem;gap:1rem}
+.intro p{margin-top:.46rem;color:var(--muted)}
+.modes{display:flex;gap:.2rem;border-radius:.78rem;padding:.25rem;background:#e1e7df}
+.modes button{border:0;background:transparent;flex:1 0 auto;padding-inline:1.22rem}
+.modes button[aria-pressed=true]{background:var(--sea);box-shadow:0 1px 4px #142e3026}
+.intro .modes{max-width:100%;flex-wrap:wrap}
+#set{display:flex;align-items:center;gap:.45rem .85rem;flex-wrap:wrap;border-block-start:1px solid var(--rule);padding-block:.68rem}
+#set select{width:auto;flex:0 1 17rem;max-width:100%}
+#set label{font-weight:590}
+#restart{margin-inline-start:auto}
+#restart{font-size:.93rem}
+#warning,.error{color:#9b340b;font-weight:600}
+#warning{padding:.75rem 0}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:.66rem}
+.free .work{grid-template-columns:minmax(0,1fr)}
+#practiceTop,#output{min-width:0;background:#fefefa;border:1px solid var(--rule);border-radius:1.05rem;padding:.87rem 1.22rem;display:flex;flex-direction:column}
+#practiceTop{background:#0a4243;color:#fbfff5;border-color:#0a4243}
+#practiceTop .small{color:#d9eee5}
+#count{font-variant-numeric:tabular-nums;font-weight:680;color:var(--lime)}
+progress{height:.35rem;max-width:min(5rem,30%);border:0;border-radius:.24rem;accent-color:var(--lime);background:#416865;overflow:hidden}
+progress::-webkit-progress-bar{background:#416865}
+progress::-webkit-progress-value{background:var(--lime)}
+progress::-moz-progress-bar{background:var(--lime)}
+#target,#result{font-size:clamp(1.72rem,4.5vw,2.7rem);font-weight:720;letter-spacing:-.025em;line-height:1.31;margin:.45rem 0;min-height:1.31em;white-space:pre-wrap}
+#target{color:var(--lime)}
+#gloss{color:#e4f1e9}
+#result{font-weight:670;color:var(--sea);max-height:8em;overflow:auto}
+#used{font-size:.87rem;font-weight:620;letter-spacing:0;font-variant-numeric:tabular-nums}
+#hint{margin-top:auto;gap:.34rem .71rem}
+#hint.ready{color:var(--sea);font-weight:780}
+#clue,#guideKeys{font-size:1.06rem;font-weight:750}
+#guideKeys{font-variant-numeric:tabular-nums}
+#hint:not(.ready) #guideKeys{color:#163fba}
+#blank{padding-block:.5rem}
+#blank:not([hidden])+#result:empty{display:none}
+#freeTools{margin-top:.7rem}
+#freeTools a{text-decoration:none}
+#practiceTop .row, #output .row{min-width:0}
+#writing{margin-top:.52rem}
+.answers{display:grid;align-items:center;gap:.45rem 1rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.keyline{display:flex;align-items:center;gap:.36rem .67rem}
+.keyline label{font-size:.92rem;color:var(--muted);flex:0 1 auto}
+input,textarea{padding:.5rem .7rem;border-radius:.56rem;border:1px solid #778d89;background:white;letter-spacing:.025em}
+#keys{width:100%;flex:1 1 45%;font:1.06rem/1.32 ui-monospace,Menlo,monospace;min-width:3.8em}
+#bigActions{display:grid;gap:.5rem;grid-template-columns:1fr 1fr}
+#bigActions button{min-width:0}
+#guide[aria-pressed=true],#large[aria-pressed=true]{color:var(--sea);background:#e3efe7}
+#guide[aria-pressed=true]::before,#large[aria-pressed=true]::before{content:'✓';font-weight:790}
+#feedback{font-size:.95rem;margin-top:.15rem;min-height:1.5em}
+#pad{margin:.12rem 0 0;background:#dce3dc;padding:1rem clamp(.32rem,1.75vw,1.25rem);border-radius:1rem;border:1px solid #c1ccc6;--gap:clamp(.18rem,.64vw,.55rem)}
+.line{display:grid;gap:var(--gap);grid-template-columns:repeat(10,minmax(0,1fr))}
+.line+.line,.controls{margin-top:calc(var(--gap) + .2rem)}
+.line.r1{margin-inline:calc(5% + var(--gap)/20);grid-template-columns:repeat(9,minmax(0,1fr))}
+.line.r2{margin-inline:calc(15% + .15 * var(--gap));grid-template-columns:repeat(7,minmax(0,1fr))}
+#pad button{background:#fffefa;border-color:#9bafa9;border-radius:.61rem;box-shadow:0 .19rem 0 #94a89e;color:var(--ink);font-weight:630}
+#pad button:disabled{color:#5a6966;background:#e9ede7}
+#pad .line button{display:flex;flex-wrap:wrap;flex-direction:row-reverse;justify-content:center;align-items:baseline;gap:.1rem .54rem;padding:.66rem .12rem;line-height:1.18;min-height:3.7rem}
+#pad .line b{font-size:1.49rem;line-height:1.27;min-width:0}
+#pad .line small{font:620 .89rem/1.25 ui-monospace,Menlo,monospace;color:#536565}
+#pad button[aria-pressed=true]{background:#184648;color:#fff}
+#pad button.point{background:var(--lime);border-color:#104e48;box-shadow:0 .19rem 0 #104e48,0 0 0 1px #104e48}
+#pad button.point small{color:#1a4a35}
+#pad button:active:enabled{box-shadow:none;transform:translateY(.13rem)}
+@media(hover:hover){#pad button:enabled:not(.point,[aria-pressed=true]):hover{background:#e9f6f3}}
+.controls{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,4fr) minmax(0,2fr) minmax(0,2fr);gap:var(--gap)}
+.controls button{padding:.5rem .25rem}
+#back [aria-hidden]{font-size:1.27rem}
+#pad.large .line{grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:0}
+#pad.large .line+.line{margin-top:1.15rem}
+#pad.large .line button{min-height:3.8rem}
+#tools{justify-content:space-between;margin-top:.68rem}
+#tools .small{flex:1 1 17rem}
+#tools button{font-size:.95rem}
+#notice{font-size:.93rem;color:var(--muted);margin:.72rem 0}
+#linkBox{display:flex;align-items:center;gap:.42rem 1rem;flex-wrap:wrap}
+#linkBox p{flex:1 1 11rem}
+#manualText{width:100%;max-width:100%;min-height:5rem}
+#response:empty{display:none}
+#response{color:var(--sea);margin:.6rem 0;font-weight:600}
+#summary{padding:1.3rem clamp(.82rem,3vw,2.1rem);border-radius:1rem;background:var(--sea);color:white}
+#summary .lessonDone{display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline;justify-content:space-between}
+#summary h2{color:var(--lime)}
+#score{font-size:2rem;letter-spacing:-.03em;font-weight:730}
+#summary summary{color:#fff}
+#summary .row button{background:white;color:var(--sea)}
+#summary .row .action{background:var(--lime)}
+#review{padding:0;list-style:none}
+#review li{display:grid;padding:.57rem 0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.5rem;align-items:baseline;border-top:1px solid #54807c}
+#review span{letter-spacing:.03em;color:#f1ffe3;font-family:ui-monospace,Menlo,monospace}
+#review bdi{font-size:1.14rem}
+#summary details{margin:.4rem 0 1rem}
+details.support{border-block:1px solid var(--rule);padding:.4rem 0;margin-block:1.3rem}
+details.support[open]{padding-bottom:.92rem}
+.sample{display:flex;align-items:center;gap:.38rem .72rem;flex-wrap:wrap;margin-top:.7rem}
+.sample span{font-family:ui-monospace,monospace}
+.sample b{font-size:1.2rem}
+.sample+p{margin:.6rem 0}
+#mac{margin-top:1.7rem;scroll-margin-top:1rem}
+#mac>p{margin:.45rem 0 .95rem}
+.machine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem}
+.machine section{border-top:2px solid #77908a;padding-top:.85rem;display:flex;flex-direction:column;align-items:flex-start}
+.machine p{margin:.56rem 0 1rem;flex-grow:1}
+.machine a{justify-content:flex-start;text-align:left}
+.external,.other{border-top:1px solid var(--rule);padding-top:.7rem;margin-top:1.3rem;gap:.35rem 1.4rem}
+.external a,.other a{justify-content:flex-start}
+footer{border-top:1px solid var(--rule);margin-top:1rem;padding:1rem 0 3rem;font-size:.92rem}
+footer a{font-weight:510}
+#fallback{padding:1.1rem 0;border-top:1px solid var(--rule)}
+#fallback>ol{padding-left:1.3rem;margin-top:.5rem}
+#fallback li{margin-block:.57rem}
+#fallback bdi{font-size:1.18rem;color:var(--sea)}
+@media(max-width:52rem){
+ .machine{grid-template-columns:1fr;gap:.7rem}
+ .machine p{margin-bottom:.25rem}
+ .intro{margin-top:1rem;gap:.62rem}
+ .intro .modes{flex:1 1 auto}
+ .work{gap:.45rem}
+ #practiceTop,#output{padding:.8rem .85rem}
+ .keyline{flex-wrap:wrap}
+ .keyline label{flex-basis:100%}
+ .answers{align-items:end;gap:.5rem}
+ #pad .line button{flex-direction:column;align-items:center;gap:.12rem;padding:.3rem .04rem}
+ #pad .line b{font-size:1.29rem}
+ #pad .line small{font-size:.83rem}
+ .controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #pad{padding-top:.7rem;padding-bottom:.9rem}
+ #pad button{border-radius:.48rem}
+}
+@media(max-width:38rem){
+ .wrap{padding-inline:.72rem}
+ header .wrap{min-height:3.45rem;padding-block:.25rem}
+ header .row{gap:.2rem .7rem}
+ .intro{margin:.92rem 0 .68rem}
+ .intro p{font-size:.96rem;margin-top:.29rem}
+ .intro .modes{flex-basis:100%}
+ .modes button{padding-inline:.54rem}
+ #set{gap:.36rem;padding-top:.38rem}
+ #set select{flex:1 1 10rem;min-width:min(15rem,100%);max-width:100%;padding-inline:.4rem 1.55rem}
+ #set label{font-size:.94rem;order:0}
+ #set select{order:2;flex-basis:100%;width:100%}
+ #restart{order:1}
+ #restart{padding-inline:.52rem}
+ #practiceTop,#output{padding:.7rem .63rem;border-radius:.74rem}
+ .small{font-size:.89rem}
+ #target,#result{font-size:clamp(1.4rem,6vw,1.8rem);margin:.33rem 0}
+ #hint{gap:.25rem .5rem}
+ progress{display:none}
+ #clue,#guideKeys{font-size:1rem}
+ .answers{grid-template-columns:minmax(0,1fr)}
+ .keyline label{flex-basis:auto}
+ #bigActions{grid-template-columns:1.2fr 1fr}
+ #bigActions button{padding-inline:.41rem}
+ #pad{margin-top:.1rem;border:0;padding:.63rem .28rem .8rem;margin-inline:0;--gap:.235rem}
+ #pad button{border-radius:.38rem}
+ #pad .line button{min-height:3.32rem}
+ #back .text{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .controls{grid-template-columns:1fr 1.65fr .8fr 1.1fr}
+ #pad .controls button{font-size:.91rem;padding:.42rem .12rem}
+}
+@media(max-width:21rem){
+ #pad{--gap:.22rem;margin-inline:0;padding-inline:.17rem}
+ #pad .line b{font-size:1.15rem}
+ #pad .line small{font-size:.78rem}
+}
+@media(max-width:18rem){
+ .work,#bigActions{grid-template-columns:1fr}
+ #pad .line{grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:0}
+ #pad .line+.line{margin-top:.88rem}
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#pad{container-type:inline-size;container-name:pad}
+#desk{container-type:inline-size;container-name:desk}
+@container pad (max-width:17.5rem){
+ #pad .line{margin-inline:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #pad .line+.line{margin-top:1.1rem}
+ #pad .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container desk (max-width:15.9rem){
+ .work,#bigActions{grid-template-columns:minmax(0,1fr)}
+ .keyline{flex-direction:column;align-items:flex-start}
+ .keyline input{width:100%}
+}
+@media(forced-colors:active){#pad button.point,button[aria-pressed=true]{outline:3px dashed ButtonText;outline-offset:-4px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#practice-area">Go to keyboard</a>
+<header><nav class="wrap row between">
+ <a href="https://lazyest-hyun.github.io/lazyest-skills/#lang.en" rel="noreferrer" class="brand" lang="en"><svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="1" y="1" width="30" height="30" rx="8" fill="#064d4d"/><path d="M10 8v15h13" stroke="#ddf59b" stroke-width="4"/><path d="M16 9h7v7" stroke="#fff" stroke-width="3"/></svg>Lazyest Guide</a>
+ <a href="#mac">Mac setup</a>
+ <details id="languages"><summary>Language</summary><nav class="row" aria-label="Language"><a lang="ko" hreflang="ko" href="type-korean.html" data-language="type-korean.html">한국어</a><a lang="ja" hreflang="ja" href="type-korean-ja.html" data-language="type-korean-ja.html">日本語</a><a lang="zh-hans" hreflang="zh-hans" href="type-korean-zh-hans.html" data-language="type-korean-zh-hans.html">简体中文</a><a lang="zh-hant" hreflang="zh-hant" href="type-korean-zh-hant.html" data-language="type-korean-zh-hant.html">繁體中文</a><a lang="id" hreflang="id" href="type-korean-id.html" data-language="type-korean-id.html">Bahasa Indonesia</a></nav><p class="small">Switching languages clears your text and progress.</p></details>
+</nav></header>
+<main class="wrap">
+ <div class="intro row between"><div><h1>Korean keyboard</h1><p>Tap the keys or type with your keyboard set to English.</p></div>
+  <div class="modes" id="mode" hidden><button type="button" id="practice" aria-pressed="true">Practice</button><button type="button" id="write" aria-pressed="false">Write</button></div>
+ </div>
+ <div id="practice-area" tabindex="-1">
+  <section id="fallback"><h2>How letters form a syllable</h2><ol><li><bdi lang="ko">가</bdi>　<kbd lang="en">R K</kbd></li><li><bdi lang="ko">나</bdi>　<kbd lang="en">S K</kbd></li><li><bdi lang="ko">한</bdi>　<kbd lang="en">G K S</kbd></li><li><bdi lang="ko">글</bdi>　<kbd lang="en">R M F</kbd></li><li><bdi lang="ko">한글</bdi>　<kbd lang="en">G K S R M F</kbd></li></ol><p>This is a two-set Hangul practice layout for QWERTY. Your input method may combine or erase letters differently.</p></section>
+  <div id="app" hidden>
+   <p id="warning" role="status" hidden>Unknown link. Opened the first lesson.</p>
+   <div id="set"><label for="course">Lesson</label><select id="course" autocomplete="off"><option value="start">1 · First letters</option><option value="sign">2 · Street signs</option><option value="cafe">3 · At a café</option><option value="city">4 · Places in Korea</option><option value="join">5 · Tricky combinations</option><option value="say">6 · Greetings</option></select><button type="button" id="restart">Restart lesson</button></div>
+   <section id="summary" hidden>
+    <div class="lessonDone"><h2 id="finishHeading" tabindex="-1">Lesson complete</h2><div class="row">Correct on the first try <strong id="score"></strong></div></div>
+    <details open><summary>Review the keys</summary><ol id="review"></ol></details>
+    <div class="row"><button type="button" id="mistakes" class="action">Retry missed words</button><button type="button" id="nextSet">Next lesson</button></div>
+   </section>
+   <div id="desk">
+    <div class="work">
+     <section id="practiceTop" aria-labelledby="taskTitle"><div class="row between small">
+      <span id="taskTitle">Type this</span><progress id="meter" value="0" max="5" aria-label="Lesson"></progress><bdi id="count"></bdi></div>
+      <h2 id="target" lang="ko" tabindex="-1"></h2><p id="gloss"></p>
+     </section>
+     <section id="output" aria-labelledby="myTitle">
+      <div class="row between small"><span id="myTitle">Your text</span><span id="used" hidden></span></div>
+      <p id="blank" hidden>Use the keys below to write in Korean.</p><p id="result" lang="ko" aria-live="polite" aria-atomic="true"></p>
+      <div id="hint" class="row" aria-live="polite" aria-atomic="true"><span id="clueLabel" class="small">Next key</span><bdi id="clue" lang="ko"></bdi><bdi id="guideKeys"></bdi></div>
+      <div id="freeTools" class="row" hidden><button type="button" id="copy" class="action">Copy</button><a class="pill" id="save" hidden>Save text · TXT</a><button type="button" id="example">Try example</button><button type="button" id="undo" hidden>Undo clear</button></div>
+     </section>
+    </div>
+    <div id="writing">
+     <div class="answers">
+      <div class="keyline"><label for="keys">English keys</label>
+      <input id="keys" type="text" dir="ltr" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="feedback notice"></div>
+      <div id="bigActions"><button type="button" id="guide" aria-pressed="true">Show next key</button><button type="button" id="next" class="action">Next word</button></div>
+     </div>
+     <p id="feedback" role="status"></p>
+     <div id="pad" role="group" aria-label="Korean keyboard">
+      <div class="line r0"><button type="button" data-key="q"><small lang="en">Q</small><b lang="ko"></b></button><button type="button" data-key="w"><small lang="en">W</small><b lang="ko"></b></button><button type="button" data-key="e"><small lang="en">E</small><b lang="ko"></b></button><button type="button" data-key="r"><small lang="en">R</small><b lang="ko"></b></button><button type="button" data-key="t"><small lang="en">T</small><b lang="ko"></b></button><button type="button" data-key="y"><small lang="en">Y</small><b lang="ko"></b></button><button type="button" data-key="u"><small lang="en">U</small><b lang="ko"></b></button><button type="button" data-key="i"><small lang="en">I</small><b lang="ko"></b></button><button type="button" data-key="o"><small lang="en">O</small><b lang="ko"></b></button><button type="button" data-key="p"><small lang="en">P</small><b lang="ko"></b></button></div><div class="line r1"><button type="button" data-key="a"><small lang="en">A</small><b lang="ko"></b></button><button type="button" data-key="s"><small lang="en">S</small><b lang="ko"></b></button><button type="button" data-key="d"><small lang="en">D</small><b lang="ko"></b></button><button type="button" data-key="f"><small lang="en">F</small><b lang="ko"></b></button><button type="button" data-key="g"><small lang="en">G</small><b lang="ko"></b></button><button type="button" data-key="h"><small lang="en">H</small><b lang="ko"></b></button><button type="button" data-key="j"><small lang="en">J</small><b lang="ko"></b></button><button type="button" data-key="k"><small lang="en">K</small><b lang="ko"></b></button><button type="button" data-key="l"><small lang="en">L</small><b lang="ko"></b></button></div><div class="line r2"><button type="button" data-key="z"><small lang="en">Z</small><b lang="ko"></b></button><button type="button" data-key="x"><small lang="en">X</small><b lang="ko"></b></button><button type="button" data-key="c"><small lang="en">C</small><b lang="ko"></b></button><button type="button" data-key="v"><small lang="en">V</small><b lang="ko"></b></button><button type="button" data-key="b"><small lang="en">B</small><b lang="ko"></b></button><button type="button" data-key="n"><small lang="en">N</small><b lang="ko"></b></button><button type="button" data-key="m"><small lang="en">M</small><b lang="ko"></b></button></div>
+      <div class="controls">
+       <button type="button" id="shift" lang="en" aria-pressed="false">Shift</button>
+       <button type="button" id="space">Space</button>
+       <button type="button" id="back" aria-label="Backspace"><span aria-hidden="true">⌫</span><span class="text">Backspace</span></button>
+       <button type="button" id="clear">Clear</button>
+      </div>
+     </div>
+     <div class="row" id="tools"><p class="small">Shift changes one key at a time.</p><button type="button" id="large" aria-pressed="false">Large keys</button></div>
+    </div>
+   </div>
+   <div class="row" id="linkBox"><button type="button" id="share">Copy lesson link</button><p class="small">Only the lesson is in the link.</p></div>
+   <p id="response" role="status"></p>
+   <div id="manual" hidden><label for="manualText" id="manualTitle"></label><textarea id="manualText" readonly rows="3" autocomplete="off" dir="auto"></textarea></div>
+   <p id="notice">Your text and progress stay on this page. Keep passwords and personal details out. Backspace removes one key at a time. Up to 320 keystrokes at a time.</p>
+  </div>
+ </div>
+ <details class="support"><summary>How letters form a syllable</summary>
+  <p>A final consonant can move to the next syllable when you add a vowel.</p><div class="sample"><b lang="ko">ㄱ</b> <span lang="en">R</span> → <b lang="ko">가</b> <span lang="en">RK</span> → <b lang="ko">각</b> <span lang="en">RKR</span> → <b lang="ko">가가</b> <span lang="en">RKRK</span></div>
+  <p>For ㄲ, use Shift with R. Pressing R twice without Shift gives ㄱㄱ here. Capital letters on keys show their positions.</p><p>This is a two-set Hangul practice layout for QWERTY. Your input method may combine or erase letters differently.</p>
+ </details>
+ <div class="other row"><a href="https://lazyest-hyun.github.io/lazyest-skills/place-card-en.html" rel="noreferrer" hreflang="en">Ask the way in Korean <span aria-hidden="true">↗</span></a><a href="https://lazyest-hyun.github.io/lazyest-skills/hangul-en.html" rel="noreferrer" hreflang="en">Fix a Korean keyboard mix-up <span aria-hidden="true">↗</span></a>
+ <a href="https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html" rel="noreferrer" download="type-korean-en.html">Save HTML for offline use ↓</a></div>
+ <section id="mac" aria-labelledby="getMac">
+  <h2 id="getMac">Type Korean on a Mac</h2><p>No installation is needed above. Use these guides if you want to change how you type on a Mac.</p>
+  <div class="machine"><section><h3>Built-in Korean</h3><p>Add 2-Set Korean in Keyboard settings, then select it in the Input menu.</p><a href="https://support.apple.com/en-gb/guide/korean-input-method/welcome/mac" rel="noreferrer" hreflang="en">Apple guide <span aria-hidden="true">↗</span></a></section><section><h3>Switch with right ⌘</h3><p>On Apple silicon with macOS 14 or later, the Input tool in Lazyest Apps can switch between two input sources. It may ask for Input Monitoring access.</p><a href="https://github.com/lazyest-hyun/lazyest-apps-releases#optional-tools" rel="noreferrer" hreflang="en">Lazyest Apps guide <span aria-hidden="true">↗</span></a></section><section><h3>Separate input method</h3><p>Lazyest Keyboard is a preview for Apple silicon Macs on macOS 13 or later. The default switch is Shift + Space.</p><a href="https://github.com/lazyest-hyun/lazyest-keyboard-plugin#english" rel="noreferrer" hreflang="en">Setup and removal <span aria-hidden="true">↗</span></a></section></div>
+ </section>
+</main>
+<footer><div class="wrap"><details><summary>References</summary>
+ <nav class="row"><a href="https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/#G24646" rel="noreferrer" hreflang="en">Unicode <span aria-hidden="true">↗</span></a><a href="https://libhangul.github.io/libhangul-doc/0.1.0/group__hangulkeyboards.html" rel="noreferrer" hreflang="en">libhangul <span aria-hidden="true">↗</span></a><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer" hreflang="en">GitHub Pages access logs <span aria-hidden="true">↗</span></a></nav></details></div></footer>
+<script>(()=>{
+'use strict';
+// A public two-set keyboard, not an input method or a language detector.
+const TwoSet=(()=>{
+  const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const vowels='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  const finals='·ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+  const firstKeys='rRseEfaqQtTdwWczxvg'.split('');
+  const middleKeys='k o i O j p u P h hk ho hl y n nj np nl b m ml l'.split(' ');
+  const lastKeys=' r R rt s sw sg e f fr fa fq ft fx fv fg a q qt t T d w c z x v g'.split(' ');
+  const initial=new Map(firstKeys.map((key,i)=>[key,i]));
+  const middle=new Map(middleKeys.map((key,i)=>[key,i]));
+  const last=new Map(lastKeys.map((key,i)=>[key,i]));
+  const keys=new Map();
+  for(const [letters,layout]of [[initials,firstKeys],[vowels,middleKeys],[finals.slice(1),lastKeys.slice(1)]]){
+    Array.from(letters).forEach((ch,i)=>keys.set(ch,layout[i]));
+  }
+  const keyOf=ch=>'QWERTOP'.includes(ch)?ch:ch.toLowerCase();
+  function fromLatin(word){
+    // Reserve the next onset before consuming a final, including the second
+    // half of a two-key final. Repeated consonants do not imply Shift.
+    const k=word.replace(/[A-Z]/g,keyOf);
+    let text='';
+    for(let i=0;i<k.length;){
+      const lead=initial.get(k[i]);
+      if(lead!==undefined&&!middle.has(k[i+1])){
+        text+=initials[lead];i++;continue;
+      }
+      if(lead!==undefined)i++;
+      const pair=middle.get(k.slice(i,i+2));
+      const vowel=pair??middle.get(k[i]);
+      if(vowel===undefined)throw new RangeError('latin input');
+      i+=pair!==undefined&&middleKeys[pair].length===2?2:1;
+      if(lead===undefined){text+=vowels[vowel];continue;}
+      let tail=0;
+      if(last.has(k[i])&&!middle.has(k[i+1])){
+        const two=last.get(k.slice(i,i+2));
+        const both=two!==undefined&&lastKeys[two].length===2&&!middle.has(k[i+2]);
+        tail=both?two:last.get(k[i]);
+        i+=both?2:1;
+      }
+      text+=String.fromCharCode(0xac00+((lead*21+vowel)*28)+tail);
+    }
+    return text;
+  }
+  function toLatin(word){
+    let text='';
+    for(const ch of word.normalize('NFC')){
+      const n=ch.charCodeAt(0)-0xac00;
+      if(n>=0&&n<11172){
+        text+=firstKeys[Math.floor(n/588)]+middleKeys[Math.floor(n/28)%21]+lastKeys[n%28];
+      }else if(keys.has(ch))text+=keys.get(ch);
+      else if(/^[\u1100-\u1112]$/.test(ch))text+=firstKeys[ch.charCodeAt(0)-0x1100];
+      else if(/^[\u1161-\u1175]$/.test(ch))text+=middleKeys[ch.charCodeAt(0)-0x1161];
+      else if(/^[\u11a8-\u11c2]$/.test(ch))text+=lastKeys[ch.charCodeAt(0)-0x11a7];
+      else throw new RangeError('hangul input');
+    }
+    return text;
+  }
+  return Object.freeze({fromLatin,toLatin});
+})();
+const publicPage="https://lazyest-hyun.github.io/lazyest-skills/type-korean-en.html";
+const lang="en";
+const words={"title":"Korean keyboard and Hangul typing practice","heading":"Korean keyboard","dir":"Type and practice Korean","desc":"Click the keys to write and copy Hangul. Learn the Korean two-set layout with 30 short exercises, from your first syllable to a greeting.","lead":"Tap the keys or type with your keyboard set to English.","languages":"Language","clearNav":"Switching languages clears your text and progress.","skip":"Go to keyboard","mac":"Mac setup","practice":"Practice","write":"Write","course":"Lesson","prompt":"Type this","result":"Your text","input":"English keys","guide":"Show next key","hint":"Next key","hidden":"Hints off","try":"Try again.","right":"Correct","start":"Start with the first letter.","next":"Next word","finish":"See results","nextSet":"Next lesson","restart":"Restart lesson","mistakes":"Retry missed words","summary":"Lesson complete","firstTry":"Correct on the first try","review":"Review the keys","playAgain":"Practice again","large":"Large keys","space":"Space","back":"Backspace","clear":"Clear","undo":"Undo clear","shiftNote":"Shift changes one key at a time.","copy":"Copy","save":"Save text","share":"Copy lesson link","copied":"Copied.","manual":"Select and copy below.","local":"Only the lesson is in the link.","only":"Use A–Z and spaces in English mode, or use the on-screen keys.","long":"Up to 320 keystrokes at a time.","freeHint":"Use the keys below to write in Korean.","example":"Try example","bad":"Unknown link. Opened the first lesson.","how":"How letters form a syllable","step":"A final consonant can move to the next syllable when you add a vowel.","shift":"For ㄲ, use Shift with R. Pressing R twice without Shift gives ㄱㄱ here. Capital letters on keys show their positions.","notice":"This is a two-set Hangul practice layout for QWERTY. Your input method may combine or erase letters differently.","private":"Your text and progress stay on this page. Keep passwords and personal details out. Backspace removes one key at a time.","offline":"Save HTML for offline use","install":"Type Korean on a Mac","advice":"No installation is needed above. Use these guides if you want to change how you type on a Mac.","appleTitle":"Built-in Korean","apple":"Add 2-Set Korean in Keyboard settings, then select it in the Input menu.","appleLink":"Apple guide","appsTitle":"Switch with right ⌘","apps":"On Apple silicon with macOS 14 or later, the Input tool in Lazyest Apps can switch between two input sources. It may ask for Input Monitoring access.","appsLink":"Lazyest Apps guide","keyboardTitle":"Separate input method","keyboard":"Lazyest Keyboard is a preview for Apple silicon Macs on macOS 13 or later. The default switch is Shift + Space.","keyboardLink":"Setup and removal","travel":"Ask the way in Korean","fix":"Fix a Korean keyboard mix-up","further":"References","privacy":"GitHub Pages access logs"};
+const lessons=[{"id":"start","title":"First letters","tasks":[{"word":"가","gloss":"ㄱ + ㅏ"},{"word":"나","gloss":"ㄴ + ㅏ"},{"word":"한","gloss":"ㅎ + ㅏ + ㄴ"},{"word":"글","gloss":"ㄱ + ㅡ + ㄹ"},{"word":"한글","gloss":"The Korean alphabet"}]},{"id":"sign","title":"Street signs","tasks":[{"word":"길","gloss":"Way"},{"word":"입구","gloss":"Entrance"},{"word":"출구","gloss":"Exit"},{"word":"시장","gloss":"Market"},{"word":"화장실","gloss":"Restroom"}]},{"id":"cafe","title":"At a café","tasks":[{"word":"물","gloss":"Water"},{"word":"빵","gloss":"Bread"},{"word":"커피","gloss":"Coffee"},{"word":"따뜻한 차","gloss":"Warm tea"},{"word":"물 주세요","gloss":"Water, please."}]},{"id":"city","title":"Places in Korea","tasks":[{"word":"서울","gloss":"Seoul"},{"word":"부산","gloss":"Busan"},{"word":"강릉","gloss":"Gangneung"},{"word":"경복궁","gloss":"Gyeongbokgung Palace"},{"word":"자갈치시장","gloss":"Jagalchi Market"}]},{"id":"join","title":"Tricky combinations","tasks":[{"word":"값","gloss":"Price"},{"word":"꽃","gloss":"Flower"},{"word":"읽다","gloss":"To read"},{"word":"의자","gloss":"Chair"},{"word":"괜찮아요","gloss":"It’s okay."}]},{"id":"say","title":"Greetings","tasks":[{"word":"안녕","gloss":"Hi!"},{"word":"또 봐요","gloss":"See you again."},{"word":"고마워요","gloss":"Thank you."},{"word":"안녕하세요","gloss":"Hello."},{"word":"잘 다녀와요","gloss":"Have a good trip."}]}];
+// Only fixed lesson IDs are shareable. All answers and drafts live in this page.
+const Keyboard=(()=>{
+ const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
+ const shiftKeys='QWERTOP';
+ const on=(k,shift)=>shift&&shiftKeys.includes(k.toUpperCase())?k.toUpperCase():k;
+ const trimKeys=s=>s.replace(/[A-Z]/gu,c=>shiftKeys.includes(c)?c:c.toLowerCase());
+ const limit=320;
+ const phrase=s=>s.split(' ').map(TwoSet.toLatin).join(' ');
+ const hangul=s=>s.split(' ').map(TwoSet.fromLatin).join(' ');
+ const ids=lessons.map(v=>v.id);
+ const word=(unit,n)=>lessons[ids.indexOf(unit)].tasks[n];
+ function parse(hash){
+   if(!hash)return ids[0];
+   if(hash==='#write')return 'write';
+   const item=hash.slice(1);
+   if(hash.startsWith('#')&&ids.includes(item))return item;
+   return null;
+ }
+ function plan(unit,only){
+   const tasks=lessons[ids.indexOf(unit)].tasks;
+   const order=only?only.slice():tasks.map((q,i)=>i);
+   if(!order.length||new Set(order).size!==order.length||order.some(i=>!Number.isInteger(i)||!tasks[i]))throw new RangeError('lesson');
+   return {unit,order,index:0,keys:'',wrong:new Set(),done:false};
+ }
+ const target=p=>word(p.unit,p.order[p.index]);
+ const answer=p=>phrase(target(p).word);
+ const finished=p=>!p.done&&p.keys===answer(p);
+ const upcoming=p=>p.done?null:answer(p)[p.keys.length]||null;
+ function advance(p){
+   if(!finished(p))return false;
+   if(p.index+1===p.order.length)p.done=true;
+   else{p.index++;p.keys='';}
+   return true;
+ }
+ function input(p,s){
+   if(p?.done)return 'done';
+   if(typeof s!=='string'||/[^A-Za-z ]/u.test(s))return 'only';
+   if(s.length>limit)return 'long';
+   if(!p)return 'free';
+   const attempt=trimKeys(s);
+   const correct=answer(p);
+   if(!correct.startsWith(attempt)){
+     if(!finished(p))p.wrong.add(p.order[p.index]);
+     let n=0;
+     while(n<attempt.length&&n<correct.length&&attempt[n]===correct[n])n++;
+     // Keep any genuine new progress, never replace an already correct part.
+     if(n>p.keys.length)p.keys=correct.slice(0,n);
+     return finished(p)?'right':'try';
+   }
+   p.keys=attempt;
+   return finished(p)?'right':'ok';
+ }
+ return Object.freeze({rows,on,ids,limit,parse,hangul,phrase,plan,word,target,answer,upcoming,input,advance,finished});
+})();
+
+const K=Keyboard,$=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+const text=(id,s)=>{$(id).textContent=s};
+const show=(id,on)=>{$(id).hidden=!on};
+const press=(id,on)=>{$(id).setAttribute('aria-pressed',String(on))};
+const say=(id,s)=>{text(id,s||'')};
+const keys=$('keys');
+const buttons=all('[data-key]');
+const parts=new Map();
+let unit=K.ids[0],free=false,typing=false,shift=false,guide=true,large=false;
+let draft='',erased='',ver=0,uri='',saved='';
+const current=()=>free?null:parts.get(unit);
+const raw=()=>free?draft:current().keys;
+const face=ch=>ch===' '?words.space:K.hangul(ch);
+function keyName(k){
+ if(k===' ')return words.space;
+ return (k===k.toUpperCase()?'Shift + ':'')+k.toUpperCase();
+}
+const shareHash=()=>free?'#write':'#'+unit;
+function statusClear(){
+ ++ver;
+ show('manual',false);
+ $('manualText').value='';
+ say('response','');
+}
+function dropFile(){
+ if(uri){URL.revokeObjectURL(uri);uri='';saved='';}
+ $('save').removeAttribute('href');
+ $('save').removeAttribute('download');
+ show('save',false);
+}
+function file(v){
+ if(!free||!v.trim()){dropFile();return}
+ if(uri&&v===saved)return;
+ dropFile();
+ try{
+  uri=URL.createObjectURL(new Blob(['\uFEFF'+v+'\r\n'],{type:'text/plain;charset=utf-8'}));
+  if(typeof uri!=='string'||!uri.startsWith('blob:')){uri='';throw new Error('file')}
+  saved=v;
+  $('save').setAttribute('href',uri);
+  $('save').setAttribute('download','Lazyest-Hangul.txt');
+  show('save',true);
+ }catch{dropFile()}
+}
+async function copy(value){
+ if(!value||!value.trim())return;
+ statusClear();
+ const ticket=ver;
+ try{
+   await navigator.clipboard.writeText(value);
+   if(ticket===ver)say('response',words.copied);
+ }catch{
+   if(ticket!==ver)return;
+   text('manualTitle',words.manual);
+   show('manual',true);
+   $('manualText').value=value;
+   $('manualText').focus();
+   $('manualText').select();
+ }
+}
+function layout(p){
+ const hint=guide&&p?K.upcoming(p):null;
+ const pointed=hint&&hint!==' '&&K.on(hint.toLowerCase(),shift)===hint;
+ press('shift',shift);
+ press('guide',guide);
+ press('large',large);
+ $('pad').classList.toggle('large',large);
+ $('shift').classList.toggle('point',!!hint&&hint!==' '&&!pointed);
+ $('space').classList.toggle('point',hint===' ');
+ for(const el of buttons){
+   const k=K.on(el.dataset.key,shift);
+   const display=face(k);
+   el.querySelector('b').textContent=display;
+   el.setAttribute('aria-label',display+' · '+keyName(k));
+   el.classList.toggle('point',!!pointed&&hint===k);
+ }
+ const letter=hint?face(hint):'';
+ text('clue',hint&&hint!==' '?letter:'');
+ text('guideKeys',p&&!p.done?(K.finished(p)?words.right:!guide?words.hidden:keyName(hint)):'');
+ show('clueLabel',!!hint);show('clue',!!letter&&hint!==' ');
+ $('hint').classList.toggle('ready',!!p&&K.finished(p));
+}
+function results(p){
+ const wrap=$('review');
+ const rows=p.order.map(i=>{
+  const item=K.word(unit,i);
+  const li=document.createElement('li');
+  const name=document.createElement('bdi');name.lang='ko';name.textContent=item.word;
+  const seq=document.createElement('span');
+  seq.textContent=Array.from(K.phrase(item.word),k=>k===' '?'␣':keyName(k).replace('Shift + ','⇧')).join(' ');
+  li.append(name,seq);return li;
+ });
+ wrap.replaceChildren(...rows);
+ text('score',String(p.order.length-p.wrong.size)+' / '+p.order.length);
+ show('mistakes',p.wrong.size>0);
+}
+function render(note=''){
+ const p=current(),done=!!p?.done;
+ const composed=K.hangul(raw());
+ const complete=!!p&&K.finished(p);
+ press('practice',!free);press('write',free);
+ $('course').selectedIndex=K.ids.indexOf(unit);
+ $('desk').classList.toggle('free',free);
+ show('mode',true);show('used',free);show('hint',!free);
+ show('set',!free);show('practiceTop',!free&&!done);
+ show('blank',free&&!draft);show('writing',!done);
+ show('output',!done);
+ show('summary',done);show('freeTools',free);
+ show('bigActions',!free);
+ show('linkBox',!free);
+ show('restart',!free);
+ $('back').disabled=!raw();
+ $('clear').disabled=!raw();
+ $('undo').hidden=!free||!erased||!!draft;
+ $('example').hidden=!free||!!draft;
+ $('copy').disabled=!composed.trim();
+ if(!typing&&keys.value!==raw())keys.value=raw();
+ text('result',composed||'');
+ text('used',draft.length+' / '+K.limit);
+ file(composed);
+ if(p&&!done){
+   const item=K.target(p);
+   text('target',item.word);
+   text('gloss',item.gloss);
+   $('gloss').lang=unit==='start'&&p.order[p.index]<4?'ko':lang;
+   text('count',(p.index+1)+' / '+p.order.length);
+   $('meter').max=p.order.length;
+   $('meter').value=p.index+(complete?1:0);
+   $('next').disabled=!complete;
+   text('next',p.index+1===p.order.length?words.finish:words.next);
+ }
+ if(done)results(p);
+ if(!done)layout(p);
+ $('feedback').classList.toggle('error',!!note);
+ say('feedback',note);
+ for(const link of all('[data-language]'))link.setAttribute('href',link.dataset.language+shareHash());
+}
+function clearTransient(){
+ statusClear();shift=false;typing=false;show('warning',false);
+}
+function choose(next,remember=true){
+ clearTransient();
+ free=next==='write';
+ if(!free)unit=next;
+ if(!parts.has(unit))parts.set(unit,K.plan(unit));
+ if(remember)try{history.replaceState(null,'',shareHash())}catch{}
+ render();
+}
+function restore(){
+ const name=location.hash||'';
+ if(['#pad','#mac','#practice-area'].includes(name)){
+   if(!parts.has(unit))choose(unit,false);
+   return;
+ }
+ const k=K.parse(name);
+ choose(k||K.ids[0],false);
+ show('warning',!k);
+}
+function update(value){
+ statusClear();shift=false;show('warning',false);
+ const answer=K.input(current(),value);
+ if(answer==='free'){
+   draft=value;
+   if(value)erased='';
+ }
+ render(['long','only','try'].includes(answer)?words[answer]:'');
+}
+function add(k){
+ if(typing||current()?.done)return;
+ update(raw()+k);
+}
+for(const el of buttons)el.addEventListener('click',()=>add(K.on(el.dataset.key,shift)));
+function forward(hardware){
+ const p=current();
+ if(!p||!K.advance(p))return;
+ clearTransient();render();
+ if(p.done)$('finishHeading').focus();
+ else if(hardware)keys.focus({preventScroll:true});
+ else $('target').focus({preventScroll:true});
+}
+function again(list){
+ if(free)return;
+ clearTransient();
+ parts.set(unit,K.plan(unit,list));
+ render();
+ $('target').focus({preventScroll:true});
+}
+const click=(k,fn)=>$(k).addEventListener('click',fn);
+click('write',()=>choose('write'));
+click('practice',()=>choose(unit));
+click('space',()=>add(' '));
+click('back',()=>{if(!typing)update(raw().slice(0,-1))});
+click('guide',()=>{guide=!guide;render()});
+click('large',()=>{large=!large;render()});
+click('shift',()=>{shift=!shift;statusClear();layout(current())});
+click('next',()=>forward(false));
+click('restart',()=>again(null));
+click('mistakes',()=>{if(current()?.done&&current().wrong.size)again([...current().wrong])});
+click('nextSet',()=>{
+ if(!current()?.done)return;
+ const next=K.ids[(K.ids.indexOf(unit)+1)%K.ids.length];
+ if(parts.get(next)?.done)parts.delete(next);
+ choose(next);
+ $('target').focus();
+});
+click('copy',()=>{if(free)copy(K.hangul(draft))});
+click('share',()=>{if(!free)copy(publicPage+shareHash())});
+click('clear',()=>{
+ if(!typing&&raw()){
+   if(free)erased=draft;
+   update('');
+ }
+});
+click('undo',()=>{if(free&&!draft&&erased)update(erased)});
+click('example',()=>{if(free&&!draft)update(K.phrase('잘 다녀와요'))});
+$('course').addEventListener('change',()=>{
+ const selected=K.ids[$('course').selectedIndex];
+ if(selected)choose(selected);
+});
+keys.addEventListener('compositionstart',()=>{typing=true});
+keys.addEventListener('compositionend',()=>{typing=false;update(keys.value)});
+keys.addEventListener('input',e=>{if(!typing&&!e.isComposing)update(keys.value)});
+keys.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!typing&&!e.isComposing&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&current()&&K.finished(current())){
+  e.preventDefault();forward(true);
+ }
+});
+window.addEventListener('hashchange',restore);
+window.addEventListener('pagehide',()=>{
+ parts.clear();unit=K.ids[0];free=false;draft=erased='';typing=false;guide=true;large=false;shift=false;
+ keys.value='';text('result','');$('review').replaceChildren();text('score','');
+ dropFile();statusClear();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+restore();
+show('app',true);show('fallback',false);
+
+})();
+</script>
+</body>
+</html>
