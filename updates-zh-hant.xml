@@ -6,7 +6,15 @@
     <description>依日期尋找繁體中文的旅遊、生活與工作工具。可使用 RSS，也能選擇來源建立訂閱清單。</description>
     <language>zh-Hant</language>
     <atom:link href="https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hant.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Thu, 31 Dec 2026 19:53:32 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    <item>
+      <title>日本飯店冷氣遙控器與東橫 INN 飲用水</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/room-help-zh-hant.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/room-help-zh-hant.html</guid>
+      <category>旅遊</category>
+      <description>找出暖房、冷房等按鍵，對照東芝 RB-R101X 範例。用日文卡片詢問飯店空調、續住期間瓶裝水和大廳飲水機。</description>
+      <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    </item>
     <item>
       <title>Mac 螢幕、MagSafe 3 和 AirPods 維修詢問卡</title>
       <link>https://lazyest-hyun.github.io/lazyest-skills/device-note-zh-hant.html</link>

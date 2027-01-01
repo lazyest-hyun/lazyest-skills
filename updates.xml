@@ -6,7 +6,15 @@
     <description>한국어로 공개한 여행·생활·업무 도구를 날짜별로 찾고 RSS로 받아보세요. 원하는 매체만 골라 구독 목록을 만들 수 있습니다.</description>
     <language>ko</language>
     <atom:link href="https://lazyest-hyun.github.io/lazyest-skills/updates.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Thu, 31 Dec 2026 21:35:38 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    <item>
+      <title>일본 호텔 에어컨 리모컨 읽기와 토요코인 생수 확인</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/room-help.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/room-help.html</guid>
+      <category>여행</category>
+      <description>춥다면 暖房, 덥다면 冷房을 찾아보세요. 도시바 RB-R101X 예시와 기종을 모를 때의 질문, 연박 생수와 로비 정수기를 묻는 일본어 카드를 제공합니다.</description>
+      <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    </item>
     <item>
       <title>Grok 5 베타 API 요금 계산기 · 256k 경계와 캐시</title>
       <link>https://lazyest-hyun.github.io/lazyest-skills/grok-cost.html</link>
