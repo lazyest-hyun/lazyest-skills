@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x2W4yW0yhXg79GkoSzQxVi3lndA7mbTh7bcRzXKBM/4='; style-src 'sha256-OwrGW+H1wdGzG5N6KLgqYoyr66eEYoFGj4V3DyfaREY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hM+axDAV2oBcKWPI+X0XwwXL74L1IT38cJhI1HOOkXY='; style-src 'sha256-OwrGW+H1wdGzG5N6KLgqYoyr66eEYoFGj4V3DyfaREY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -245,12 +245,18 @@ html:not([lang="ko"]) main .editions a:not(#updates-link){display:none}
 <p><a href="charge.html#ko">출발 전 아이폰 충전 확인 · <span lang="en">iPhone charging</span></a></p>
 <ul>
 <li><a href="grok-cost.html" lang="ko" hreflang="ko" rel="noreferrer">Grok 5 베타 API 요금 계산기 · 256k 경계와 캐시</a></li>
+<li><a href="room-help.html" lang="ko" hreflang="ko" rel="noreferrer">일본 호텔 에어컨 리모컨 읽기와 토요코인 생수 확인</a></li>
 <li><a href="updates.html" lang="ko" hreflang="ko" rel="noreferrer">새 도구와 구독 · 한국어</a></li>
 <li><a href="grok-cost-en.html" lang="en" hreflang="en" rel="noreferrer">Grok 5 Beta API cost calculator for the 256k threshold and cache hits</a></li>
+<li><a href="room-help-en.html" lang="en" hreflang="en" rel="noreferrer">Japanese hotel AC buttons and drinking water at Toyoko Inn</a></li>
 <li><a href="updates-en.html" lang="en" hreflang="en" rel="noreferrer">New tools & RSS · English</a></li>
+<li><a href="room-help-ja.html" lang="ja" hreflang="ja" rel="noreferrer">ホテルのエアコン表示と東横インの飲み水</a></li>
 <li><a href="updates-ja.html" lang="ja" hreflang="ja" rel="noreferrer">新しいツールと購読 · 日本語</a></li>
+<li><a href="room-help-zh-hans.html" lang="zh-hans" hreflang="zh-hans" rel="noreferrer">日本酒店空调遥控器与东横INN饮用水</a></li>
 <li><a href="updates-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" rel="noreferrer">新工具与订阅 · 简体中文</a></li>
+<li><a href="room-help-zh-hant.html" lang="zh-hant" hreflang="zh-hant" rel="noreferrer">日本飯店冷氣遙控器與東橫 INN 飲用水</a></li>
 <li><a href="updates-zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" rel="noreferrer">新工具與訂閱 · 繁體中文</a></li>
+<li><a href="room-help-id.html" lang="id" hreflang="id" rel="noreferrer">Tombol AC hotel di Jepang dan air minum di Toyoko Inn</a></li>
 <li><a href="updates-id.html" lang="id" hreflang="id" rel="noreferrer">Alat baru dan RSS · Bahasa Indonesia</a></li>
 </ul>
 <nav lang="ko" aria-label="소식과 일정" class="editions"><a href="january.html">1월 사업 공고 달력</a><a href="reading.html">12월 해설 27편</a></nav>
@@ -407,6 +413,7 @@ html:not([lang="ko"]) main .editions a:not(#updates-link){display:none}
 <button type="button" data-group="0" aria-pressed="true"></button><button type="button" data-group="1" aria-pressed="false"></button><button type="button" data-group="2" aria-pressed="false"></button><button type="button" data-group="3" aria-pressed="false"></button><button type="button" data-group="4" aria-pressed="false"></button><button type="button" data-group="5" aria-pressed="false"></button>
 </div>
 <div id="dayBox" class="askLinks" hidden><a id="dayLink" class="goAnswer" href="korea-day.html" rel="noreferrer">1월 나들이 비교 →</a></div>
+<div id="roomBox" class="askLinks" hidden><a id="roomLink" class="goAnswer" href="room-help.html" rel="noreferrer">일본 호텔 에어컨 리모컨 읽기와 토요코인 생수 확인 →</a></div>
 <div id="grokBox" class="askLinks" hidden><a id="grokLink" class="goAnswer" href="grok-cost.html" rel="noreferrer">Grok 5 베타 요금 계산기 →</a></div>
 <div id="deviceBox" class="askLinks" hidden><a id="deviceLink" class="goAnswer" href="device-note.html" rel="noreferrer">수리 전 상담 카드 →</a></div>
 <div id="quoteResult" class="askLinks" lang="ko" hidden><a id="quoteLink" class="goAnswer" href="checkout.html" rel="noreferrer">가전 견적과 구독 총액 비교 →</a></div>
@@ -1729,6 +1736,20 @@ function grokResult(hit,q,category,locale){
  a.setAttribute('href',url);
  a.textContent=title+' →';
 }
+
+const roomData={"langs":["ko","en","ja","zh-hans","zh-hant","id"],"aliases":{"heat":["暖房","暖房のつけ方","난방","일본 호텔 난방","방이 추워요","호텔 난방","heater","room cold","AC heating","房间冷","暖氣","pemanas"],"chill":["冷房","냉방","일본 냉방","방이 더워요","冷氣","制冷","hotel cooling","pendingin"],"other":["호텔 에어컨","호텔 리모컨","일본토요코인호텔 도시바 에어컨 리모컨 사용법","일본 호텔 에어컨 리모컨","도시바","도시바 에어컨","일본 에어컨","토요코인 에어컨","에어컨 리모컨","에어컨","RB-R101X","Toshiba","Toshiba RB-R101X","Japanese AC remote","Japanese air conditioner","Toyoko Inn AC","hotel air conditioning","エアコン","ホテルのエアコン","日本空调","日本空調","空调遥控器","冷氣遙控器","AC hotel","remote AC Jepang","일본 호텔 에어컨 리모컨 읽기와 토요코인 생수 확인","Japanese hotel AC buttons and drinking water at Toyoko Inn","ホテルのエアコン表示と東横インの飲み水","日本酒店空调遥控器与东横INN饮用水","日本飯店冷氣遙控器與東橫 INN 飲用水","Tombol AC hotel di Jepang dan air minum di Toyoko Inn"],"water":["토요코인 물","정수기","토요코인 정수기","Toyoko Inn water","water dispenser","ウォーターサーバー","饮水机","飲水機","dispenser air"],"bottle":["일본 숙소 연박 물 제공","토요코인 생수","연박 생수","호텔 생수","생수","bottled water","水のサービス","瓶装水","瓶裝水","air botol"],"ice":["제빙기","얼음","製氷機","ice machine","mesin es"],"vent":["送風","송풍","fan only"],"dry":["除湿","제습","除濕","dehumidify"],"stop":["停止","에어컨 끄기","stop AC"],"temp":["温度","온도 조절","room temperature"],"flow":["風量","풍량","fan speed"],"auto":["自動","자동 운전","Ac auto mode"],"angle":["風向","풍향","air direction"],"swing":["スイング","스윙","AC swing"],"timer":["入タイマー","切タイマー","에어컨 타이머","AC timer"],"clear":["とりけし","タイマー取消","타이머 해제","clear timer"],"refill":["물병 채우기","물병","refill my bottle","水筒"]},"reads":[],"variants":{"ko":["room-help.html","일본 호텔 에어컨 리모컨 읽기와 토요코인 생수 확인"],"en":["room-help-en.html","Japanese hotel AC buttons and drinking water at Toyoko Inn"],"ja":["room-help-ja.html","ホテルのエアコン表示と東横インの飲み水"],"zh-hans":["room-help-zh-hans.html","日本酒店空调遥控器与东横INN饮用水"],"zh-hant":["room-help-zh-hant.html","日本飯店冷氣遙控器與東橫 INN 飲用水"],"id":["room-help-id.html","Tombol AC hotel di Jepang dan air minum di Toyoko Inn"]}};
+const matchRoom=januaryEntry(roomData);
+function roomResult(hit,q,category,lang,filtered){
+ const box=$('roomBox'),a=$('roomLink');
+ const guest=!!q.trim()&&filtered.hits.length===1&&filtered.hits[0]==='h';
+ const l=hit?.lang||lang;
+ box.hidden=!hit&&!guest&&(!!q.trim()||![0,2].includes(category));
+ const [file,title]=roomData.variants[l]||roomData.variants.en;
+ box.lang=a.lang=a.hreflang=l;
+ a.setAttribute('href',file+(hit?'#'+hit.place:guest?'#bottle':''));
+ a.textContent=title+' →';
+ return guest||!!hit;
+}
 function result(){
  const q=$('query').value;
  const lost=lostMatch(q);
@@ -1736,7 +1757,9 @@ function result(){
  const january=lost||section?null:findJanuary(q,locale);
  const device=lost||section||january?null:findDevice(q,locale);
  const grok=lost||section||january||device?null:matchGrok(q,locale);
- const v=lost||section||january||device||grok?{hits:[],exact:true}:filter(q,category);
+ const room=lost||section||january||device||grok?null:matchRoom(q,locale);
+ const v=lost||section||january||device||grok||room?{hits:[],exact:true}:filter(q,category);
+ const roomCount=roomResult(room,q,category,locale,v);
  grokResult(grok,q,category,locale);
  deviceResult(device,q,category,locale);
  januaryResult(january,q,category,locale);
@@ -1773,9 +1796,9 @@ function result(){
  const items=v.hits.filter(k=>!(show&&(k==='b'||k==='j')));
  $('results').replaceChildren(...items.map(k=>renderEntry(k,0)));
  askResult(v,show);
- $('none').hidden=!!grok||!!device||!!january||!!section||!!lost||!!v.hits.length||!!v.answer;
+ $('none').hidden=!!room||!!grok||!!device||!!january||!!section||!!lost||!!v.hits.length||!!v.answer;
  set('none',v.invalid?word.badInput:word.none);
- set('count',String(v.hits.length+(v.answer?1:0)+(lost?1:0)+(section?1:0)+(january?1:0)+(device?1:0)+(grok?1:0)));
+ set('count',String(v.hits.length+(v.answer?1:0)+(lost?1:0)+(section?1:0)+(january?1:0)+(device?1:0)+(grok?1:0)+(roomCount?1:0)));
  showBook();
 }
 let drawQr=false;
