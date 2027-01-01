@@ -6,7 +6,15 @@
     <description>旅行・暮らし・仕事に使える日本語のツールを日付順に紹介します。RSSや購読リストで新着を確認できます。</description>
     <language>ja</language>
     <atom:link href="https://lazyest-hyun.github.io/lazyest-skills/updates-ja.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Thu, 31 Dec 2026 19:53:32 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    <item>
+      <title>ホテルのエアコン表示と東横インの飲み水</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/room-help-ja.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/room-help-ja.html</guid>
+      <category>旅行</category>
+      <description>暖房・冷房の表示と東芝 RB-R101X の操作例を確認。連泊中のペットボトルの水やロビーの給水場所をフロントで尋ねるカードを選べます。</description>
+      <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    </item>
     <item>
       <title>Macの画面・MagSafe 3・AirPodsの修理相談カード</title>
       <link>https://lazyest-hyun.github.io/lazyest-skills/device-note-ja.html</link>

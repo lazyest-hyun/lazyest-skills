@@ -6,7 +6,15 @@
     <description>按日期查找简体中文的旅行、生活和工作工具。可以使用 RSS，也可以选择来源生成订阅列表。</description>
     <language>zh-Hans</language>
     <atom:link href="https://lazyest-hyun.github.io/lazyest-skills/updates-zh-hans.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Thu, 31 Dec 2026 19:53:32 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    <item>
+      <title>日本酒店空调遥控器与东横INN饮用水</title>
+      <link>https://lazyest-hyun.github.io/lazyest-skills/room-help-zh-hans.html</link>
+      <guid isPermaLink="true">https://lazyest-hyun.github.io/lazyest-skills/room-help-zh-hans.html</guid>
+      <category>旅行</category>
+      <description>找暖房、冷房等按键，核对东芝 RB-R101X 示例。用日语卡片询问酒店空调、连住期间瓶装水及大堂饮水机。</description>
+      <pubDate>Fri, 01 Jan 2027 00:13:00 GMT</pubDate>
+    </item>
     <item>
       <title>Mac 屏幕、MagSafe 3 和 AirPods 维修咨询卡</title>
       <link>https://lazyest-hyun.github.io/lazyest-skills/device-note-zh-hans.html</link>
