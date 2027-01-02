@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5Z4B4uNhIUesubEJZYD6KQUcw0cGFE+1+R1R5tXXqA4='; style-src 'sha256-0qUKv79xsCAlrApALlpOL7/AbYvPFkLStqrgK4RrhBM='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-21J8tZNhndRvlRZADpnxnlkuFYpEZULqnx2vNQjxofs='; style-src 'sha256-5qgJQxWcm1SXbeNbaKZrJp9QWVZijkNoqzrSwJF2+5A='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
 <title>Cari 88 destinasi wisata kebugaran Korea 2027 berdasarkan wilayah dan tema · Lazyest Guide</title>
 <meta name="description" content="Saring 88 destinasi Korea pilihan 2027 sesuai wilayah dan tema. Bagikan hingga empat tempat beserta nama Koreanya dengan satu kode QR."><link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-skills/korea-rest-id.html">
@@ -266,7 +266,19 @@ footer{margin-top:1rem}
  #pool{max-height:none;overflow:visible}
  #pool article,.plan,#tile{break-inside:avoid}
  #tile{background:#fff}#paper{width:36mm}
-}</style></head>
+}
+/* A compact recovery list, only shown when no result matches. */
+#repairs:not([hidden]){display:grid;gap:0;padding:.15rem 0 0}
+#repairs .repair-title{font-size:.9rem;font-weight:600;margin:0 0 .35rem;color:var(--muted,var(--ink))}
+#repairs .repair-row{border-top:1px solid var(--line);padding:.7rem 0;min-width:0}
+#repairs .repair-open{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;text-align:start;border:0;background:none;padding:0;min-height:44px;color:var(--link);font-size:1rem;font-weight:550}
+#repairs .repair-open span:first-child{min-width:0;overflow-wrap:anywhere}
+#repairs .repair-arrow{font-size:1.15rem;flex:none}
+#repairs .repair-names{display:block;margin:.18rem 0 .1rem;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere}
+#repairs .repair-controls:not([hidden]){display:flex;gap:.55rem;margin-top:.6rem}
+#repairs .repair-controls button{min-height:44px;font-weight:550}
+#repairs .repair-controls button:first-child{background:var(--link);color:white;border-color:var(--link)}
+</style></head>
 <body id="top" class="rest">
 <header><div class="headrail"><a href="index.html#lang.id" rel="noreferrer noopener" class="mark">lazyest Panduan</a><details class="language"><summary>Bahasa Indonesia</summary><nav aria-label="Bahasa"><a href="korea-rest.html" rel="noreferrer noopener" lang="ko" hreflang="ko">한국어</a><a href="korea-rest-en.html" rel="noreferrer noopener" lang="en" hreflang="en">English</a><a href="korea-rest-zh-hant.html" rel="noreferrer noopener" lang="zh-hant" hreflang="zh-hant">繁體中文</a><a href="korea-rest-ja.html" rel="noreferrer noopener" lang="ja" hreflang="ja">日本語</a><a href="korea-rest-zh-hans.html" rel="noreferrer noopener" lang="zh-hans" hreflang="zh-hans">简体中文</a></nav></details></div></header>
 <main><div class="intro"><div class="over"><span>Korea · 88 destinasi kebugaran 2027</span><time datetime="2026-12-31">Diperiksa 31 Desember 2026</time></div><h1>Di mana Anda ingin beristirahat?</h1><p>Ada 17 tempat dengan tema menginap sekaligus relaksasi dan meditasi. Tiga di antaranya di Jeju. Coba tema yang sama di daerah lain.</p></div>
@@ -1274,6 +1286,43 @@ function tile(row){
  bar.append(el('small',refNote(row)),add);card.append(cap,name,tags,bar);
  return card;
 }
+const repairWords=["Longgarkan satu syarat", "Terapkan", "Batal", "Tidak ada tempat yang cocok.", "dan {} lainnya"];
+function repairOptions(state,match){
+ if(match.selected.length)return [];
+ const proposals=[];
+ if(state.fresh)proposals.push({label:words.fresh,next:{...state,fresh:false},apply:()=>{$('fresh').checked=false}});
+ if(state.kind)proposals.push({label:labels[6+tracks.indexOf(state.kind)],next:{...state,kind:''},apply:()=>{$('kind').value=''}});
+ for(const i of match.recover)proposals.push({label:labels[i],next:{...state,wanted:state.wanted^(1<<i)},apply:()=>{mask^=1<<i}});
+ return proposals.map(q=>({...q,rows:result(records,q.next).selected})).filter(q=>q.rows.length);
+}
+function drawRepairs(match,state){
+ const node=$('repairs'),choices=repairOptions(state,match);
+ node.replaceChildren();node.hidden=!choices.length;
+ if(!choices.length)return;
+ present('empty',repairWords[3]);node.append(el('p',repairWords[0],'repair-title'));
+ choices.forEach((q,i)=>{
+  const row=el('div',undefined,'repair-row'),b=el('button',undefined,'repair-open');
+  b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','repair-controls-'+i);
+  const arrow=el('span','›','repair-arrow');arrow.setAttribute('aria-hidden','true');
+  b.append(el('span',phrase('drop',q.label,q.rows.length)),arrow);
+  const names=el('p',undefined,'repair-names');
+  q.rows.slice(0,3).forEach((r,j)=>{if(j)names.append(document.createTextNode(' · '));const name=el('span',r.name);name.lang='ko';names.append(name)});
+  if(q.rows.length>3)names.append(document.createTextNode(' · '+repairWords[4].replace('{}',q.rows.length-3)));
+  const controls=el('div',undefined,'repair-controls');controls.id='repair-controls-'+i;controls.hidden=true;
+  const apply=el('button',repairWords[1]),cancel=el('button',repairWords[2]);apply.type=cancel.type='button';
+  controls.append(apply,cancel);
+  const close=()=>{controls.hidden=true;b.setAttribute('aria-expanded','false');arrow.textContent='›'};
+  b.addEventListener('click',()=>{
+   if(!controls.hidden){close();return}
+   for(const other of node.querySelectorAll('.repair-open[aria-expanded="true"]'))other.click();
+   controls.hidden=false;b.setAttribute('aria-expanded','true');arrow.textContent='⌄';apply.focus({preventScroll:true});
+  });
+  cancel.addEventListener('click',()=>{close();b.focus({preventScroll:true})});
+  row.addEventListener('keydown',e=>{if(e.key==='Escape'&&!controls.hidden){e.preventDefault();close();b.focus({preventScroll:true})}});
+  apply.addEventListener('click',()=>{q.apply();changed();jump('result')});
+  row.append(b,names,controls);node.append(row);
+ });
+}
 function view(append=false){
  const match=result(records,inputState()),n=match.selected.length;
  set('quick',phrase('matched',n));set('matches',phrase('matched',n));set('trail',phrase('trail',match.baseCount,n));
@@ -1287,11 +1336,7 @@ function view(append=false){
   button.setAttribute('aria-label',phrase(yes?'drop':'add',labels[i],match.toggled[i]));
   set('tick'+i,yes?'✓ ':'');
  }
- $('repairs').replaceChildren();$('repairs').hidden=!match.recover.length;
- for(const i of match.recover){
-  const b=el('button',phrase('drop',labels[i],match.toggled[i]));b.type='button';
-  b.addEventListener('click',()=>{flip(i);jump('result')});$('repairs').append(b);
- }
+ drawRepairs(match,inputState());
  const seen=append?$('pool').children.length:0;
  for(const q of match.selected.slice(seen,limit)){
   $('pool').append(tile(q));toggleButton(q.ref);
