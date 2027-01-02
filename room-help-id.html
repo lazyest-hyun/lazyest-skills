@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HitaMwRltsADcIfNA6yblSaFuU6Lcv1NdaBLm+u6YDY='; style-src 'sha256-9H3b6Uabj4XOkNOtsr6UZhs9HVnYERDS65cG08BgeBQ='; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s1S5QJrKB17DEjK0fGRA2GBMHhQCnVYSLnjUOqV+hLc='; style-src 'sha256-9H3b6Uabj4XOkNOtsr6UZhs9HVnYERDS65cG08BgeBQ='; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Tombol AC hotel di Jepang dan air minum di Toyoko Inn · Lazyest</title>
@@ -354,6 +354,14 @@ by('save').addEventListener('click',()=>{
 render(false);
 by('app').hidden=false;
 by('basic').hidden=true;
+// A new mobile visit to a valid, explicit choice starts at the result.
+const entryHash=location.hash;
+const navigation=performance.getEntriesByType('navigation')[0];
+if(entryHash.length>1&&!current.bad&&tag(current)===entryHash&&
+ navigation?.type==='navigate'&&matchMedia('(max-width: 48rem)').matches){
+ const t=by('resultHeading');
+ t.focus({preventScroll:true});t.scrollIntoView({block:'start',behavior:'instant'});
+}
 
 })();</script>
 </body>
